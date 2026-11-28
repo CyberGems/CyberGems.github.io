@@ -58,6 +58,8 @@
         "No personal identity here by choice. My software is the credential"
       ],
       "privacyNote": "Privacy note: I keep my personal identity private. Everything verifiable. Source, releases, issues — is public on GitHub.",
+      "aiNoteTitle": "AI-assisted, human-led",
+      "aiNote": "AI coding assistants help draft code and documentation. Architecture, design decisions, review, testing and releases are handled by the maintainer. AI output is treated as a draft: every change is read, verified and committed deliberately, with no automated signatures. Full disclosure is available in each repository.",
       "principlesTitle": "Principles",
       "principles": [
         {
@@ -152,6 +154,8 @@
         "Sin identidad personal por decisión — mi software es la credencial"
       ],
       "privacyNote": "Nota de privacidad: mantengo mi identidad personal en privado. Todo lo verificable — código, releases, issues — es público en GitHub.",
+      "aiNoteTitle": "Asistido por IA, dirigido por personas",
+      "aiNote": "Los asistentes de IA ayudan a redactar código y documentación. La arquitectura, las decisiones de diseño, la revisión, las pruebas y los releases los hace el mantenedor. La salida de IA se trata como un borrador: cada cambio se lee, se verifica y se publica de forma deliberada, sin firmas automáticas. La declaración completa está en cada repositorio.",
       "principlesTitle": "Principios",
       "principles": [
         {

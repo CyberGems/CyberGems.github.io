@@ -174,9 +174,14 @@ const toolGroups = [
             </div>
           ))}
         </div>
-        <p class="mt-6 border-t border-white/10 pt-4 text-center text-xs text-[#9a9aa5]">
-          {en ? 'Independent project — these are tools in the workflow, not sponsors or official partners.' : 'Proyecto independiente — son herramientas del flujo de trabajo, no patrocinadores ni socios oficiales.'}
-        </p>
+        <div class="mt-6 space-y-3 border-t border-white/10 pt-4">
+          <p class="text-sm leading-relaxed text-[#c9c9d1]">
+            <strong class="font-semibold text-white">{c.aiNoteTitle}.</strong> {c.aiNote}
+          </p>
+          <p class="text-center text-xs text-[#9a9aa5]">
+            {en ? 'Independent project — these are tools in the workflow, not sponsors or official partners.' : 'Proyecto independiente — son herramientas del flujo de trabajo, no patrocinadores ni socios oficiales.'}
+          </p>
+        </div>
       </div>
     </section>
 
