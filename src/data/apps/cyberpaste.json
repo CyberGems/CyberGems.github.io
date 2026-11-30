@@ -30,8 +30,8 @@
         "icon": "⬇️",
         "title": { "en": "Install or go portable", "es": "Instala o usa la versión portable" },
         "text": {
-          "en": "Use the installer or run the portable zip. Enable Start with Windows if you want it ready when you sign in.",
-          "es": "Usa el instalador o ejecuta el zip portable. Activa Iniciar con Windows si quieres tenerlo listo al entrar."
+          "en": "Use the installer or extract the portable ZIP. Portable data stays in a data folder beside the executable; installed builds can start with Windows.",
+          "es": "Usa el instalador o extrae el ZIP portable. Sus datos quedan en una carpeta data junto al ejecutable; la versión instalada puede iniciar con Windows."
         }
       },
       {
@@ -46,8 +46,8 @@
         "icon": "🎛️",
         "title": { "en": "Pick your view", "es": "Elige tu vista" },
         "text": {
-          "en": "Use the full-screen grid or the compact list, choose a theme and change the global shortcut if the default does not suit you.",
-          "es": "Usa la rejilla a pantalla completa o la lista compacta, elige un tema y cambia el atajo global si el predeterminado no te conviene."
+          "en": "The first-run assistant lets you choose a language, preview themes live and pick the Full grid or Compact list, with optional localized examples. Change the global shortcut later in Settings.",
+          "es": "El asistente inicial permite elegir idioma, previsualizar temas al instante y escoger la rejilla Completa o la lista Compacta, con ejemplos localizados opcionales. Cambia el atajo global después en Configuración."
         }
       }
     ]
@@ -103,8 +103,8 @@
       "color": "#34D399",
       "title": { "en": "Lightweight & Native", "es": "Ligero y nativo" },
       "text": {
-        "en": "Tauri + Rust build (~50 MB) that lives quietly in your tray. NSIS setup or portable, optional Start with Windows, opt-in update notices and manual About checks.",
-        "es": "Compilado Tauri + Rust (~50 MB) que vive discreto en la bandeja. Setup NSIS o portable, inicio con Windows opcional, avisos de actualización opcionales y comprobaciones manuales en Acerca de."
+        "en": "Tauri + Rust app that lives quietly in your tray. NSIS setup or portable with an independent data profile. Installed builds offer optional Start with Windows and opt-in update installation.",
+        "es": "App Tauri + Rust discreta en la bandeja. Setup NSIS o portable con perfil de datos independiente. La versión instalada ofrece inicio con Windows e instalación de actualizaciones opcionales."
       }
     },
     {
@@ -153,6 +153,10 @@
     { "en": "Integrated Full-mode details column (I) with live preview, clip slot, metadata, previous/next navigation and a selected-count preview for multiple clips", "es": "Columna de detalles integrada en Pantalla Completa (I) con vista previa, ranura, metadatos, navegación anterior/siguiente y recuento de selección múltiple" },
     { "en": "Persistent details-panel visibility and text zoom, independent centered image zoom from 100% to 300% with drag-to-pan, and a panel that stays open after deletion", "es": "Visibilidad del panel y zoom de texto persistentes, zoom centrado de imágenes de 100% a 300% con arrastre para paneo y panel que permanece abierto al borrar" },
     { "en": "Full-screen grid (panoramic cards, marquee drag selection) and Compact list modes (Ctrl+M), Light, Dark, and CyberPaste themes plus System", "es": "Rejilla a pantalla completa (tarjetas panorámicas, selección múltiple por arrastre) y lista compacta (Ctrl+M), temas Claro, Oscuro y CyberPaste más Sistema" },
+    { "en": "Three-step first-run setup with live theme selection and optional localized starter clips; full app coverage in English, Spanish, German, French, Italian and Portuguese (Brazil)", "es": "Inicio guiado en tres pasos con selección de tema en vivo y clips iniciales opcionales; cobertura completa en inglés, español, alemán, francés, italiano y portugués de Brasil" },
+    { "en": "Complete text peeks only when content overflows in Full or Compact, with scrolling while reading and dismissal when navigation changes", "es": "Vistas rápidas del texto completo solo si se desborda en Completo o Compacto, con desplazamiento al leer y cierre al cambiar de contexto" },
+    { "en": "Full grid zoom with Ctrl+Wheel or Ctrl+Up/Down (60%-175%), marquee selection in both views, and shared Smart, Cursor or Caret placement in General settings", "es": "Zoom de la rejilla con Ctrl+Rueda o Ctrl+Arriba/Abajo (60%-175%), selección por arrastre en ambas vistas y posición Inteligente, Cursor o Caret compartida en General" },
+    { "en": "Search clears by default before reopening the window; disable Reset view on paste to preserve the previous browsing context", "es": "La búsqueda se limpia por defecto antes de reabrir la ventana; desactiva Restablecer vista al pegar para conservar el contexto anterior" },
     { "en": "Predictable Explorer filenames for pasted history images: Clipboard_image.png, Clipboard_image(01).png, Clipboard_image(02).png", "es": "Nombres predecibles en el Explorador para imágenes pegadas: Clipboard_image.png, Clipboard_image(01).png, Clipboard_image(02).png" },
     { "en": "Synchronized CyberPaste and CyberGems tray-brand hover brightening with subtle zoom on both icons", "es": "Iluminación sincronizada de las marcas CyberPaste y CyberGems en el tray al pasar el cursor, con zoom sutil en ambos iconos" },
     { "en": "Global hotkey (Ctrl+Shift+V), auto-paste injection, multi-monitor aware", "es": "Hotkey global (Ctrl+Shift+V), auto-pegado, consciente de multi-monitor" },
