@@ -1,6 +1,6 @@
 # Registro de producción de capturas
 
-Control interno de capturas bilingües (EN / ES) según [docs/screenshots.md](./screenshots.md). Las imágenes de aplicaciones no publicadas (`cyberpdf`, `cyberfiles`) viven en `docs/draft-screenshots/` hasta su publicación oficial.
+Control interno de capturas bilingües (EN / ES) según [docs/screenshots.md](./screenshots.md). Las imágenes de aplicaciones sin ficha pública (`cyberpdf`, `cyberfiles`) viven en `docs/draft-screenshots/` hasta su publicación oficial. `cybergo` y `cyberwords` todavía no tienen capturas. Estado verificado el 2026-12-01: 88 WebP publicados y 4 borradores.
 
 | App | Vista | Idioma | Versión | Tema | Escala | Fecha | Archivo | Peso | Alt | Pie | Estado |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
