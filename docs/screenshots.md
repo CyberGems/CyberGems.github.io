@@ -170,7 +170,7 @@ Cuando las interfaces estén estables, la muestra esté validada y las adaptacio
 
 ## Pendientes actuales
 
-- **Cobertura multi-tema (Gris y Claro):** añadir al menos una captura bilingüe en tema **Gris** y otra en tema **Claro** por cada aplicación de la suite compatible con los tres temas (`Default`/oscuro, `Gris` y `Claro`).
+- **Cobertura multi-tema (Gris y Claro):** añadir al menos una captura bilingüe en tema **Gris** y otra en tema **Claro** por cada aplicación de la suite compatible con los tres temas (`Default`/oscuro, `Gris` y `Claro`). El seguimiento por app, vista, idioma y tema está en `docs/screenshots-log.md`, bloque «Pendientes de cobertura multi-tema».
 - **Apps en fase final de interfaz:** completar las capturas finales de **CyberFiles** y **CyberPDF** en cuanto cierren su ronda de cambios (actualmente guardadas solo como borrador en `docs/draft-screenshots/`).
 - **Capturas nuevas de CyberWords:** no hay ningún borrador. Definida su vista principal en «Qué mostrar», queda a la espera de interfaz estable y ficha pública, como el resto de apps sin publicar.
 - **Ilustración de wikis:** incorporar capturas bilingües relevantes en las guías de uso de las wikis de la suite.

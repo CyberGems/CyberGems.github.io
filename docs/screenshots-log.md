@@ -1,6 +1,6 @@
 # Registro de producción de capturas
 
-Control interno de capturas bilingües (EN / ES) según [docs/screenshots.md](./screenshots.md). Las imágenes de aplicaciones sin ficha pública (`cyberpdf`, `cyberfiles`) viven en `docs/draft-screenshots/` hasta su publicación oficial. `cybergo` y `cyberwords` todavía no tienen capturas. Estado verificado el 2026-12-01: 88 WebP publicados y 4 borradores.
+Control interno de capturas bilingües (EN / ES) según [docs/screenshots.md](./screenshots.md). Las imágenes de aplicaciones sin ficha pública (`cyberpdf`, `cyberfiles`) viven en `docs/draft-screenshots/` hasta su publicación oficial. `cybergo` y `cyberwords` todavía no tienen capturas. Estado verificado el 2026-12-01: 88 WebP publicados y 4 borradores. El bloque final «Pendientes de cobertura multi-tema» registra las parejas EN/ES de **Gris** y **Claro** que aún faltan.
 
 | App | Vista | Idioma | Versión | Tema | Escala | Fecha | Archivo | Peso | Alt | Pie | Estado |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -96,3 +96,68 @@ Control interno de capturas bilingües (EN / ES) según [docs/screenshots.md](./
 | CyberSnap | Logros | ES | 1.25.1 | dark | 100% (1400x950) | 2026-11-28 | `public/screenshots/cybersnap/achievements-es.webp` | 25.5 KB | Ventana de Logros de CyberSnap mostrando línea de hitos, racha actual, capturas totales y desglose por tipo | Panel de Logros 100% local con hitos de captura, rachas activas y estadísticas acumuladas por tipo de herramienta. | publicada |
 | CyberFeeds | Espacio de lectura (Tarjetas) | EN | 1.32.4 | dark | 100% (1520x900) | 2026-11-28 | `public/screenshots/cyberfeeds/welcome-en.webp` | 195.2 KB | CyberFeeds three-panel window with hero-image article cards, collapsed folders and Reading Space welcome overview | Card-driven feed list with hero article previews alongside the Reading Space overview showing pending counts and keyboard shortcuts. | publicada |
 | CyberFeeds | Espacio de lectura (Tarjetas) | ES | 1.32.4 | dark | 100% (1520x900) | 2026-11-28 | `public/screenshots/cyberfeeds/welcome-es.webp` | 216.5 KB | Ventana de tres paneles de CyberFeeds con tarjetas visuales con portada, carpetas plegadas y panel de bienvenida Su espacio de lectura | Lista en modo tarjetas con portadas amplias junto al panel de bienvenida Su espacio de lectura con resumen de pendientes y atajos rápidos. | publicada |
+
+## Pendientes de cobertura multi-tema
+
+Bloque de control interno para el pendiente «Cobertura multi-tema (Gris y Claro)» de [docs/screenshots.md](./screenshots.md). Registra una vista principal representativa por app, idioma y tema. Estas parejas no están incluidas en los 88 WebP publicados ni en los 4 borradores.
+
+Patrón de nombres sugerido: `main-gray-en.webp`, `main-gray-es.webp`, `main-light-en.webp` y `main-light-es.webp` dentro de `public/screenshots/<slug>/`. En apps sin ficha pública, usar `docs/draft-screenshots/<slug>/` hasta la publicación. Versión, escala, fecha, archivo, peso, alt y pie se completan al capturar; el estado pasa a `capturada`, `validada` o `publicada` según avance.
+
+| App | Vista | Idioma | Versión | Tema | Escala | Fecha | Archivo | Peso | Alt | Pie | Estado |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| CyberClock | Principal | EN | - | Gris | - | - | - | - | - | - | pendiente |
+| CyberClock | Principal | ES | - | Gris | - | - | - | - | - | - | pendiente |
+| CyberClock | Principal | EN | - | Claro | - | - | - | - | - | - | pendiente |
+| CyberClock | Principal | ES | - | Claro | - | - | - | - | - | - | pendiente |
+| CyberFeeds | Principal | EN | - | Gris | - | - | - | - | - | - | pendiente |
+| CyberFeeds | Principal | ES | - | Gris | - | - | - | - | - | - | pendiente |
+| CyberFeeds | Principal | EN | - | Claro | - | - | - | - | - | - | pendiente |
+| CyberFeeds | Principal | ES | - | Claro | - | - | - | - | - | - | pendiente |
+| CyberFiles | Principal | EN | - | Gris | - | - | - | - | - | - | pendiente |
+| CyberFiles | Principal | ES | - | Gris | - | - | - | - | - | - | pendiente |
+| CyberFiles | Principal | EN | - | Claro | - | - | - | - | - | - | pendiente |
+| CyberFiles | Principal | ES | - | Claro | - | - | - | - | - | - | pendiente |
+| CyberGo | Principal | EN | - | Gris | - | - | - | - | - | - | pendiente |
+| CyberGo | Principal | ES | - | Gris | - | - | - | - | - | - | pendiente |
+| CyberGo | Principal | EN | - | Claro | - | - | - | - | - | - | pendiente |
+| CyberGo | Principal | ES | - | Claro | - | - | - | - | - | - | pendiente |
+| CyberLauncher | Principal | EN | - | Gris | - | - | - | - | - | - | pendiente |
+| CyberLauncher | Principal | ES | - | Gris | - | - | - | - | - | - | pendiente |
+| CyberLauncher | Principal | EN | - | Claro | - | - | - | - | - | - | pendiente |
+| CyberLauncher | Principal | ES | - | Claro | - | - | - | - | - | - | pendiente |
+| CyberManager | Principal | EN | - | Gris | - | - | - | - | - | - | pendiente |
+| CyberManager | Principal | ES | - | Gris | - | - | - | - | - | - | pendiente |
+| CyberManager | Principal | EN | - | Claro | - | - | - | - | - | - | pendiente |
+| CyberManager | Principal | ES | - | Claro | - | - | - | - | - | - | pendiente |
+| CyberNotes | Principal | EN | - | Gris | - | - | - | - | - | - | pendiente |
+| CyberNotes | Principal | ES | - | Gris | - | - | - | - | - | - | pendiente |
+| CyberNotes | Principal | EN | - | Claro | - | - | - | - | - | - | pendiente |
+| CyberNotes | Principal | ES | - | Claro | - | - | - | - | - | - | pendiente |
+| CyberPDF | Principal | EN | - | Gris | - | - | - | - | - | - | pendiente |
+| CyberPDF | Principal | ES | - | Gris | - | - | - | - | - | - | pendiente |
+| CyberPDF | Principal | EN | - | Claro | - | - | - | - | - | - | pendiente |
+| CyberPDF | Principal | ES | - | Claro | - | - | - | - | - | - | pendiente |
+| CyberPaste | Principal (Full) | EN | - | Gris | - | - | - | - | - | - | pendiente |
+| CyberPaste | Principal (Full) | ES | - | Gris | - | - | - | - | - | - | pendiente |
+| CyberPaste | Principal (Full) | EN | - | Claro | - | - | - | - | - | - | pendiente |
+| CyberPaste | Principal (Full) | ES | - | Claro | - | - | - | - | - | - | pendiente |
+| CyberSnap | Principal (Overlay) | EN | - | Gris | - | - | - | - | - | - | pendiente |
+| CyberSnap | Principal (Overlay) | ES | - | Gris | - | - | - | - | - | - | pendiente |
+| CyberSnap | Principal (Overlay) | EN | - | Claro | - | - | - | - | - | - | pendiente |
+| CyberSnap | Principal (Overlay) | ES | - | Claro | - | - | - | - | - | - | pendiente |
+| CyberTray | Principal | EN | - | Gris | - | - | - | - | - | - | pendiente |
+| CyberTray | Principal | ES | - | Gris | - | - | - | - | - | - | pendiente |
+| CyberTray | Principal | EN | - | Claro | - | - | - | - | - | - | pendiente |
+| CyberTray | Principal | ES | - | Claro | - | - | - | - | - | - | pendiente |
+| CyberViewer | Principal | EN | - | Gris | - | - | - | - | - | - | pendiente |
+| CyberViewer | Principal | ES | - | Gris | - | - | - | - | - | - | pendiente |
+| CyberViewer | Principal | EN | - | Claro | - | - | - | - | - | - | pendiente |
+| CyberViewer | Principal | ES | - | Claro | - | - | - | - | - | - | pendiente |
+| CyberWall | Principal | EN | - | Gris | - | - | - | - | - | - | pendiente |
+| CyberWall | Principal | ES | - | Gris | - | - | - | - | - | - | pendiente |
+| CyberWall | Principal | EN | - | Claro | - | - | - | - | - | - | pendiente |
+| CyberWall | Principal | ES | - | Claro | - | - | - | - | - | - | pendiente |
+| CyberWords | Principal | EN | - | Gris | - | - | - | - | - | - | pendiente |
+| CyberWords | Principal | ES | - | Gris | - | - | - | - | - | - | pendiente |
+| CyberWords | Principal | EN | - | Claro | - | - | - | - | - | - | pendiente |
+| CyberWords | Principal | ES | - | Claro | - | - | - | - | - | - | pendiente |
