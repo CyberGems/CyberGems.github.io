@@ -159,6 +159,7 @@ const showHeroBanner = appsWithHeroBanner.has(app.slug);
     <!-- Screenshot / navigable gallery / conceptual explainer / placeholder -->
     {allShots.length === 0 ? (
       <div
+        id={lang === 'en' ? 'screenshots' : 'capturas'}
         class:list={['mt-10 rounded-2xl border border-white/10 overflow-hidden flex items-center justify-center relative', { 'aspect-video': !app.explainer }]}
         style={`background: radial-gradient(100% 100% at 50% 0%, ${app.accent}1f 0%, transparent 60%), #10131c;`}
       >
@@ -172,7 +173,7 @@ const showHeroBanner = appsWithHeroBanner.has(app.slug);
         )}
       </div>
     ) : allShots.length === 1 ? (
-      <figure class="mt-10">
+      <figure class="mt-10" id={lang === 'en' ? 'screenshots' : 'capturas'}>
         <button
           type="button"
           data-shot-open="0"
@@ -185,6 +186,7 @@ const showHeroBanner = appsWithHeroBanner.has(app.slug);
       </figure>
     ) : (
       <section
+        id={lang === 'en' ? 'screenshots' : 'capturas'}
         data-shot-gallery
         style={`--gallery-accent: ${app.accent};`}
         class="mt-10"
