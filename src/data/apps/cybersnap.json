@@ -46,6 +46,9 @@
     "es": "Más formas en que CyberSnap te ayuda"
   },
   "features": [
+    { "en": "Six complete interface languages: English, Spanish, German, French, Italian and Brazilian Portuguese, plus Auto. Wording in German, French, Italian and Portuguese awaits native-speaker review", "es": "Seis idiomas de interfaz completos: inglés, español, alemán, francés, italiano y portugués de Brasil, además de Automático. La redacción alemana, francesa, italiana y portuguesa está pendiente de revisión nativa" },
+    { "en": "Settings search in the sidebar, focused on opening, with Ctrl+F and a themed editing menu", "es": "Buscador de Configuración en la barra lateral, con foco al abrir, Ctrl+F y menú de edición del tema" },
+    { "en": "Narrow previews keep the capture beside its actions; Fit contains wide or tall images. An animated tray tip shows how to keep the icon visible", "es": "Las vistas previas estrechas mantienen la captura junto a sus acciones; Ajustar contiene imágenes anchas o altas. Una guía animada enseña a mantener visible el icono de la bandeja" },
     { "en": "Zoom that magnifies the screen under the pointer (1.25×–4×), with region or full-view capture, normal confirmation and annotations", "es": "Zoom que amplía la pantalla bajo el puntero (1.25×–4×), con captura de región o vista completa, confirmación y anotaciones habituales" },
     { "en": "Pin image references across monitors with wheel zoom, opacity, copy/save, optional shadows and borders", "es": "Fija referencias de imágenes entre monitores con zoom de rueda, opacidad, copiar/guardar, sombra y borde opcionales" },
     { "en": "Capture Preview remembers whether it was maximized and plays one capture sound when closing several tabs. Choose a checkerboard or a custom solid background", "es": "Vista previa recuerda si estaba maximizada y emite un solo sonido al cerrar varias pestañas. Elige un damero o un fondo sólido personalizado" },
