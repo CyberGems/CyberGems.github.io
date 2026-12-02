@@ -31,6 +31,7 @@ const iconSources = [
   { slug: 'cybertray', repo: 'CyberTray', ref: 'main', source: 'public/icon.png' },
   { slug: 'cyberviewer', repo: 'CyberViewer', ref: 'main', source: 'assets/icon.png' },
   { slug: 'cyberwall', repo: 'CyberWall', ref: 'master', source: 'src/CyberWall.UI/Assets/CyberWall.png' },
+  { slug: 'cyberwords', repo: 'CyberWords', ref: 'master', source: 'src-tauri/icons/icon.png' },
 ];
 
 const appDataDir = path.join(root, 'src', 'data', 'apps');

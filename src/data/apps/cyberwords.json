@@ -1,0 +1,171 @@
+{
+  "slug": "cyberwords",
+  "published": false,
+  "name": "CyberWords",
+  "emoji": "📖",
+  "icon": "/icons/apps/cyberwords.png",
+  "accent": "#33DEF0",
+  "stack": "Tauri 2 · Rust · React",
+  "license": "GPLv3",
+  "tagline": {
+    "en": "Look up the word under your cursor, anywhere in Windows.",
+    "es": "Consulta la palabra que está bajo el cursor, en cualquier parte de Windows."
+  },
+  "bannerTagline": {
+    "en": "Instant dictionary and translator under your cursor",
+    "es": "Diccionario y traductor instantáneo bajo el cursor"
+  },
+  "bannerTitleAccent": "#33DEF0",
+  "description": {
+    "en": "Point at a word in any Windows application, press a shortcut, and get its definition, translation, synonyms and antonyms in a compact panel next to the pointer. CyberWords is a lightweight desktop dictionary and translator built with Tauri 2 and React.\n\nFree public providers power every lookup behind a 30-day local SQLite cache and searchable history, so repeated lookups are instant and still readable if a service goes down. No accounts, no telemetry and every source can be switched off.",
+    "es": "Apunta a una palabra en cualquier aplicación de Windows, pulsa un atajo y obtén su definición, traducción, sinónimos y antónimos en un panel compacto junto al puntero. CyberWords es un diccionario y traductor de escritorio ligero creado con Tauri 2 y React.\n\nServicios públicos gratuitos respaldan cada consulta tras una caché SQLite local de 30 días y un historial buscable, así las búsquedas repetidas son instantáneas y siguen disponibles si un proveedor falla. Sin cuentas, sin telemetría y con cada fuente desactivable."
+  },
+  "highlightsTitle": {
+    "en": "Point, press a shortcut, read right beside the cursor",
+    "es": "Apunta, pulsa un atajo y lee junto al cursor"
+  },
+  "highlights": [
+    {
+      "icon": "@search",
+      "title": {
+        "en": "Smart multi-layer word capture",
+        "es": "Captura inteligente multicapa"
+      },
+      "text": {
+        "en": "Captures the word under your pointer across browsers, Office, Electron and classic Win32 apps using UI Automation, Win32 and MSAA, plus optional modifier+click.",
+        "es": "Captura la palabra bajo el puntero en navegadores, Office, Electron y aplicaciones Win32 clásicas mediante UI Automation, Win32 y MSAA, además de modificador+clic opcional."
+      }
+    },
+    {
+      "icon": "@book-open",
+      "title": {
+        "en": "Complete word cards",
+        "es": "Fichas completas de palabra"
+      },
+      "text": {
+        "en": "Read part of speech, definitions, translations and examples on one card, copy synonyms and antonyms with one click, and hear TTS pronunciation with Windows voice fallback.",
+        "es": "Consulta categoría gramatical, definiciones, traducciones y ejemplos en una sola ficha, copia sinónimos y antónimos con un clic y escucha la pronunciación TTS con respaldo de voces de Windows."
+      }
+    },
+    {
+      "icon": "@database",
+      "title": {
+        "en": "Private local cache and history",
+        "es": "Caché local e historial privados"
+      },
+      "text": {
+        "en": "Free keyless providers back a 30-day local SQLite cache and searchable history with saved words. No accounts, no cloud sync and no telemetry.",
+        "es": "Fuentes gratuitas sin clave respaldan una caché SQLite local de 30 días e historial buscable con palabras guardadas. Sin cuentas, sin nube y sin telemetría."
+      }
+    }
+  ],
+  "featuresHeading": {
+    "en": "Everything included out of the box",
+    "es": "Todo incluido desde el primer arranque"
+  },
+  "features": [
+    {
+      "en": "Global shortcut (Ctrl+Shift+D) to look up the word under the pointer without stealing focus",
+      "es": "Atajo global (Ctrl+Shift+D) para consultar la palabra bajo el puntero sin robar el foco"
+    },
+    {
+      "en": "Dedicated search panel shortcut (Ctrl+Shift+F) and optional modifier+click lookup (Alt by default)",
+      "es": "Atajo para abrir el panel de búsqueda (Ctrl+Shift+F) y consulta opcional con modificador+clic (Alt por defecto)"
+    },
+    {
+      "en": "Three-layer Windows text capture (UI Automation, Win32 EM_CHARFROMPOS and MSAA) with manual search fallback",
+      "es": "Captura de texto en tres capas (UI Automation, Win32 EM_CHARFROMPOS y MSAA) con búsqueda manual de respaldo"
+    },
+    {
+      "en": "Rich dictionary cards with translations, definitions, examples, clickable synonym/antonym copy chips and audio pronunciation",
+      "es": "Fichas de diccionario completas con traducciones, definiciones, ejemplos, chips clicables para copiar sinónimos/antónimos y pronunciación en audio"
+    },
+    {
+      "en": "Free, keyless sources (Google Translate, MyMemory, Free Dictionary API, Wiktionary REST and Datamuse), each toggleable in Settings",
+      "es": "Fuentes gratuitas sin clave (Google Translate, MyMemory, Free Dictionary API, Wiktionary REST y Datamuse), cada una activable desde Ajustes"
+    },
+    {
+      "en": "30-day local SQLite cache and filterable history with pinned saved words",
+      "es": "Caché SQLite local de 30 días e historial filtrable con palabras guardadas fijadas"
+    },
+    {
+      "en": "English and Spanish UI, CyberWords, Gray, Light and System themes, system tray mode and portable ZIP edition",
+      "es": "Interfaz en inglés y español, temas CyberWords, Gris, Claro y Sistema, modo en bandeja del sistema y edición portable en ZIP"
+    }
+  ],
+  "useCases": {
+    "roles": [
+      {
+        "icon": "📚",
+        "title": {
+          "en": "Readers and researchers",
+          "es": "Lectores e investigadores"
+        },
+        "text": {
+          "en": "Look up unfamiliar terms in papers, PDFs and web articles without losing your place or switching windows.",
+          "es": "Consulta términos desconocidos en artículos, PDF y páginas web sin perder el hilo ni cambiar de ventana."
+        }
+      },
+      {
+        "icon": "🌐",
+        "title": {
+          "en": "Translators and language learners",
+          "es": "Traductores y estudiantes de idiomas"
+        },
+        "text": {
+          "en": "Compare bilingual translations, reverse equivalents, definitions, phonetic transcription and audio side by side.",
+          "es": "Compara traducciones bilingües, equivalencias inversas, definiciones, transcripción fonética y audio en un mismo lugar."
+        }
+      },
+      {
+        "icon": "💼",
+        "title": {
+          "en": "Everyday Windows users",
+          "es": "Usuarios diarios de Windows"
+        },
+        "text": {
+          "en": "Keep a fast, quiet dictionary ready in the system tray whenever a word needs a quick check.",
+          "es": "Ten siempre listo un diccionario rápido y discreto en la bandeja del sistema para cualquier consulta puntual."
+        }
+      }
+    ],
+    "tasks": [
+      {
+        "icon": "🔍",
+        "title": {
+          "en": "Check a term without leaving your window",
+          "es": "Consultar un término sin salir de tu ventana"
+        },
+        "text": {
+          "en": "Point at any word and press Ctrl+Shift+D to open a borderless card right beside the cursor.",
+          "es": "Apunta a cualquier palabra y pulsa Ctrl+Shift+D para abrir una ficha sin bordes justo al lado del cursor."
+        }
+      },
+      {
+        "icon": "🔊",
+        "title": {
+          "en": "Hear pronunciation and grab synonyms",
+          "es": "Escuchar la pronunciación y copiar sinónimos"
+        },
+        "text": {
+          "en": "Play spoken pronunciation and click any synonym or antonym chip to copy it straight to the clipboard.",
+          "es": "Reproduce la pronunciación hablada y haz clic en cualquier chip de sinónimo o antónimo para copiarlo directo al portapapeles."
+        }
+      },
+      {
+        "icon": "💾",
+        "title": {
+          "en": "Revisit saved lookups offline",
+          "es": "Revisar consultas guardadas sin conexión"
+        },
+        "text": {
+          "en": "Star important entries so they stay in your searchable local history even after routine history trims.",
+          "es": "Guarda entradas importantes para mantenerlas en tu historial local buscable incluso tras limpiar entradas antiguas."
+        }
+      }
+    ]
+  },
+  "repo": "https://github.com/CyberGems/CyberWords",
+  "wiki": "https://github.com/CyberGems/CyberWords/wiki",
+  "screenshot": null
+}

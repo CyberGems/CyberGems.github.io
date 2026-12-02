@@ -104,6 +104,7 @@ import cyberclock from './apps/cyberclock.json';
 import cyberfiles from './apps/cyberfiles.json';
 import cybergo from './apps/cybergo.json';
 import cyberpdf from './apps/cyberpdf.json';
+import cyberwords from './apps/cyberwords.json';
 import bannerOnly from './banner-apps.json';
 
 const appEntries: CyberApp[] = [
@@ -120,6 +121,7 @@ const appEntries: CyberApp[] = [
   cyberfiles,
   cybergo,
   cyberpdf,
+  cyberwords,
 ] as CyberApp[];
 
 // Public consumers, including routes, navigation, releases and social images,
