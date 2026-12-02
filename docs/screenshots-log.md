@@ -1,6 +1,6 @@
 # Registro de producción de capturas
 
-Control interno de capturas bilingües (EN / ES) según [docs/screenshots.md](./screenshots.md). Las imágenes de aplicaciones sin ficha pública (`cyberpdf`, `cyberfiles`) viven en `docs/draft-screenshots/` hasta su publicación oficial. `cybergo` y `cyberwords` todavía no tienen capturas. Estado verificado el 2026-12-01: 88 WebP publicados y 4 borradores. El bloque final «Pendientes de cobertura multi-tema» registra las parejas EN/ES de **Gris** y **Claro** que aún faltan.
+Control interno de capturas bilingües (EN / ES) según [docs/screenshots.md](./screenshots.md). Las imágenes de aplicaciones sin ficha pública (`cyberpdf`, `cyberfiles`) viven en `docs/draft-screenshots/` hasta su publicación oficial. `cybergo` y `cyberwords` todavía no tienen capturas. Estado verificado el 2026-12-01: 88 WebP publicados y 4 borradores. Los bloques finales «Pendientes de cobertura multi-tema» y «Pendientes de ilustración documental» registran, respectivamente, las parejas EN/ES de **Gris** y **Claro** que aún faltan y las capturas de contexto previstas para las wikis.
 
 | App | Vista | Idioma | Versión | Tema | Escala | Fecha | Archivo | Peso | Alt | Pie | Estado |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -161,3 +161,25 @@ Patrón de nombres sugerido: `main-gray-en.webp`, `main-gray-es.webp`, `main-lig
 | CyberWords | Principal | ES | - | Gris | - | - | - | - | - | - | pendiente |
 | CyberWords | Principal | EN | - | Claro | - | - | - | - | - | - | pendiente |
 | CyberWords | Principal | ES | - | Claro | - | - | - | - | - | - | pendiente |
+## Pendientes de ilustración documental
+
+Bloque de control interno para el pendiente «Ilustración de wikis y documentación» de [docs/screenshots.md](./screenshots.md). Cubre las 14 wikis bilingües. Son capturas de contexto: pueden mostrar un paso, un menú o un estado, no hace falta que sean ventanas completas de escaparate. Cada pareja EN/ES debe usar la misma escena.
+
+Un README solo añadirá una imagen adicional si aclara una opción no evidente. Esa imagen se contabiliza aparte y respeta el máximo de dos capturas por sección acordado para la galería del sitio.
+
+| App | Wiki | Página objetivo | Idiomas | Uso previsto | Estado |
+| --- | --- | --- | --- | --- | --- |
+| CyberClock | `CyberClock.wiki` | `How-Do-You-Use` / `How-Do-You-Use-es` | EN/ES | Full/Mini, alarmas y widgets flotantes | pendiente |
+| CyberFeeds | `CyberFeeds.wiki` | `How-Do-You-Use` / `How-Do-You-Use-es` | EN/ES | asistente inicial, carpetas y lector enfocado | pendiente |
+| CyberFiles | `CyberFiles.wiki` | `How-Do-You-Use` / `How-Do-You-Use-es` | EN/ES | doble panel, operaciones y diálogos de seguridad | pendiente |
+| CyberGo | `CyberGo.wiki` | `Quick-Add` / `Quick-Add-es` | EN/ES | frase natural, tareas y eventos | pendiente |
+| CyberLauncher | `CyberLauncher.wiki` | `Activation` / `Activation-es` | EN/ES | activación, terminal y HUD | pendiente |
+| CyberManager | `CyberManager.wiki` | `Process-Management` / `Process-Management-es` | EN/ES | filtros, modo compacto y rendimiento | pendiente |
+| CyberNotes | `CyberNotes.wiki` | `Editing` / `Editing-es` | EN/ES | pestañas, editor y nota flotante | pendiente |
+| CyberPDF | `CyberPDF.wiki` | `How-Do-You-Use` / `How-Do-You-Use-es` | EN/ES | índice, marcadores y resaltados | pendiente |
+| CyberPaste | `CyberPaste.wiki` | `Clipboard-Engine` / `Clipboard-Engine-es` | EN/ES | Full/Compact, carpetas y detalle OCR | pendiente |
+| CyberSnap | `CyberSnap.wiki` | `Annotation-Editor` / `Annotation-Editor-es` | EN/ES | captura, anotación y herramientas | pendiente |
+| CyberTray | `CyberTray.wiki` | `Cyber-Vault` / `Cyber-Vault-es` | EN/ES | hotspots, estante y bóveda | pendiente |
+| CyberViewer | `CyberViewer.wiki` | `Editing` / `Editing-es` | EN/ES | pestañas, ajustes y audio/vídeo | pendiente |
+| CyberWall | `CyberWall.wiki` | `Connection-Monitoring` / `Connection-Monitoring-es` | EN/ES | reglas, aviso de conexión y tráfico | pendiente |
+| CyberWords | `CyberWords.wiki` | `Dictionary-Card` / `Dictionary-Card-es` | EN/ES | panel junto al cursor y ficha de palabra | pendiente |
