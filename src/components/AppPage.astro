@@ -9,6 +9,8 @@ import NavIcon from './NavIcon.astro';
 import WindowsIcon from './WindowsIcon.astro';
 import { ui, type Lang } from '../data/ui';
 import { apps, type CyberApp } from '../data/apps';
+import fs from 'node:fs';
+import path from 'node:path';
 import pagesData from '../data/pages.json';
 import SmartScreenDialog from './SmartScreenDialog.astro';
 
@@ -93,6 +95,10 @@ const liUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURICo
 const mailUrl = `mailto:?subject=${encodeURIComponent(shareText)}&body=${encodeURIComponent(shareText + ' ' + pageUrl)}`;
 const appsWithHeroBanner = new Set(['cyberpaste', 'cybersnap', 'cyberclock', 'cyberfeeds', 'cyberlauncher', 'cybernotes', 'cybermanager', 'cyberviewer', 'cybertray', 'cyberwall', 'cybergo']);
 const showHeroBanner = appsWithHeroBanner.has(app.slug);
+const starGifRel = `/media/star/${app.slug}-star-${lang}.gif`;
+const starWebpRel = `/media/star/${app.slug}-star-${lang}.webp`;
+const hasStarGif = fs.existsSync(path.resolve('public', 'media', 'star', `${app.slug}-star-${lang}.gif`));
+const hasStarWebp = fs.existsSync(path.resolve('public', 'media', 'star', `${app.slug}-star-${lang}.webp`));
 ---
 
 <BaseLayout title={title} description={description} lang={lang} path={lang === 'en' ? `/apps/${app.slug}` : `/es/apps/${app.slug}`} ogImage={ogImage} jsonLd={[breadcrumbLd, appLd]}>
@@ -584,6 +590,51 @@ const showHeroBanner = appsWithHeroBanner.has(app.slug);
       </div>
       </div>
     </details>
+
+    {hasStarGif && (
+      <details class="cg-collapse cg-collapse-arrow mt-4">
+        <summary class="cg-collapse-title">
+          {lang === 'en' ? `⭐ Give ${app.name} a Star` : `⭐ Dale una estrella a ${app.name}`}
+        </summary>
+        <div class="cg-collapse-content">
+          <p class="mt-2 text-sm text-[var(--text-dim)]">
+            {lang === 'en'
+              ? `Enjoying ${app.name}? Leave a ⭐ on GitHub to support development and help others find it.`
+              : `¿Te sirve ${app.name}? Deja una ⭐ en GitHub para apoyar el desarrollo y ayudar a más personas a encontrarla.`}
+          </p>
+          <a
+            href={app.repo}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-4 block max-w-2xl mx-auto overflow-hidden rounded-xl border border-[var(--border-color)] hover:border-[var(--border-strong)] transition-colors"
+            aria-label={lang === 'en' ? `Give ${app.name} a Star on GitHub` : `Dale una estrella a ${app.name} en GitHub`}
+          >
+            <picture>
+              {hasStarWebp && <source srcset={starWebpRel} type="image/webp" />}
+              <img
+                src={starGifRel}
+                alt={lang === 'en' ? `Give ${app.name} a Star on GitHub` : `Dale una estrella a ${app.name} en GitHub`}
+                width="960"
+                height="540"
+                loading="lazy"
+                decoding="async"
+                class="block w-full h-auto"
+              />
+            </picture>
+          </a>
+          <div class="mt-4 flex justify-center">
+            <a
+              href={app.repo}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="card inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium hover:text-[var(--text)] transition-colors"
+            >
+              <span>{lang === 'en' ? `⭐ Star ${app.name} on GitHub ↗` : `⭐ Dar estrella a ${app.name} en GitHub ↗`}</span>
+            </a>
+          </div>
+        </div>
+      </details>
+    )}
 
     <!-- Follow releases -->
     <section class="mt-12">
