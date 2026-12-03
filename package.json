@@ -12,6 +12,7 @@
     "sync-icons": "node scripts/sync-app-icons.mjs",
     "preview": "astro preview",
     "test:e2e": "playwright test",
+    "shots": "node scripts/capture-shots.mjs",
     "astro": "astro"
   },
   "dependencies": {
