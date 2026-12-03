@@ -1,0 +1,63 @@
+name: Screenshot Gallery
+
+on:
+  workflow_dispatch:
+    inputs:
+      langs:
+        description: 'Comma-separated locales (en,es)'
+        required: true
+        default: 'en,es'
+        type: string
+      all_apps:
+        description: 'Capture every published app page'
+        required: true
+        default: true
+        type: boolean
+      full_page:
+        description: 'Capture full scrollable page height'
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+jobs:
+  screenshots:
+    name: Capture Website Screenshots
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Build site
+        run: npm run build
+
+      - name: Capture screenshot gallery
+        run: |
+          ARGS="--langs ${{ inputs.langs }}"
+          if [ "${{ inputs.all_apps }}" = "true" ]; then ARGS="$ARGS --all-apps"; fi
+          if [ "${{ inputs.full_page }}" = "true" ]; then ARGS="$ARGS --full-page"; fi
+          npm run shots -- $ARGS
+
+      - name: Upload screenshot gallery artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: website-screenshots
+          path: test-results/shots/
+          retention-days: 14
