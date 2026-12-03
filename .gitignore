@@ -19,3 +19,7 @@ dist/
 # Local environment
 .env
 .env.production
+
+# Playwright reports and traces
+playwright-report/
+test-results/

@@ -11,6 +11,7 @@
     "prebuild": "npm run sync-icons && node scripts/fetch-wikis.mjs && node scripts/build-suite-json.mjs",
     "sync-icons": "node scripts/sync-app-icons.mjs",
     "preview": "astro preview",
+    "test:e2e": "playwright test",
     "astro": "astro"
   },
   "dependencies": {
@@ -23,6 +24,7 @@
     "tailwindcss": "^4.1.11"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.2",
     "daisyui": "^5.7.50",
     "sharp": "^0.35.4"
   }
