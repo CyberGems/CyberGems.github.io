@@ -6,6 +6,10 @@
  * copy that is stale shows the wrong tagline, and until now nothing noticed: the
  * copies were months behind and still carried the older two-language text.
  *
+ * The app READMEs repeat the tagline as their one-line pitch, so the same check
+ * verifies each one still carries the canonical text. They already match today;
+ * without this, the next tagline edit would silently leave them behind.
+ *
  * This compares the data every copy must share and ignores `updated`, because
  * each app keeps its own stamp. It is a report, not a repair: run
  * `node scripts/sync-suite-copies.mjs` to write the copies from the canonical
@@ -29,6 +33,20 @@ const COPIES = [
   ['CyberNotes', 'public/suite/suite.json'],
   ['CyberViewer', 'assets/suite/suite.json'],
 ];
+
+/** The repository that publishes each slug, and where its pitch lives. */
+const README_OWNERS = {
+  cyberclock: 'CyberClock',
+  cyberfeeds: 'CyberFeeds',
+  cyberlauncher: 'CyberLauncher',
+  cybermanager: 'CyberManager',
+  cybernotes: 'CyberNotes',
+  cyberpaste: 'CyberPaste',
+  cybersnap: 'CyberSnap',
+  cybertray: 'CyberTray',
+  cyberviewer: 'CyberViewer',
+  cyberwall: 'CyberWall',
+};
 
 const canonicalPath = join(root, 'public', 'suite.json');
 const canonical = JSON.parse(readFileSync(canonicalPath, 'utf8'));
@@ -77,8 +95,32 @@ for (const [app, path] of COPIES) {
   problems.push(`${label}: differs in ${details.length ? details.join(', ') : 'count'}`);
 }
 
+// A README pitch that no longer matches the manifest is the same drift the
+// copies had, one commit later.
+for (const [slug, entry] of canonical.apps.map((app) => [app.slug, app])) {
+  const owner = README_OWNERS[slug];
+  if (!owner) continue;
+  const readmes = [
+    [join(root, '..', owner, 'README.md'), entry.tagline.en, 'README.md'],
+    [join(root, '..', owner, 'README.es.md'), entry.tagline.es, 'README.es.md'],
+  ];
+  for (const [file, text, name] of readmes) {
+    const label = `${owner}/${name}`;
+    if (!existsSync(file)) {
+      problems.push(`${label}: missing`);
+      continue;
+    }
+    if (!text || !readFileSync(file, 'utf8').includes(text)) {
+      problems.push(`${label}: does not carry the canonical ${slug} tagline`);
+    }
+  }
+}
+
 if (problems.length === 0) {
-  console.log(`Suite copies verified: ${COPIES.length} copies match public/suite.json.`);
+  console.log(
+    `Suite copies verified: ${COPIES.length} copies match public/suite.json, ` +
+      `${Object.keys(README_OWNERS).length} README pairs carry its tagline.`,
+  );
   process.exit(0);
 }
 
