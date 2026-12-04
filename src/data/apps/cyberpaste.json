@@ -10,7 +10,11 @@
   "license": "GPLv3",
   "tagline": {
     "en": "Recall anything you copy — text, code, images or files — from a fully local clipboard history.",
-    "es": "Recupera todo lo que copias —texto, código, imágenes o archivos— desde un historial 100% local."
+    "es": "Recupera todo lo que copias —texto, código, imágenes o archivos— desde un historial 100% local.",
+    "de": "Hol alles zurück, was du kopierst — Text, Code, Bilder oder Dateien — aus einem rein lokalen Zwischenablageverlauf.",
+    "fr": "Retrouvez tout ce que vous copiez — texte, code, images ou fichiers — dans un historique 100 % local.",
+    "it": "Ritrova tutto ciò che copi — testo, codice, immagini o file — da una cronologia 100% locale.",
+    "pt": "Recupere tudo o que você copia — texto, código, imagens ou arquivos — de um histórico 100% local."
   },
   "bannerTagline": {
     "en": "A local history of everything you copy",

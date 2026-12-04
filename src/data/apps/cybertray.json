@@ -10,7 +10,11 @@
   "license": "GPLv3",
   "tagline": {
     "en": "Keep favorite apps, files and links one gesture away without crowding your taskbar.",
-    "es": "Ten apps, archivos y enlaces favoritos a un gesto sin saturar la barra de tareas."
+    "es": "Ten apps, archivos y enlaces favoritos a un gesto sin saturar la barra de tareas.",
+    "de": "Lieblings-Apps, Dateien und Links mit einer Geste erreichbar, ohne die Taskleiste zu füllen.",
+    "fr": "Gardez vos applications, fichiers et liens préférés à un geste, sans encombrer la barre des tâches.",
+    "it": "Tieni app, file e link preferiti a un gesto, senza affollare la barra delle applicazioni.",
+    "pt": "Mantenha apps, arquivos e links favoritos a um gesto, sem lotar a barra de tarefas."
   },
   "bannerTagline": {
     "en": "Your shortcuts, one click from the tray",

@@ -10,7 +10,11 @@
   "license": "GPLv3",
   "tagline": {
     "en": "Clock, calendar, timers, soundscapes and an optional talking clock in one lightweight app.",
-    "es": "Reloj, calendario, temporizadores, paisajes sonoros y reloj parlante opcional en una app ligera."
+    "es": "Reloj, calendario, temporizadores, paisajes sonoros y reloj parlante opcional en una app ligera.",
+    "de": "Uhr, Kalender, Timer, Klanglandschaften und eine optionale sprechende Uhr in einer leichten App.",
+    "fr": "Horloge, calendrier, minuteurs, paysages sonores et horloge parlante en option dans une application légère.",
+    "it": "Orologio, calendario, timer, paesaggi sonori e un orologio parlante opzionale in un’app leggera.",
+    "pt": "Relógio, calendário, temporizadores, paisagens sonoras e relógio falante opcional em um app leve."
   },
   "bannerTagline": {
     "en": "Clock, timer, stopwatch and calendar",

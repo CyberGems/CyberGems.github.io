@@ -10,7 +10,11 @@
   "license": "GPLv3",
   "tagline": {
     "en": "Capture, edit and share screenshots, recordings, OCR, QR codes and colors in one window.",
-    "es": "Captura, edita y comparte capturas, grabaciones, OCR, códigos QR y colores en una ventana."
+    "es": "Captura, edita y comparte capturas, grabaciones, OCR, códigos QR y colores en una ventana.",
+    "de": "Screenshots, Aufnahmen, OCR, QR-Codes und Farben in einem Fenster aufnehmen, bearbeiten und teilen.",
+    "fr": "Capturez, modifiez et partagez captures, enregistrements, OCR, codes QR et couleurs dans une seule fenêtre.",
+    "it": "Cattura, modifica e condividi screenshot, registrazioni, OCR, codici QR e colori in un’unica finestra.",
+    "pt": "Capture, edite e compartilhe capturas, gravações, OCR, códigos QR e cores em uma só janela."
   },
   "bannerTagline": {
     "en": "Capture, annotate and record your screen",

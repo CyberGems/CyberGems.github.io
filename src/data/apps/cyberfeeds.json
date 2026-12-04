@@ -10,7 +10,11 @@
   "license": "GPLv3",
   "tagline": {
     "en": "Follow websites, YouTube channels and Reddit communities in one calm, private reader.",
-    "es": "Sigue sitios web, canales de YouTube y comunidades de Reddit en un lector tranquilo y privado."
+    "es": "Sigue sitios web, canales de YouTube y comunidades de Reddit en un lector tranquilo y privado.",
+    "de": "Websites, YouTube-Kanäle und Reddit-Communitys folgen, alles in einem ruhigen, privaten Reader.",
+    "fr": "Suivez des sites, des chaînes YouTube et des communautés Reddit dans un lecteur calme et privé.",
+    "it": "Segui siti, canali YouTube e community Reddit in un lettore tranquillo e privato.",
+    "pt": "Acompanhe sites, canais do YouTube e comunidades do Reddit em um leitor calmo e privado."
   },
   "bannerTagline": {
     "en": "Follow websites, YouTube and Reddit in one place",

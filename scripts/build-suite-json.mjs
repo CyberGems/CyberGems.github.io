@@ -1,27 +1,53 @@
-// Genera public/suite.json desde src/data/apps/*.json.
-// Es la fuente canónica de la suite: cada app empaqueta una copia y la lee
-// sin red (el tray la usa para el submenú "Más de CyberGems").
-// Uso: node scripts/build-suite-json.mjs
+/**
+ * Generate public/suite.json from src/data/apps/*.json.
+ *
+ * This is the canonical source for the suite: every app bundles a copy and reads
+ * it without network access (the tray uses it for its "More from CyberGems"
+ * submenu). Because the apps render six languages, a tagline that reaches a
+ * generated manifest must carry all six, and a missing one fails the build here
+ * rather than rendering the app name in four languages.
+ *
+ * Usage: node scripts/build-suite-json.mjs
+ */
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+/** Languages every generated tagline must carry, in the suite order. */
+const TAGLINE_LANGUAGES = ['en', 'es', 'de', 'fr', 'it', 'pt'];
+
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dir = join(root, 'src', 'data', 'apps');
 const apps = [];
+const incomplete = [];
 
 for (const file of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
   const data = JSON.parse(readFileSync(join(dir, file), 'utf8'));
   if (data.published !== true) continue;
   if (!data || typeof data.slug !== 'string' || typeof data.name !== 'string') continue;
+  const tagline = data.tagline && typeof data.tagline === 'object' ? data.tagline : undefined;
+  const missing = tagline
+    ? TAGLINE_LANGUAGES.filter(
+        (code) => typeof tagline[code] !== 'string' || tagline[code].trim() === '',
+      )
+    : TAGLINE_LANGUAGES;
+  if (missing.length > 0) incomplete.push({ slug: data.slug, missing });
   apps.push({
     slug: data.slug,
     name: data.name,
-    tagline: data.tagline && typeof data.tagline === 'object' ? data.tagline : undefined,
+    tagline,
     site: `https://cybergems.org/apps/${data.slug}/`,
     repo: typeof data.repo === 'string' ? data.repo : null,
     wiki: typeof data.wiki === 'string' ? data.wiki : null,
   });
+}
+
+if (incomplete.length > 0) {
+  console.error('suite.json: a published tagline must carry every language the apps render:');
+  for (const { slug, missing } of incomplete) {
+    console.error(`  - ${slug}: missing ${missing.join(', ')}`);
+  }
+  process.exit(1);
 }
 
 apps.sort((a, b) => a.slug.localeCompare(b.slug));

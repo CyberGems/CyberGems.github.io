@@ -10,7 +10,11 @@
   "license": "GPLv3",
   "tagline": {
     "en": "Choose which apps can connect, review new connections and keep rules you trust.",
-    "es": "Elige qué apps pueden conectarse, revisa las conexiones nuevas y conserva las reglas que te convengan."
+    "es": "Elige qué apps pueden conectarse, revisa las conexiones nuevas y conserva las reglas que te convengan.",
+    "de": "Wähle, welche Apps verbinden dürfen, prüfe neue Verbindungen und behalte Regeln, denen du vertraust.",
+    "fr": "Choisissez quelles applications peuvent se connecter, examinez les nouvelles connexions et gardez des règles fiables.",
+    "it": "Scegli quali app possono connettersi, rivedi le nuove connessioni e mantieni le regole di cui ti fidi.",
+    "pt": "Escolha quais apps podem se conectar, revise as novas conexões e mantenha as regras em que você confia."
   },
   "bannerTagline": {
     "en": "Control which apps can connect",

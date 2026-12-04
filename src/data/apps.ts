@@ -1,8 +1,20 @@
 export type Lang = 'en' | 'es';
 
+/**
+ * A tagline in every language the suite ships.
+ *
+ * The site is bilingual: `en` and `es` are the two it renders. The other four
+ * are carried because `public/suite.json` is generated from these manifests and
+ * every app renders all six in its "More from CyberGems" menu. Leaving them out
+ * here is what made the app copies fall back to English.
+ */
 export interface LocalizedText {
   en: string;
   es: string;
+  de?: string;
+  fr?: string;
+  it?: string;
+  pt?: string;
 }
 
 export interface UseCase {

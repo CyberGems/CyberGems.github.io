@@ -10,7 +10,11 @@
   "license": "GPLv3",
   "tagline": {
     "en": "Shortcuts, files, commands and a real terminal one hotkey away, with system stats alongside.",
-    "es": "Accesos, archivos, comandos y una terminal real a un atajo, con las estadísticas del sistema al lado."
+    "es": "Accesos, archivos, comandos y una terminal real a un atajo, con las estadísticas del sistema al lado.",
+    "de": "Verknüpfungen, Dateien, Befehle und ein echtes Terminal mit einem Tastenkürzel, dazu Systemwerte daneben.",
+    "fr": "Raccourcis, fichiers, commandes et un vrai terminal à un raccourci, avec les statistiques système à côté.",
+    "it": "Scorciatoie, file, comandi e un vero terminale a una scorciatoia, con le statistiche di sistema accanto.",
+    "pt": "Atalhos, arquivos, comandos e um terminal de verdade a um atalho, com as estatísticas do sistema ao lado."
   },
   "bannerTagline": {
     "en": "Find and launch anything on your PC",

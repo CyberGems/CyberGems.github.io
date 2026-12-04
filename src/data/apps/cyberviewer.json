@@ -10,7 +10,11 @@
   "license": "GPLv3",
   "tagline": {
     "en": "Browse images, video and audio in one fast window, with fixes that keep you there.",
-    "es": "Recorre imágenes, video y audio en una ventana rápida, con ajustes que no te hacen salir de ella."
+    "es": "Recorre imágenes, video y audio en una ventana rápida, con ajustes que no te hacen salir de ella.",
+    "de": "Bilder, Video und Audio in einem schnellen Fenster, mit Korrekturen, die dich dort bleiben lassen.",
+    "fr": "Parcourez images, vidéo et audio dans une fenêtre rapide, avec des corrections sans en sortir.",
+    "it": "Sfoglia immagini, video e audio in una finestra veloce, con correzioni che non ti fanno uscire.",
+    "pt": "Navegue por imagens, vídeo e áudio em uma janela rápida, com correções sem sair dela."
   },
   "bannerTagline": {
     "en": "Images, video and audio in one viewer",

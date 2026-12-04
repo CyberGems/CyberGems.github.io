@@ -10,7 +10,11 @@
   "license": "GPLv3",
   "tagline": {
     "en": "Catch ideas and keep rich, private notes on your PC, with folders, tabs and floating notes.",
-    "es": "Captura ideas y guarda notas ricas y privadas en tu PC, con carpetas, pestañas y notas flotantes."
+    "es": "Captura ideas y guarda notas ricas y privadas en tu PC, con carpetas, pestañas y notas flotantes.",
+    "de": "Ideen festhalten und reichhaltige, private Notizen auf dem PC: mit Ordnern, Tabs und schwebenden Notizen.",
+    "fr": "Capturez des idées et gardez des notes riches et privées sur votre PC, avec dossiers, onglets et notes flottantes.",
+    "it": "Cogli le idee e tieni note ricche e private sul tuo PC, con cartelle, schede e note flottanti.",
+    "pt": "Capture ideias e mantenha notas ricas e privadas no seu PC, com pastas, abas e notas flutuantes."
   },
   "bannerTagline": {
     "en": "Private, flexible note-taking",

@@ -10,7 +10,11 @@
   "license": "GPLv3",
   "tagline": {
     "en": "See what slows your PC down and act on it without losing your place.",
-    "es": "Descubre qué ralentiza tu PC y actúa sin perder tu lugar."
+    "es": "Descubre qué ralentiza tu PC y actúa sin perder tu lugar.",
+    "de": "Sieh, was deinen PC langsam macht, und handle, ohne den Faden zu verlieren.",
+    "fr": "Voyez ce qui ralentit votre PC et agissez sans perdre le fil.",
+    "it": "Scopri cosa rallenta il tuo PC e intervieni senza perdere il filo.",
+    "pt": "Veja o que deixa seu PC lento e aja sem perder o fio."
   },
   "bannerTagline": {
     "en": "Every Windows process, under control",
