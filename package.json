@@ -13,7 +13,9 @@
     "preview": "astro preview",
     "test:e2e": "playwright test",
     "shots": "node scripts/capture-shots.mjs",
-    "astro": "astro"
+    "astro": "astro",
+    "suite:check": "node scripts/verify-suite-copies.mjs",
+    "suite:sync": "node scripts/build-suite-json.mjs && node scripts/sync-suite-copies.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",
