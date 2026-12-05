@@ -436,5 +436,79 @@
       "wingetText": "Un comando por app, directo desde cualquier terminal, scripteable y siempre con la última versión publicada.",
       "wingetTitle": "Instala con winget"
     }
+  },
+  "translations": {
+    "en": {
+      "metaTitle": "Translate CyberGems | CyberGems",
+      "metaDesc": "Help improve CyberGems translations. Correct a string in one language, or propose a new language, with a pull request checked in CI.",
+      "badge": "Community translations",
+      "title": "Translate",
+      "lead": "Help CyberGems speak your language",
+      "subtitle": "Make it accessible",
+      "intro": "CyberGems already ships in English, Spanish, German, French, Italian and Portuguese (Brazil). The fastest way to help is to correct a string you know can be better.",
+      "ctaPrimary": "Contribute",
+      "ctaSecondary": "Translations",
+      "note": "Corrections go to a language catalog in the app repository, not to this site. Every pull request is checked against the other languages before it is merged.",
+      "stepsTitle": "How it works",
+      "steps": [
+        {
+          "icon": "1",
+          "t": "Pick a language",
+          "d": "Choose one of the six shipped languages and find the string in the app catalog."
+        },
+        {
+          "icon": "2",
+          "t": "Edit one catalog",
+          "d": "Change only the translated value. Keys, placeholders and product names stay as they are."
+        },
+        {
+          "icon": "3",
+          "t": "Run the check",
+          "d": "Run the app localization check, then open one pull request per language."
+        }
+      ],
+      "guidesTitle": "Translation guides",
+      "guidesIntro": "Each app lists its catalog path and check command on its own language page.",
+      "guideRepo": "Repository",
+      "guideWiki": "Language guide",
+      "newTitle": "A new language",
+      "newBody": "Adding a seventh language touches the registry, every catalog, the installer and the localization guards. Open an issue first so the change can be planned."
+    },
+    "es": {
+      "metaTitle": "Traduce CyberGems | CyberGems",
+      "metaDesc": "Ayuda a mejorar las traducciones de CyberGems. Corrige una cadena en un idioma o propón uno nuevo con un pull request verificado en CI.",
+      "badge": "Traducciones de la comunidad",
+      "title": "Traduce",
+      "lead": "Ayuda a CyberGems a hablar tu idioma",
+      "subtitle": "Hazlo accesible",
+      "intro": "CyberGems ya se publica en inglés, español, alemán, francés, italiano y portugués de Brasil. La forma más rápida de ayudar es corregir una cadena que puedes mejorar.",
+      "ctaPrimary": "Contribuir",
+      "ctaSecondary": "Traducciones",
+      "note": "Las correcciones van al catálogo de idioma del repositorio de la app, no a este sitio. Cada pull request se verifica contra los demás idiomas antes de integrarse.",
+      "stepsTitle": "Cómo funciona",
+      "steps": [
+        {
+          "icon": "1",
+          "t": "Elige un idioma",
+          "d": "Escoge uno de los seis idiomas publicados y busca la cadena en el catálogo de la app."
+        },
+        {
+          "icon": "2",
+          "t": "Edita un catálogo",
+          "d": "Cambia solo el valor traducido. Las claves, los marcadores y los nombres de producto no se tocan."
+        },
+        {
+          "icon": "3",
+          "t": "Ejecuta la verificación",
+          "d": "Ejecuta la comprobación de localización de la app y abre un pull request por idioma."
+        }
+      ],
+      "guidesTitle": "Guías de traducción",
+      "guidesIntro": "Cada app indica la ruta de su catálogo y el comando de verificación en su página de idiomas.",
+      "guideRepo": "Repositorio",
+      "guideWiki": "Guía de idiomas",
+      "newTitle": "Un idioma nuevo",
+      "newBody": "Añadir un séptimo idioma afecta al registro, todos los catálogos, el instalador y las guardias de localización. Abre un issue primero para planificarlo."
+    }
   }
 }

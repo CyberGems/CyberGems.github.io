@@ -1,0 +1,72 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import type { Lang } from '../data/ui';
+import { apps } from '../data/apps';
+import pagesData from '../data/pages.json';
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const en = lang === 'en';
+const c = (pagesData.translations as Record<string, any>)[lang];
+const path = en ? '/translations' : '/es/translations';
+const guideHref = 'https://github.com/CyberGems/.github/blob/main/CONTRIBUTING.md#translations';
+---
+
+<BaseLayout title={c.metaTitle} description={c.metaDesc} lang={lang} path={path}>
+  <div class="max-w-5xl mx-auto px-5 pt-12 pb-16">
+    <header class="text-center">
+      <div class="inline-flex h-20 w-20 items-center justify-center rounded-full border border-white/10 bg-white/[0.04]" style="color: var(--accent)" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.4">
+          <circle cx="12" cy="12" r="9"></circle>
+          <path d="M3 12h18M12 3c2.6 2.4 4 5.4 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.4-4-9s1.4-6.6 4-9Z"></path>
+        </svg>
+      </div>
+      <span class="chip mt-5">{c.badge}</span>
+      <h1 class="mt-4 text-4xl font-extrabold tracking-tight"><span class="text-gradient brand-glow">{c.title}</span></h1>
+      <p class="mt-4 text-2xl font-semibold text-white">{c.lead}</p>
+      <p class="mt-2 text-lg text-[#9a9aa5]">{c.subtitle}</p>
+      <p class="mt-5 mx-auto max-w-2xl text-sm leading-relaxed text-[#c9c9d1]">{c.intro}</p>
+      <div class="mt-7 flex flex-wrap justify-center gap-3">
+        <a href={guideHref} target="_blank" rel="noopener noreferrer" class="btn-primary">{c.ctaPrimary} ↗</a>
+        <a href="#guides" class="btn-ghost">{c.ctaSecondary} ↓</a>
+      </div>
+      <p class="mt-5 mx-auto max-w-2xl text-xs text-[#9a9aa5]">{c.note}</p>
+    </header>
+
+    <section class="mt-12" aria-label={c.stepsTitle}>
+      <h2 class="text-center text-2xl font-bold tracking-tight">{c.stepsTitle}</h2>
+      <ol class="mt-5 grid gap-3 sm:grid-cols-3 list-none m-0 p-0">
+        {c.steps.map((step: { icon: string; t: string; d: string }) => (
+          <li class="card p-5">
+            <span class="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-sm font-bold text-[#00f2ff]" aria-hidden="true">{step.icon}</span>
+            <h3 class="mt-3 font-bold">{step.t}</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-[#9a9aa5]">{step.d}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section id="guides" class="mt-12" aria-label={c.guidesTitle}>
+      <header class="text-center">
+        <h2 class="text-2xl font-bold tracking-tight">{c.guidesTitle}</h2>
+        <p class="mt-3 text-sm text-[#9a9aa5]">{c.guidesIntro}</p>
+      </header>
+      <div class="mt-6 grid gap-3 sm:grid-cols-2">
+        {apps.map((app) => (
+          <div class="card p-4 flex flex-wrap items-center justify-between gap-3">
+            <span class="min-w-0 font-semibold">{app.emoji} {app.name}</span>
+            <span class="flex shrink-0 gap-3 text-xs">
+              <a href={app.repo} target="_blank" rel="noopener noreferrer" class="text-[#72dff5] hover:underline">{c.guideRepo} ↗</a>
+              <a href={`${app.wiki}/${en ? 'Languages-and-Localization' : 'Languages-and-Localization-es'}`} target="_blank" rel="noopener noreferrer" class="text-[#72dff5] hover:underline">{c.guideWiki} ↗</a>
+            </span>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="mt-12 card p-6 text-center">
+      <h2 class="text-xl font-bold">{c.newTitle}</h2>
+      <p class="mt-2 mx-auto max-w-2xl text-sm leading-relaxed text-[#9a9aa5]">{c.newBody}</p>
+    </section>
+  </div>
+</BaseLayout>
