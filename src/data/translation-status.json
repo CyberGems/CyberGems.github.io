@@ -1,0 +1,84 @@
+{
+  "apps": [
+    {
+      "name": "CyberPaste",
+      "slug": "cyberpaste",
+      "languages": 6,
+      "published": true,
+      "nativeReview": "unspecified",
+      "visualReview": "unspecified"
+    },
+    {
+      "name": "CyberViewer",
+      "slug": "cyberviewer",
+      "languages": 6,
+      "published": true,
+      "nativeReview": "unspecified",
+      "visualReview": "unspecified"
+    },
+    {
+      "name": "CyberSnap",
+      "slug": "cybersnap",
+      "languages": 6,
+      "published": true,
+      "nativeReview": "unspecified",
+      "visualReview": "unspecified"
+    },
+    {
+      "name": "CyberFeeds",
+      "slug": "cyberfeeds",
+      "languages": 6,
+      "published": true,
+      "nativeReview": "unspecified",
+      "visualReview": "unspecified"
+    },
+    {
+      "name": "CyberNotes",
+      "slug": "cybernotes",
+      "languages": 6,
+      "published": true,
+      "nativeReview": "unspecified",
+      "visualReview": "unspecified"
+    },
+    {
+      "name": "CyberClock",
+      "slug": "cyberclock",
+      "languages": 6,
+      "published": true,
+      "nativeReview": "unspecified",
+      "visualReview": "unspecified"
+    },
+    {
+      "name": "CyberLauncher",
+      "slug": "cyberlauncher",
+      "languages": 6,
+      "published": true,
+      "nativeReview": "pending",
+      "visualReview": "pending"
+    },
+    {
+      "name": "CyberTray",
+      "slug": "cybertray",
+      "languages": 6,
+      "published": true,
+      "nativeReview": "unspecified",
+      "visualReview": "unspecified"
+    },
+    {
+      "name": "CyberManager",
+      "slug": "cybermanager",
+      "languages": 6,
+      "published": true,
+      "nativeReview": "pending",
+      "visualReview": "unspecified"
+    },
+    {
+      "name": "CyberWall",
+      "slug": "cyberwall",
+      "languages": 6,
+      "published": true,
+      "nativeReview": "pending",
+      "visualReview": "unspecified"
+    }
+  ]
+}

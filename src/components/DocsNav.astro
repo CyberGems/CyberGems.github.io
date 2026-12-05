@@ -48,7 +48,7 @@ const labels: Record<string, string> = {
     const slug = docBaseSlug(page.slug);
     const label = !slug ? (lang === 'en' ? 'Overview' : 'Inicio') : (page.slug.endsWith('-es') ? labels[slug] ?? docTitle(slug) : docTitle(slug));
     return <a href={`${base}/${slug ? `${slug}/` : ''}`} aria-current={docBaseSlug(current) === slug ? 'page' : undefined}
-      class:list={['rounded-lg px-3 py-2.5 text-sm leading-snug transition-colors', docBaseSlug(current) === slug ? 'bg-white/10 text-white font-semibold' : 'text-[var(--text-dim)] hover:text-white hover:bg-white/5']}>
+      class:list={['rounded-lg px-3 py-2.5 text-[0.95rem] leading-snug transition-colors', docBaseSlug(current) === slug ? 'bg-white/10 text-white font-semibold' : 'text-[var(--text-dim)] hover:text-white hover:bg-white/5']}>
       {label}
     </a>;
   })}

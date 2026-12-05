@@ -142,6 +142,9 @@ body {
 .release-notes h1 { font-size: 1.05rem; }
 .release-notes h2 { font-size: 1rem; }
 .release-notes h3 { font-size: 0.95rem; }
+.docs-article.release-notes h2 { font-size: 2rem; }
+.docs-article.release-notes h3 { font-size: 1rem; }
+.docs-article.release-notes h4 { font-size: 1rem; }
 .release-notes p { margin: 0.5em 0; }
 .release-notes ul, .release-notes ol {
   margin: 0.5em 0;

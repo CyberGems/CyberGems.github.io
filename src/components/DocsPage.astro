@@ -103,8 +103,8 @@ const breadcrumbLd = {
             <a href={sourceHref} target="_blank" rel="noopener noreferrer" class="text-[var(--text-dim)] hover:text-white">{en ? 'View source' : 'Ver fuente'} <span aria-hidden="true">↗</span></a>
           </div>
           {contentLang !== lang && <p class="mb-5 rounded-lg border border-base-300 bg-base-200 px-4 py-3 text-sm leading-relaxed text-[var(--text-dim)]">{en ? 'This guide is available in Spanish.' : 'Esta guía está disponible en inglés. La navegación del sitio sigue en español.'}</p>}
-          <h1 class="text-3xl font-extrabold tracking-tight mb-6">{prettyTitle}</h1>
-          <div class="release-notes leading-relaxed break-words" lang={contentLang} set:html={sanitize(wrapTables(html))} />
+          <h1 class="text-4xl font-extrabold tracking-tight mb-6">{prettyTitle}</h1>
+          <div class="docs-article release-notes leading-relaxed break-words" lang={contentLang} set:html={sanitize(wrapTables(html))} />
         </article>
         <a href={docsHome} class="mt-6 inline-flex min-h-11 items-center text-sm text-[var(--text-dim)] hover:text-white">← {en ? 'All documentation' : 'Toda la documentación'}</a>
       </div>

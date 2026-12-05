@@ -472,7 +472,16 @@
       "guideRepo": "Repository",
       "guideWiki": "Language guide",
       "newTitle": "A new language",
-      "newBody": "Adding a seventh language touches the registry, every catalog, the installer and the localization guards. Open an issue first so the change can be planned."
+      "newBody": "Adding a seventh language touches the registry, every catalog, the installer and the localization guards. Open an issue first so the change can be planned.",
+      "statusTitle": "Translation status",
+      "statusIntro": "Status comes from SUITE-I18N.md. Every app with a catalog ships six languages.",
+      "statusApp": "App",
+      "statusLanguages": "Languages",
+      "statusNative": "Native review",
+      "statusVisual": "Visual review",
+      "statusPending": "Pending",
+      "statusUnspecified": "No note",
+      "statusFootnote": "Only published apps appear here. No note means the source does not record a review. Counts describe shipped catalogs, not native-speaker approval."
     },
     "es": {
       "metaTitle": "Traduce CyberGems | CyberGems",
@@ -508,7 +517,16 @@
       "guideRepo": "Repositorio",
       "guideWiki": "Guía de idiomas",
       "newTitle": "Un idioma nuevo",
-      "newBody": "Añadir un séptimo idioma afecta al registro, todos los catálogos, el instalador y las guardias de localización. Abre un issue primero para planificarlo."
+      "newBody": "Añadir un séptimo idioma afecta al registro, todos los catálogos, el instalador y las guardias de localización. Abre un issue primero para planificarlo.",
+      "statusTitle": "Estado de las traducciones",
+      "statusIntro": "El estado viene de SUITE-I18N.md. Todas las apps con catálogo publican seis idiomas.",
+      "statusApp": "App",
+      "statusLanguages": "Idiomas",
+      "statusNative": "Revisión nativa",
+      "statusVisual": "Revisión visual",
+      "statusPending": "Pendiente",
+      "statusUnspecified": "Sin nota",
+      "statusFootnote": "Aquí aparecen solo las apps publicadas. Sin nota significa que la fuente no registra una revisión. El recuento describe catálogos publicados, no aprobación por hablantes nativos."
     }
   }
 }
