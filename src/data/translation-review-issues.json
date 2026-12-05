@@ -1,0 +1,20 @@
+{
+  "CyberLauncher": {
+    "de": 10,
+    "fr": 11,
+    "it": 12,
+    "pt": 13
+  },
+  "CyberManager": {
+    "de": 5,
+    "fr": 6,
+    "it": 7,
+    "pt-BR": 8
+  },
+  "CyberWall": {
+    "de": 7,
+    "fr": 8,
+    "it": 9,
+    "pt-BR": 10
+  }
+}

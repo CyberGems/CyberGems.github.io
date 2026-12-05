@@ -3,9 +3,11 @@ import path from 'node:path';
 
 const root = process.cwd();
 const source = path.join(root, 'src/data/suite-i18n.md');
+const issuesSource = path.join(root, 'src/data/translation-review-issues.json');
 const output = path.join(root, 'src/data/translation-status.json');
 
 const lines = fs.readFileSync(source, 'utf8').split(/\r?\n/);
+const reviewIssues = JSON.parse(fs.readFileSync(issuesSource, 'utf8'));
 const apps = [];
 
 for (const line of lines) {
@@ -31,7 +33,12 @@ for (const line of lines) {
     published = false;
   }
 
-  apps.push({ name, slug, languages: count, published, nativeReview, visualReview });
+  const issues = Object.entries(reviewIssues[name] ?? {}).map(([code, number]) => ({
+    code,
+    url: `https://github.com/CyberGems/${name}/issues/${number}`,
+  }));
+
+  apps.push({ name, slug, languages: count, published, nativeReview, visualReview, reviewIssues: issues });
 }
 
 if (apps.length === 0) {

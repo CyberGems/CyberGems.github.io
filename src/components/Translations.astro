@@ -85,7 +85,21 @@ const guideHref = 'https://github.com/CyberGems/.github/blob/main/CONTRIBUTING.m
               <tr class="border-b border-white/5 last:border-0">
                 <td class="px-4 py-2.5"><a href={`https://github.com/CyberGems/${app.name}`} target="_blank" rel="noopener noreferrer" class="text-[#72dff5] hover:underline">{app.name} ↗</a></td>
                 <td class="px-4 py-2.5">{app.languages} / 6</td>
-                <td class="px-4 py-2.5">{app.nativeReview === 'pending' ? c.statusPending : c.statusUnspecified}</td>
+                <td class="px-4 py-2.5">
+                  {app.nativeReview === 'pending' ? (
+                    <span class="inline-flex flex-wrap gap-1.5">
+                      {app.reviewIssues.map((issue) => (
+                        <a
+                          href={issue.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={c.statusReviewIssue.replace('{lang}', issue.code).replace('{app}', app.name)}
+                          class="rounded border border-white/10 px-1.5 py-0.5 text-[11px] text-[#72dff5] hover:underline"
+                        >{issue.code === 'pt-BR' ? 'PT' : issue.code.toUpperCase()}</a>
+                      ))}
+                    </span>
+                  ) : c.statusUnspecified}
+                </td>
                 <td class="px-4 py-2.5">{app.visualReview === 'pending' ? c.statusPending : c.statusUnspecified}</td>
               </tr>
             ))}

@@ -481,7 +481,8 @@
       "statusVisual": "Visual review",
       "statusPending": "Pending",
       "statusUnspecified": "No note",
-      "statusFootnote": "Only published apps appear here. No note means the source does not record a review. Counts describe shipped catalogs, not native-speaker approval."
+      "statusFootnote": "Only published apps appear here. No note means the source does not record a review. Counts describe shipped catalogs, not native-speaker approval.",
+      "statusReviewIssue": "Open the native review issue for {lang} in {app}"
     },
     "es": {
       "metaTitle": "Traduce CyberGems | CyberGems",
@@ -526,7 +527,8 @@
       "statusVisual": "Revisión visual",
       "statusPending": "Pendiente",
       "statusUnspecified": "Sin nota",
-      "statusFootnote": "Aquí aparecen solo las apps publicadas. Sin nota significa que la fuente no registra una revisión. El recuento describe catálogos publicados, no aprobación por hablantes nativos."
+      "statusFootnote": "Aquí aparecen solo las apps publicadas. Sin nota significa que la fuente no registra una revisión. El recuento describe catálogos publicados, no aprobación por hablantes nativos.",
+      "statusReviewIssue": "Abrir el issue de revisión nativa de {lang} en {app}"
     }
   }
 }
