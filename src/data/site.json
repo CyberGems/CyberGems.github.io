@@ -9,6 +9,7 @@
     { "label": "Ethereum", "network": "ETH", "address": "0x79b703Ec0f77493679Fcd280aF3b983E20c580B8", "qr": "/donate/qr-eth.png", "icon": "/donate/eth.svg" },
     { "label": "USDT", "network": "ERC20 / BEP20", "address": "0x79b703Ec0f77493679Fcd280aF3b983E20c580B8", "qr": "/donate/qr-eth.png", "icon": "/donate/usdt.svg" },
     { "label": "USDT", "network": "TRC20", "address": "TSVbSk1HSyZ1NprCnAYiw56ECwXgH887mD", "qr": "/donate/qr-usdt-tron.png", "icon": "/donate/usdt.svg" },
-    { "label": "Litecoin", "network": "LTC", "address": "LWGnEHgcFCE2BRkzLnsdPDD8Y8ZeDK577X", "qr": "/donate/qr-ltc.png", "icon": "/donate/ltc.svg" }
+    { "label": "Litecoin", "network": "LTC", "address": "LWGnEHgcFCE2BRkzLnsdPDD8Y8ZeDK577X", "qr": "/donate/qr-ltc.png", "icon": "/donate/ltc.svg" },
+    { "label": "Dogecoin", "network": "DOGE", "address": "DRJ8XKP6PiSZ2amMWDeBawkfD2Sy2WTBsy", "qr": "/donate/qr-doge.png", "icon": "/donate/doge.svg" }
   ]
 }
