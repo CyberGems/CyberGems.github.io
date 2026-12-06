@@ -2,16 +2,16 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import type { Lang } from '../data/ui';
 import { site } from '../data/site';
-import { apps } from '../data/apps';
 
 interface Props { lang: Lang; }
 const { lang } = Astro.props;
 const en = lang === 'en';
 const title = en ? 'Donate — Support CyberGems' : 'Donar — Apoya CyberGems';
 const description = en
-  ? 'CyberGems apps are free forever with no ads or app tracking. Support via PayPal, Ko-fi, Buy Me a Coffee or crypto (GitHub Sponsors coming soon).'
-  : 'Las apps CyberGems son gratis para siempre, sin anuncios ni rastreo en las apps. Apoya vía PayPal, Ko-fi, Buy Me a Coffee o crypto (GitHub Sponsors próximamente).';
+  ? 'CyberGems apps are free forever with no ads or app tracking. Support the work through GitHub Sponsors, PayPal, Ko-fi, Buy Me a Coffee or crypto.'
+  : 'Las apps CyberGems son gratis para siempre, sin anuncios ni rastreo. Apoya el proyecto vía GitHub Sponsors, PayPal, Ko-fi, Buy Me a Coffee o crypto.';
 const path = en ? '/donate' : '/es/donate';
+const sponsorSettings = 'https://docs.github.com/en/sponsors/sponsoring-open-source-contributors/managing-your-sponsorship';
 const hasFiduciary = site.paypal || site.kofi || site.bmc;
 ---
 
@@ -23,8 +23,8 @@ const hasFiduciary = site.paypal || site.kofi || site.bmc;
     </h1>
     <p class="mt-4 text-[#9a9aa5] text-lg leading-relaxed">
       {en
-        ? `${apps.length} desktop apps for Windows, hundreds of hours each, no ads, no telemetry, no paywalls. Donations keep the project independent and the releases coming.`
-        : `${apps.length} aplicaciones de escritorio para Windows, cientos de horas cada una, sin anuncios, sin telemetría, sin muros de pago. Las donaciones mantienen el proyecto independiente y los lanzamientos en marcha.`}
+        ? 'A suite of free desktop apps for Windows, hundreds of hours of work behind each one: no ads, no telemetry, no paywalls. Donations keep the project independent and the releases coming.'
+        : 'Una suite de aplicaciones de escritorio gratis para Windows, con cientos de horas de trabajo detrás de cada una: sin anuncios, sin telemetría, sin muros de pago. Las donaciones mantienen el proyecto independiente y los lanzamientos en marcha.'}
     </p>
 
     <div class="mt-8 grid gap-4 sm:grid-cols-2 text-left" aria-label={en ? 'Why donate?' : '¿Por qué donar?'}>
@@ -46,26 +46,36 @@ const hasFiduciary = site.paypal || site.kofi || site.bmc;
       </div>
     </div>
 
-    <div class="mt-8 grid gap-4 sm:grid-cols-2 text-left">
-      <div class="card p-6 block opacity-60" aria-disabled="true" title={en ? 'GitHub Sponsors coming soon' : 'GitHub Sponsors próximamente'}>
-        <div class="text-3xl" aria-hidden="true">💜</div>
-        <h2 class="mt-3 text-lg font-bold">GitHub Sponsors <span class="text-xs font-semibold text-[#9a9aa5] ml-1">{en ? 'COMING SOON' : 'PRÓXIMAMENTE'}</span></h2>
-        <p class="mt-1.5 text-sm text-[#9a9aa5] leading-relaxed">
-          {en ? 'Recurring or one-time once approved, 0 fees, integrated with the repos you already use.' : 'Recurrente o puntual cuando esté aprobado, 0 comisiones, integrado con los repos que ya usas.'}
+    {site.sponsors && (
+      <section class="mt-8 card sponsor-card p-6 sm:p-8 text-left" aria-labelledby="sponsors-title">
+        <div class="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
+          <div class="max-w-xl">
+            <p class="text-[0.7rem] font-extrabold tracking-[0.2em] text-[#72dff5]">{en ? 'RECURRING OR ONE-TIME' : 'RECURRENTE O PUNTUAL'}</p>
+            <h2 id="sponsors-title" class="mt-2 text-xl font-bold flex items-center gap-2">
+              <span aria-hidden="true">💜</span> GitHub Sponsors
+            </h2>
+            <p class="mt-2 text-sm text-[#9a9aa5] leading-relaxed">
+              {en
+                ? 'Processed entirely by GitHub, right next to the repos you already use. Personal sponsorships carry no platform fee, so the full amount reaches the project. Change the amount or cancel whenever you want.'
+                : 'Gestionado por completo en GitHub, junto a los repos que ya usas. Las suscripciones personales no llevan comisión de plataforma, así que el importe íntegro llega al proyecto. Cambia el importe o cancela cuando quieras.'}
+            </p>
+          </div>
+          <a href={site.sponsors} target="_blank" rel="noopener noreferrer"
+             class="btn-primary shrink-0 self-start" aria-label={en ? 'Sponsor CyberGems on GitHub' : 'Patrocina CyberGems en GitHub'}>
+            <span aria-hidden="true">♥</span>{en ? 'Sponsor on GitHub' : 'Patrocinar en GitHub'}
+          </a>
+        </div>
+        <p class="mt-4 text-xs text-[#9a9aa5] leading-relaxed border-t border-white/10 pt-4">
+          {en
+            ? 'Teams and companies: a sponsorship is welcome too, write to '
+            : 'Equipos y empresas: un patrocinio también es bienvenido, escribe a '}
+          <a href={`mailto:${site.contactEmail}`} class="font-semibold text-[#00f2ff] hover:text-white transition-colors">{site.contactEmail}</a>
+          {en
+            ? ' and I am glad to talk it through. GitHub applies a 6% fee to organization accounts; personal sponsorships have none.'
+            : ' y lo vemos con calma. GitHub aplica un 6% a las cuentas de organización; las personales no llevan comisión.'}
         </p>
-        <span class="mt-3 inline-block text-sm font-semibold text-[#9a9aa5]">{en ? 'Coming soon' : 'Próximamente'}</span>
-      </div>
-      <div class="card p-6">
-        <div class="text-3xl" aria-hidden="true">⭐</div>
-        <h2 class="mt-3 text-lg font-bold">{en ? 'Free ways to help' : 'Formas gratis de ayudar'}</h2>
-        <ul class="mt-1.5 text-sm text-[#9a9aa5] leading-relaxed space-y-1">
-          <li>{en ? '· Star the repos you use on GitHub' : '· Dale estrella en GitHub a los repos que uses'}</li>
-          <li>{en ? '· Report bugs, suggest features, improve docs' : '· Reporta bugs, sugiere features, mejora docs'}</li>
-          <li>{en ? '· Tell a friend / share your setup' : '· Cuéntaselo a un amigo / comparte tu setup'}</li>
-        </ul>
-        <a href={site.githubOrg} target="_blank" rel="noopener noreferrer" class="mt-3 inline-block text-sm font-semibold text-[#00f2ff]">GitHub →</a>
-      </div>
-    </div>
+      </section>
+    )}
 
     {hasFiduciary && (
       <section class="mt-6 card p-6 text-left">
@@ -126,26 +136,63 @@ const hasFiduciary = site.paypal || site.kofi || site.bmc;
       </section>
     )}
 
-    <div class="mt-6 card p-6 text-left">
-      <h2 class="font-bold">{en ? 'Where does the money go?' : '¿A dónde va el dinero?'}</h2>
-      <ul class="mt-3 text-sm text-[#9a9aa5] leading-relaxed space-y-1.5">
-        <li>{en ? '· 1. Development time — the scarcest resource in a one-man show.' : '· 1. Tiempo de desarrollo — el recurso más escaso en un one-man show.'}</li>
-        <li>{en ? '· 2. Code-signing certificate — removes SmartScreen warnings.' : '· 2. Certificado de firma de código — elimina avisos de SmartScreen.'}</li>
-        <li>{en ? '· 3. Hardware / test machines and domain costs.' : '· 3. Hardware / máquinas de prueba y costes del dominio.'}</li>
-      </ul>
-      <p class="mt-3 text-xs text-[#9a9aa5]">
-        {en ? 'Note: donations never unlock features. Everything stays free and GPLv3 for everyone.' : 'Nota: donar nunca desbloquea funciones. Todo sigue gratis y GPLv3 para todos.'}
-      </p>
-      {!hasFiduciary && site.crypto.length === 0 && (
-        <p class="mt-3 text-xs text-[#FFB74D]">
-          {en
-            ? 'Setup: add your PayPal / Ko-fi / BuyMeACoffee links and crypto addresses in src/data/site.ts — sections appear automatically.'
-            : 'Setup: añade tus enlaces de PayPal / Ko-fi / BuyMeACoffee y direcciones crypto en src/data/site.ts — las secciones aparecen solas.'}
+    <div class="mt-6 grid gap-4 sm:grid-cols-2 text-left">
+      <div class="card p-6">
+        <h2 class="font-bold">{en ? 'Where does the money go?' : '¿A dónde va el dinero?'}</h2>
+        <ul class="mt-3 text-sm text-[#9a9aa5] leading-relaxed space-y-1.5">
+          <li>{en ? '· 1. Development time — the scarcest resource in a one-man show.' : '· 1. Tiempo de desarrollo — el recurso más escaso en un one-man show.'}</li>
+          <li>{en ? '· 2. Code-signing certificate — removes SmartScreen warnings.' : '· 2. Certificado de firma de código — elimina avisos de SmartScreen.'}</li>
+          <li>{en ? '· 3. Test machines, the domain, and hosting for this site and the update feeds.' : '· 3. Máquinas de prueba, el dominio y el alojamiento de este sitio y de los canales de actualización.'}</li>
+        </ul>
+        <p class="mt-3 text-xs text-[#9a9aa5]">
+          {en ? 'Note: donations never unlock features. Everything stays free and GPLv3 for everyone.' : 'Nota: donar nunca desbloquea funciones. Todo sigue gratis y GPLv3 para todos.'}
         </p>
-      )}
+        {!hasFiduciary && site.crypto.length === 0 && (
+          <p class="mt-3 text-xs text-[#FFB74D]">
+            {en
+              ? 'Setup: add your PayPal / Ko-fi / BuyMeACoffee links and crypto addresses in src/data/site.ts — sections appear automatically.'
+              : 'Setup: añade tus enlaces de PayPal / Ko-fi / BuyMeACoffee y direcciones crypto en src/data/site.ts — las secciones aparecen solas.'}
+          </p>
+        )}
+      </div>
+
+      <div class="card p-6">
+        <h2 class="font-bold">{en ? 'Free ways to help' : 'Formas gratis de ayudar'}</h2>
+        <ul class="mt-3 text-sm text-[#9a9aa5] leading-relaxed space-y-1.5">
+          <li>{en ? '· Star the repos you use on GitHub' : '· Dale estrella en GitHub a los repos que uses'}</li>
+          <li>{en ? '· Report bugs, suggest features, improve docs' : '· Reporta bugs, sugiere funciones, mejora la documentación'}</li>
+          <li>{en ? '· Tell a friend / share your setup' : '· Cuéntaselo a un amigo / comparte tu setup'}</li>
+        </ul>
+        <a href={site.githubOrg} target="_blank" rel="noopener noreferrer" class="mt-3 inline-block text-sm font-semibold text-[#00f2ff]">GitHub →</a>
+      </div>
     </div>
+
+    <section class="mt-6 card p-6 text-left" aria-labelledby="payments-title">
+      <h2 id="payments-title" class="font-bold">{en ? 'Payments and refunds' : 'Pagos y reembolsos'}</h2>
+      <p class="mt-1.5 text-sm text-[#9a9aa5] leading-relaxed">
+        {en
+          ? 'Each platform handles its own payment, so this site never sees your card details. If a payment goes wrong, a donation was a mistake, or you want to stop a recurring one, write to '
+          : 'Cada plataforma gestiona su propio pago, así que este sitio nunca ve los datos de tu tarjeta. Si algo falla, donaste por error o quieres parar una suscripción, escribe a '}
+        <a href={`mailto:${site.contactEmail}`} class="font-semibold text-[#00f2ff] hover:text-white transition-colors">{site.contactEmail}</a>
+        {en
+          ? ' and it gets sorted out. A GitHub sponsorship can also be changed or cancelled whenever you want; '
+          : ' y se resuelve. Un patrocinio de GitHub también se puede cambiar o cancelar cuando quieras; '}
+        <a href={sponsorSettings} target="_blank" rel="noopener noreferrer" class="font-semibold text-[#00f2ff] hover:text-white transition-colors">
+          {en ? 'GitHub explains how →' : 'GitHub explica cómo →'}
+        </a>
+      </p>
+    </section>
   </div>
 </BaseLayout>
+
+<style>
+  .sponsor-card {
+    border-color: rgba(0, 242, 255, 0.28);
+    background:
+      radial-gradient(ellipse 70% 120% at 0% 0%, rgba(0, 242, 255, 0.08), transparent 70%),
+      var(--card);
+  }
+</style>
 
 <script is:inline>
   (function () {
