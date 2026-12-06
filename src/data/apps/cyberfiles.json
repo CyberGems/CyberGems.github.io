@@ -1,6 +1,6 @@
 {
   "slug": "cyberfiles",
-  "published": false,
+  "published": true,
   "name": "CyberFiles",
   "emoji": "🗂️",
   "icon": "/icons/apps/cyberfiles.png",
@@ -9,7 +9,11 @@
   "license": "GPLv3",
   "tagline": {
     "en": "A dual-pane file manager for Windows built for keyboard-first work.",
-    "es": "Un gestor de archivos de doble panel para Windows pensado para trabajar con el teclado."
+    "es": "Un gestor de archivos de doble panel para Windows pensado para trabajar con el teclado.",
+    "de": "Ein Dual-Pane-Dateimanager für Windows, für die Arbeit per Tastatur gebaut.",
+    "fr": "Un gestionnaire de fichiers à deux volets pour Windows, conçu pour le travail au clavier.",
+    "it": "Un file manager a doppio pannello per Windows, pensato per lavorare da tastiera.",
+    "pt": "Um gerenciador de arquivos de dois painéis para Windows, feito para trabalhar pelo teclado."
   },
   "bannerTagline": {
     "en": "A fast, tabbed dual-pane file manager",
@@ -17,8 +21,8 @@
   },
   "bannerTitleAccent": "#90CAF9",
   "description": {
-    "en": "CyberFiles keeps two folders side by side, each with its own tabs, history and saved view styles, while letting the keyboard drive everyday work. Queue copy, move, extraction and archive tasks with pause, resume and undo, inspect files in an inline properties panel with audio, video and PDF previews, and rely on real Windows Shell integration for native icons, drives, MTP devices and the Recycle Bin.\n\nEverything runs offline on your machine with atomic session snapshots, customizable themes in English and Spanish, zero telemetry and zero accounts.",
-    "es": "CyberFiles mantiene dos carpetas lado a lado, cada una con sus pestañas, historial y estilos de vista guardados, dejando que el teclado agilice el trabajo diario. Encola copias, movimientos, extracciones y archivos comprimidos con pausa, reanudación y deshacer, inspecciona archivos en el panel de propiedades con vistas previas de audio, vídeo y PDF, e intégrate con el Shell real de Windows para iconos nativos, unidades, dispositivos MTP y Papelera.\n\nTodo funciona sin conexión en tu equipo con instantáneas atómicas de sesión, tres temas en inglés y español, cero telemetría y sin cuentas."
+    "en": "CyberFiles keeps two folders side by side, each with its own tabs, history and saved view styles, while letting the keyboard drive everyday work. Queue copy, move, extraction and archive tasks with pause, resume and undo, inspect files in an inline properties panel with audio, video and PDF previews, and rely on real Windows Shell integration for native icons, drives, MTP devices and the Recycle Bin.\n\nEverything runs offline on your machine with atomic session snapshots, three customizable themes, an interface in six languages, zero telemetry and zero accounts.",
+    "es": "CyberFiles mantiene dos carpetas lado a lado, cada una con sus pestañas, historial y estilos de vista guardados, dejando que el teclado agilice el trabajo diario. Encola copias, movimientos, extracciones y archivos comprimidos con pausa, reanudación y deshacer, inspecciona archivos en el panel de propiedades con vistas previas de audio, vídeo y PDF, e intégrate con el Shell real de Windows para iconos nativos, unidades, dispositivos MTP y Papelera.\n\nTodo funciona sin conexión en tu equipo con instantáneas atómicas de sesión, tres temas personalizables, interfaz en seis idiomas, cero telemetría y sin cuentas."
   },
   "highlightsTitle": {
     "en": "Two panes, queued transfers and native Shell speed",

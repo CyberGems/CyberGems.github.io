@@ -55,6 +55,15 @@
       "reviewIssues": []
     },
     {
+      "name": "CyberFiles",
+      "slug": "cyberfiles",
+      "languages": 6,
+      "published": true,
+      "nativeReview": "unspecified",
+      "visualReview": "unspecified",
+      "reviewIssues": []
+    },
+    {
       "name": "CyberLauncher",
       "slug": "cyberlauncher",
       "languages": 6,
