@@ -17,8 +17,8 @@
   },
   "bannerTitleAccent": "#90CAF9",
   "description": {
-    "en": "CyberGo is a desktop agenda for people who want a focused daily planner without an account, cloud sync, or a web dashboard. Create tasks and events, parse natural quick-add text in English or Spanish, and receive local reminders from a dedicated window that keeps working even when the main window is closed. Everything is stored on your own machine with SQL.js, daily automatic backups protect it, and a password or PIN lock screen keeps the agenda private when you step away.",
-    "es": "CyberGo es una agenda de escritorio para quienes quieren un planificador diario sin cuenta, sin nube y sin panel web. Crea tareas y eventos, interpreta texto natural en español o inglés y recibe avisos locales desde una ventana propia que sigue funcionando aunque cierres la ventana principal. Todo se guarda en tu equipo con SQL.js, las copias automáticas diarias lo protegen, y un bloqueo con contraseña o PIN mantiene la agenda en privado cuando te alejas."
+    "en": "CyberGo is a desktop agenda for people who want a focused daily planner without an account, cloud sync, or a web dashboard. Create tasks and events, parse natural quick-add text in any of six languages, and receive local reminders from a dedicated window that keeps working even when the main window is closed. Everything is stored on your own machine with SQL.js, daily automatic backups protect it, and a password or PIN lock screen keeps the agenda private when you step away.",
+    "es": "CyberGo es una agenda de escritorio para quienes quieren un planificador diario sin cuenta, sin nube y sin panel web. Crea tareas y eventos, interpreta texto natural en cualquiera de los seis idiomas y recibe avisos locales desde una ventana propia que sigue funcionando aunque cierres la ventana principal. Todo se guarda en tu equipo con SQL.js, las copias automáticas diarias lo protegen, y un bloqueo con contraseña o PIN mantiene la agenda en privado cuando te alejas."
   },
   "howItWorks": {
     "title": {
@@ -73,8 +73,8 @@
         "es": "Captura en una línea"
       },
       "text": {
-        "en": "Write \"Farmacia en 10 minutos\" or \"every Monday until 2026-12-31\" and Quick Add builds the item, in English and Spanish.",
-        "es": "Escribe \"Farmacia en 10 minutos\" o \"cada lunes hasta 2026-12-31\" y Quick Add crea el elemento, en español e inglés."
+        "en": "Write \"Farmacia en 10 minutos\" or \"every Monday until 2026-12-31\" and Quick Add builds the item, in any of the six languages.",
+        "es": "Escribe \"Farmacia en 10 minutos\" o \"cada lunes hasta 2026-12-31\" y Quick Add crea el elemento, en cualquiera de los seis idiomas."
       }
     },
     {
@@ -110,8 +110,8 @@
       "es": "Tareas y eventos con importancia, grupos, colores, notas y opción de día completo"
     },
     {
-      "en": "Natural quick-add parsing in English and Spanish",
-      "es": "Interpretación de lenguaje natural en español e inglés"
+      "en": "Natural quick-add parsing in all six interface languages",
+      "es": "Interpretación de lenguaje natural en los seis idiomas de la interfaz"
     },
     {
       "en": "Daily, weekly, monthly and yearly recurrence with monthly and yearly day anchors",
@@ -162,8 +162,8 @@
       "es": "Copias de seguridad automáticas y manuales, con restauración"
     },
     {
-      "en": "Three themes, including a lower-contrast dark one",
-      "es": "Tres temas, incluido uno oscuro de menor contraste"
+      "en": "Three themes with accent tints, including a lower-contrast dark one",
+      "es": "Tres temas con tintes de acento, incluido uno oscuro de menor contraste"
     },
     {
       "en": "Keyboard-friendly controls and resizable table columns",
