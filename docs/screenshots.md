@@ -35,7 +35,7 @@ Cuando llegue ese momento, revalidar versiones, idiomas disponibles, capturas de
 
 | App | Principal, primera entrega | Detalle, segunda entrega | Estado |
 | --- | --- | --- | --- |
-| CyberFeeds | Carpetas y fuentes a la izquierda, lista con artículos y lector abierto con contenido legible. | No es necesario para la primera tanda. | **Publicada — sin captura**; piloto pendiente |
+| CyberFeeds | Carpetas y fuentes a la izquierda, lista con artículos y lector abierto con contenido legible. | No es necesario para la primera tanda. | **Publicada — capturas publicadas** |
 | CyberSnap | Editor de anotaciones con una captura de demo, dos flechas, un recuadro y un texto breve. Mantener las herramientas visibles. | Resultado de OCR con el texto reconocido y sus controles visibles. | Publicada |
 | CyberPaste | Historial con texto, código, imagen, URL y archivo; carpetas y un clip fijado visibles. | Visor de un clip de imagen con su texto OCR. | Publicada |
 | CyberNotes | Carpetas de colores, varias notas y pestañas; una nota abierta con título, lista y un bloque de código breve. | Una nota flotante junto a la ventana principal. | Publicada |
@@ -50,7 +50,7 @@ Cuando llegue ese momento, revalidar versiones, idiomas disponibles, capturas de
 | CyberPDF | Lector con el PDF de Proyecto Orión abierto, marcadores personales e índice en el panel lateral y un resaltado amarillo guardado visible. | A decidir cuando se publique. | **Diferida** — sin ficha pública; borradores EN/ES validados |
 | CyberWords | Panel junto al cursor sobre una palabra de un documento de Proyecto Orión, con la ficha abierta y traducción, definiciones y sinónimos legibles en el idioma de la toma. | A decidir cuando se publique. | **Diferida** — sin ficha pública ni capturas; pre-release |
 
-Las 6 vistas de detalle de la segunda entrega son, por ahora, las de CyberSnap, CyberPaste, CyberNotes, CyberManager, CyberWall y CyberClock. Las de las apps diferidas se decidirán al publicarlas. «Publicada» se refiere a la ficha de la app en el sitio, no a que exista una captura: hoy ninguna ficha muestra una imagen real.
+Las 6 vistas de detalle de la segunda entrega son, por ahora, las de CyberSnap, CyberPaste, CyberNotes, CyberManager, CyberWall y CyberClock. Las de las apps diferidas se decidirán al publicarlas. «Publicada» se refiere a la ficha de la app en el sitio. Las diez fichas publicadas muestran capturas reales EN/ES desde el 2026-11-27.
 
 ## Datos de demostración
 
@@ -91,7 +91,7 @@ Confirmar antes de cada pareja que la versión estable permite cambiar el idioma
 - Los detalles y widgets pueden conservar su proporción nativa. Mostrar dos o tres ventanas reales juntas solo cuando eso ayude a entender una función.
 - Usar bordes y sombra discretos. Mantener el fondo limpio, con la atención sobre la app. Prescindir de una barra de tareas añadida, titulares incrustados o decoraciones que reduzcan el espacio de la interfaz. **Contraejemplo histórico (piloto retirado):** la antigua `cyberfeeds-main.png` tenía fondo de escritorio azul, barra de tareas añadida y la ventana reducida; además pesaba 500 KB en PNG frente a los 245 KB del original de ventana.
 - Exportar para la web en WebP de alta calidad, preferiblemente sin pérdida para interfaces. Objetivo orientativo: menos de 500 KB por imagen, siempre que el texto conserve nitidez. Medición previa sobre el original de ventana retirado `cyberfeeds-ui-source.png` (1600 x 1005): PNG 245 KB, WebP sin pérdida 127 KB, WebP q90 99 KB. Sirve como estimación, no como archivo disponible en el repositorio. El objetivo es realista en interfaces oscuras planas; en vistas con gráficas o fotografías puede superarse, y entonces conviene WebP q90 con revisión de la nitidez del texto antes de subir el límite, no volver al PNG.
-- Preparar un texto alternativo y un pie de imagen breves en EN/ES, describiendo la acción visible. Hoy no existen campos para eso en el sitio.
+- Preparar un texto alternativo y un pie de imagen breves en EN/ES, describiendo la acción visible. Los campos `screenshotAlt` y `screenshotCaption` existen desde el 2026-11-16 y están rellenos en la ficha de CyberPaste.
 
 ## Nombres y ubicación
 

@@ -97,6 +97,8 @@ Control interno de capturas bilingües (EN / ES) según [docs/screenshots.md](./
 | CyberFeeds | Espacio de lectura (Tarjetas) | EN | 1.32.4 | dark | 100% (1520x900) | 2026-11-28 | `public/screenshots/cyberfeeds/welcome-en.webp` | 195.2 KB | CyberFeeds three-panel window with hero-image article cards, collapsed folders and Reading Space welcome overview | Card-driven feed list with hero article previews alongside the Reading Space overview showing pending counts and keyboard shortcuts. | publicada |
 | CyberFeeds | Espacio de lectura (Tarjetas) | ES | 1.32.4 | dark | 100% (1520x900) | 2026-11-28 | `public/screenshots/cyberfeeds/welcome-es.webp` | 216.5 KB | Ventana de tres paneles de CyberFeeds con tarjetas visuales con portada, carpetas plegadas y panel de bienvenida Su espacio de lectura | Lista en modo tarjetas con portadas amplias junto al panel de bienvenida Su espacio de lectura con resumen de pendientes y atajos rápidos. | publicada |
 
+> Nota (2026-12-06): `public/screenshots/cyberpaste/tray-menu-en.webp` y `tray-menu-es.webp` muestran `v1.33.0` porque la interfaz imprime la versión instalada en el momento de la captura. Es un dato histórico de la toma, no una versión recomendada ni un estado vigente.
+
 ## Pendientes de cobertura multi-tema
 
 Bloque de control interno para el pendiente «Cobertura multi-tema (Gris y Claro)» de [docs/screenshots.md](./screenshots.md). Registra una vista principal representativa por app, idioma y tema. Estas parejas no están incluidas en los 88 WebP publicados ni en los 4 borradores.
