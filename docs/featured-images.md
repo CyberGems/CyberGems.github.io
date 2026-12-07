@@ -62,8 +62,8 @@ Opciones disponibles del script:
 
 - `--apps <slug1,slug2>`: filtra una o varias aplicaciones. Si se omite, procesa todas las definidas en `featured.config.json`.
 - `--langs <en,es>`: idiomas a renderizar (por defecto `en,es`).
-- `--out <ruta>`: carpeta de salida relativa a `_Website` o absoluta (por defecto `public/featured`).
-- `--format <both|webp|png>`: formatos a exportar (por defecto `both`).
+- `--out <ruta>`: carpeta de salida relativa a `_Website` o absoluta (por defecto `public/featured`, con archivos `<slug>-en.webp` y `<slug>-es.webp`, publicados en `https://cybergems.org/featured/<slug>-{en,es}.webp`).
+- `--format <both|webp|png>`: formatos a exportar (por defecto `webp`).
 - `--blank`: exporta también `template-blank.png` y `template-blank.webp`.
 - `--compare`: genera `comparison-light-dark.png` (fondo claro `#ffffff` frente a oscuro `#0d1117`) y `seam-closeup-light-dark.png` (zoom en la unión pantalla/chasis) para validar contraste y acabado.
 
@@ -73,6 +73,11 @@ Opciones disponibles del script:
 2. Si la app cambia de formato o suma una vista secundaria (por ejemplo pasar de `single` a `duo`), actualizar su bloque en `scripts/featured/featured.config.json`.
 3. Ejecutar `npm run featured -- --apps <slug> --langs en,es --compare` (hacia carpeta temporal si es prueba, o hacia la carpeta final al publicar).
 4. Inspeccionar visualmente las salidas y la comparativa claro/oscuro antes de publicarlas en el sitio y en los `README.md` y `README.es.md` del repositorio de la app.
+
+## Dónde se integran automáticamente
+
+- **`_Website` (`AppPage.astro` y `AppCard.astro`):** detectan en compilación la existencia de `public/featured/<slug>-{en,es}.webp`. En `AppPage.astro` aparece como primera diapositiva de la galería `#screenshots` / `#capturas`; en `AppCard.astro` se muestra como vista previa de la tarjeta en el inicio.
+- **Repositorios de las apps (`README.md` y `README.es.md`):** enlazan la imagen alojada en `https://cybergems.org/featured/<slug>-{en,es}.webp` debajo del subtítulo principal y antes del índice. Así basta con regenerar los WebP en `_Website` para actualizar web y READMEs sin duplicar binarios.
 
 ## Indicaciones rápidas para futuras sesiones
 

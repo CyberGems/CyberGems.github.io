@@ -18,7 +18,7 @@ function parseArgs(argv) {
     out: 'public/featured',
     blank: false,
     compare: false,
-    format: 'both',
+    format: 'webp',
   };
 
   for (let i = 0; i < argv.length; i++) {
@@ -320,7 +320,7 @@ async function main() {
     for (const slug of targetApps) {
       const appCfg = config.apps[slug];
       for (const lang of opts.langs) {
-        const outputName = `featured-${slug}-${lang}`;
+        const outputName = `${slug}-${lang}`;
         const payload = {
           preset: appCfg.preset,
           clock: appCfg.clock || config.clock || '10:20',

@@ -76,9 +76,24 @@ const galleryItems = (app.gallery ?? [])
     return { id: `gallery-${idx}`, src, alt, caption, compact: Boolean(item.compact) };
   })
   .filter((item): item is NonNullable<typeof item> => item !== null);
+const featuredRel = `/featured/${app.slug}-${lang}.webp`;
+const hasFeatured = fs.existsSync(path.resolve('public', 'featured', `${app.slug}-${lang}.webp`));
+const featuredShot = hasFeatured
+  ? [{
+      id: 'featured',
+      src: featuredRel,
+      alt: `${app.name}: ${app.tagline[lang]}`,
+      caption: lang === 'en'
+        ? `${app.name} desktop overview on Windows`
+        : `Vista general de ${app.name} en Windows`,
+      compact: false,
+      featured: true,
+    }]
+  : [];
 const allShots = [
-  ...(shotSrc ? [{ id: 'main', src: shotSrc, alt: shotAlt, caption: shotCaption, compact: false }] : []),
-  ...galleryItems,
+  ...featuredShot,
+  ...(shotSrc ? [{ id: 'main', src: shotSrc, alt: shotAlt, caption: shotCaption, compact: false, featured: false }] : []),
+  ...galleryItems.map((item) => ({ ...item, featured: false })),
 ];
 const related = apps.filter((a) => a.slug !== app.slug).slice(0, 3);
 const downloadPath = lang === 'en' ? '/download' : '/es/download';
@@ -216,7 +231,7 @@ const hasStarWebp = fs.existsSync(path.resolve('public', 'media', 'star', `${app
               class:list={[
                 'h-full w-full cursor-zoom-in items-center justify-center focus:outline-none',
                 idx === 0 ? 'flex' : 'hidden',
-                shot.compact ? 'p-4 sm:p-8' : '',
+                shot.compact ? 'p-4 sm:p-8' : shot.featured ? 'p-3 sm:p-6' : '',
               ]}
               aria-label={lang === 'en' ? `Enlarge screenshot ${idx + 1} of ${allShots.length}` : `Ampliar captura ${idx + 1} de ${allShots.length}`}
             >
@@ -268,7 +283,7 @@ const hasStarWebp = fs.existsSync(path.resolve('public', 'media', 'star', `${app
                 <img
                   src={shot.src}
                   alt=""
-                  class:list={['h-full w-full', shot.compact ? 'object-contain p-1' : 'object-cover']}
+                  class:list={['h-full w-full', (shot.compact || shot.featured) ? 'object-contain p-1' : 'object-cover']}
                   loading="eager"
                   decoding="async"
                 />
