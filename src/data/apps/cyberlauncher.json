@@ -101,8 +101,8 @@
       "es": "Programa la apertura de apps (con buscador inline de accesos) o comandos con alertas flotantes en el escritorio"
     },
     {
-      "en": "Manage system power actions with a 10-second confirmation safety countdown",
-      "es": "Gestiona acciones de energía del sistema con cuenta regresiva de seguridad de 10 segundos"
+      "en": "Manage system power actions with a safety confirmation, immediately or scheduled in minutes",
+      "es": "Gestiona las acciones de energía del sistema con confirmación de seguridad, de inmediato o programadas en minutos"
     },
     {
       "en": "Open Cyber Terminal with Ctrl+J for a persistent shell session",
