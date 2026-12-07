@@ -50,13 +50,35 @@ jobs:
       - name: Fetch wikis and build
         run: npm run build
 
-      - name: Clone published app repositories
+      - name: Cache key date
+        id: day
+        run: echo "day=$(date -u +%Y-%m-%d)" >> "$GITHUB_OUTPUT"
+
+      # The clones are shallow and change rarely relative to a push. The cache
+      # is refreshed on a hit with a fetch, so a new app commit still lands;
+      # the key rotates daily so a rewritten branch cannot pin a stale copy.
+      - name: Restore app clones cache
+        id: apps-cache
+        uses: actions/cache@v4
+        with:
+          path: .apps
+          key: entry-facts-apps-${{ runner.os }}-${{ github.run_id }}-${{ steps.day.outputs.day }}
+          restore-keys: |
+            entry-facts-apps-${{ runner.os }}-
+
+      - name: Clone or refresh published app repositories
         run: |
           set -euo pipefail
           mkdir -p .apps
           for app in CyberClock CyberTray CyberLauncher CyberManager CyberNotes CyberPaste CyberViewer CyberSnap; do
-            echo "Cloning $app"
-            git clone --depth 1 "https://github.com/CyberGems/$app.git" ".apps/$app"
+            if [ -d ".apps/$app/.git" ]; then
+              echo "Refreshing $app"
+              git -C ".apps/$app" fetch --depth 1 origin HEAD
+              git -C ".apps/$app" reset --hard FETCH_HEAD
+            else
+              echo "Cloning $app"
+              git clone --depth 1 "https://github.com/CyberGems/$app.git" ".apps/$app"
+            fi
           done
 
       - name: Verify entry and wiki facts
