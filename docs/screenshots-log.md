@@ -106,6 +106,12 @@ Nota sobre el par del menú de bandeja: la cadena de versión de la cabecera for
 
 > Nota (2026-12-06): `public/screenshots/cyberpaste/tray-menu-en.webp` y `tray-menu-es.webp` muestran `v1.33.0` porque la interfaz imprime la versión instalada en el momento de la captura. Es un dato histórico de la toma, no una versión recomendada ni un estado vigente.
 
+## Notas de verificación del registro
+
+Nota sobre CyberSnap Recortador de vídeo: las dos filas declaran 100%, pero EN mide 1078x905 y ES 1678x1138, con proporciones distintas (1,19 frente a 1,47). El par no comparte tamaño ni encuadre, así que el 100% de la versión ES está en duda y la vista sigue pendiente de regenerar. CyberSnap Video Trimmer: both rows claim 100%, but EN measures 1078x905 and ES 1678x1138, with different aspect ratios (1.19 against 1.47). The pair shares neither size nor framing, so the ES 100% is in doubt and that view is still pending regeneration.
+
+Nota sobre CyberNotes: los PNG de `CyberNotes/docs/screenshots` miden 1800x944 y corresponden a otra sesión que los WebP publicados (1520x900 en Principal y 1280x780 en Nota flotante), así que faltan los originales de esas cuatro imágenes y su 100% no se puede verificar desde el repositorio; no hay indicio de que sea incorrecto. CyberNotes: the PNGs in `CyberNotes/docs/screenshots` measure 1800x944 and come from a different session than the published WebP files (1520x900 for Main and 1280x780 for Floating note), so the originals for those four images are missing and their 100% cannot be verified from the repository; there is no indication that it is wrong.
+
 ## Pendientes de cobertura multi-tema
 
 Bloque de control interno para el pendiente «Cobertura multi-tema (Gris y Claro)» de [docs/screenshots.md](./screenshots.md). Registra una vista principal representativa por app, idioma y tema. Estas parejas no están incluidas en los 88 WebP publicados ni en los 4 borradores.
