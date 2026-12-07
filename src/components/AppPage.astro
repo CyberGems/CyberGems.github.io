@@ -26,7 +26,7 @@ const t = ui[lang];
 const homePath = lang === 'en' ? '/' : '/es/';
 const title = `${app.name} — CyberGems`;
 const shortDesc = app.tagline[lang];
-const description = shortDesc.length > 155 ? `${shortDesc.slice(0, 152)}...` : `${shortDesc} ${app.stack} for Windows. GPLv3.`;
+const description = shortDesc.length > 155 ? `${shortDesc.slice(0, 152)}...` : `${shortDesc} ${app.stack} for Windows. ${app.license}.`;
 const releasesUrl = `${app.repo}/releases/latest`;
 const releasesAtomUrl = `${app.repo}/releases.atom`;
 const c = (pagesData.download as Record<string, any>)[lang];
