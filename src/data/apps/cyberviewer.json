@@ -6,8 +6,8 @@
   "icon": "/icons/apps/cyberviewer.png",
   "explainer": "viewer-flow",
   "accent": "#90CAF9",
-  "stack": "Electron · JavaScript",
-  "license": "GPLv3",
+  "stack": "Electron 45 · vanilla JavaScript",
+  "license": "GPL-3.0-only",
   "tagline": {
     "en": "Browse images, video and audio in one fast window, with fixes that keep you there.",
     "es": "Recorre imágenes, video y audio en una ventana rápida, con ajustes que no te hacen salir de ella.",
@@ -22,8 +22,8 @@
   },
   "bannerTitleAccent": "#90CAF9",
   "description": {
-    "en": "CyberViewer opens images, video and audio in one fast Windows window. Drop in a photo or a whole folder, move through thumbnails, zoom into details and run a fullscreen slideshow.\n\nLocal videos play in media tabs, audio tracks share the same player, and YouTube videos or playlists open in an isolated viewer. Crop, rotate, resize, flip or color-correct a picture on the spot.\n\nCopy, print, export to PDF or set it as wallpaper without opening a full editor. Tabs, favorites, session restore, Windows Explorer integration and scheduled backups to a folder you pick keep the workspace with you.",
-    "es": "CyberViewer abre imágenes, video y audio en una sola ventana rápida para Windows. Arrastra una foto o una carpeta completa, recorre sus miniaturas, amplía los detalles e inicia una presentación a pantalla completa.\n\nLos videos locales se reproducen en pestañas de medios, las pistas de audio comparten el mismo reproductor y los videos o listas de YouTube se abren en un visor aislado. Recorta, rota, redimensiona, voltea o corrige el color de una imagen al momento.\n\nCópiala, imprímela, expórtala a PDF o úsala como fondo sin abrir un editor completo. Las pestañas, los favoritos, la restauración de sesión, la integración con el Explorador y las copias programadas en la carpeta que elijas mantienen tu espacio de trabajo contigo."
+    "en": "CyberViewer opens images, video and audio in one fast Windows window. Drop in a photo or a whole folder, move through thumbnails, zoom into details and run a fullscreen slideshow.\n\nLocal videos play in media tabs, audio tracks share the same player, and YouTube videos or playlists play in the official embedded player inside a sandboxed view. Crop, rotate, resize, flip or color-correct a picture on the spot.\n\nCopy, print, export to PDF or set it as wallpaper without opening a full editor. Tabs, favorites, session restore, Windows Explorer integration and scheduled backups to a folder you pick keep the workspace with you.",
+    "es": "CyberViewer abre imágenes, video y audio en una sola ventana rápida para Windows. Arrastra una foto o una carpeta completa, recorre sus miniaturas, amplía los detalles e inicia una presentación a pantalla completa.\n\nLos videos locales se reproducen en pestañas de medios, las pistas de audio comparten el mismo reproductor y los videos o listas de YouTube se reproducen en el reproductor oficial incrustado en una vista aislada. Recorta, rota, redimensiona, voltea o corrige el color de una imagen al momento.\n\nCópiala, imprímela, expórtala a PDF o úsala como fondo sin abrir un editor completo. Las pestañas, los favoritos, la restauración de sesión, la integración con el Explorador y las copias programadas en la carpeta que elijas mantienen tu espacio de trabajo contigo."
   },
   "highlightsTitle": {
     "en": "A fast viewer for images, video and audio",
@@ -60,7 +60,7 @@
     { "en": "See whole-track audio waveforms, Prism and other reactive visualizations, and display tagged titles and embedded cover art", "es": "Consulta formas de onda completas, Prisma y otras visualizaciones reactivas, y muestra títulos etiquetados y carátulas integradas" },
     { "en": "Tune local audio or video with a 10-band equalizer, six presets and reusable custom mixes", "es": "Ajusta audio o video local con un ecualizador de 10 bandas, seis preajustes y mezclas personalizadas reutilizables" },
     { "en": "Browse named sidebar cards with compact mode and per-tab open/closed memory, plus Copy File Name and Copy File Path actions", "es": "Explora tarjetas con nombre, modo compacto y estado del panel por pestaña, además de Copiar nombre del archivo y Copiar ruta de archivo" },
-    { "en": "Watch YouTube videos or playlists in an isolated viewer", "es": "Mira videos o listas de YouTube en un reproductor aislado" },
+    { "en": "Watch YouTube videos or playlists in the official embedded player", "es": "Mira videos o listas de YouTube en el reproductor oficial incrustado" },
     { "en": "Inspect media properties, local video frames and YouTube thumbnails or playlist positions", "es": "Consulta propiedades de medios, fotogramas de videos locales y miniaturas o posiciones de playlists de YouTube" },
     { "en": "Show media type icons in tabs, preserve playback state, and choose how center drops open files", "es": "Muestra iconos de tipo en las pestañas, conserva el estado de reproducción y elige cómo abrir archivos soltados en el centro" },
     { "en": "Crop, rotate to a copy, flip, resize and adjust color with live preview, optional rotation autosave, and bounded per-tab Undo/Redo", "es": "Recorta, rota a una copia, voltea, redimensiona y ajusta colores con vista previa, autoguardado opcional de rotación y Deshacer/Rehacer acotado por pestaña" },
@@ -127,8 +127,8 @@
     "es": "Espacio con pestañas de CyberViewer mostrando gráficos del proyecto, barra lateral de miniaturas y acciones rápidas"
   },
   "screenshotCaption": {
-    "en": "Multi-tab media viewer with sidebar thumbnails, zoom and pan controls, editing tools and quick export.",
-    "es": "Visor multimedia con pestañas, barra lateral de miniaturas, controles de zoom, herramientas de edición y exportación rápida."
+    "en": "Multi-tab image viewer with a folder thumbnail strip, fit and 1:1 controls, quick editing icons and a status bar with zoom, dimensions and file size.",
+    "es": "Visor de imágenes multipestaña con tira de miniaturas de carpeta, controles de ajustar y 1:1, iconos de edición rápida y barra de estado con zoom, dimensiones y tamaño de archivo."
   },
   "gallery": [
     {
@@ -151,8 +151,8 @@
         "es": "/screenshots/cyberviewer/video-es.webp"
       },
       "alt": {
-        "en": "CyberViewer frameless video playback view with crisp playback HUD, speed control, and audio track equalizer toggle",
-        "es": "Reproductor de vídeo de CyberViewer con controles flotantes, control de velocidad y ecualizador para pistas de audio"
+        "en": "CyberViewer video playback view with the seek bar, volume, fullscreen and a more menu holding speed and audio equalizer controls",
+        "es": "Reproductor de vídeo de CyberViewer con barra de progreso, volumen, pantalla completa y un menú … con controles de velocidad y ecualizador de audio"
       },
       "caption": {
         "en": "Frameless HD video player with auto-hiding playback controls, skip intervals, speed menu, and audio equalizer toggle.",
