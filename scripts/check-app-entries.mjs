@@ -265,6 +265,98 @@ const NUMBER_WORDS = {
   eight: 8, nine: 9, ten: 10, twelve: 12, twenty: 20,
 };
 
+/** Regex alternation of the accepted number words, longest first. */
+const WORD_ALTERNATION = Object.keys(NUMBER_WORDS)
+  .sort((a, b) => b.length - a.length)
+  .join('|');
+
+/**
+ * App README probes: each app repository documents its own counts, and those
+ * READMEs are rendered on GitHub and linked from this site. They are checked
+ * here because the same derivations already exist; the README sync guard only
+ * compares English with Spanish, so a stale number survives there unnoticed.
+ */
+const README_PROBES = [
+  {
+    slug: 'cyberclock',
+    claims: [
+      { file: 'README.md', claim: /(\d+) skins/g, derive: 'cyberclock-skins' },
+      { file: 'README.md', claim: /(\d+) designs/g, derive: 'cyberclock-dials' },
+      {
+        file: 'README.md',
+        claim: new RegExp(`\\b(\\d+|${WORD_ALTERNATION})\\b recorded ambient soundscapes`, 'g'),
+        derive: 'cyberclock-soundscapes',
+      },
+      {
+        file: 'README.md',
+        claim: new RegExp(`\\b(\\d+|${WORD_ALTERNATION})\\b synthesized (?:alarms|tones)`, 'g'),
+        derive: 'cyberclock-tones',
+      },
+    ],
+  },
+  {
+    slug: 'cybertray',
+    claims: [{ file: 'README.md', claim: /(\d+) accent colors/g, derive: 'cybertray-accents' }],
+  },
+  {
+    slug: 'cybernotes',
+    claims: [{ file: 'README.md', claim: /(\d+) themes[^\n]*?(\d+) accent colors/g, derive: 'cybernotes-themes-accents' }],
+  },
+  {
+    slug: 'cyberviewer',
+    claims: [{ file: 'README.md', claim: /(\d+)-band (?:graphic )?equalizer/g, derive: 'cyberviewer-bands' }],
+  },
+];
+
+/** Derivation registry, shared by the entry, wiki and README probes. */
+const DERIVATIONS = {
+  'cyberclock-skins': () => {
+    const catalog = JSON.parse(readSibling('CyberClock', 'src/shared/locales/en.json'));
+    return Object.keys(catalog).filter((key) => /^settings\.mini\.skin\.\d+$/.test(key)).length;
+  },
+  'cyberclock-dials': () => {
+    const catalog = JSON.parse(readSibling('CyberClock', 'src/shared/locales/en.json'));
+    return Object.keys(catalog).filter((key) => /^settings\.appearance\.dial(Classic|Minimal|Segments|Hud|Quantum|Chrono|Matrix|Reactor|Circuit|GemCrown)$/.test(key)).length;
+  },
+  'cyberclock-soundscapes': () => {
+    const dir = path.join(appRoot, 'CyberClock', 'src', 'assets', 'sounds');
+    if (!fs.existsSync(dir)) return null;
+    return fs.readdirSync(dir).filter((name) => name.endsWith('.mp3')).length;
+  },
+  'cyberclock-tones': () => {
+    const html = readSibling('CyberClock', 'src/main/index.html');
+    const engine = readSibling('CyberClock', 'src/shared/audio-engine.js');
+    if (!html || !engine) return null;
+    const select = html.match(/<select id="alarm-edit-sound"[\s\S]*?<\/select>/);
+    if (!select) return null;
+    const chimes = count(select[0], /<option value="chime-[^"]+"/g);
+    const block = engine.match(/const ALARM_VOICES = \{([\s\S]*?)\n\};/);
+    return block ? chimes + count(block[1], /^ {2}'[^']+':/gm) : null;
+  },
+  'cybertray-accents': () => {
+    const panel = readSibling('CyberTray', 'src/components/SettingsPanel.tsx');
+    if (!panel) return null;
+    const start = panel.indexOf('Presets de Color');
+    const end = panel.indexOf('].map((preset)', start);
+    if (start === -1 || end === -1) return null;
+    return count(panel.slice(start, end), /\{ id: '[a-z]+', name: translate\('preset_/g);
+  },
+  'cybernotes-themes-accents': () => {
+    const themes = readSibling('CyberNotes', 'src/themes.ts');
+    if (!themes) return null;
+    const themeBlock = themes.match(/export const THEMES: ThemeColors\[\] = \[([\s\S]*?)\n\];/);
+    const accentBlock = themes.match(/export const ACCENTS = \[([\s\S]*?)\] as const;/);
+    if (!themeBlock || !accentBlock) return null;
+    return [count(themeBlock[1], /id: '[a-z-]+'/g), count(accentBlock[1], /id: '[a-z-]+'/g)];
+  },
+  'cyberviewer-bands': () => {
+    const engine = readSibling('CyberViewer', 'js/audio-engine.js');
+    if (!engine) return null;
+    const bands = engine.match(/const bands = Object\.freeze\(\[([^\]]+)\]\)/);
+    return bands ? count(bands[1], /\d+/g) : null;
+  },
+};
+
 /**
  * Wiki probes: the same claims appear on the documentation pages the site
  * renders from `wikis/`. Page files are English only; the `-es` variants are
@@ -526,13 +618,69 @@ for (const probe of WIKI_PROBES) {
   }
 }
 
+/**
+ * Apply the app README probes. An English README is the file that ships on
+ * GitHub; the `-es` sibling is the translation and is not probed here.
+ */
+let readmeChecked = 0;
+let readmeSkipped = 0;
+for (const probe of README_PROBES) {
+  const repoDir = REPO_DIRS[probe.slug];
+  if (!repoDir || !fs.existsSync(path.join(appRoot, repoDir))) {
+    readmeSkipped += probe.claims.length;
+    if (requireAll) {
+      problems.push(`README ${probe.slug}: ../${repoDir ?? probe.slug} was required but is not checked out`);
+    } else {
+      console.log(`SKIP README ${probe.slug}: ../${repoDir ?? probe.slug} is not checked out`);
+    }
+    continue;
+  }
+  for (const { file, claim, derive } of probe.claims) {
+    const text = readSibling(repoDir, file);
+    if (text === null) {
+      problems.push(`README ${probe.slug}: ${file} is missing`);
+      continue;
+    }
+    const deriveFn = DERIVATIONS[derive];
+    if (!deriveFn) {
+      problems.push(`README ${probe.slug}: unknown derivation ${derive}`);
+      continue;
+    }
+    const actual = deriveFn();
+    if (actual === null || actual === undefined) {
+      problems.push(`README ${probe.slug}: cannot derive "${claim}" from the app source`);
+      continue;
+    }
+    const expected = Array.isArray(actual) ? actual : [actual];
+    const matches = [...text.matchAll(claim)];
+    if (matches.length === 0) {
+      problems.push(`README ${probe.slug}/${file}: no claim matches ${claim}`);
+      continue;
+    }
+    for (const match of matches) {
+      const documented = match.slice(1).map(asNumber);
+      readmeChecked++;
+      const equal = expected.length === documented.length && expected.every((value, index) => value === documented[index]);
+      if (!equal) {
+        problems.push(`README ${probe.slug}/${file}: "${match[0]}" says ${documented.join(', ')}, the app has ${expected.join(', ')}`);
+      } else if (verbose) {
+        console.log(`OK README ${probe.slug}: ${expected.join(', ')} — ${match[0]}`);
+      }
+    }
+  }
+}
+
 if (problems.length > 0) {
-  console.error(`Facts check FAILED (${checked + wikiChecked} checked, ${skipped + wikiSkipped} skipped):`);
+  console.error(
+    `Facts check FAILED (${checked + wikiChecked + readmeChecked} checked, ` +
+    `${skipped + wikiSkipped + readmeSkipped} skipped):`,
+  );
   for (const problem of problems) console.error(`  - ${problem}`);
-  console.error('Update the entry or page, or the probe if the app truly changed.');
+  console.error('Update the entry, page or README, or the probe if the app truly changed.');
   process.exit(1);
 }
 console.log(
   `Facts verified: ${checked} entry claims, ${wikiChecked} wiki claims, ` +
-  `${skipped + wikiSkipped} skipped (missing checkouts or wiki copies).`,
+  `${readmeChecked} README claims, ` +
+  `${skipped + wikiSkipped + readmeSkipped} skipped (missing checkouts or wiki copies).`,
 );
