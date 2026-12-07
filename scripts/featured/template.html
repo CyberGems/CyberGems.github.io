@@ -35,7 +35,7 @@
     .laptop-assembly {
       position: relative;
       width: 1450px;
-      height: 836px;
+      height: 826px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -45,10 +45,10 @@
     .contact-shadow {
       position: absolute;
       left: 50%;
-      bottom: 4px;
+      bottom: 2px;
       transform: translateX(-50%);
       width: 1420px;
-      height: 36px;
+      height: 28px;
       background: radial-gradient(
         ellipse 50% 50% at 50% 42%,
         rgba(0, 0, 0, 0.34) 0%,
@@ -67,17 +67,10 @@
       width: 1220px;
       height: 760px;
       border-radius: 22px 22px 0 0;
-      padding: 22.5px 22.5px 28px 22.5px;
+      padding: 22.5px 22.5px 24px 22.5px;
       border: 1.5px solid rgba(160, 174, 196, 0.54);
       border-bottom: none;
-      background:
-        linear-gradient(
-          to bottom,
-          rgba(0, 0, 0, 0) 0%,
-          rgba(0, 0, 0, 0) 97.8%,
-          rgba(4, 6, 10, 0.65) 100%
-        ),
-        linear-gradient(165deg, #171d27 0%, #0e1218 44%, #090c11 100%);
+      background: linear-gradient(165deg, #171d27 0%, #0e1218 44%, #0a0d12 100%);
       box-shadow:
         inset 0 1px 0 0 rgba(255, 255, 255, 0.24),
         inset 1px 0 0 0 rgba(255, 255, 255, 0.05),
@@ -385,12 +378,12 @@
       padding-left: 2px;
     }
 
-    /* Unified Perspective Top Deck + Hinge + Front Base (sits in front of bottom 2px of lid) */
+    /* Unified Slim Perspective Top Deck + Base (meets lid bottom cleanly at y=0) */
     .base-svg {
       position: relative;
       width: 1450px;
-      height: 54px;
-      margin-top: -2px;
+      height: 44px;
+      margin-top: 0;
       display: block;
       z-index: 4;
     }
@@ -592,40 +585,32 @@
         </div>
       </div>
 
-      <!-- Unified Perspective Top Deck + Hinge + Brushed Titanium-Aluminum Ultrabook Base -->
-      <svg class="base-svg" viewBox="0 0 1450 54" xmlns="http://www.w3.org/2000/svg">
+      <!-- Unified Slim Perspective Top Deck + Brushed Titanium-Aluminum Ultrabook Base -->
+      <svg class="base-svg" viewBox="0 0 1450 44" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <!-- Perspective top deck gradient (receding from front edge toward lid hinge) -->
+          <!-- Perspective top deck gradient (smooth continuous metallic depth from hinge crease to front chamfer) -->
           <linearGradient id="deck-depth" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#252c37" />
-            <stop offset="22%" stop-color="#4e5868" />
-            <stop offset="56%" stop-color="#8a95a6" />
-            <stop offset="86%" stop-color="#b4becb" />
-            <stop offset="100%" stop-color="#c4cdd9" />
+            <stop offset="0%" stop-color="#56606e" />
+            <stop offset="48%" stop-color="#9ba6b6" />
+            <stop offset="100%" stop-color="#d2dae4" />
           </linearGradient>
 
           <!-- Horizontal brushed sheen on perspective top deck -->
           <linearGradient id="deck-horiz" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#3d4552" stop-opacity="0.45" />
-            <stop offset="14%" stop-color="#94a3b8" stop-opacity="0.12" />
+            <stop offset="0%" stop-color="#475569" stop-opacity="0.34" />
+            <stop offset="14%" stop-color="#94a3b8" stop-opacity="0.10" />
             <stop offset="50%" stop-color="#e2e8f0" stop-opacity="0.22" />
-            <stop offset="86%" stop-color="#94a3b8" stop-opacity="0.12" />
-            <stop offset="100%" stop-color="#3d4552" stop-opacity="0.45" />
+            <stop offset="86%" stop-color="#94a3b8" stop-opacity="0.10" />
+            <stop offset="100%" stop-color="#475569" stop-opacity="0.34" />
           </linearGradient>
 
-          <!-- Soft lid cast shadow across rear of top deck -->
-          <linearGradient id="lid-cast-shadow" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#05070b" stop-opacity="0.68" />
-            <stop offset="45%" stop-color="#070a10" stop-opacity="0.26" />
-            <stop offset="100%" stop-color="#070a10" stop-opacity="0" />
-          </linearGradient>
+          <clipPath id="deck-clip">
+            <path d="M 115.75,0 L 1334.25,0 L 1444,8 L 6,8 Z" />
+          </clipPath>
 
-          <!-- Hinge cylinder shading -->
-          <linearGradient id="hinge-shade" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#07090e" />
-            <stop offset="52%" stop-color="#141923" />
-            <stop offset="100%" stop-color="#0a0d13" />
-          </linearGradient>
+          <filter id="deck-ao-blur" x="-5%" y="-80%" width="110%" height="260%">
+            <feGaussianBlur stdDeviation="2.4" />
+          </filter>
 
           <!-- Horizontal brushed metallic front face -->
           <linearGradient id="metal-front" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -666,42 +651,37 @@
         </defs>
 
         <!-- Rubber feet at far left and right -->
-        <rect x="74" y="42" width="54" height="5" rx="2.5" fill="#1e242d" opacity="0.92" />
-        <rect x="1322" y="42" width="54" height="5" rx="2.5" fill="#1e242d" opacity="0.92" />
+        <rect x="74" y="33" width="54" height="5" rx="2.5" fill="#1e242d" opacity="0.92" />
+        <rect x="1322" y="33" width="54" height="5" rx="2.5" fill="#1e242d" opacity="0.92" />
 
         <!-- Tapered underside bevel -->
-        <path d="M 16,32 L 1434,32 C 1424,41 1406,44 1384,44 L 66,44 C 44,44 26,41 16,32 Z" fill="url(#metal-under)" />
+        <path d="M 16,24 L 1434,24 C 1424,32 1406,35 1384,35 L 66,35 C 44,35 26,32 16,24 Z" fill="url(#metal-under)" />
 
-        <!-- Perspective receding top deck uniting rear lid edges (115.75, 1)..(1334.25, 1) to front base (6, 17)..(1444, 17) -->
-        <path d="M 115.75,1 L 1334.25,1 L 1444,17 L 6,17 Z" fill="url(#deck-depth)" />
-        <path d="M 115.75,1 L 1334.25,1 L 1444,17 L 6,17 Z" fill="url(#deck-horiz)" />
+        <!-- Slim perspective top deck uniting rear lid edges (115.75, 0)..(1334.25, 0) to front base (6, 8)..(1444, 8) -->
+        <path d="M 115.75,0 L 1334.25,0 L 1444,8 L 6,8 Z" fill="url(#deck-depth)" />
+        <path d="M 115.75,0 L 1334.25,0 L 1444,8 L 6,8 Z" fill="url(#deck-horiz)" />
 
-        <!-- Soft lid cast shadow falling forward onto the deck -->
-        <path d="M 115.75,1 L 1334.25,1 L 1378,13 L 72,13 Z" fill="url(#lid-cast-shadow)" />
-
-        <!-- Subtle recessed keyboard plane on the perspective deck -->
-        <path d="M 185,5 L 1265,5 L 1288,11.5 L 162,11.5 Z" fill="rgba(8, 12, 20, 0.42)" />
-        <line x1="162" y1="11.5" x2="1288" y2="11.5" stroke="rgba(255, 255, 255, 0.10)" stroke-width="0.9" />
-
-        <!-- Seamless hinge cylinder bridging lid chin and rear deck -->
-        <rect x="140" y="0" width="1170" height="5.5" rx="2.2" fill="url(#hinge-shade)" />
-        <line x1="146" y1="2.2" x2="1304" y2="2.2" stroke="rgba(148, 163, 184, 0.18)" stroke-width="0.8" />
+        <!-- Feathered ambient occlusion + crisp full-width hinge crease clipped strictly to top deck -->
+        <g clip-path="url(#deck-clip)">
+          <rect x="112" y="-3" width="1226" height="5.5" fill="#070a10" opacity="0.58" filter="url(#deck-ao-blur)" />
+          <line x1="116" y1="0.4" x2="1334" y2="0.4" stroke="rgba(8, 12, 18, 0.72)" stroke-width="1" />
+        </g>
 
         <!-- Front brushed aluminum body face -->
-        <path d="M 6,17 L 1444,17 C 1447,23 1444,29 1434,33 L 16,33 C 6,29 3,23 6,17 Z" fill="url(#metal-front)" />
-        <path d="M 6,17 L 1444,17 C 1447,23 1444,29 1434,33 L 16,33 C 6,29 3,23 6,17 Z" fill="url(#metal-front-vert)" />
+        <path d="M 6,8 L 1444,8 C 1447,14 1444,20 1434,24 L 16,24 C 6,20 3,14 6,8 Z" fill="url(#metal-front)" />
+        <path d="M 6,8 L 1444,8 C 1447,14 1444,20 1434,24 L 16,24 C 6,20 3,14 6,8 Z" fill="url(#metal-front-vert)" />
 
         <!-- Top front-edge chamfer highlight -->
-        <line x1="10" y1="17.2" x2="1440" y2="17.2" stroke="rgba(255, 255, 255, 0.48)" stroke-width="1" />
+        <line x1="10" y1="8.2" x2="1440" y2="8.2" stroke="rgba(255, 255, 255, 0.50)" stroke-width="1" />
 
         <!-- Continuous outer titanium contour tracing seamlessly from lid sides down the deck and around base -->
-        <path d="M 115.75,1 L 6,17 C 3,23 6,29 16,33 C 26,41 44,44 66,44 L 1384,44 C 1406,44 1424,41 1434,33 C 1444,29 1447,23 1444,17 L 1334.25,1"
-              fill="none" stroke="rgba(148, 163, 184, 0.50)" stroke-width="1.2" stroke-linejoin="round" />
+        <path d="M 115.75,0 L 6,8 C 3,14 6,20 16,24 C 26,32 44,35 66,35 L 1384,35 C 1406,35 1424,32 1434,24 C 1444,20 1447,14 1444,8 L 1334.25,0"
+              fill="none" stroke="rgba(148, 163, 184, 0.52)" stroke-width="1.2" stroke-linejoin="round" />
 
         <!-- Centered thumb-opening recess -->
-        <path d="M 632,17 L 818,17 L 812,24.5 C 810,26.8 806,28 799,28 L 651,28 C 644,28 640,26.8 638,24.5 Z"
+        <path d="M 632,8 L 818,8 L 812,15.5 C 810,17.8 806,19 799,19 L 651,19 C 644,19 640,17.8 638,15.5 Z"
               fill="url(#thumb-notch)" />
-        <path d="M 638,24.5 C 640,26.8 644,28 651,28 L 799,28 C 806,28 810,26.8 812,24.5"
+        <path d="M 638,15.5 C 640,17.8 644,19 651,19 L 799,19 C 806,19 810,17.8 812,15.5"
               fill="none" stroke="rgba(255, 255, 255, 0.24)" stroke-width="0.9" />
       </svg>
     </div>
