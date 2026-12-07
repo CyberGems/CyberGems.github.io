@@ -106,20 +106,6 @@
   "gallery": [
     {
       "file": {
-        "en": "/screenshots/cybersnap/video-record-en.webp",
-        "es": "/screenshots/cybersnap/video-record-es.webp"
-      },
-      "alt": {
-        "en": "CyberSnap active MP4 screen recording region frame with floating live timer, pause/stop buttons, FPS selector, and Trimmer shortcut",
-        "es": "Marco activo de grabación MP4 de CyberSnap con barra flotante en vivo, temporizador, pausa, detención, selector de FPS y acceso al cortador"
-      },
-      "caption": {
-        "en": "MP4 and GIF screen recording overlay showing the dashed capture frame, resolution pill, and live floating control bar with elapsed timer and storage meter.",
-        "es": "Superposición de grabación MP4 y GIF con marco de región, indicador de resolución y barra flotante en vivo con temporizador y espacio libre."
-      }
-    },
-    {
-      "file": {
         "en": "/screenshots/cybersnap/editor-en.webp",
         "es": "/screenshots/cybersnap/editor-es.webp"
       },
@@ -130,6 +116,20 @@
       "caption": {
         "en": "Full Annotations Editor with vector shapes, arrows, highlights, numbered steps, text callouts, rulers, and export tools.",
         "es": "Editor de anotaciones completo con formas vectoriales, flechas, resaltado, pasos numerados, etiquetas de texto, reglas y opciones de exportación."
+      }
+    },
+    {
+      "file": {
+        "en": "/screenshots/cybersnap/video-record-en.webp",
+        "es": "/screenshots/cybersnap/video-record-es.webp"
+      },
+      "alt": {
+        "en": "CyberSnap active MP4 screen recording region frame with floating live timer, pause/stop buttons, FPS selector, and Trimmer shortcut",
+        "es": "Marco activo de grabación MP4 de CyberSnap con barra flotante en vivo, temporizador, pausa, detención, selector de FPS y acceso al cortador"
+      },
+      "caption": {
+        "en": "MP4 and GIF screen recording overlay showing the dashed capture frame, resolution pill, and live floating control bar with elapsed timer and storage meter.",
+        "es": "Superposición de grabación MP4 y GIF con marco de región, indicador de resolución y barra flotante en vivo con temporizador y espacio libre."
       }
     },
     {
