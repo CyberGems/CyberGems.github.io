@@ -7,7 +7,7 @@
   "scripts": {
     "dev": "astro dev",
     "predev": "npm run sync-icons && node scripts/fetch-wikis.mjs",
-    "build": "astro build && node scripts/verify-publication.mjs && node scripts/verify-doc-anchors.mjs",
+    "build": "astro build && node scripts/verify-publication.mjs && node scripts/verify-doc-anchors.mjs && node scripts/verify-docs.mjs",
     "prebuild": "npm run sync-icons && node scripts/fetch-wikis.mjs && node scripts/build-suite-json.mjs && node scripts/build-translation-status.mjs",
     "sync-icons": "node scripts/sync-app-icons.mjs",
     "preview": "astro preview",
