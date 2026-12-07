@@ -6,8 +6,8 @@
   "icon": "/icons/apps/cybertray.png",
   "explainer": "tray-flow",
   "accent": "#90CAF9",
-  "stack": "Electron · TypeScript",
-  "license": "GPLv3",
+  "stack": "Electron · React · TypeScript",
+  "license": "GPL-3.0-only",
   "tagline": {
     "en": "Keep favorite apps, files and links one gesture away without crowding your taskbar.",
     "es": "Ten apps, archivos y enlaces favoritos a un gesto sin saturar la barra de tareas.",
@@ -21,8 +21,8 @@
     "es": "Tus accesos, a un clic de la bandeja"
   },
   "description": {
-    "en": "Your taskbar runs out of room, the Start menu takes three clicks and the files you use end up buried in folders. CyberTray keeps a launchpad one click away in the system tray: a shelf of apps, files, folders and URLs with search, categories and drag-and-drop, summoned by Alt+Shift+T, a screen corner or the tray icon and hidden again when you are done.\n\nBeside it, live RAM, CPU and disk telemetry, plus VRAM details, a process viewer that can end what is misbehaving, and a PIN-protected vault you can sweep the desktop into.\n\nPortable mode and scheduled backups to a folder you pick keep the whole setup with you.",
-    "es": "La barra de tareas se queda sin espacio, el Menú Inicio exige tres clics y los archivos que usas acaban enterrados en carpetas. CyberTray mantiene un lanzador a un clic en la bandeja del sistema: una estantería de apps, archivos, carpetas y enlaces con búsqueda, categorías y arrastrar y soltar, que aparece con Alt+Shift+T, una esquina activa o el icono de la bandeja y se oculta en cuanto terminas.\n\nJunto a ella, telemetría en vivo de RAM, CPU y disco, más datos de VRAM, un visor de procesos capaz de finalizar lo que falla y una bóveda protegida con PIN donde puedes barrer el escritorio.\n\nEl modo portable y las copias programadas en la carpeta que elijas mantienen toda la configuración contigo."
+    "en": "Your taskbar runs out of room, the Start menu takes three clicks and the files you use end up buried in folders. CyberTray keeps a launchpad one click away in the system tray: a shelf of apps, files, folders and URLs with search, categories and drag-and-drop, summoned by Alt+Shift+T, a screen corner or the tray icon and hidden again when you are done.\n\nBeside it, live RAM, CPU, disk and VRAM system metrics from your PC, a process viewer that can end what is misbehaving, and a PIN-protected vault you can sweep the desktop into.\n\nPortable mode and scheduled backups to a folder you pick keep the whole setup with you.",
+    "es": "La barra de tareas se queda sin espacio, el Menú Inicio exige tres clics y los archivos que usas acaban enterrados en carpetas. CyberTray mantiene un lanzador a un clic en la bandeja del sistema: una estantería de apps, archivos, carpetas y enlaces con búsqueda, categorías y arrastrar y soltar, que aparece con Alt+Shift+T, una esquina activa o el icono de la bandeja y se oculta en cuanto terminas.\n\nJunto a ella, métricas locales de RAM, CPU, disco y VRAM de tu PC, un visor de procesos capaz de finalizar lo que falla y una bóveda protegida con PIN donde puedes barrer el escritorio.\n\nEl modo portable y las copias programadas en la carpeta que elijas mantienen toda la configuración contigo."
   },
   "highlightsTitle": {
     "en": "A command center that stays out of your way",
@@ -144,12 +144,12 @@
     "es": "/screenshots/cybertray/main-es.webp"
   },
   "screenshotAlt": {
-    "en": "CyberTray main window showing monitored tray icon inventory, category folders and preview pane",
-    "es": "Ventana principal de CyberTray con inventario de iconos monitoreados, categorías y panel de vista previa"
+    "en": "CyberTray shelf showing categorized shortcut tiles, a folder sidebar, the search bar and a system metrics footer",
+    "es": "Estante de CyberTray con accesos por categorías, barra lateral de carpetas, buscador y pie con métricas del sistema"
   },
   "screenshotCaption": {
-    "en": "Organized system tray workspace with active/hidden icon folders, quick actions and live state preview.",
-    "es": "Espacio organizado para la bandeja del sistema con carpetas de iconos activos y ocultos, acciones rápidas y vista previa del estado."
+    "en": "Shortcut shelf with real application icons, folder categories, launch counts and live RAM, CPU and disk metrics.",
+    "es": "Estantería de accesos con iconos reales de aplicaciones, carpetas, contadores de lanzamiento y métricas en vivo de RAM, CPU y disco."
   },
   "gallery": [
     {
