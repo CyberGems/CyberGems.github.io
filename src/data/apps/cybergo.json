@@ -6,14 +6,14 @@
   "icon": "/icons/apps/cybergo.png",
   "accent": "#90CAF9",
   "stack": "Electron · React · TypeScript",
-  "license": "GPLv3",
+  "license": "GPL-3.0-only",
   "tagline": {
     "en": "A private, local-first agenda for tasks, events and reminders on Windows.",
     "es": "Una agenda local y privada para tareas, eventos y recordatorios en Windows."
   },
   "bannerTagline": {
-    "en": "Tasks, events and reminders, offline",
-    "es": "Tareas, eventos y recordatorios, sin conexión"
+    "en": "Tasks, events and reminders, on your PC",
+    "es": "Tareas, eventos y recordatorios, en tu equipo"
   },
   "bannerTitleAccent": "#90CAF9",
   "description": {
