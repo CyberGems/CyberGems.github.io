@@ -148,8 +148,8 @@
     "es": "Estante de CyberTray con accesos por categorías, barra lateral de carpetas, buscador y pie con métricas del sistema"
   },
   "screenshotCaption": {
-    "en": "Shortcut shelf with real application icons, folder categories, launch counts and live RAM, CPU and disk metrics.",
-    "es": "Estantería de accesos con iconos reales de aplicaciones, carpetas, contadores de lanzamiento y métricas en vivo de RAM, CPU y disco."
+    "en": "Shortcut shelf with sample tiles, folder categories, launch counts and live RAM, CPU and disk metrics.",
+    "es": "Estantería de accesos de muestra con carpetas, contadores de lanzamiento y métricas en vivo de RAM, CPU y disco."
   },
   "gallery": [
     {
