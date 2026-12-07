@@ -306,6 +306,16 @@ const README_PROBES = [
     slug: 'cyberviewer',
     claims: [{ file: 'README.md', claim: /(\d+)-band (?:graphic )?equalizer/g, derive: 'cyberviewer-bands' }],
   },
+  {
+    slug: 'cybersnap',
+    claims: [
+      {
+        file: 'README.md',
+        claim: /(\d+) Themes \+ System/g,
+        derive: 'cybersnap-theme-faces',
+      },
+    ],
+  },
 ];
 
 /** Derivation registry, shared by the entry, wiki and README probes. */
@@ -354,6 +364,20 @@ const DERIVATIONS = {
     if (!engine) return null;
     const bands = engine.match(/const bands = Object\.freeze\(\[([^\]]+)\]\)/);
     return bands ? count(bands[1], /\d+/g) : null;
+  },
+  // The app ships three concrete faces (CyberSnap, Grayscale, Light) plus a
+  // System mode that follows Windows. System is a behaviour, not a fourth face,
+  // and counting it is the mistake the docs made.
+  'cybersnap-theme-faces': () => {
+    const source = readSibling('CyberSnap', 'src/CyberSnap/Models/AppSettings.cs');
+    if (!source) return null;
+    const block = source.match(/enum AppThemeMode\s*\{([\s\S]*?)\}/);
+    if (!block) return null;
+    const faces = block[1]
+      .split(',')
+      .map((name) => name.trim())
+      .filter((name) => name && name !== 'System');
+    return faces.length;
   },
 };
 
@@ -496,6 +520,17 @@ const WIKI_PROBES = [
       },
     ],
   },
+  {
+    slug: 'cybersnap',
+    dir: 'cybersnap',
+    claims: [
+      {
+        pages: ['Home'],
+        claim: /(\d+) themes plus System/gi,
+        derive: 'cybersnap-theme-faces',
+      },
+    ],
+  },
 ];
 
 /** Turn a captured token into a number, accepting "six", "twenty" and 25_000. */
@@ -537,7 +572,9 @@ for (const probe of PROBES) {
     const documented = [...feature.en.matchAll(new RegExp(claim.source, 'gi'))][0]
       ?.slice(1)
       .map(asNumber);
-    const actual = derive();
+    // A probe either defines derive() or names a shared derivation. Supporting
+    // the key form keeps the theme logic in one place instead of copied per page.
+    const actual = typeof derive === 'function' ? derive() : DERIVATIONS[derive]?.();
     if (actual === null || actual === undefined) {
       problems.push(`${probe.slug}: cannot derive "${claim}" from the app source; the probe pattern is stale`);
       continue;
@@ -587,7 +624,7 @@ for (const probe of WIKI_PROBES) {
     continue;
   }
   for (const { pages, claim, derive } of probe.claims) {
-    const actual = derive();
+    const actual = typeof derive === 'function' ? derive() : DERIVATIONS[derive]?.();
     if (actual === null || actual === undefined) {
       problems.push(`wiki ${probe.dir}: cannot derive "${claim}" from the app source`);
       continue;

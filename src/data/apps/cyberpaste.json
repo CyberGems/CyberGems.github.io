@@ -134,8 +134,8 @@
       "color": "#FB7185",
       "title": { "en": "Rich Content + OCR", "es": "Contenido rico + OCR" },
       "text": {
-        "en": "Code with 100+ language highlighting, preserved HTML/RTF, images, links and files. Local Windows Media OCR turns images into searchable text.",
-        "es": "Código con resaltado en 100+ lenguajes, HTML/RTF preservados, imágenes, enlaces y archivos. El OCR local de Windows convierte imágenes en texto buscable."
+        "en": "Code with syntax highlighting, preserved HTML/RTF, images, links and files. Local Windows Media OCR turns images into searchable text.",
+        "es": "Código con resaltado de sintaxis, HTML/RTF preservados, imágenes, enlaces y archivos. El OCR local de Windows convierte imágenes en texto buscable."
       }
     },
     {
@@ -174,7 +174,7 @@
   ],
   "useCases": {
     "roles": [
-      { "icon": "💻", "title": { "en": "Software Development", "es": "Desarrollo de software" }, "text": { "en": "Keep reusable snippets with 100+ language highlighting; explain or fix code with AI and paste with Enter.", "es": "Guarda fragmentos reutilizables con resaltado en 100+ lenguajes; explica o corrige código con IA y pega con Enter." } },
+      { "icon": "💻", "title": { "en": "Software Development", "es": "Desarrollo de software" }, "text": { "en": "Keep reusable snippets with syntax highlighting; explain or fix code with AI and paste with Enter.", "es": "Guarda fragmentos reutilizables con resaltado de sintaxis; explica o corrige código con IA y pega con Enter." } },
       { "icon": "✍️", "title": { "en": "Writing & Study", "es": "Escritura y estudio" }, "text": { "en": "Summarize long texts, translate, fix grammar and re-collect quotes or sources without losing anything.", "es": "Resume textos largos, traduce, corrige gramática y recupera citas o fuentes sin perder nada." } },
       { "icon": "🎧", "title": { "en": "Customer Support", "es": "Soporte al cliente" }, "text": { "en": "Answer tickets with pinned replies and folders per topic; bulk-manage canned responses in seconds.", "es": "Responde tickets con respuestas fijadas y carpetas por tema; gestiona respuestas tipo en lote en segundos." } },
       { "icon": "🔬", "title": { "en": "Research", "es": "Investigación" }, "text": { "en": "Collect URLs, files and screenshots; OCR images into searchable text and filter by source app.", "es": "Recopila URLs, archivos y capturas; convierte imágenes en texto buscable con OCR y filtra por app de origen." } },
