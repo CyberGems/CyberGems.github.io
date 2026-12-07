@@ -1,0 +1,758 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CyberGems Featured Template</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 1600px;
+      height: 960px;
+      background: transparent;
+      overflow: hidden;
+      font-family: "Segoe UI", "Inter", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .stage {
+      position: relative;
+      width: 1600px;
+      height: 960px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding-top: 8px;
+      background: transparent;
+    }
+
+    .laptop-assembly {
+      position: relative;
+      width: 1450px;
+      height: 836px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Soft elliptical contact shadow anchored directly beneath the base */
+    .contact-shadow {
+      position: absolute;
+      left: 50%;
+      bottom: 4px;
+      transform: translateX(-50%);
+      width: 1420px;
+      height: 36px;
+      background: radial-gradient(
+        ellipse 50% 50% at 50% 42%,
+        rgba(0, 0, 0, 0.34) 0%,
+        rgba(0, 0, 0, 0.20) 44%,
+        rgba(0, 0, 0, 0.06) 76%,
+        rgba(0, 0, 0, 0) 100%
+      );
+      filter: blur(7px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Display lid: 1220 x 760 centered (outer x=115..1335). Flush square bottom corners + open-bottom U border */
+    .lid-outer {
+      position: relative;
+      width: 1220px;
+      height: 760px;
+      border-radius: 22px 22px 0 0;
+      padding: 22.5px 22.5px 28px 22.5px;
+      border: 1.5px solid rgba(160, 174, 196, 0.54);
+      border-bottom: none;
+      background:
+        linear-gradient(
+          to bottom,
+          rgba(0, 0, 0, 0) 0%,
+          rgba(0, 0, 0, 0) 97.8%,
+          rgba(4, 6, 10, 0.65) 100%
+        ),
+        linear-gradient(165deg, #171d27 0%, #0e1218 44%, #090c11 100%);
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.24),
+        inset 1px 0 0 0 rgba(255, 255, 255, 0.05),
+        inset -1px 0 0 0 rgba(255, 255, 255, 0.05);
+      z-index: 2;
+    }
+
+    /* Subtle top-edge aluminum lid chamfer highlight */
+    .lid-outer::before {
+      content: "";
+      position: absolute;
+      inset: 0 16px auto 16px;
+      height: 1px;
+      background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.04) 0%,
+        rgba(255, 255, 255, 0.28) 22%,
+        rgba(255, 255, 255, 0.36) 50%,
+        rgba(255, 255, 255, 0.28) 78%,
+        rgba(255, 255, 255, 0.04) 100%
+      );
+      pointer-events: none;
+      border-radius: 999px;
+    }
+
+    /* Webcam lens centered in top bezel */
+    .webcam {
+      position: absolute;
+      top: 7.5px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 38% 35%, #233044 0%, #090c11 65%, #040608 100%);
+      box-shadow:
+        0 0 0 1px rgba(148, 163, 184, 0.22),
+        inset 0 0 2px rgba(56, 189, 248, 0.28);
+      z-index: 5;
+    }
+
+    .webcam::after {
+      content: "";
+      position: absolute;
+      top: 2.5px;
+      left: 2.5px;
+      width: 2.5px;
+      height: 2.5px;
+      border-radius: 50%;
+      background: rgba(125, 211, 252, 0.55);
+    }
+
+    /* Inner screen cutout */
+    .screen {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 6px;
+      overflow: hidden;
+      background: #1a356d;
+      box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.08),
+        inset 0 0 0 1px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Subtle glass glare across the screen corner */
+    .screen-glare {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        118deg,
+        rgba(255, 255, 255, 0.045) 0%,
+        rgba(255, 255, 255, 0.012) 28%,
+        rgba(255, 255, 255, 0) 46%
+      );
+      pointer-events: none;
+      z-index: 40;
+    }
+
+    /* Wallpaper SVG fills entire screen */
+    .wallpaper {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 1;
+    }
+
+    /* Usable desktop area above taskbar */
+    .desktop-area {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 36px;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 28px;
+    }
+
+    /* App window wrapper */
+    .app-window {
+      position: relative;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #0b0f17;
+      box-shadow:
+        0 22px 54px rgba(0, 0, 0, 0.56),
+        0 6px 18px rgba(0, 0, 0, 0.36),
+        0 0 0 1px rgba(255, 255, 255, 0.13);
+      line-height: 0;
+    }
+
+    .app-window img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+    }
+
+    /* PRESET: blank */
+    .desktop-area[data-preset="blank"] {
+      display: none;
+    }
+
+    /* PRESET: single */
+    .desktop-area[data-preset="single"] .app-window.slot-main {
+      width: 85%;
+      max-height: 92%;
+    }
+    .desktop-area[data-preset="single"] .app-window.slot-main img {
+      max-height: 616px;
+      width: 100%;
+      height: auto;
+    }
+
+    /* PRESET: duo (main up-left + compact foreground lower-right) */
+    .desktop-area[data-preset="duo"] {
+      position: absolute;
+      display: block;
+      padding: 0;
+    }
+    .desktop-area[data-preset="duo"] .app-window.slot-main {
+      position: absolute;
+      top: 32px;
+      left: 44px;
+      width: 75%;
+      z-index: 12;
+      box-shadow:
+        0 20px 46px rgba(0, 0, 0, 0.50),
+        0 4px 14px rgba(0, 0, 0, 0.32),
+        0 0 0 1px rgba(255, 255, 255, 0.12);
+    }
+    .desktop-area[data-preset="duo"] .app-window.slot-secondary {
+      position: absolute;
+      right: 40px;
+      bottom: 26px;
+      width: 42%;
+      z-index: 20;
+      box-shadow:
+        0 28px 64px rgba(0, 0, 0, 0.68),
+        0 10px 24px rgba(0, 0, 0, 0.45),
+        0 0 0 1px rgba(255, 255, 255, 0.18);
+    }
+
+    /* PRESET: trio-fan (left + right behind, main prominent center-front) */
+    .desktop-area[data-preset="trio-fan"] {
+      position: absolute;
+      display: block;
+      padding: 0;
+    }
+    .desktop-area[data-preset="trio-fan"] .app-window.slot-left {
+      position: absolute;
+      left: 24px;
+      top: 42px;
+      width: 52%;
+      z-index: 10;
+      filter: brightness(0.91) saturate(0.97);
+      box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.48),
+        0 0 0 1px rgba(255, 255, 255, 0.10);
+    }
+    .desktop-area[data-preset="trio-fan"] .app-window.slot-right {
+      position: absolute;
+      right: 24px;
+      top: 42px;
+      width: 52%;
+      z-index: 11;
+      filter: brightness(0.91) saturate(0.97);
+      box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.48),
+        0 0 0 1px rgba(255, 255, 255, 0.10);
+    }
+    .desktop-area[data-preset="trio-fan"] .app-window.slot-main {
+      position: absolute;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%);
+      width: 62%;
+      z-index: 22;
+      box-shadow:
+        0 30px 72px rgba(0, 0, 0, 0.72),
+        0 10px 26px rgba(0, 0, 0, 0.48),
+        0 0 0 1px rgba(255, 255, 255, 0.18);
+    }
+
+    /* PRESET: trio-columns (3 windows side-by-side) */
+    .desktop-area[data-preset="trio-columns"] {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      align-items: center;
+      padding: 28px 34px;
+    }
+    .desktop-area[data-preset="trio-columns"] .app-window {
+      width: 100%;
+      max-height: 100%;
+    }
+
+    /* Modern Glass Taskbar */
+    .taskbar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 36px;
+      background: rgba(12, 18, 30, 0.76);
+      backdrop-filter: blur(18px) saturate(150%);
+      border-top: 1px solid rgba(255, 255, 255, 0.13);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 14px;
+      z-index: 30;
+    }
+
+    .taskbar-center {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tb-btn {
+      position: relative;
+      width: 28px;
+      height: 28px;
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tb-btn.is-active {
+      background: rgba(255, 255, 255, 0.11);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
+
+    .tb-btn.is-active::after {
+      content: "";
+      position: absolute;
+      bottom: 2px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 10px;
+      height: 2px;
+      border-radius: 999px;
+      background: #38bdf8;
+    }
+
+    .tb-app-icon {
+      width: 18px;
+      height: 18px;
+      border-radius: 3px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .taskbar-tray {
+      position: absolute;
+      right: 12px;
+      top: 0;
+      bottom: 0;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: rgba(226, 232, 240, 0.88);
+    }
+
+    .tray-icons {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      opacity: 0.86;
+    }
+
+    .tray-clock {
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      font-variant-numeric: tabular-nums;
+      color: rgba(241, 245, 249, 0.92);
+      padding-left: 2px;
+    }
+
+    /* Unified Perspective Top Deck + Hinge + Front Base (sits in front of bottom 2px of lid) */
+    .base-svg {
+      position: relative;
+      width: 1450px;
+      height: 54px;
+      margin-top: -2px;
+      display: block;
+      z-index: 4;
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="laptop-assembly">
+      <div class="contact-shadow"></div>
+
+      <div class="lid-outer">
+        <div class="webcam"></div>
+        <div class="screen">
+          <!-- Original CyberGems Abstract Silk Wallpaper (SVG) -->
+          <svg class="wallpaper" viewBox="0 0 1172 708" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="wp-base" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#172d5e" />
+                <stop offset="38%" stop-color="#27509e" />
+                <stop offset="72%" stop-color="#376fd0" />
+                <stop offset="100%" stop-color="#1c3978" />
+              </linearGradient>
+
+              <radialGradient id="wp-glow-blue" cx="62%" cy="32%" r="60%">
+                <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.72" />
+                <stop offset="48%" stop-color="#3b82f6" stop-opacity="0.34" />
+                <stop offset="100%" stop-color="#1e3a8a" stop-opacity="0" />
+              </radialGradient>
+
+              <radialGradient id="wp-glow-cyan" cx="26%" cy="68%" r="48%">
+                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.45" />
+                <stop offset="55%" stop-color="#0284c7" stop-opacity="0.16" />
+                <stop offset="100%" stop-color="#0f172a" stop-opacity="0" />
+              </radialGradient>
+
+              <linearGradient id="wp-fold-dark" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#091124" stop-opacity="0.92" />
+                <stop offset="48%" stop-color="#142956" stop-opacity="0.76" />
+                <stop offset="100%" stop-color="#0a1328" stop-opacity="0.94" />
+              </linearGradient>
+
+              <linearGradient id="wp-silk-1" x1="12%" y1="0%" x2="88%" y2="100%">
+                <stop offset="0%" stop-color="#93c5fd" stop-opacity="0.88" />
+                <stop offset="32%" stop-color="#4f8ef2" stop-opacity="0.78" />
+                <stop offset="68%" stop-color="#1e40af" stop-opacity="0.85" />
+                <stop offset="100%" stop-color="#0b1530" stop-opacity="0.96" />
+              </linearGradient>
+
+              <linearGradient id="wp-silk-2" x1="0%" y1="80%" x2="90%" y2="10%">
+                <stop offset="0%" stop-color="#0b132b" stop-opacity="0.95" />
+                <stop offset="36%" stop-color="#1d4ed8" stop-opacity="0.72" />
+                <stop offset="66%" stop-color="#60a5fa" stop-opacity="0.82" />
+                <stop offset="100%" stop-color="#bae6fd" stop-opacity="0.78" />
+              </linearGradient>
+
+              <linearGradient id="wp-copper-rim" x1="0%" y1="20%" x2="100%" y2="85%">
+                <stop offset="0%" stop-color="#fb923c" stop-opacity="0" />
+                <stop offset="28%" stop-color="#f59e0b" stop-opacity="0.76" />
+                <stop offset="56%" stop-color="#fde68a" stop-opacity="0.82" />
+                <stop offset="82%" stop-color="#ea580c" stop-opacity="0.62" />
+                <stop offset="100%" stop-color="#7c2d12" stop-opacity="0" />
+              </linearGradient>
+
+              <linearGradient id="wp-cyan-rim" x1="0%" y1="100%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0" />
+                <stop offset="42%" stop-color="#7dd3fc" stop-opacity="0.68" />
+                <stop offset="72%" stop-color="#e0f2fe" stop-opacity="0.75" />
+                <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+              </linearGradient>
+
+              <filter id="wp-soft" x="-15%" y="-15%" width="130%" height="130%">
+                <feGaussianBlur stdDeviation="24" />
+              </filter>
+
+              <filter id="wp-rim-blur" x="-10%" y="-10%" width="120%" height="120%">
+                <feGaussianBlur stdDeviation="4.5" />
+              </filter>
+
+              <filter id="wp-grain" x="0%" y="0%" width="100%" height="100%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2" stitchTiles="stitch" result="noise" />
+                <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.028 0" in="noise" result="softNoise" />
+                <feComposite in="softNoise" in2="SourceGraphic" operator="over" />
+              </filter>
+            </defs>
+
+            <!-- Base Cobalt Field -->
+            <rect width="1172" height="708" fill="url(#wp-base)" />
+            <rect width="1172" height="708" fill="url(#wp-glow-blue)" />
+            <rect width="1172" height="708" fill="url(#wp-glow-cyan)" />
+
+            <!-- Deep volumetric wave shadow -->
+            <path d="M -80,460 C 180,260 440,560 760,340 C 980,190 1120,20 1260,-40 L 1260,760 L -80,760 Z"
+                  fill="url(#wp-fold-dark)" filter="url(#wp-soft)" opacity="0.72" />
+
+            <!-- Primary diagonal sculpted silk ribbon -->
+            <path d="M 650,-40 C 460,125 255,295 140,515 C 65,655 190,745 430,745 C 675,745 940,570 1240,360 L 1240,-40 Z"
+                  fill="url(#wp-silk-1)" opacity="0.88" />
+
+            <!-- Foreground sweeping wave fold -->
+            <path d="M -60,155 C 90,345 265,535 510,595 C 760,655 965,540 1230,315 L 1230,755 L -60,755 Z"
+                  fill="url(#wp-fold-dark)" opacity="0.86" />
+
+            <!-- Illuminated secondary crest -->
+            <path d="M 155,740 C 260,550 475,440 735,380 C 940,332 1095,235 1230,90 L 1230,380 C 1020,560 785,685 480,740 Z"
+                  fill="url(#wp-silk-2)" opacity="0.84" />
+
+            <!-- Warm copper/amber rim glints along wave crease -->
+            <path d="M -40,175 C 105,365 280,545 520,602 C 770,662 975,545 1225,322"
+                  fill="none" stroke="url(#wp-copper-rim)" stroke-width="5" filter="url(#wp-rim-blur)" opacity="0.82" />
+            <path d="M -40,175 C 105,365 280,545 520,602 C 770,662 975,545 1225,322"
+                  fill="none" stroke="url(#wp-copper-rim)" stroke-width="1.6" opacity="0.92" />
+
+            <!-- Cool cyan specular crest -->
+            <path d="M 655,-20 C 468,140 272,306 160,515 C 110,608 150,680 265,730"
+                  fill="none" stroke="url(#wp-cyan-rim)" stroke-width="3.5" filter="url(#wp-rim-blur)" opacity="0.68" />
+
+            <!-- Secondary subtle warm highlight on upper-right fold -->
+            <path d="M 730,382 C 930,334 1090,238 1225,95"
+                  fill="none" stroke="url(#wp-copper-rim)" stroke-width="2.5" opacity="0.65" />
+
+            <!-- Subtle micro-grain to eliminate gradient banding -->
+            <rect width="1172" height="708" fill="transparent" filter="url(#wp-grain)" />
+          </svg>
+
+          <!-- App Windows Layer -->
+          <div id="desktop-area" class="desktop-area" data-preset="blank"></div>
+
+          <!-- Modern Glass Taskbar -->
+          <div class="taskbar">
+            <div class="taskbar-center">
+              <!-- Start 4-tile geometric icon -->
+              <div class="tb-btn" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <rect x="1.5" y="1.5" width="5.8" height="5.8" rx="1" fill="#60a5fa" />
+                  <rect x="8.7" y="1.5" width="5.8" height="5.8" rx="1" fill="#38bdf8" />
+                  <rect x="1.5" y="8.7" width="5.8" height="5.8" rx="1" fill="#3b82f6" />
+                  <rect x="8.7" y="8.7" width="5.8" height="5.8" rx="1" fill="#7dd3fc" />
+                </svg>
+              </div>
+              <!-- Minimal search icon -->
+              <div class="tb-btn" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round">
+                  <circle cx="7" cy="7" r="4.5" />
+                  <path d="M10.5 10.5L14 14" />
+                </svg>
+              </div>
+              <!-- Subtle neutral folder icon -->
+              <div class="tb-btn" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M1.8 4.2C1.8 3.5 2.3 3 3 3H6.2L7.5 4.4H13C13.7 4.4 14.2 4.9 14.2 5.6V11.8C14.2 12.5 13.7 13 13 13H3C2.3 13 1.8 12.5 1.8 11.8V4.2Z" fill="#eab308" fill-opacity="0.88" />
+                  <path d="M1.8 5.8H14.2V11.8C14.2 12.5 13.7 13 13 13H3C2.3 13 1.8 12.5 1.8 11.8V5.8Z" fill="#facc15" fill-opacity="0.92" />
+                </svg>
+              </div>
+              <!-- Subtle neutral terminal icon -->
+              <div class="tb-btn" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
+                  <rect x="1.5" y="2.5" width="13" height="11" rx="2" fill="#1e293b" stroke="#64748b" stroke-width="1.1" />
+                  <path d="M4.5 6L6.8 8L4.5 10" stroke="#38bdf8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M8.5 10H11.5" stroke="#94a3b8" stroke-width="1.4" stroke-linecap="round" />
+                </svg>
+              </div>
+              <!-- Active CyberGems app slot -->
+              <div id="tb-active-app" class="tb-btn is-active" style="display: none;">
+                <img id="tb-app-icon" class="tb-app-icon" alt="" />
+              </div>
+            </div>
+
+            <div class="taskbar-tray">
+              <div class="tray-icons" aria-hidden="true">
+                <!-- Tray chevron -->
+                <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 7.5L6 4.5L9 7.5" />
+                </svg>
+                <!-- Wi-Fi -->
+                <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+                  <path d="M2 6C5.4 3 10.6 3 14 6" />
+                  <path d="M4.4 8.6C6.5 6.8 9.5 6.8 11.6 8.6" />
+                  <path d="M6.8 11.2C7.5 10.6 8.5 10.6 9.2 11.2" />
+                  <circle cx="8" cy="13.2" r="0.9" fill="currentColor" stroke="none" />
+                </svg>
+                <!-- Speaker -->
+                <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2.5 6.3H5.2L8.6 3.5V12.5L5.2 9.7H2.5V6.3Z" />
+                  <path d="M11.2 5.6C12.2 6.8 12.2 9.2 11.2 10.4" />
+                  <path d="M13 4.2C14.6 6.2 14.6 9.8 13 11.8" />
+                </svg>
+                <!-- Battery -->
+                <svg width="14" height="12" viewBox="0 0 18 14" fill="none">
+                  <rect x="1" y="3" width="13.5" height="8" rx="1.6" stroke="currentColor" stroke-width="1.3" />
+                  <rect x="2.8" y="4.8" width="8.5" height="4.4" rx="0.6" fill="currentColor" />
+                  <path d="M15.6 5.5V8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                </svg>
+              </div>
+              <span id="tray-clock" class="tray-clock">10:20</span>
+            </div>
+          </div>
+
+          <div class="screen-glare"></div>
+        </div>
+      </div>
+
+      <!-- Unified Perspective Top Deck + Hinge + Brushed Titanium-Aluminum Ultrabook Base -->
+      <svg class="base-svg" viewBox="0 0 1450 54" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <!-- Perspective top deck gradient (receding from front edge toward lid hinge) -->
+          <linearGradient id="deck-depth" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#252c37" />
+            <stop offset="22%" stop-color="#4e5868" />
+            <stop offset="56%" stop-color="#8a95a6" />
+            <stop offset="86%" stop-color="#b4becb" />
+            <stop offset="100%" stop-color="#c4cdd9" />
+          </linearGradient>
+
+          <!-- Horizontal brushed sheen on perspective top deck -->
+          <linearGradient id="deck-horiz" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#3d4552" stop-opacity="0.45" />
+            <stop offset="14%" stop-color="#94a3b8" stop-opacity="0.12" />
+            <stop offset="50%" stop-color="#e2e8f0" stop-opacity="0.22" />
+            <stop offset="86%" stop-color="#94a3b8" stop-opacity="0.12" />
+            <stop offset="100%" stop-color="#3d4552" stop-opacity="0.45" />
+          </linearGradient>
+
+          <!-- Soft lid cast shadow across rear of top deck -->
+          <linearGradient id="lid-cast-shadow" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#05070b" stop-opacity="0.68" />
+            <stop offset="45%" stop-color="#070a10" stop-opacity="0.26" />
+            <stop offset="100%" stop-color="#070a10" stop-opacity="0" />
+          </linearGradient>
+
+          <!-- Hinge cylinder shading -->
+          <linearGradient id="hinge-shade" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#07090e" />
+            <stop offset="52%" stop-color="#141923" />
+            <stop offset="100%" stop-color="#0a0d13" />
+          </linearGradient>
+
+          <!-- Horizontal brushed metallic front face -->
+          <linearGradient id="metal-front" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#5d6673" />
+            <stop offset="5%" stop-color="#8b95a5" />
+            <stop offset="16%" stop-color="#aeb7c4" />
+            <stop offset="34%" stop-color="#cbd3de" />
+            <stop offset="50%" stop-color="#d8dfe8" />
+            <stop offset="66%" stop-color="#c3ccd8" />
+            <stop offset="84%" stop-color="#9ca6b5" />
+            <stop offset="95%" stop-color="#848e9e" />
+            <stop offset="100%" stop-color="#58616e" />
+          </linearGradient>
+
+          <!-- Vertical sheen across front bevel -->
+          <linearGradient id="metal-front-vert" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.34" />
+            <stop offset="22%" stop-color="#ffffff" stop-opacity="0.06" />
+            <stop offset="70%" stop-color="#0f172a" stop-opacity="0.12" />
+            <stop offset="100%" stop-color="#0f172a" stop-opacity="0.38" />
+          </linearGradient>
+
+          <!-- Underside chamfer -->
+          <linearGradient id="metal-under" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#3a424e" />
+            <stop offset="25%" stop-color="#545e6e" />
+            <stop offset="50%" stop-color="#646f80" />
+            <stop offset="75%" stop-color="#525c6b" />
+            <stop offset="100%" stop-color="#363e4a" />
+          </linearGradient>
+
+          <!-- Thumb notch recess -->
+          <linearGradient id="thumb-notch" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#2c333f" />
+            <stop offset="55%" stop-color="#4b5563" />
+            <stop offset="100%" stop-color="#6b7280" />
+          </linearGradient>
+        </defs>
+
+        <!-- Rubber feet at far left and right -->
+        <rect x="74" y="42" width="54" height="5" rx="2.5" fill="#1e242d" opacity="0.92" />
+        <rect x="1322" y="42" width="54" height="5" rx="2.5" fill="#1e242d" opacity="0.92" />
+
+        <!-- Tapered underside bevel -->
+        <path d="M 16,32 L 1434,32 C 1424,41 1406,44 1384,44 L 66,44 C 44,44 26,41 16,32 Z" fill="url(#metal-under)" />
+
+        <!-- Perspective receding top deck uniting rear lid edges (115.75, 1)..(1334.25, 1) to front base (6, 17)..(1444, 17) -->
+        <path d="M 115.75,1 L 1334.25,1 L 1444,17 L 6,17 Z" fill="url(#deck-depth)" />
+        <path d="M 115.75,1 L 1334.25,1 L 1444,17 L 6,17 Z" fill="url(#deck-horiz)" />
+
+        <!-- Soft lid cast shadow falling forward onto the deck -->
+        <path d="M 115.75,1 L 1334.25,1 L 1378,13 L 72,13 Z" fill="url(#lid-cast-shadow)" />
+
+        <!-- Subtle recessed keyboard plane on the perspective deck -->
+        <path d="M 185,5 L 1265,5 L 1288,11.5 L 162,11.5 Z" fill="rgba(8, 12, 20, 0.42)" />
+        <line x1="162" y1="11.5" x2="1288" y2="11.5" stroke="rgba(255, 255, 255, 0.10)" stroke-width="0.9" />
+
+        <!-- Seamless hinge cylinder bridging lid chin and rear deck -->
+        <rect x="140" y="0" width="1170" height="5.5" rx="2.2" fill="url(#hinge-shade)" />
+        <line x1="146" y1="2.2" x2="1304" y2="2.2" stroke="rgba(148, 163, 184, 0.18)" stroke-width="0.8" />
+
+        <!-- Front brushed aluminum body face -->
+        <path d="M 6,17 L 1444,17 C 1447,23 1444,29 1434,33 L 16,33 C 6,29 3,23 6,17 Z" fill="url(#metal-front)" />
+        <path d="M 6,17 L 1444,17 C 1447,23 1444,29 1434,33 L 16,33 C 6,29 3,23 6,17 Z" fill="url(#metal-front-vert)" />
+
+        <!-- Top front-edge chamfer highlight -->
+        <line x1="10" y1="17.2" x2="1440" y2="17.2" stroke="rgba(255, 255, 255, 0.48)" stroke-width="1" />
+
+        <!-- Continuous outer titanium contour tracing seamlessly from lid sides down the deck and around base -->
+        <path d="M 115.75,1 L 6,17 C 3,23 6,29 16,33 C 26,41 44,44 66,44 L 1384,44 C 1406,44 1424,41 1434,33 C 1444,29 1447,23 1444,17 L 1334.25,1"
+              fill="none" stroke="rgba(148, 163, 184, 0.50)" stroke-width="1.2" stroke-linejoin="round" />
+
+        <!-- Centered thumb-opening recess -->
+        <path d="M 632,17 L 818,17 L 812,24.5 C 810,26.8 806,28 799,28 L 651,28 C 644,28 640,26.8 638,24.5 Z"
+              fill="url(#thumb-notch)" />
+        <path d="M 638,24.5 C 640,26.8 644,28 651,28 L 799,28 C 806,28 810,26.8 812,24.5"
+              fill="none" stroke="rgba(255, 255, 255, 0.24)" stroke-width="0.9" />
+      </svg>
+    </div>
+  </div>
+
+  <script>
+    window.applyFeaturedConfig = async function applyFeaturedConfig(config) {
+      const desktop = document.getElementById('desktop-area');
+      const clock = document.getElementById('tray-clock');
+      const activeAppWrap = document.getElementById('tb-active-app');
+      const activeAppIcon = document.getElementById('tb-app-icon');
+
+      desktop.innerHTML = '';
+      desktop.setAttribute('data-preset', config.preset || 'blank');
+      clock.textContent = config.clock || '10:20';
+
+      if (config.appIcon) {
+        activeAppIcon.src = config.appIcon;
+        activeAppWrap.style.display = 'flex';
+      } else {
+        activeAppIcon.removeAttribute('src');
+        activeAppWrap.style.display = 'none';
+      }
+
+      const slots = config.slots || [];
+      const imgs = [];
+      for (const slot of slots) {
+        const wrap = document.createElement('div');
+        wrap.className = `app-window slot-${slot.role}`;
+        const img = document.createElement('img');
+        img.src = slot.src;
+        img.alt = slot.alt || '';
+        wrap.appendChild(img);
+        desktop.appendChild(wrap);
+        imgs.push(img);
+      }
+
+      if (activeAppIcon.src) imgs.push(activeAppIcon);
+
+      await Promise.all(
+        imgs.map((img) =>
+          img.decode().catch(() => {
+            if (img.complete) return;
+            return new Promise((resolve) => {
+              img.onload = resolve;
+              img.onerror = resolve;
+            });
+          })
+        )
+      );
+    };
+  </script>
+</body>
+</html>
