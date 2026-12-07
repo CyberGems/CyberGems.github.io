@@ -18,6 +18,7 @@ function parseArgs(argv) {
     out: 'public/featured',
     blank: false,
     compare: false,
+    exportScreen: null,
     format: 'webp',
   };
 
@@ -39,6 +40,8 @@ function parseArgs(argv) {
       opts.blank = true;
     } else if (arg === '--compare') {
       opts.compare = true;
+    } else if (arg === '--export-screen' && argv[i + 1]) {
+      opts.exportScreen = argv[++i];
     } else if (arg === '--format' && argv[i + 1]) {
       const fmt = argv[++i].trim().toLowerCase();
       if (!VALID_FORMATS.includes(fmt)) {
@@ -287,9 +290,6 @@ async function main() {
       })
     : allAppSlugs;
 
-  const outDir = path.isAbsolute(opts.out) ? opts.out : path.resolve(WEBSITE_ROOT, opts.out);
-  fs.mkdirSync(outDir, { recursive: true });
-
   const browser = await chromium.launch();
   const renderedForCompare = [];
 
@@ -300,6 +300,34 @@ async function main() {
     });
     const page = await context.newPage();
     await page.setContent(templateHtml, { waitUntil: 'load' });
+
+    if (opts.exportScreen) {
+      const exportPath = path.isAbsolute(opts.exportScreen)
+        ? opts.exportScreen
+        : path.resolve(WEBSITE_ROOT, opts.exportScreen);
+      fs.mkdirSync(path.dirname(exportPath), { recursive: true });
+      const activeSlug = opts.apps && opts.apps[0] ? opts.apps[0] : null;
+      const activeIcon = activeSlug && config.apps[activeSlug]
+        ? toDataUri(config.apps[activeSlug].appIcon)
+        : null;
+      await page.evaluate(
+        (cfg) => window.applyFeaturedConfig(cfg),
+        { preset: 'blank', clock: config.clock || '10:20', appIcon: activeIcon, slots: [] },
+      );
+      await page.waitForTimeout(150);
+      const rawScreen = await page.locator('.screen').screenshot({ type: 'png' });
+      await sharp(rawScreen)
+        .resize(1520, 920, { kernel: sharp.kernel.lanczos3 })
+        .png({ compressionLevel: 9 })
+        .toFile(exportPath);
+      const meta = await sharp(exportPath).metadata();
+      console.log(`export-screen: ${exportPath} (${meta.width}x${meta.height})`);
+      await context.close();
+      return;
+    }
+
+    const outDir = path.isAbsolute(opts.out) ? opts.out : path.resolve(WEBSITE_ROOT, opts.out);
+    fs.mkdirSync(outDir, { recursive: true });
 
     if (opts.blank) {
       const res = await renderItem(

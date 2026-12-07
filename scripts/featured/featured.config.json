@@ -80,7 +80,7 @@
       ]
     },
     "cybersnap": {
-      "preset": "single",
+      "preset": "fullscreen",
       "appIcon": "public/icons/apps/cybersnap.png",
       "slots": [
         {

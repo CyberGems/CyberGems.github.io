@@ -22,6 +22,7 @@ Cada aplicación elige uno de los presets definidos en `template.html`, conserva
 - `duo`: ventana principal desplazada arriba a la izquierda y segunda ventana compacta en primer plano abajo a la derecha.
 - `trio-fan`: ventana principal centrada al frente con dos vistas secundarias abiertas detrás a izquierda y derecha.
 - `trio-columns`: tres ventanas o paneles alineados en columnas lado a lado (disponible para futuras vistas compactas o verticales).
+- `fullscreen`: superposición a pantalla completa borde a borde dentro de la laptop, cubriendo el fondo base y la barra de tareas sin marco de ventana (ideal para capturas de overlay como CyberSnap).
 
 ## Inventario por aplicación
 
@@ -35,7 +36,7 @@ Las 10 aplicaciones publicadas en el sitio ya tienen su entrada bilingüe config
 | CyberManager | `duo` | `main-{lang}.webp`, `compact-{lang}.webp` | Configurada |
 | CyberNotes | `single` | `main-{lang}.webp` | Configurada |
 | CyberPaste | `duo` | `main-{lang}.webp`, `compact-{lang}.webp` | Configurada |
-| CyberSnap | `single` | `main-{lang}.webp` | Configurada |
+| CyberSnap | `fullscreen` | `main-{lang}.webp` | Configurada |
 | CyberTray | `single` | `main-{lang}.webp` | Configurada |
 | CyberViewer | `single` | `main-{lang}.webp` | Configurada |
 | CyberWall | `trio-fan` | `main-{lang}.webp`, `traffic-{lang}.webp`, `connections-{lang}.webp` | Configurada |
@@ -66,6 +67,7 @@ Opciones disponibles del script:
 - `--format <both|webp|png>`: formatos a exportar (por defecto `webp`).
 - `--blank`: exporta también `template-blank.png` y `template-blank.webp`.
 - `--compare`: genera `comparison-light-dark.png` (fondo claro `#ffffff` frente a oscuro `#0d1117`) y `seam-closeup-light-dark.png` (zoom en la unión pantalla/chasis) para validar contraste y acabado.
+- `--export-screen <ruta>`: exporta únicamente el área interior de la pantalla (`1520×920` px) con el fondo de CyberGems y la barra de tareas (combinable con `--apps <slug>`), útil para capturar overlays de escritorio directamente sobre la plantilla.
 
 ## Flujo recomendado para actualizar capturas
 
