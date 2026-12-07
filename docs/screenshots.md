@@ -43,7 +43,7 @@ Cuando llegue ese momento, revalidar versiones, idiomas disponibles, capturas de
 | CyberViewer | Una imagen propia o autorizada grande, miniaturas de la carpeta y controles de visualización visibles. | No es necesario para la primera tanda. | Publicada |
 | CyberLauncher | Una búsqueda corta con resultados reconocibles y categorías visibles. Si CyberBot está activo, conservar un mensaje breve en el idioma de la toma. | No es necesario para la primera tanda. | Publicada |
 | CyberTray | Estantería con accesos a apps, carpetas y enlaces, categorías y el estado del sistema visible. | No es necesario para la primera tanda. | Publicada |
-| CyberWall | Panel de actividad con conexiones y decisiones de permiso/bloqueo reconocibles en un entorno de demo. | Aviso de conexión de una app de prueba con las opciones de decisión visibles. | Publicada |
+| CyberWall | Panel de actividad con conexiones y decisiones de permiso o bloqueo reconocibles en un entorno de demo. | Detalle publicado: Monitor de tráfico, registro de conexiones y menú de bandeja. | Publicada |
 | CyberClock | Modo completo con el reloj como protagonista y los controles de sus herramientas visibles. | Una composición de dos o tres widgets flotantes reales, por ejemplo temporizador, cronómetro y calendario. | Publicada |
 | CyberFiles | Doble panel con pestañas independientes, árbol de ubicaciones, barra de direcciones y vista de detalles con columnas; una selección o transferencia entre paneles visible. | A decidir cuando se publique. | **Diferida** — sin ficha pública |
 | CyberGo | Lista o calendario con tareas y eventos de demo, grupos y colores, y Quick Add con una frase natural visible en el idioma de la toma. | A decidir cuando se publique. | **Diferida** — alpha |

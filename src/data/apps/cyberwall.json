@@ -7,7 +7,7 @@
   "explainer": "connection-flow",
   "accent": "#90CAF9",
   "stack": "C# · WPF · .NET 10",
-  "license": "GPLv3",
+  "license": "GPL-3.0-only",
   "tagline": {
     "en": "Choose which apps can connect, review new connections and keep rules you trust.",
     "es": "Elige qué apps pueden conectarse, revisa las conexiones nuevas y conserva las reglas que te convengan.",
@@ -21,8 +21,8 @@
     "es": "Controla qué apps pueden conectarse"
   },
   "description": {
-    "en": "Every program on your PC can reach the internet the moment it runs, and port-and-protocol rules are awkward to reason about. CyberWall is a default-deny firewall for Windows: nothing gets out until you allow that specific executable.\n\nUnknown connections raise a simple prompt: allow once, always allow, or block with a persistent rule. The same window shows live connections, traffic statistics, rule management and a clear identity for each app.\n\nIt uses the built-in Windows Advanced Firewall and checks that the Windows Filtering Platform is available, with no third-party kernel driver.",
-    "es": "Cualquier programa de tu PC puede salir a internet en cuanto se ejecuta, y las reglas por puerto y protocolo son difíciles de razonar. CyberWall es un firewall de denegación por defecto para Windows: nada sale hasta que autorizas ese ejecutable concreto.\n\nLas conexiones desconocidas muestran un aviso simple: permitir una vez, permitir siempre o bloquear con una regla persistente. La misma ventana reúne conexiones en vivo, estadísticas de tráfico, gestión de reglas e identidad clara de cada app.\n\nUsa el Firewall avanzado integrado de Windows y comprueba que la plataforma de filtrado de Windows esté disponible, sin controladores de kernel de terceros."
+    "en": "Every program on your PC can reach the internet the moment it runs, and port-and-protocol rules are awkward to reason about. CyberWall is a default-deny firewall for Windows: Windows Firewall blocks unknown connection attempts until you allow that specific executable. Core service rules for DNS, DHCP, NTP and loopback stay allowed while protection is on.\n\nUnknown connections raise a simple prompt: allow once, always allow, or block with a persistent rule. The same window shows live connections, traffic statistics, rule management and a clear identity for each app.\n\nIt uses the built-in Windows Filtering Platform and Windows Advanced Firewall. CyberWall opens a WFP session, reads WFP drop events and applies decisions as Windows Firewall rules, with no third-party kernel driver.",
+    "es": "Cualquier programa de tu PC puede salir a internet en cuanto se ejecuta, y las reglas por puerto y protocolo son difíciles de razonar. CyberWall es un firewall de denegación por defecto para Windows: Windows Firewall bloquea los intentos desconocidos hasta que autorizas ese ejecutable concreto. Las reglas básicas de DNS, DHCP, NTP y loopback siguen permitidas mientras la protección está activa.\n\nLas conexiones desconocidas muestran un aviso simple: permitir una vez, permitir siempre o bloquear con una regla persistente. La misma ventana reúne conexiones en vivo, estadísticas de tráfico, gestión de reglas e identidad clara de cada app.\n\nUsa Windows Filtering Platform y el Firewall avanzado integrados en Windows. CyberWall abre una sesión WFP, lee los eventos de descarte y aplica las decisiones como reglas de Windows Firewall, sin controladores de kernel de terceros."
   },
   "highlightsTitle": {
     "en": "Take control of each connection",
@@ -52,15 +52,15 @@
   "features": [
     { "en": "Filter the connection log by program, IP address, port, or process ID", "es": "Filtra el registro de conexiones por programa, dirección IP, puerto o ID de proceso" },
     { "en": "Monitor live speeds and session totals with a lightweight floating desktop companion widget", "es": "Monitorea velocidades en vivo y totales de sesión con un widget flotante de escritorio" },
-    { "en": "Switch between Automatic telemetry and a specific network adapter across graphs and the widget", "es": "Alterna entre telemetría automática y un adaptador de red específico en los gráficos y el widget" },
+    { "en": "Switch between Automatic adapter selection and a specific network adapter across graphs and the widget", "es": "Alterna entre la selección automática de adaptador y un adaptador de red específico en los gráficos y el widget" },
     { "en": "Back up and selectively restore rules and settings with integrity-verified .cwbackup snapshots", "es": "Respalda y restaura selectivamente reglas y preferencias con copias .cwbackup verificadas" },
     { "en": "See upload and download speeds at a glance", "es": "Consulta las velocidades de subida y descarga de un vistazo" },
     { "en": "Get notified when an app first tries to use the network", "es": "Recibe un aviso cuando una app intenta usar la red por primera vez" },
     { "en": "Choose a temporary permission or save a persistent per-app rule", "es": "Elige un permiso temporal o guarda una regla permanente por aplicación" },
     { "en": "Unanswered prompts can be blocked automatically after a timeout", "es": "Los avisos sin respuesta pueden bloquearse automáticamente tras un plazo" },
-    { "en": "Restores the original firewall policy if it stops unexpectedly, so the machine never stays locked down", "es": "Restaura la política original del firewall si se detiene de forma inesperada, para que el equipo nunca se quede bloqueado" },
+    { "en": "Restores a usable firewall policy if it stops unexpectedly; a clean shutdown restores and verifies the captured inbound policy", "es": "Restaura una directiva de firewall usable si se detiene de forma inesperada; un cierre limpio restaura y verifica la directiva entrante capturada" },
     { "en": "Shows the protection state in the tray icon and verifies the installer checksum before updating", "es": "Muestra el estado de la protección en el icono de la bandeja y verifica la suma del instalador antes de actualizar" },
-    { "en": "Uses the built-in Windows Advanced Firewall, checks that the Windows Filtering Platform is available, and installs no third-party kernel driver", "es": "Usa el Firewall avanzado integrado de Windows, comprueba que la plataforma de filtrado esté disponible y no instala controladores de kernel de terceros" }
+    { "en": "Uses the built-in Windows Filtering Platform and Advanced Firewall, reads WFP drop events, and installs no third-party kernel driver", "es": "Usa Windows Filtering Platform y el Firewall avanzado integrados en Windows, lee los eventos de descarte WFP y no instala controladores de kernel de terceros" }
   ],
   "useCases": {
     "roles": [
@@ -134,8 +134,8 @@
         "es": "/screenshots/cyberwall/traffic-es.webp"
       },
       "alt": {
-        "en": "CyberWall Traffic Monitor tab showing live download and upload speed cards, 60s telemetry spline graph and top bandwidth-consuming apps",
-        "es": "Pestaña Tráfico de CyberWall con tarjetas de velocidad de subida y descarga, gráfico spline de telemetría de 60s y procesos con mayor consumo activo"
+        "en": "CyberWall Traffic Monitor tab showing live download and upload speed cards, a 60s live traffic graph and top bandwidth-consuming apps",
+        "es": "Pestaña Tráfico de CyberWall con tarjetas de velocidad de subida y descarga, gráfico de tráfico en vivo de 60s y procesos con mayor consumo activo"
       },
       "caption": {
         "en": "Traffic Monitor tab tracking real-time download and upload throughput, session transfer totals and top bandwidth consumers.",
