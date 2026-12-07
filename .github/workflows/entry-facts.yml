@@ -1,0 +1,63 @@
+name: Entry facts
+
+# Verifies that the numbers shown on the app pages and in the rendered wiki
+# pages still match the applications. The claims live in this repository, the
+# constants live in the app repositories, so a constant changing silently is
+# exactly the drift this job catches.
+#
+# The checker needs the full source of each published app plus the fetched wiki
+# copies (produced by the normal build). Only public repositories are cloned, and
+# only the ones that have probes today; add a new app here when it gets probes.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    # Daily: catches a constant that changed in an app repository without any
+    # commit here, which is the case a pull request can never see.
+    - cron: '41 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: website-entry-facts-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  facts:
+    name: App entry and wiki facts
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - name: Checkout site
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # The build fetches every wiki into ./wikis, which the checker reads.
+      - name: Fetch wikis and build
+        run: npm run build
+
+      - name: Clone published app repositories
+        run: |
+          set -euo pipefail
+          mkdir -p .apps
+          for app in CyberClock CyberTray CyberLauncher CyberManager CyberNotes CyberPaste CyberViewer CyberSnap; do
+            echo "Cloning $app"
+            git clone --depth 1 "https://github.com/CyberGems/$app.git" ".apps/$app"
+          done
+
+      - name: Verify entry and wiki facts
+        run: node scripts/check-app-entries.mjs --apps-root .apps --require-all

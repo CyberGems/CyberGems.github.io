@@ -25,8 +25,23 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const verbose = process.argv.includes('--verbose');
+// CI passes --require-all: a skipped probe there means a repository was not
+// cloned or a wiki was not fetched, which must fail instead of reporting
+// "verified, 0 checked" for a job that was supposed to cover everything.
+const requireAll = process.argv.includes('--require-all');
 const entriesDir = path.join('src', 'data', 'apps');
-const appRoot = path.resolve('..');
+
+// The sibling repositories can sit beside this checkout (Carlos's machine) or
+// in a directory CI fills with clones (`--apps-root`). Both are supported so the
+// same script runs unchanged in a workflow.
+const appsRootIndex = process.argv.indexOf('--apps-root');
+const appRoot = appsRootIndex === -1
+  ? path.resolve('..')
+  : path.resolve(process.argv[appsRootIndex + 1] ?? '..');
+
+// The wiki check reads the fetched copies the build already produces. Running
+// it after `npm run build` avoids a second checkout of every wiki repository.
+const wikisDir = path.join('wikis');
 
 /** Repository directory for each slug, as checked out beside this project. */
 const REPO_DIRS = {
@@ -46,6 +61,12 @@ function readSibling(appDir, relative) {
   return fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : null;
 }
 
+/** Read an English wiki page from the fetched copy, or null when absent. */
+function readWiki(dir, page) {
+  const file = path.join(wikisDir, dir, `${page}.md`);
+  return fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : null;
+}
+
 /** Count matches; a probe whose pattern stops matching fails on null. */
 function count(text, pattern) {
   return [...text.matchAll(pattern)].length;
@@ -53,7 +74,9 @@ function count(text, pattern) {
 
 function matchNumber(text, pattern, group = 1) {
   const match = text.match(pattern);
-  return match ? Number(match[group]) : null;
+  // Reuse the claim normalizer so a source constant written as 25_000 reads the
+  // same way as the page's "25,000".
+  return match ? asNumber(match[group]) : null;
 }
 
 function featureOf(entry, claim) {
@@ -242,12 +265,153 @@ const NUMBER_WORDS = {
   eight: 8, nine: 9, ten: 10, twelve: 12, twenty: 20,
 };
 
-/** Turn a captured token into a number, accepting "six" and "twenty". */
+/**
+ * Wiki probes: the same claims appear on the documentation pages the site
+ * renders from `wikis/`. Page files are English only; the `-es` variants are
+ * structural mirrors and would double every failure. A probe lists the pages
+ * where the claim is expected, so an unrelated edit to one page does not fail.
+ */
+const WIKI_PROBES = [
+  {
+    slug: 'cyberclock',
+    dir: 'cyberclock',
+    claims: [
+      {
+        pages: ['Home', 'Mini-Mode', 'Settings'],
+        claim: /(\d+) (?:unique )?skins/gi,
+        derive() {
+          const catalog = JSON.parse(readSibling('CyberClock', 'src/shared/locales/en.json'));
+          return Object.keys(catalog).filter((key) => /^settings\.mini\.skin\.\d+$/.test(key)).length;
+        },
+      },
+      {
+        pages: ['Home'],
+        claim: /(\d+) selectable designs/gi,
+        derive() {
+          const catalog = JSON.parse(readSibling('CyberClock', 'src/shared/locales/en.json'));
+          return Object.keys(catalog).filter((key) => /^settings\.appearance\.dial(Classic|Minimal|Segments|Hud|Quantum|Chrono|Matrix|Reactor|Circuit|GemCrown)$/.test(key)).length;
+        },
+      },
+      {
+        pages: ['Home', 'FAQ', 'Relaxation'],
+        claim: /(\w+) recorded soundscapes/gi,
+        derive() {
+          const dir = path.join(appRoot, 'CyberClock', 'src', 'assets', 'sounds');
+          if (!fs.existsSync(dir)) return null;
+          return fs.readdirSync(dir).filter((name) => name.endsWith('.mp3')).length;
+        },
+      },
+      {
+        pages: ['Home', 'Alarms-and-Chimes'],
+        claim: /(\w+) synthesized tones/gi,
+        derive() {
+          const html = readSibling('CyberClock', 'src/main/index.html');
+          const engine = readSibling('CyberClock', 'src/shared/audio-engine.js');
+          if (!html || !engine) return null;
+          const select = html.match(/<select id="alarm-edit-sound"[\s\S]*?<\/select>/);
+          if (!select) return null;
+          const chimes = count(select[0], /<option value="chime-[^"]+"/g);
+          const block = engine.match(/const ALARM_VOICES = \{([\s\S]*?)\n\};/);
+          return block ? chimes + count(block[1], /^ {2}'[^']+':/gm) : null;
+        },
+      },
+    ],
+  },
+  {
+    slug: 'cybertray',
+    dir: 'cybertray',
+    claims: [
+      {
+        pages: ['FAQ'],
+        claim: /one of the (five|six|seven|four|three) accent colors/gi,
+        derive() {
+          const panel = readSibling('CyberTray', 'src/components/SettingsPanel.tsx');
+          if (!panel) return null;
+          const start = panel.indexOf('Presets de Color');
+          const end = panel.indexOf('].map((preset)', start);
+          if (start === -1 || end === -1) return null;
+          return count(panel.slice(start, end), /\{ id: '[a-z]+', name: translate\('preset_/g);
+        },
+      },
+    ],
+  },
+  {
+    slug: 'cybernotes',
+    dir: 'cybernotes',
+    claims: [
+      {
+        pages: ['Home', 'Customization'],
+        claim: /(\d+) (?:visual )?themes, (\d+) accent colors/gi,
+        derive() {
+          const themes = readSibling('CyberNotes', 'src/themes.ts');
+          if (!themes) return null;
+          const themeBlock = themes.match(/export const THEMES: ThemeColors\[\] = \[([\s\S]*?)\n\];/);
+          const accentBlock = themes.match(/export const ACCENTS = \[([\s\S]*?)\] as const;/);
+          if (!themeBlock || !accentBlock) return null;
+          return [
+            count(themeBlock[1], /id: '[a-z-]+'/g),
+            count(accentBlock[1], /id: '[a-z-]+'/g),
+          ];
+        },
+      },
+    ],
+  },
+  {
+    slug: 'cyberlauncher',
+    dir: 'cyberlauncher',
+    claims: [
+      {
+        pages: ['Backup'],
+        claim: /(\d+) by default/gi,
+        derive() {
+          const source = readSibling('CyberLauncher', 'shared/backup.ts');
+          return source ? matchNumber(source, /DEFAULT_AUTO_BACKUP_KEEP\s*=\s*(\d+)/) : null;
+        },
+      },
+    ],
+  },
+  {
+    slug: 'cybermanager',
+    dir: 'cybermanager',
+    claims: [
+      {
+        pages: ['How-Do-You-Use'],
+        claim: /(\d+)-entry recent-task history/gi,
+        derive() {
+          const source = readSibling('CyberManager', 'src/CyberManager.Common/Settings/AppSettings.cs');
+          return source ? matchNumber(source, /MaxRecentTasks\s*=\s*(\d+)/) : null;
+        },
+      },
+    ],
+  },
+  {
+    slug: 'cyberpaste',
+    dir: 'cyberpaste',
+    claims: [
+      {
+        pages: ['Achievements-and-Progress'],
+        claim: /([\d,]+) clips, the highest/gi,
+        derive() {
+          const source = readSibling('CyberPaste', 'src-tauri/src/progress.rs');
+          if (!source) return null;
+          // The highest ClipsCaptured milestone, not merely the first target in
+          // the file: the list starts at 1 and would otherwise read as that.
+          const targets = [...source.matchAll(
+            /id: "clips_\d+"[\s\S]*?metric: AchievementMetric::ClipsCaptured[\s\S]*?target:\s*([\d_]+)/g,
+          )].map((match) => asNumber(match[1]));
+          return targets.length ? Math.max(...targets) : null;
+        },
+      },
+    ],
+  },
+];
+
+/** Turn a captured token into a number, accepting "six", "twenty" and 25_000. */
 function asNumber(token) {
   if (token === undefined) return null;
   const word = NUMBER_WORDS[String(token).toLowerCase()];
   if (word !== undefined) return word;
-  return Number(String(token).replace(/,/g, ''));
+  return Number(String(token).replace(/[,_]/g, ''));
 }
 
 const problems = [];
@@ -265,7 +429,11 @@ for (const probe of PROBES) {
   const missingDir = !repoDir || !fs.existsSync(path.join(appRoot, repoDir));
   if (missingDir) {
     skipped += probe.claims.length;
-    console.log(`SKIP ${probe.slug}: ../${repoDir ?? probe.slug} is not checked out`);
+    if (requireAll) {
+      problems.push(`${probe.slug}: ../${repoDir ?? probe.slug} was required but is not checked out`);
+    } else {
+      console.log(`SKIP ${probe.slug}: ../${repoDir ?? probe.slug} is not checked out`);
+    }
     continue;
   }
   for (const { claim, derive } of probe.claims) {
@@ -297,10 +465,74 @@ for (const probe of PROBES) {
   }
 }
 
+// Both loops finish before reporting, so one failing entry claim does not hide
+// the wiki results behind an early exit.
+/**
+ * Apply the wiki probes. A page listed for a claim must exist; a claim that no
+ * longer appears on any listed page is reported, because that means either the
+ * probe is stale or the documentation dropped the fact.
+ */
+let wikiChecked = 0;
+let wikiSkipped = 0;
+for (const probe of WIKI_PROBES) {
+  const repoDir = REPO_DIRS[probe.slug];
+  if (!repoDir || !fs.existsSync(path.join(appRoot, repoDir))) {
+    wikiSkipped += probe.claims.length;
+    if (requireAll) {
+      problems.push(`wiki ${probe.dir}: ../${repoDir ?? probe.slug} was required but is not checked out`);
+    } else {
+      console.log(`SKIP wiki ${probe.dir}: ../${repoDir ?? probe.slug} is not checked out`);
+    }
+    continue;
+  }
+  if (!fs.existsSync(path.join(wikisDir, probe.dir))) {
+    wikiSkipped += probe.claims.length;
+    if (requireAll) {
+      problems.push(`wiki ${probe.dir}: wikis/${probe.dir} was required but is not fetched`);
+    } else {
+      console.log(`SKIP wiki ${probe.dir}: wikis/${probe.dir} is not fetched (run npm run build first)`);
+    }
+    continue;
+  }
+  for (const { pages, claim, derive } of probe.claims) {
+    const actual = derive();
+    if (actual === null || actual === undefined) {
+      problems.push(`wiki ${probe.dir}: cannot derive "${claim}" from the app source`);
+      continue;
+    }
+    const expected = Array.isArray(actual) ? actual : [actual];
+    for (const page of pages) {
+      const text = readWiki(probe.dir, page);
+      if (text === null) {
+        problems.push(`wiki ${probe.dir}: page ${page} is missing`);
+        continue;
+      }
+      const matches = [...text.matchAll(new RegExp(claim.source, 'gi'))];
+      if (matches.length === 0) {
+        problems.push(`wiki ${probe.dir}/${page}: no claim matches ${claim}`);
+        continue;
+      }
+      for (const match of matches) {
+        const documented = match.slice(1).map(asNumber);
+        wikiChecked++;
+        const equal = expected.length === documented.length && expected.every((value, index) => value === documented[index]);
+        if (!equal) {
+          problems.push(`wiki ${probe.dir}/${page}: "${match[0]}" says ${documented.join(', ')}, the app has ${expected.join(', ')}`);
+        } else if (verbose) {
+          console.log(`OK wiki ${probe.dir}/${page}: ${expected.join(', ')} — ${match[0]}`);
+        }
+      }
+    }
+  }
+}
+
 if (problems.length > 0) {
-  console.error(`Entry facts check FAILED (${checked} checked, ${skipped} skipped):`);
+  console.error(`Facts check FAILED (${checked + wikiChecked} checked, ${skipped + wikiSkipped} skipped):`);
   for (const problem of problems) console.error(`  - ${problem}`);
-  console.error('Update the entry, or the probe if the app truly changed.');
+  console.error('Update the entry or page, or the probe if the app truly changed.');
   process.exit(1);
 }
-console.log(`Entry facts verified: ${checked} numeric claims, ${skipped} skipped (missing checkouts).`);
+console.log(
+  `Facts verified: ${checked} entry claims, ${wikiChecked} wiki claims, ` +
+  `${skipped + wikiSkipped} skipped (missing checkouts or wiki copies).`,
+);
