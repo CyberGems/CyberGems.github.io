@@ -1,6 +1,6 @@
 {
   "slug": "cyberpdf",
-  "published": true,
+  "published": false,
   "name": "CyberPDF",
   "emoji": "📄",
   "icon": "/icons/apps/cyberpdf.png",
@@ -171,16 +171,5 @@
   },
   "repo": "https://github.com/CyberGems/CyberPDF",
   "wiki": "https://github.com/CyberGems/CyberPDF/wiki",
-  "screenshot": {
-    "en": "/screenshots/cyberpdf/main-en.webp",
-    "es": "/screenshots/cyberpdf/main-es.webp"
-  },
-  "screenshotAlt": {
-    "en": "CyberPDF main window in the Default theme with the Project Orion brief open, the side panel showing personal bookmarks and the document outline, and a saved yellow text highlight",
-    "es": "Ventana principal de CyberPDF en el tema Predeterminado con el resumen de Proyecto Orión abierto, el panel lateral con marcadores personales e índice del documento, y un resaltado amarillo guardado"
-  },
-  "screenshotCaption": {
-    "en": "Reader window in the Default theme with the side panel (personal bookmarks and document outline) and a saved text highlight.",
-    "es": "Ventana de lectura en el tema Predeterminado con el panel lateral (marcadores personales e índice del documento) y un resaltado guardado."
-  }
+  "screenshot": null
 }

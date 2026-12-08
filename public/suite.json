@@ -1,6 +1,6 @@
 {
   "updated": "2026-12-08",
-  "count": 11,
+  "count": 10,
   "apps": [
     {
       "slug": "cyberclock",
@@ -91,21 +91,6 @@
       "site": "https://cybergems.org/apps/cyberpaste/",
       "repo": "https://github.com/CyberGems/CyberPaste",
       "wiki": "https://github.com/CyberGems/CyberPaste/wiki"
-    },
-    {
-      "slug": "cyberpdf",
-      "name": "CyberPDF",
-      "tagline": {
-        "en": "A fast, lightweight PDF reader for Windows built directly on Chromium's PDFium.",
-        "es": "Un lector de PDF rápido y ligero para Windows construido directamente sobre PDFium de Chromium.",
-        "de": "Ein schneller, schlanker PDF-Reader für Windows, direkt auf Chromiums PDFium aufgebaut.",
-        "fr": "Un lecteur PDF rapide et léger pour Windows, construit directement sur PDFium de Chromium.",
-        "it": "Un lettore PDF veloce e leggero per Windows, costruito direttamente su PDFium di Chromium.",
-        "pt": "Um leitor de PDF rápido e leve para Windows, construído diretamente sobre o PDFium do Chromium."
-      },
-      "site": "https://cybergems.org/apps/cyberpdf/",
-      "repo": "https://github.com/CyberGems/CyberPDF",
-      "wiki": "https://github.com/CyberGems/CyberPDF/wiki"
     },
     {
       "slug": "cybersnap",

@@ -140,15 +140,6 @@
           "url": "https://github.com/CyberGems/CyberWall/issues/10"
         }
       ]
-    },
-    {
-      "name": "CyberPDF",
-      "slug": "cyberpdf",
-      "languages": 6,
-      "published": true,
-      "nativeReview": "unspecified",
-      "visualReview": "unspecified",
-      "reviewIssues": []
     }
   ]
 }
