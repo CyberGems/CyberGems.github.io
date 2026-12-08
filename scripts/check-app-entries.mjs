@@ -140,32 +140,7 @@ const PROBES = [
       },
       {
         claim: /to (\d+)%, (\d+)% or (\d+)% after (\d+) or (\d+) seconds, or (\d+)% after (\d+) seconds/i,
-        derive() {
-          const html = readSibling('CyberClock', 'src/main/index.html');
-          if (!html) return null;
-          const select = html.match(/<select id="s-mini-auto-fade"[\s\S]*?<\/select>/);
-          if (!select) return null;
-          // The select encodes each preset as "<opacity>_<seconds>". Reading it
-          // instead of the prose keeps the claim in step with the opacity values
-          // and with the one target that only exists at the shorter delay.
-          const pairs = [...select[0].matchAll(/<option value="(\d+)_(\d+)"/g)]
-            .map((match) => [Number(match[1]), Number(match[2])]);
-          if (pairs.length === 0) return null;
-          const seconds = [...new Set(pairs.map(([, time]) => time))].sort((a, b) => a - b);
-          const byOpacity = new Map();
-          for (const [opacity, time] of pairs) {
-            if (!byOpacity.has(opacity)) byOpacity.set(opacity, new Set());
-            byOpacity.get(opacity).add(time);
-          }
-          const everywhere = [...byOpacity].filter(([, times]) => seconds.every((time) => times.has(time)));
-          const shortOnly = [...byOpacity].filter(([, times]) => !seconds.every((time) => times.has(time)));
-          return [
-            ...everywhere.map(([opacity]) => opacity).sort((a, b) => b - a),
-            ...seconds,
-            ...shortOnly.map(([opacity]) => opacity).sort((a, b) => b - a),
-            seconds[0],
-          ];
-        },
+        derive: 'cyberclock-fade-presets',
       },
     ],
   },
@@ -485,6 +460,34 @@ const DERIVATIONS = {
     const block = engine.match(/const ALARM_VOICES = \{([\s\S]*?)\n\};/);
     return block ? chimes + count(block[1], /^ {2}'[^']+':/gm) : null;
   },
+  // Mini Mode Auto-Fade has one opacity that exists only at the shorter delay,
+  // so the claim cannot be a flat list. Both the entry and the wiki page use the
+  // same shape: opacities available at every delay, the delays, the short-only
+  // target, and that shorter delay again.
+  'cyberclock-fade-presets': () => {
+    const html = readSibling('CyberClock', 'src/main/index.html');
+    if (!html) return null;
+    const select = html.match(/<select id="s-mini-auto-fade"[\s\S]*?<\/select>/);
+    if (!select) return null;
+    const pairs = [...select[0].matchAll(/<option value="(\d+)_(\d+)"/g)]
+      .map((match) => [Number(match[1]), Number(match[2])]);
+    if (pairs.length === 0) return null;
+    const seconds = [...new Set(pairs.map(([, time]) => time))].sort((a, b) => a - b);
+    const byOpacity = new Map();
+    for (const [opacity, time] of pairs) {
+      if (!byOpacity.has(opacity)) byOpacity.set(opacity, new Set());
+      byOpacity.get(opacity).add(time);
+    }
+    const everywhere = [...byOpacity]
+      .filter(([, times]) => seconds.every((time) => times.has(time)))
+      .map(([opacity]) => opacity)
+      .sort((a, b) => b - a);
+    const shortOnly = [...byOpacity]
+      .filter(([, times]) => !seconds.every((time) => times.has(time)))
+      .map(([opacity]) => opacity)
+      .sort((a, b) => b - a);
+    return [...everywhere, ...seconds, ...shortOnly, seconds[0]];
+  },
   'cybertray-accents': () => {
     const panel = readSibling('CyberTray', 'src/components/SettingsPanel.tsx');
     if (!panel) return null;
@@ -589,6 +592,12 @@ const WIKI_PROBES = [
           const block = engine.match(/const ALARM_VOICES = \{([\s\S]*?)\n\};/);
           return block ? chimes + count(block[1], /^ {2}'[^']+':/gm) : null;
         },
+      },
+      {
+        pages: ['Mini-Mode'],
+        // The page bolds the values, so the separators allow the markup.
+        claim: /(\d+)%\*{0,2}, \*{0,2}(\d+)%\*{0,2} and \*{0,2}(\d+)%\*{0,2} opacity after (\d+) or (\d+) seconds, or \*{0,2}(\d+)%\*{0,2} after (\d+) seconds/gi,
+        derive: 'cyberclock-fade-presets',
       },
     ],
   },
