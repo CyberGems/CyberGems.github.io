@@ -354,6 +354,16 @@ const README_PROBES = [
       },
     ],
   },
+  {
+    slug: 'cyberpaste',
+    claims: [
+      {
+        file: 'README.md',
+        claim: /(\d+) Themes \+ System/g,
+        derive: 'cyberpaste-theme-faces',
+      },
+    ],
+  },
 ];
 
 /** Derivation registry, shared by the entry, wiki and README probes. */
@@ -402,6 +412,15 @@ const DERIVATIONS = {
     if (!engine) return null;
     const bands = engine.match(/const bands = Object\.freeze\(\[([^\]]+)\]\)/);
     return bands ? count(bands[1], /\d+/g) : null;
+  },
+  // CyberPaste ships three concrete faces (CyberPaste, Dark, Light). System is
+  // a mode that resolves to CyberPaste or Light; counting it as a fourth face
+  // is the wording mistake the README and wiki made.
+  'cyberpaste-theme-faces': () => {
+    const source = readSibling('CyberPaste', 'frontend/src/hooks/useTheme.ts');
+    if (!source) return null;
+    const block = source.match(/const THEME_CLASSES = \[([^\]]+)\]/);
+    return block ? count(block[1], /'[a-z]+'/g) : null;
   },
   // The app ships three concrete faces (CyberSnap, Grayscale, Light) plus a
   // System mode that follows Windows. System is a behaviour, not a fourth face,
