@@ -50,8 +50,8 @@
         "icon": "🎛️",
         "title": { "en": "Pick your view", "es": "Elige tu vista" },
         "text": {
-          "en": "The first-run assistant lets you choose a language, preview themes live and pick the Full grid or Compact list, with optional localized examples. Change the global shortcut later in Settings.",
-          "es": "El asistente inicial permite elegir idioma, previsualizar temas al instante y escoger la rejilla Completa o la lista Compacta, con ejemplos localizados opcionales. Cambia el atajo global después en Configuración."
+          "en": "The first-run assistant lets you choose a language, preview themes live and pick the Full grid or COMPACT list, with optional localized examples. Change the global shortcut later in Settings.",
+          "es": "El asistente inicial permite elegir idioma, previsualizar temas al instante y escoger la rejilla Completa o la lista COMPACT, con ejemplos localizados opcionales. Cambia el atajo global después en Configuración."
         }
       }
     ]
@@ -143,8 +143,8 @@
       "color": "#FACC15",
       "title": { "en": "Organize Your Way", "es": "Organiza a tu manera" },
       "text": {
-        "en": "Folders with drag & drop, bulk select and editable clips. Full mode adds an integrated details column (I) with live preview, selected count, navigation and independent zoom. Full-screen grid or Compact list (Ctrl+M), plus Light, Dark and CyberPaste themes.",
-        "es": "Carpetas con arrastrar y soltar, selección múltiple y clips editables. Pantalla Completa añade una columna de detalles integrada (I) con vista previa, recuento, navegación y zoom independiente. Rejilla completa o lista compacta (Ctrl+M), más temas Claro, Oscuro y CyberPaste."
+        "en": "Folders with drag & drop, bulk select and editable clips. Full mode adds an integrated details column (I) with live preview, selected count, navigation and independent zoom. Full-screen grid or COMPACT list (Ctrl+M), plus Light, Dark and CyberPaste themes.",
+        "es": "Carpetas con arrastrar y soltar, selección múltiple y clips editables. Pantalla Completa añade una columna de detalles integrada (I) con vista previa, recuento, navegación y zoom independiente. Rejilla completa o lista COMPACT (Ctrl+M), más temas Claro, Oscuro y CyberPaste."
       }
     }
   ],
@@ -156,9 +156,9 @@
     { "en": "Folders, pinning, bulk management and editable clips, with marquee highlighting limited to the selected cards", "es": "Carpetas, fijados, gestión por lotes y clips editables, con resaltado de arrastre limitado a las tarjetas elegidas" },
     { "en": "Integrated Full-mode details column (I) with live preview, clip slot, metadata, previous/next navigation and a selected-count preview for multiple clips", "es": "Columna de detalles integrada en Pantalla Completa (I) con vista previa, ranura, metadatos, navegación anterior/siguiente y recuento de selección múltiple" },
     { "en": "Persistent details-panel visibility and text zoom, independent centered image zoom from 100% to 300% with drag-to-pan, and a panel that stays open after deletion", "es": "Visibilidad del panel y zoom de texto persistentes, zoom centrado de imágenes de 100% a 300% con arrastre para paneo y panel que permanece abierto al borrar" },
-    { "en": "Full-screen grid (panoramic cards, marquee drag selection) and Compact list modes (Ctrl+M), Light, Dark, and CyberPaste themes plus System", "es": "Rejilla a pantalla completa (tarjetas panorámicas, selección múltiple por arrastre) y lista compacta (Ctrl+M), temas Claro, Oscuro y CyberPaste más Sistema" },
+    { "en": "Full-screen grid (panoramic cards, marquee drag selection) and COMPACT list modes (Ctrl+M), Light, Dark, and CyberPaste themes plus System", "es": "Rejilla a pantalla completa (tarjetas panorámicas, selección múltiple por arrastre) y lista COMPACT (Ctrl+M), temas Claro, Oscuro y CyberPaste más Sistema" },
     { "en": "Three-step first-run setup with live theme selection and optional localized starter clips; full app coverage in English, Spanish, German, French, Italian and Portuguese (Brazil)", "es": "Inicio guiado en tres pasos con selección de tema en vivo y clips iniciales opcionales; cobertura completa en inglés, español, alemán, francés, italiano y portugués de Brasil" },
-    { "en": "Complete text peeks only when content overflows in Full or Compact, with scrolling while reading and dismissal when navigation changes", "es": "Vistas rápidas del texto completo solo si se desborda en Completo o Compacto, con desplazamiento al leer y cierre al cambiar de contexto" },
+    { "en": "Complete text peeks only when content overflows in Full or COMPACT, with scrolling while reading and dismissal when navigation changes", "es": "Vistas rápidas del texto completo solo si se desborda en Completo o COMPACT, con desplazamiento al leer y cierre al cambiar de contexto" },
     { "en": "Full grid zoom with Ctrl+Wheel or Ctrl+Up/Down (60%-175%), marquee selection in both views, and shared Smart, Cursor or Caret placement in General settings", "es": "Zoom de la rejilla con Ctrl+Rueda o Ctrl+Arriba/Abajo (60%-175%), selección por arrastre en ambas vistas y posición Inteligente, Cursor o Caret compartida en General" },
     { "en": "Search clears by default before reopening the window; disable Reset view on paste to preserve the previous browsing context", "es": "La búsqueda se limpia por defecto antes de reabrir la ventana; desactiva Restablecer vista al pegar para conservar el contexto anterior" },
     { "en": "Predictable Explorer filenames for pasted history images: Clipboard_image.png, Clipboard_image(01).png, Clipboard_image(02).png", "es": "Nombres predecibles en el Explorador para imágenes pegadas: Clipboard_image.png, Clipboard_image(01).png, Clipboard_image(02).png" },
@@ -166,7 +166,7 @@
     { "en": "Global hotkey (Ctrl+Shift+V), auto-paste injection, multi-monitor aware", "es": "Hotkey global (Ctrl+Shift+V), auto-pegado, consciente de multi-monitor" },
     { "en": "Universal Visor for text, code, images, HTML and files with local Windows Media OCR and export tools", "es": "Visor universal para texto, código, imágenes, HTML y archivos con OCR local de Windows y exportación" },
     { "en": "Save As exports from clip menus and viewers for images, text, HTML, RTF, URLs, original files and multi-file clips", "es": "Exportaciones Guardar como desde menús y visores para imágenes, texto, HTML, RTF, URLs, archivos originales y clips de varios archivos" },
-    { "en": "Persistent local search history opens below the focused Full/Compact search field, with Ctrl+H keyboard navigation, literal wildcard handling and a dedicated no-results state", "es": "El historial de búsqueda local persistente se abre bajo el campo de búsqueda enfocado en modo Completo/Compacto, con navegación por teclado mediante Ctrl+H, comodines tratados literalmente y estado dedicado sin resultados" },
+    { "en": "Persistent local search history opens below the focused Full/COMPACT search field, with Ctrl+H keyboard navigation, literal wildcard handling and a dedicated no-results state", "es": "El historial de búsqueda local persistente se abre bajo el campo de búsqueda enfocado en modo Completo/COMPACT, con navegación por teclado mediante Ctrl+H, comodines tratados literalmente y estado dedicado sin resultados" },
     { "en": "Configurable quiet hours suppress routine notifications and associated sounds while critical alerts remain available", "es": "El horario silencioso configurable suprime avisos rutinarios y sus sonidos, mientras las alertas críticas siguen disponibles" },
     { "en": "Pause notifications from the tray for 1, 6, 12 or 24 hours (24h suggested) or until resumed, with a matching Resume now banner in Settings > Notifications", "es": "Pausa las notificaciones desde el tray por 1, 6, 12 o 24 horas (24 h sugeridas) o hasta reanudarlas, con un banner «Reanudar ahora» en Configuración > Notificaciones" },
     { "en": "Dedicated Emoji Mode with search in all six interface languages, category tabs, isolated history and pinned multi-injection", "es": "Modo Emojis dedicado con búsqueda en los seis idiomas de la interfaz, pestañas por categoría, historial aislado y multi-inyección al anclar" },
@@ -211,12 +211,12 @@
         "es": "/screenshots/cyberpaste/compact-es.webp"
       },
       "alt": {
-        "en": "CyberPaste Compact mode showing high-density clipboard list, thumbnails and folder pills",
-        "es": "Modo Compacto de CyberPaste con lista de alta densidad, miniaturas y pestañas de carpetas"
+        "en": "CyberPaste COMPACT mode showing high-density clipboard list, thumbnails and folder pills",
+        "es": "Modo COMPACT de CyberPaste con lista de alta densidad, miniaturas y pestañas de carpetas"
       },
       "caption": {
-        "en": "Compact mode (Ctrl+M) with a high-density floating list, inline thumbnails and quick folder navigation.",
-        "es": "Modo Compacto (Ctrl+M) con lista flotante de alta densidad, miniaturas en línea y navegación rápida de carpetas."
+        "en": "COMPACT mode (Ctrl+M) with a high-density floating list, inline thumbnails and quick folder navigation.",
+        "es": "Modo COMPACT (Ctrl+M) con lista flotante de alta densidad, miniaturas en línea y navegación rápida de carpetas."
       },
       "compact": true
     },
