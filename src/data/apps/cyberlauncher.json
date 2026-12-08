@@ -7,7 +7,7 @@
   "explainer": "launcher-flow",
   "accent": "#90CAF9",
   "stack": "Electron · React · TypeScript",
-  "license": "GPLv3",
+  "license": "GPL-3.0-only",
   "tagline": {
     "en": "Shortcuts, files, commands and a real terminal one hotkey away, with system stats alongside.",
     "es": "Accesos, archivos, comandos y una terminal real a un atajo, con las estadísticas del sistema al lado.",

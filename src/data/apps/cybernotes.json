@@ -7,7 +7,7 @@
   "explainer": "notes-flow",
   "accent": "#90CAF9",
   "stack": "Electron · React · TypeScript",
-  "license": "GPLv3",
+  "license": "GPL-3.0-only",
   "tagline": {
     "en": "Catch ideas and keep rich, private notes on your PC, with folders, tabs and floating notes.",
     "es": "Captura ideas y guarda notas ricas y privadas en tu PC, con carpetas, pestañas y notas flotantes.",

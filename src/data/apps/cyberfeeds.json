@@ -7,7 +7,7 @@
   "explainer": "feed-flow",
   "accent": "#90CAF9",
   "stack": "Electron · React · TypeScript",
-  "license": "GPLv3",
+  "license": "GPL-3.0-only",
   "tagline": {
     "en": "Follow websites, YouTube channels and Reddit communities in one calm, private reader.",
     "es": "Sigue sitios web, canales de YouTube y comunidades de Reddit en un lector tranquilo y privado.",

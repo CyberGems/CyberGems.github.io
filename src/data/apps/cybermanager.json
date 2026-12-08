@@ -7,7 +7,7 @@
   "explainer": "manager-flow",
   "accent": "#90CAF9",
   "stack": "C# · WPF · .NET 10",
-  "license": "GPLv3",
+  "license": "GPL-3.0-only",
   "tagline": {
     "en": "See what slows your PC down and act on it without losing your place.",
     "es": "Descubre qué ralentiza tu PC y actúa sin perder tu lugar.",

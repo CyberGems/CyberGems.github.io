@@ -59,7 +59,8 @@ collections:
       - name: license
         label: License
         widget: string
-        default: GPLv3
+        default: GPL-3.0-only
+        hint: Use the SPDX identifier, never the GPLv3 shorthand.
       - name: tagline
         label: Tagline
         widget: object

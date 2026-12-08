@@ -7,7 +7,7 @@
   "explainer": "clock-flow",
   "accent": "#90CAF9",
   "stack": "Tauri · Rust",
-  "license": "GPLv3",
+  "license": "GPL-3.0-only",
   "tagline": {
     "en": "Clock, calendar, timers, soundscapes and an optional talking clock in one lightweight app.",
     "es": "Reloj, calendario, temporizadores, paisajes sonoros y reloj parlante opcional en una app ligera.",
