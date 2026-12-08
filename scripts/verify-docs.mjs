@@ -52,11 +52,18 @@ const rows = log
   .filter((cells) => cells.length >= 12 && cells[7]?.includes('.webp'));
 
 let checked = 0;
+let localOnlyDrafts = 0;
 for (const cells of rows) {
   const [app, view, lang, , , scale, , fileCell, weightCell] = cells;
   const file = fileCell.replace(/`/g, '');
   const absolute = path.join(root, file);
   if (!existsSync(absolute)) {
+    // Draft screenshots stay local until the app gets a public page; the rows
+    // still document the pair, so they are skipped rather than failed.
+    if (file.replace(/\\/g, '/').startsWith('docs/draft-screenshots/')) {
+      localOnlyDrafts += 1;
+      continue;
+    }
     errors.push(`screenshots-log.md: ${app} ${view} (${lang}) points to a missing file: ${file}`);
     continue;
   }
@@ -112,4 +119,4 @@ if (errors.length > 0) {
   process.exit(1);
 }
 
-console.log(`Screenshot log verified: ${checked} WebP rows and ${assetCount} app-card images match their files.`);
+console.log(`Screenshot log verified: ${checked} WebP rows and ${assetCount} app-card images match their files${localOnlyDrafts ? `, ${localOnlyDrafts} draft rows local-only` : ''}.`);
