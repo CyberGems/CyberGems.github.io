@@ -1,9 +1,14 @@
 /**
  * Screenshot log and asset guard.
  *
- * Every row in docs/screenshots-log.md that names a WebP file must point to a
- * file that exists and whose real pixel size and weight match the logged
- * values. The app cards must also reference images that exist in public/.
+ * docs/screenshots-log.md is public and holds only the capture table plus
+ * verifiable notes; the work plan and recapture recipes live in the excluded
+ * docs/internal/screenshots-workplan.md, which this guard must never see
+ * referenced from the log.
+ *
+ * Every row in the log that names a WebP file must point to a file that exists
+ * and whose real pixel size and weight match the logged values. The app cards
+ * must also reference images that exist in public/.
  */
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import path from 'node:path';
@@ -45,6 +50,14 @@ function webpSize(buffer) {
 }
 
 const log = readFileSync(logPath, 'utf8').replace(/\r\n/g, '\n');
+
+// Internal process material stays out of the repository; the public log must
+// not link back to it.
+for (const localOnly of ['docs/internal/', 'docs/screenshots.md', 'docs/featured-images.md']) {
+  if (log.includes(localOnly)) {
+    errors.push(`screenshots-log.md: references local-only material (${localOnly})`);
+  }
+}
 const rows = log
   .split('\n')
   .filter((line) => line.startsWith('|'))
@@ -119,4 +132,9 @@ if (errors.length > 0) {
   process.exit(1);
 }
 
-console.log(`Screenshot log verified: ${checked} WebP rows and ${assetCount} app-card images match their files${localOnlyDrafts ? `, ${localOnlyDrafts} draft rows local-only` : ''}.`);
+const publishedRows = rows.filter((cells) => cells[11] === 'publicada').length;
+const draftRows = rows.length - publishedRows;
+
+console.log(
+  `Screenshot log verified: ${rows.length} rows (${publishedRows} published, ${draftRows} draft), ${checked} WebP files and ${assetCount} app-card images match their files${localOnlyDrafts ? `, ${localOnlyDrafts} draft files local-only` : ''}.`,
+);

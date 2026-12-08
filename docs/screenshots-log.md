@@ -1,6 +1,8 @@
 # Registro de producción de capturas
 
-Control interno de capturas bilingües (EN / ES). Las imágenes de aplicaciones sin ficha pública (`cyberpdf`, `cyberfiles`) viven en `docs/draft-screenshots/` hasta su publicación oficial. `cybergo` y `cyberwords` todavía no tienen capturas. Estado verificado el 2026-12-08: 88 WebP publicados y 4 borradores. Los bloques finales «Pendientes de cobertura multi-tema» y «Pendientes de ilustración documental» registran, respectivamente, las parejas EN/ES de **Gris** y **Claro** que aún faltan y las capturas de contexto previstas para las wikis.
+Registro de las capturas bilingües (EN / ES) del sitio. Cada fila documenta app, vista, idioma, versión, tema, escala, fecha, archivo, peso, alt, pie y estado. `scripts/verify-docs.mjs` comprueba en cada build que el WebP existe y que sus píxeles y su peso coinciden con lo anotado. Estado verificado el 2026-12-08: 92 filas, 88 WebP publicados y 4 borradores.
+
+Cuatro filas apuntan a `docs/draft-screenshots/`, una carpeta que se mantiene fuera del repositorio hasta que la app tenga ficha pública. El guard las cuenta aparte y no falla si faltan.
 
 | App | Vista | Idioma | Versión | Tema | Escala | Fecha | Archivo | Peso | Alt | Pie | Estado |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -111,101 +113,3 @@ Nota sobre el par del menú de bandeja: la cadena de versión de la cabecera for
 Nota sobre CyberSnap Recortador de vídeo: las dos filas declaran 100%, pero EN mide 1078x905 y ES 1678x1138, con proporciones distintas (1,19 frente a 1,47). El par no comparte tamaño ni encuadre, así que el 100% de la versión ES está en duda y la vista sigue pendiente de regenerar. CyberSnap Video Trimmer: both rows claim 100%, but EN measures 1078x905 and ES 1678x1138, with different aspect ratios (1.19 against 1.47). The pair shares neither size nor framing, so the ES 100% is in doubt and that view is still pending regeneration.
 
 Nota sobre CyberNotes: los PNG de `CyberNotes/docs/screenshots` miden 1800x944 y corresponden a otra sesión que los WebP publicados (1520x900 en Principal y 1280x780 en Nota flotante), así que faltan los originales de esas cuatro imágenes y su 100% no se puede verificar desde el repositorio; no hay indicio de que sea incorrecto. CyberNotes: the PNGs in `CyberNotes/docs/screenshots` measure 1800x944 and come from a different session than the published WebP files (1520x900 for Main and 1280x780 for Floating note), so the originals for those four images are missing and their 100% cannot be verified from the repository; there is no indication that it is wrong.
-
-### Recapturar el Recortador de vídeo (ES)
-
-La pareja del recortador de CyberSnap no cuadra: EN mide 1078x905 y ES 1678x1138, con proporciones distintas (1,19 frente a 1,47). Para rehacer la ES:
-
-1. Usar la misma build que registra la fila (hoy 1.25.1) y el mismo vídeo de demo de la toma EN. **Ese vídeo no está en el repositorio**: hay que recuperarlo de la sesión original o grabar uno nuevo; si se graba otro, hay que regenerar también la EN para que la escena coincida.
-2. Poner la interfaz en español y abrir el recortador con el mismo clip, fotograma visible, posición de reproducción y estado (marcas de entrada y salida, bucle, pestaña y controles) que la EN.
-3. Ajustar la ventana hasta que la captura mida 1078x905 píxeles, la misma proporción que la EN. No recortar ni escalar la imagen después.
-4. Capturar la ventana completa en PNG, sin barra de tareas ni escritorio, y conservar el original fuera de `public/`.
-5. Exportar a WebP de alta calidad, comprobar que sigue en 1078x905 y sustituir `public/screenshots/cybersnap/video-trimmer-es.webp`.
-6. Actualizar en el log el tamaño, el peso, la fecha y la versión de la fila, y retirar la nota que pone el 100% de ES en duda. Ejecutar `node scripts/verify-docs.mjs` antes de publicar.
-
-## Pendientes de cobertura multi-tema
-
-Bloque de control interno para el pendiente «Cobertura multi-tema (Gris y Claro)». Registra una vista principal representativa por app, idioma y tema. Estas parejas no están incluidas en los 88 WebP publicados ni en los 4 borradores.
-
-Patrón de nombres sugerido: `main-gray-en.webp`, `main-gray-es.webp`, `main-light-en.webp` y `main-light-es.webp` dentro de `public/screenshots/<slug>/`. En apps sin ficha pública, usar `docs/draft-screenshots/<slug>/` hasta la publicación. Versión, escala, fecha, archivo, peso, alt y pie se completan al capturar; el estado pasa a `capturada`, `validada` o `publicada` según avance.
-
-| App | Vista | Idioma | Versión | Tema | Escala | Fecha | Archivo | Peso | Alt | Pie | Estado |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| CyberClock | Principal | EN | - | Gris | - | - | - | - | - | - | pendiente |
-| CyberClock | Principal | ES | - | Gris | - | - | - | - | - | - | pendiente |
-| CyberClock | Principal | EN | - | Claro | - | - | - | - | - | - | pendiente |
-| CyberClock | Principal | ES | - | Claro | - | - | - | - | - | - | pendiente |
-| CyberFeeds | Principal | EN | - | Gris | - | - | - | - | - | - | pendiente |
-| CyberFeeds | Principal | ES | - | Gris | - | - | - | - | - | - | pendiente |
-| CyberFeeds | Principal | EN | - | Claro | - | - | - | - | - | - | pendiente |
-| CyberFeeds | Principal | ES | - | Claro | - | - | - | - | - | - | pendiente |
-| CyberFiles | Principal | EN | - | Gris | - | - | - | - | - | - | pendiente |
-| CyberFiles | Principal | ES | - | Gris | - | - | - | - | - | - | pendiente |
-| CyberFiles | Principal | EN | - | Claro | - | - | - | - | - | - | pendiente |
-| CyberFiles | Principal | ES | - | Claro | - | - | - | - | - | - | pendiente |
-| CyberGo | Principal | EN | - | Gris | - | - | - | - | - | - | pendiente |
-| CyberGo | Principal | ES | - | Gris | - | - | - | - | - | - | pendiente |
-| CyberGo | Principal | EN | - | Claro | - | - | - | - | - | - | pendiente |
-| CyberGo | Principal | ES | - | Claro | - | - | - | - | - | - | pendiente |
-| CyberLauncher | Principal | EN | - | Gris | - | - | - | - | - | - | pendiente |
-| CyberLauncher | Principal | ES | - | Gris | - | - | - | - | - | - | pendiente |
-| CyberLauncher | Principal | EN | - | Claro | - | - | - | - | - | - | pendiente |
-| CyberLauncher | Principal | ES | - | Claro | - | - | - | - | - | - | pendiente |
-| CyberManager | Principal | EN | - | Gris | - | - | - | - | - | - | pendiente |
-| CyberManager | Principal | ES | - | Gris | - | - | - | - | - | - | pendiente |
-| CyberManager | Principal | EN | - | Claro | - | - | - | - | - | - | pendiente |
-| CyberManager | Principal | ES | - | Claro | - | - | - | - | - | - | pendiente |
-| CyberNotes | Principal | EN | - | Gris | - | - | - | - | - | - | pendiente |
-| CyberNotes | Principal | ES | - | Gris | - | - | - | - | - | - | pendiente |
-| CyberNotes | Principal | EN | - | Claro | - | - | - | - | - | - | pendiente |
-| CyberNotes | Principal | ES | - | Claro | - | - | - | - | - | - | pendiente |
-| CyberPDF | Principal | EN | - | Gris | - | - | - | - | - | - | pendiente |
-| CyberPDF | Principal | ES | - | Gris | - | - | - | - | - | - | pendiente |
-| CyberPDF | Principal | EN | - | Claro | - | - | - | - | - | - | pendiente |
-| CyberPDF | Principal | ES | - | Claro | - | - | - | - | - | - | pendiente |
-| CyberPaste | Principal (Full) | EN | - | Gris | - | - | - | - | - | - | pendiente |
-| CyberPaste | Principal (Full) | ES | - | Gris | - | - | - | - | - | - | pendiente |
-| CyberPaste | Principal (Full) | EN | - | Claro | - | - | - | - | - | - | pendiente |
-| CyberPaste | Principal (Full) | ES | - | Claro | - | - | - | - | - | - | pendiente |
-| CyberSnap | Principal (Overlay) | EN | - | Gris | - | - | - | - | - | - | pendiente |
-| CyberSnap | Principal (Overlay) | ES | - | Gris | - | - | - | - | - | - | pendiente |
-| CyberSnap | Principal (Overlay) | EN | - | Claro | - | - | - | - | - | - | pendiente |
-| CyberSnap | Principal (Overlay) | ES | - | Claro | - | - | - | - | - | - | pendiente |
-| CyberTray | Principal | EN | - | Gris | - | - | - | - | - | - | pendiente |
-| CyberTray | Principal | ES | - | Gris | - | - | - | - | - | - | pendiente |
-| CyberTray | Principal | EN | - | Claro | - | - | - | - | - | - | pendiente |
-| CyberTray | Principal | ES | - | Claro | - | - | - | - | - | - | pendiente |
-| CyberViewer | Principal | EN | - | Gris | - | - | - | - | - | - | pendiente |
-| CyberViewer | Principal | ES | - | Gris | - | - | - | - | - | - | pendiente |
-| CyberViewer | Principal | EN | - | Claro | - | - | - | - | - | - | pendiente |
-| CyberViewer | Principal | ES | - | Claro | - | - | - | - | - | - | pendiente |
-| CyberWall | Principal | EN | - | Gris | - | - | - | - | - | - | pendiente |
-| CyberWall | Principal | ES | - | Gris | - | - | - | - | - | - | pendiente |
-| CyberWall | Principal | EN | - | Claro | - | - | - | - | - | - | pendiente |
-| CyberWall | Principal | ES | - | Claro | - | - | - | - | - | - | pendiente |
-| CyberWords | Principal | EN | - | Gris | - | - | - | - | - | - | pendiente |
-| CyberWords | Principal | ES | - | Gris | - | - | - | - | - | - | pendiente |
-| CyberWords | Principal | EN | - | Claro | - | - | - | - | - | - | pendiente |
-| CyberWords | Principal | ES | - | Claro | - | - | - | - | - | - | pendiente |
-## Pendientes de ilustración documental
-
-Bloque de control interno para el pendiente «Ilustración de wikis y documentación». Cubre las 14 wikis bilingües. Son capturas de contexto: pueden mostrar un paso, un menú o un estado, no hace falta que sean ventanas completas de escaparate. Cada pareja EN/ES debe usar la misma escena.
-
-Un README solo añadirá una imagen adicional si aclara una opción no evidente. Esa imagen se contabiliza aparte y respeta el máximo de dos capturas por sección acordado para la galería del sitio.
-
-| App | Wiki | Página objetivo | Idiomas | Uso previsto | Estado |
-| --- | --- | --- | --- | --- | --- |
-| CyberClock | `CyberClock.wiki` | `How-Do-You-Use` / `How-Do-You-Use-es` | EN/ES | Full/Mini, alarmas y widgets flotantes | pendiente |
-| CyberFeeds | `CyberFeeds.wiki` | `How-Do-You-Use` / `How-Do-You-Use-es` | EN/ES | asistente inicial, carpetas y lector enfocado | pendiente |
-| CyberFiles | `CyberFiles.wiki` | `How-Do-You-Use` / `How-Do-You-Use-es` | EN/ES | doble panel, operaciones y diálogos de seguridad | pendiente |
-| CyberGo | `CyberGo.wiki` | `Quick-Add` / `Quick-Add-es` | EN/ES | frase natural, tareas y eventos | pendiente |
-| CyberLauncher | `CyberLauncher.wiki` | `Activation` / `Activation-es` | EN/ES | activación, terminal y HUD | pendiente |
-| CyberManager | `CyberManager.wiki` | `Process-Management` / `Process-Management-es` | EN/ES | filtros, modo compacto y rendimiento | pendiente |
-| CyberNotes | `CyberNotes.wiki` | `Editing` / `Editing-es` | EN/ES | pestañas, editor y nota flotante | pendiente |
-| CyberPDF | `CyberPDF.wiki` | `How-Do-You-Use` / `How-Do-You-Use-es` | EN/ES | índice, marcadores y resaltados | pendiente |
-| CyberPaste | `CyberPaste.wiki` | `Clipboard-Engine` / `Clipboard-Engine-es` | EN/ES | Full/Compact, carpetas y detalle OCR | pendiente |
-| CyberSnap | `CyberSnap.wiki` | `Annotation-Editor` / `Annotation-Editor-es` | EN/ES | captura, anotación y herramientas | pendiente |
-| CyberTray | `CyberTray.wiki` | `Cyber-Vault` / `Cyber-Vault-es` | EN/ES | hotspots, estante y bóveda | pendiente |
-| CyberViewer | `CyberViewer.wiki` | `Editing` / `Editing-es` | EN/ES | pestañas, ajustes y audio/vídeo | pendiente |
-| CyberWall | `CyberWall.wiki` | `Connection-Monitoring` / `Connection-Monitoring-es` | EN/ES | reglas, aviso de conexión y tráfico | pendiente |
-| CyberWords | `CyberWords.wiki` | `Dictionary-Card` / `Dictionary-Card-es` | EN/ES | panel junto al cursor y ficha de palabra | pendiente |
