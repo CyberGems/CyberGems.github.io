@@ -52,6 +52,8 @@ const REPO_DIRS = {
   cybernotes: 'CyberNotes',
   cyberpaste: 'CyberPaste',
   cyberpdf: 'CyberPDF',
+  cybergo: 'CyberGo',
+  cyberwords: 'CyberWords',
   cyberviewer: 'CyberViewer',
   cybersnap: 'CyberSnap',
 };
@@ -136,6 +138,35 @@ const PROBES = [
           return chimes + count(block[1], /^ {2}'[^']+':/gm);
         },
       },
+      {
+        claim: /to (\d+)%, (\d+)% or (\d+)% after (\d+) or (\d+) seconds, or (\d+)% after (\d+) seconds/i,
+        derive() {
+          const html = readSibling('CyberClock', 'src/main/index.html');
+          if (!html) return null;
+          const select = html.match(/<select id="s-mini-auto-fade"[\s\S]*?<\/select>/);
+          if (!select) return null;
+          // The select encodes each preset as "<opacity>_<seconds>". Reading it
+          // instead of the prose keeps the claim in step with the opacity values
+          // and with the one target that only exists at the shorter delay.
+          const pairs = [...select[0].matchAll(/<option value="(\d+)_(\d+)"/g)]
+            .map((match) => [Number(match[1]), Number(match[2])]);
+          if (pairs.length === 0) return null;
+          const seconds = [...new Set(pairs.map(([, time]) => time))].sort((a, b) => a - b);
+          const byOpacity = new Map();
+          for (const [opacity, time] of pairs) {
+            if (!byOpacity.has(opacity)) byOpacity.set(opacity, new Set());
+            byOpacity.get(opacity).add(time);
+          }
+          const everywhere = [...byOpacity].filter(([, times]) => seconds.every((time) => times.has(time)));
+          const shortOnly = [...byOpacity].filter(([, times]) => !seconds.every((time) => times.has(time)));
+          return [
+            ...everywhere.map(([opacity]) => opacity).sort((a, b) => b - a),
+            ...seconds,
+            ...shortOnly.map(([opacity]) => opacity).sort((a, b) => b - a),
+            seconds[0],
+          ];
+        },
+      },
     ],
   },
   {
@@ -185,6 +216,13 @@ const PROBES = [
           return block ? block[1].split(',').filter((name) => name.trim()).length : null;
         },
       },
+      {
+        claim: /(\d+) ms activity/i,
+        derive() {
+          const collector = readSibling('CyberManager', 'src/CyberManager.Core/Engine/DiskMetricsCollector.cs');
+          return collector ? matchNumber(collector, /SampleInterval\s*=\s*TimeSpan\.FromMilliseconds\((\d+)\)/) : null;
+        },
+      },
     ],
   },
   {
@@ -213,6 +251,37 @@ const PROBES = [
             matchNumber(models, /max_items:\s*(\d+)/),
             matchNumber(panel, /max="(\d+)"/),
           ];
+        },
+      },
+      {
+        claim: /in all (\w+) interface languages/i,
+        derive() {
+          const registry = readSibling('CyberPaste', 'frontend/src/i18n/languages.json');
+          return registry ? JSON.parse(registry).languages.length : null;
+        },
+      },
+    ],
+  },
+  {
+    slug: 'cybergo',
+    claims: [
+      {
+        claim: /in any of the (\w+) languages/i,
+        derive() {
+          const registry = readSibling('CyberGo', 'shared/languages.json');
+          return registry ? Object.keys(JSON.parse(registry).languages).length : null;
+        },
+      },
+    ],
+  },
+  {
+    slug: 'cyberwords',
+    claims: [
+      {
+        claim: /Interface in (\w+) languages/i,
+        derive() {
+          const registry = readSibling('CyberWords', 'frontend/src/i18n/languages.json');
+          return registry ? JSON.parse(registry).languages.length : null;
         },
       },
     ],
@@ -379,6 +448,16 @@ const README_PROBES = [
       },
     ],
   },
+  {
+    slug: 'cyberwords',
+    claims: [
+      {
+        file: 'README.md',
+        claim: /(\d+) themes \(CyberWords, Gray and Light\) plus System/g,
+        derive: 'cyberwords-theme-faces',
+      },
+    ],
+  },
 ];
 
 /** Derivation registry, shared by the entry, wiki and README probes. */
@@ -433,6 +512,14 @@ const DERIVATIONS = {
   // is the wording mistake the README and wiki made.
   'cyberpaste-theme-faces': () => {
     const source = readSibling('CyberPaste', 'frontend/src/hooks/useTheme.ts');
+    if (!source) return null;
+    const block = source.match(/const THEME_CLASSES = \[([^\]]+)\]/);
+    return block ? count(block[1], /'[a-z]+'/g) : null;
+  },
+  // CyberWords ships the same three faces as CyberPaste. "system" picks between
+  // its own dark face and light, so it is a mode, not a fourth look.
+  'cyberwords-theme-faces': () => {
+    const source = readSibling('CyberWords', 'frontend/src/hooks/useTheme.ts');
     if (!source) return null;
     const block = source.match(/const THEME_CLASSES = \[([^\]]+)\]/);
     return block ? count(block[1], /'[a-z]+'/g) : null;

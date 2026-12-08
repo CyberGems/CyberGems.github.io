@@ -70,7 +70,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p .apps
-          for app in CyberClock CyberTray CyberLauncher CyberManager CyberNotes CyberPaste CyberPDF CyberViewer CyberSnap; do
+          for app in CyberClock CyberTray CyberLauncher CyberManager CyberNotes CyberPaste CyberPDF CyberGo CyberWords CyberViewer CyberSnap; do
             if [ -d ".apps/$app/.git" ]; then
               echo "Refreshing $app"
               git -C ".apps/$app" fetch --depth 1 origin HEAD
