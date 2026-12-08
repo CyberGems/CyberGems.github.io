@@ -23,6 +23,7 @@ Cada aplicación elige uno de los presets definidos en `template.html`, conserva
 - `trio-fan`: ventana principal centrada al frente con dos vistas secundarias abiertas detrás a izquierda y derecha.
 - `trio-columns`: tres ventanas o paneles alineados en columnas lado a lado (disponible para futuras vistas compactas o verticales).
 - `fullscreen`: superposición a pantalla completa borde a borde dentro de la laptop, cubriendo el fondo base y la barra de tareas sin marco de ventana (ideal para capturas de overlay como CyberSnap).
+- `maximized`: ventana maximizada borde a borde sobre el área de trabajo, respetando visible la barra de tareas inferior con la hora e ícono activo (ideal para launchers de pantalla completa como CyberTray y CyberLauncher).
 
 ## Inventario por aplicación
 
@@ -32,12 +33,12 @@ Las 10 aplicaciones publicadas en el sitio ya tienen su entrada bilingüe config
 | --- | --- | --- | --- |
 | CyberClock | `single` | `main-{lang}.webp` | Configurada |
 | CyberFeeds | `single` | `main-{lang}.webp` | Configurada |
-| CyberLauncher | `single` | `main-{lang}.webp` | Configurada |
+| CyberLauncher | `maximized` | `main-{lang}.webp` | Configurada |
 | CyberManager | `duo` | `main-{lang}.webp`, `compact-{lang}.webp` | Configurada |
 | CyberNotes | `single` | `main-{lang}.webp` | Configurada |
 | CyberPaste | `duo` | `main-{lang}.webp`, `compact-{lang}.webp` | Configurada |
 | CyberSnap | `fullscreen` | `main-{lang}.webp` | Configurada |
-| CyberTray | `single` | `main-{lang}.webp` | Configurada |
+| CyberTray | `maximized` | `main-{lang}.webp` | Configurada |
 | CyberViewer | `single` | `main-{lang}.webp` | Configurada |
 | CyberWall | `trio-fan` | `main-{lang}.webp`, `traffic-{lang}.webp`, `connections-{lang}.webp` | Configurada |
 | CyberFiles, CyberGo, CyberPDF, CyberWords | Pendiente | A definir cuando tengan capturas reales publicadas | Diferida |

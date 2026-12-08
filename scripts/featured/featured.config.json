@@ -26,7 +26,7 @@
       ]
     },
     "cyberlauncher": {
-      "preset": "single",
+      "preset": "maximized",
       "appIcon": "public/icons/apps/cyberlauncher.png",
       "slots": [
         {
@@ -91,7 +91,7 @@
       ]
     },
     "cybertray": {
-      "preset": "single",
+      "preset": "maximized",
       "appIcon": "public/icons/apps/cybertray.png",
       "slots": [
         {

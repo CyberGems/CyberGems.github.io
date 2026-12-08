@@ -312,6 +312,31 @@
       object-fit: cover;
     }
 
+    /* PRESET: maximized (edge-to-edge workspace above taskbar, preserving taskbar visibility) */
+    .desktop-area[data-preset="maximized"] {
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 36px;
+      padding: 0;
+      background: #040814;
+    }
+    .desktop-area[data-preset="maximized"] .app-window {
+      width: 100%;
+      height: 100%;
+      border-radius: 0;
+      box-shadow: none;
+      background: #040814;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .desktop-area[data-preset="maximized"] .app-window img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
     /* Modern Glass Taskbar */
     .taskbar {
       position: absolute;
