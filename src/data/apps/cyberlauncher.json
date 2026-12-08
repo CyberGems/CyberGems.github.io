@@ -81,8 +81,20 @@
       "es": "Fija accesos frecuentes, favoritos plegables y anclajes en la barra de tareas, y organízalos en Todo y categorías por color con barra lateral colapsable"
     },
     {
-      "en": "Bilingual initial setup with curated sample shortcuts and an optional CyberBot Assistant toggle",
-      "es": "Configuración inicial bilingüe con accesos de ejemplo listos para usar y activación opcional del Asistente CyberBot"
+      "en": "Initial setup in English, Spanish, German, French, Italian or Brazilian Portuguese, with curated sample shortcuts and an optional CyberBot Assistant toggle",
+      "es": "Configuración inicial en inglés, español, alemán, francés, italiano o portugués de Brasil, con accesos de ejemplo listos para usar y activación opcional del Asistente CyberBot"
+    },
+    {
+      "en": "Use the interface, installer and native menus in every shipped language, with settings search across all catalogs",
+      "es": "Usa la interfaz, el instalador y los menús nativos en todos los idiomas incluidos, con búsqueda de ajustes en todos los catálogos"
+    },
+    {
+      "en": "Drop a folder onto the launcher to create a shortcut that opens it in Explorer",
+      "es": "Suelta una carpeta en el lanzador para crear un acceso que la abre en el Explorador"
+    },
+    {
+      "en": "Follow the animated tray tip to pin the launcher beside the taskbar after the first-run setup",
+      "es": "Sigue el tip animado de la bandeja para fijar el lanzador junto a la barra de tareas tras la configuración inicial"
     },
     {
       "en": "Access launcher actions and navigation instantly with Ctrl+K command palette",
