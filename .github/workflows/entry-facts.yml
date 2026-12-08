@@ -83,3 +83,11 @@ jobs:
 
       - name: Verify entry and wiki facts
         run: node scripts/check-app-entries.mjs --apps-root .apps --require-all
+
+      # The edge cases a green run never reaches: missing checkout, unfetched
+      # wiki, a dropped entry, and the absence rule. Runs against the same
+      # clones, so the "real tree verifies" case stays truthful here too.
+      - name: Test the facts checker
+        env:
+          APP_ROOT: .apps
+        run: node --test scripts/check-app-entries.checks.mjs

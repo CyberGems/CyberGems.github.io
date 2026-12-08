@@ -17,7 +17,8 @@
     "astro": "astro",
     "suite:check": "node scripts/verify-suite-copies.mjs",
     "suite:sync": "node scripts/build-suite-json.mjs && node scripts/sync-suite-copies.mjs",
-    "entries:check": "node scripts/check-app-entries.mjs"
+    "entries:check": "node scripts/check-app-entries.mjs",
+    "entries:test": "node --test scripts/check-app-entries.checks.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",
