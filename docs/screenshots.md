@@ -37,7 +37,7 @@ Cuando llegue ese momento, revalidar versiones, idiomas disponibles, capturas de
 | --- | --- | --- | --- |
 | CyberFeeds | Carpetas y fuentes a la izquierda, lista con artículos y lector abierto con contenido legible. | No es necesario para la primera tanda. | **Publicada — capturas publicadas** |
 | CyberSnap | Editor de anotaciones con una captura de demo, dos flechas, un recuadro y un texto breve. Mantener las herramientas visibles. | Resultado de OCR con el texto reconocido y sus controles visibles. | Publicada |
-| CyberPaste | Historial con texto, código, imagen, URL y archivo; carpetas y un clip fijado visibles. | Visor de un clip de imagen con su texto OCR. | Publicada |
+| CyberPaste | Historial con texto, imagen, código y URL sembrados por el asistente, carpetas reales y el panel de detalles abierto. | Visor de un clip de imagen con su texto OCR. | Publicada |
 | CyberNotes | Carpetas de colores, varias notas y pestañas; una nota abierta con título, lista y un bloque de código breve. | Una nota flotante junto a la ventana principal. | Publicada |
 | CyberManager | Lista de procesos, columnas de consumo y gráficas de CPU/memoria con actividad real moderada. | Vista de rendimiento de discos con sus gráficas y métricas. | Publicada |
 | CyberViewer | Una imagen propia o autorizada grande, miniaturas de la carpeta y controles de visualización visibles. | No es necesario para la primera tanda. | Publicada |
@@ -58,7 +58,7 @@ Usar contenido preparado para las capturas y reutilizarlo entre apps cuando teng
 
 - Proyecto ficticio: **Proyecto Orión / Project Orion**.
 - CyberNotes: carpetas Proyecto, Ideas y Referencia; entre 6 y 10 notas. Una nota titulada Plan de la semana / Weekly plan con tres tareas y un fragmento de código sencillo.
-- CyberPaste: entre 8 y 12 clips de varios tipos. Usar texto, imágenes, archivos y enlaces de demostración.
+- CyberPaste: los cinco clips de ejemplo de la app (texto, imagen, código y enlace) más una o dos carpetas reales. No inventar clips: el asistente inicial siembra ese contenido en el idioma de la toma.
 - CyberFeeds: tres carpetas, varias fuentes y entre 8 y 12 artículos. Abrir un artículo propio de contenido atemporal. **Evitar títulos con número de versión o fechas**: el piloto retirado mostraba «CyberFeeds 1.21: a calmer way to keep up» con fecha de septiembre de 2026, una referencia que quedó desactualizada en cuanto avanzó la versión estable.
 - CyberFiles: carpetas y archivos de Proyecto Orión con nombres aptos para publicación, en ambos paneles; sin rutas personales.
 - CyberGo: tareas y eventos de Proyecto Orión creados con Quick Add en el idioma de la toma; nombres genéricos en recordatorios.
