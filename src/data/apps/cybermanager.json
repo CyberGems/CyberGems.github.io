@@ -70,7 +70,7 @@
     { "en": "Track process lifecycle state with a dedicated Status column and smooth animated fade highlights for new and exited processes", "es": "Sigue el ciclo de vida con la columna Estado y suaves animaciones de desvanecimiento para procesos nuevos y finalizados" },
     { "en": "Redesigned context menu with native Windows Acrylic blur, centered hairline dividers and quick access to End Task", "es": "Menú contextual rediseñado con desenfoque Acrylic nativo de Windows, separadores centrados y acceso inmediato a Finalizar tarea" },
     { "en": "Review and enable or disable startup apps in the Startup tab, with confirmation and automatic backup of the original value", "es": "Revisa y habilita o deshabilita apps de arranque en la pestaña Inicio, con confirmación y respaldo automático del valor original" },
-    { "en": "Three themes, adjustable row size and English or Spanish interface", "es": "Tres temas, tamaño de fila ajustable e interfaz en inglés o español" }
+    { "en": "Three themes, adjustable row size and an interface in six languages", "es": "Tres temas, tamaño de fila ajustable e interfaz en seis idiomas" }
   ],
   "useCases": {
     "roles": [

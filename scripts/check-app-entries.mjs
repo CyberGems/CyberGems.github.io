@@ -175,6 +175,15 @@ const PROBES = [
           return source ? matchNumber(source, /MaxRecentTasks\s*=\s*(\d+)/) : null;
         },
       },
+      {
+        claim: /an interface in (\w+) languages/i,
+        derive() {
+          const source = readSibling('CyberManager', 'src/CyberManager.Common/I18n/Languages.cs');
+          if (!source) return null;
+          const block = source.match(/public static IReadOnlyList<Lang> All \{ get; \} =\s*\[([^\]]+)\]/);
+          return block ? block[1].split(',').filter((name) => name.trim()).length : null;
+        },
+      },
     ],
   },
   {
@@ -269,6 +278,35 @@ const NUMBER_WORDS = {
 const WORD_ALTERNATION = Object.keys(NUMBER_WORDS)
   .sort((a, b) => b.length - a.length)
   .join('|');
+
+/** Every string value in an entry, including nested localized blocks. */
+function collectStrings(value, out = []) {
+  if (typeof value === 'string') out.push(value);
+  else if (Array.isArray(value)) for (const item of value) collectStrings(item, out);
+  else if (value && typeof value === 'object') for (const item of Object.values(value)) collectStrings(item, out);
+  return out;
+}
+
+/**
+ * Absence probes: claims that must stay out of an entry because no derivation
+ * can back them. CyberPaste highlights code through syntect's default pack,
+ * which is a set of grammar definitions, not a language count the app exposes.
+ * The entry therefore states the capability without a figure, and this probe
+ * fails if a number comes back. `context` keeps the rule scoped: the six
+ * interface languages are a different, backed claim.
+ */
+const ABSENCE_PROBES = [
+  {
+    slug: 'cyberpaste',
+    reason: 'the highlighter exposes no language count; keep the number out',
+    pattern: new RegExp(
+      `\\b(\\d+|${WORD_ALTERNATION})\\+?\\s*(?:programming\\s+)?` +
+      '(?:languages?|idiomas?|lenguajes?|langues?|sprachen|lingue|linguagens)\\b',
+      'i',
+    ),
+    context: /highlight|resalt|syntax|sintaxis|surlign|hervorheb/i,
+  },
+];
 
 /**
  * App README probes: each app repository documents its own counts, and those
@@ -544,6 +582,40 @@ function asNumber(token) {
 const problems = [];
 let checked = 0;
 let skipped = 0;
+let absenceChecked = 0;
+
+/**
+ * Apply the absence probes before the numeric ones. A locale string that names
+ * a count the app cannot prove is a failure even though there is nothing to
+ * compare it against.
+ */
+for (const probe of ABSENCE_PROBES) {
+  const entryFile = path.join(entriesDir, `${probe.slug}.json`);
+  if (!fs.existsSync(entryFile)) {
+    problems.push(`${probe.slug}: entry file is missing`);
+    continue;
+  }
+  if (!fs.existsSync(path.join(appRoot, REPO_DIRS[probe.slug] ?? probe.slug))) {
+    skipped += 1;
+    if (requireAll) {
+      problems.push(`${probe.slug}: ../${REPO_DIRS[probe.slug] ?? probe.slug} was required but is not checked out`);
+    } else {
+      console.log(`SKIP ${probe.slug}: ../${REPO_DIRS[probe.slug] ?? probe.slug} is not checked out`);
+    }
+    continue;
+  }
+  const entry = JSON.parse(fs.readFileSync(entryFile, 'utf8'));
+  absenceChecked += 1;
+  for (const text of collectStrings(entry)) {
+    if (!probe.context.test(text)) continue;
+    const match = text.match(probe.pattern);
+    if (match) {
+      problems.push(
+        `${probe.slug}: "${text.slice(0, 120)}" states "${match[0]}"; ${probe.reason}`,
+      );
+    }
+  }
+}
 
 for (const probe of PROBES) {
   const entryFile = path.join(entriesDir, `${probe.slug}.json`);
@@ -710,7 +782,7 @@ for (const probe of README_PROBES) {
 if (problems.length > 0) {
   console.error(
     `Facts check FAILED (${checked + wikiChecked + readmeChecked} checked, ` +
-    `${skipped + wikiSkipped + readmeSkipped} skipped):`,
+    `${absenceChecked} absence rules, ${skipped + wikiSkipped + readmeSkipped} skipped):`,
   );
   for (const problem of problems) console.error(`  - ${problem}`);
   console.error('Update the entry, page or README, or the probe if the app truly changed.');
@@ -718,6 +790,6 @@ if (problems.length > 0) {
 }
 console.log(
   `Facts verified: ${checked} entry claims, ${wikiChecked} wiki claims, ` +
-  `${readmeChecked} README claims, ` +
+  `${readmeChecked} README claims, ${absenceChecked} absence rules, ` +
   `${skipped + wikiSkipped + readmeSkipped} skipped (missing checkouts or wiki copies).`,
 );

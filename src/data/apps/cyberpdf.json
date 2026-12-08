@@ -89,8 +89,8 @@
       "es": "Buscador flotante con distinción de mayúsculas, palabra completa y contador de coincidencias"
     },
     {
-      "en": "Default, Gray and Light themes, live English/Spanish switching and system tray support",
-      "es": "Temas Predeterminado, Gris y Claro, cambio en vivo entre inglés y español y bandeja del sistema"
+      "en": "Default, Gray and Light themes, live switching between six languages and system tray support",
+      "es": "Temas Predeterminado, Gris y Claro, cambio en vivo entre seis idiomas y bandeja del sistema"
     }
   ],
   "useCases": {
