@@ -23,8 +23,8 @@
       "slug": "cybersnap",
       "languages": 6,
       "published": true,
-      "nativeReview": "pending",
-      "visualReview": "pending",
+      "nativeReview": "unspecified",
+      "visualReview": "unspecified",
       "reviewIssues": []
     },
     {
@@ -140,6 +140,15 @@
           "url": "https://github.com/CyberGems/CyberWall/issues/10"
         }
       ]
+    },
+    {
+      "name": "CyberPDF",
+      "slug": "cyberpdf",
+      "languages": 6,
+      "published": true,
+      "nativeReview": "unspecified",
+      "visualReview": "unspecified",
+      "reviewIssues": []
     }
   ]
 }

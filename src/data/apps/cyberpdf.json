@@ -1,15 +1,19 @@
 {
   "slug": "cyberpdf",
-  "published": false,
+  "published": true,
   "name": "CyberPDF",
   "emoji": "📄",
   "icon": "/icons/apps/cyberpdf.png",
   "accent": "#2AA9B8",
   "stack": ".NET 10 · WinForms · PDFium",
-  "license": "GPLv3",
+  "license": "GPL-3.0-only",
   "tagline": {
     "en": "A fast, lightweight PDF reader for Windows built directly on Chromium's PDFium.",
-    "es": "Un lector de PDF rápido y ligero para Windows construido directamente sobre PDFium de Chromium."
+    "es": "Un lector de PDF rápido y ligero para Windows construido directamente sobre PDFium de Chromium.",
+    "de": "Ein schneller, schlanker PDF-Reader für Windows, direkt auf Chromiums PDFium aufgebaut.",
+    "fr": "Un lecteur PDF rapide et léger pour Windows, construit directement sur PDFium de Chromium.",
+    "it": "Un lettore PDF veloce e leggero per Windows, costruito direttamente su PDFium di Chromium.",
+    "pt": "Um leitor de PDF rápido e leve para Windows, construído diretamente sobre o PDFium do Chromium."
   },
   "bannerTagline": {
     "en": "Fast, lightweight PDF reader on PDFium",
@@ -17,8 +21,8 @@
   },
   "bannerTitleAccent": "#2AA9B8",
   "description": {
-    "en": "CyberPDF opens documents in under half a second without carrying a browser runtime. Open multiple PDFs in tabs, jump to chapters from the outline panel, keep local highlights and bookmarks on disk, and search or print without leaving the window.\n\nPages render in horizontal bands straight into native bitmaps, so even tall engineering blueprints scroll smoothly on a steady memory budget. Everything stays private and offline: no accounts, no cloud sync and no telemetry.",
-    "es": "CyberPDF abre documentos en menos de medio segundo sin cargar un navegador completo. Abre varios PDF en pestañas, salta a capítulos desde el índice lateral, guarda resaltados y marcadores en disco y busca o imprime sin salir de la ventana.\n\nLas páginas se generan en franjas horizontales directamente sobre mapas de bits del sistema, para que incluso láminas enormes se desplacen con fluidez y un consumo estable. Todo permanece privado y sin conexión: sin cuentas, sin nube y sin telemetría."
+    "en": "CyberPDF opens documents in under half a second without carrying a browser runtime. Open multiple PDFs in tabs, jump to chapters from the outline panel, keep local highlights and bookmarks on disk, and search or print without leaving the window.\n\nPages render in horizontal bands straight into native bitmaps, so even tall engineering blueprints scroll smoothly on a steady memory budget. Everything stays private: no accounts, no cloud sync and no telemetry, and the only network request is an update check you can turn off.",
+    "es": "CyberPDF abre documentos en menos de medio segundo sin cargar un navegador completo. Abre varios PDF en pestañas, salta a capítulos desde el índice lateral, guarda resaltados y marcadores en disco y busca o imprime sin salir de la ventana.\n\nLas páginas se generan en franjas horizontales directamente sobre mapas de bits del sistema, para que incluso láminas enormes se desplacen con fluidez y un consumo estable. Todo permanece privado: sin cuentas, sin nube y sin telemetría, y la única petición de red es una comprobación de actualizaciones que puedes desactivar."
   },
   "highlightsTitle": {
     "en": "Direct PDFium speed, everyday reading tools",
@@ -167,5 +171,16 @@
   },
   "repo": "https://github.com/CyberGems/CyberPDF",
   "wiki": "https://github.com/CyberGems/CyberPDF/wiki",
-  "screenshot": null
+  "screenshot": {
+    "en": "/screenshots/cyberpdf/main-en.webp",
+    "es": "/screenshots/cyberpdf/main-es.webp"
+  },
+  "screenshotAlt": {
+    "en": "CyberPDF main window in the Default theme with the Project Orion brief open, the side panel showing personal bookmarks and the document outline, and a saved yellow text highlight",
+    "es": "Ventana principal de CyberPDF en el tema Predeterminado con el resumen de Proyecto Orión abierto, el panel lateral con marcadores personales e índice del documento, y un resaltado amarillo guardado"
+  },
+  "screenshotCaption": {
+    "en": "Reader window in the Default theme with the side panel (personal bookmarks and document outline) and a saved text highlight.",
+    "es": "Ventana de lectura en el tema Predeterminado con el panel lateral (marcadores personales e índice del documento) y un resaltado guardado."
+  }
 }
