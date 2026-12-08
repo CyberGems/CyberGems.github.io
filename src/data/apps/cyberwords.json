@@ -6,7 +6,7 @@
   "icon": "/icons/apps/cyberwords.png",
   "accent": "#33DEF0",
   "stack": "Tauri 2 · Rust · React",
-  "license": "GPLv3",
+  "license": "GPL-3.0-only",
   "tagline": {
     "en": "Look up the word under your cursor, anywhere in Windows.",
     "es": "Consulta la palabra que está bajo el cursor, en cualquier parte de Windows."
@@ -65,12 +65,12 @@
   },
   "features": [
     {
-      "en": "Global shortcut (Ctrl+Shift+D) to look up the word under the pointer without stealing focus",
-      "es": "Atajo global (Ctrl+Shift+D) para consultar la palabra bajo el puntero sin robar el foco"
+      "en": "Global shortcut (Alt+Shift+D) to look up the word under the pointer without stealing focus",
+      "es": "Atajo global (Alt+Shift+D) para consultar la palabra bajo el puntero sin robar el foco"
     },
     {
-      "en": "Dedicated search panel shortcut (Ctrl+Shift+F) and optional modifier+click lookup (Alt by default)",
-      "es": "Atajo para abrir el panel de búsqueda (Ctrl+Shift+F) y consulta opcional con modificador+clic (Alt por defecto)"
+      "en": "Dedicated search panel shortcut (Alt+Shift+F) and optional modifier+click lookup (Alt as the default modifier, gesture off until enabled)",
+      "es": "Atajo para abrir el panel de búsqueda (Alt+Shift+F) y consulta opcional con modificador+clic (Alt como modificador por defecto, gesto desactivado hasta que se active)"
     },
     {
       "en": "Three-layer Windows text capture (UI Automation, Win32 EM_CHARFROMPOS and MSAA) with manual search fallback",
@@ -89,8 +89,8 @@
       "es": "Caché SQLite local de 30 días e historial filtrable con palabras guardadas fijadas"
     },
     {
-      "en": "English and Spanish UI, CyberWords, Gray, Light and System themes, system tray mode and portable ZIP edition",
-      "es": "Interfaz en inglés y español, temas CyberWords, Gris, Claro y Sistema, modo en bandeja del sistema y edición portable en ZIP"
+      "en": "Interface in six languages (English, Spanish, German, French, Italian and Brazilian Portuguese), CyberWords, Gray, Light and System themes, system tray mode and portable ZIP edition",
+      "es": "Interfaz en seis idiomas (inglés, español, alemán, francés, italiano y portugués de Brasil), temas CyberWords, Gris, Claro y Sistema, modo en bandeja del sistema y edición portable en ZIP"
     }
   ],
   "useCases": {
@@ -137,8 +137,8 @@
           "es": "Consultar un término sin salir de tu ventana"
         },
         "text": {
-          "en": "Point at any word and press Ctrl+Shift+D to open a borderless card right beside the cursor.",
-          "es": "Apunta a cualquier palabra y pulsa Ctrl+Shift+D para abrir una ficha sin bordes justo al lado del cursor."
+          "en": "Point at any word and press Alt+Shift+D to open a borderless card right beside the cursor.",
+          "es": "Apunta a cualquier palabra y pulsa Alt+Shift+D para abrir una ficha sin bordes justo al lado del cursor."
         }
       },
       {
