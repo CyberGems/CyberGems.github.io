@@ -1,6 +1,6 @@
 # Registro de producción de capturas
 
-Control interno de capturas bilingües (EN / ES) según [docs/screenshots.md](./screenshots.md). Las imágenes de aplicaciones sin ficha pública (`cyberpdf`, `cyberfiles`) viven en `docs/draft-screenshots/` hasta su publicación oficial. `cybergo` y `cyberwords` todavía no tienen capturas. Estado verificado el 2026-12-08: 88 WebP publicados y 4 borradores. Los bloques finales «Pendientes de cobertura multi-tema» y «Pendientes de ilustración documental» registran, respectivamente, las parejas EN/ES de **Gris** y **Claro** que aún faltan y las capturas de contexto previstas para las wikis.
+Control interno de capturas bilingües (EN / ES). Las imágenes de aplicaciones sin ficha pública (`cyberpdf`, `cyberfiles`) viven en `docs/draft-screenshots/` hasta su publicación oficial. `cybergo` y `cyberwords` todavía no tienen capturas. Estado verificado el 2026-12-08: 88 WebP publicados y 4 borradores. Los bloques finales «Pendientes de cobertura multi-tema» y «Pendientes de ilustración documental» registran, respectivamente, las parejas EN/ES de **Gris** y **Claro** que aún faltan y las capturas de contexto previstas para las wikis.
 
 | App | Vista | Idioma | Versión | Tema | Escala | Fecha | Archivo | Peso | Alt | Pie | Estado |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -112,9 +112,20 @@ Nota sobre CyberSnap Recortador de vídeo: las dos filas declaran 100%, pero EN 
 
 Nota sobre CyberNotes: los PNG de `CyberNotes/docs/screenshots` miden 1800x944 y corresponden a otra sesión que los WebP publicados (1520x900 en Principal y 1280x780 en Nota flotante), así que faltan los originales de esas cuatro imágenes y su 100% no se puede verificar desde el repositorio; no hay indicio de que sea incorrecto. CyberNotes: the PNGs in `CyberNotes/docs/screenshots` measure 1800x944 and come from a different session than the published WebP files (1520x900 for Main and 1280x780 for Floating note), so the originals for those four images are missing and their 100% cannot be verified from the repository; there is no indication that it is wrong.
 
+### Recapturar el Recortador de vídeo (ES)
+
+La pareja del recortador de CyberSnap no cuadra: EN mide 1078x905 y ES 1678x1138, con proporciones distintas (1,19 frente a 1,47). Para rehacer la ES:
+
+1. Usar la misma build que registra la fila (hoy 1.25.1) y el mismo vídeo de demo de la toma EN. **Ese vídeo no está en el repositorio**: hay que recuperarlo de la sesión original o grabar uno nuevo; si se graba otro, hay que regenerar también la EN para que la escena coincida.
+2. Poner la interfaz en español y abrir el recortador con el mismo clip, fotograma visible, posición de reproducción y estado (marcas de entrada y salida, bucle, pestaña y controles) que la EN.
+3. Ajustar la ventana hasta que la captura mida 1078x905 píxeles, la misma proporción que la EN. No recortar ni escalar la imagen después.
+4. Capturar la ventana completa en PNG, sin barra de tareas ni escritorio, y conservar el original fuera de `public/`.
+5. Exportar a WebP de alta calidad, comprobar que sigue en 1078x905 y sustituir `public/screenshots/cybersnap/video-trimmer-es.webp`.
+6. Actualizar en el log el tamaño, el peso, la fecha y la versión de la fila, y retirar la nota que pone el 100% de ES en duda. Ejecutar `node scripts/verify-docs.mjs` antes de publicar.
+
 ## Pendientes de cobertura multi-tema
 
-Bloque de control interno para el pendiente «Cobertura multi-tema (Gris y Claro)» de [docs/screenshots.md](./screenshots.md). Registra una vista principal representativa por app, idioma y tema. Estas parejas no están incluidas en los 88 WebP publicados ni en los 4 borradores.
+Bloque de control interno para el pendiente «Cobertura multi-tema (Gris y Claro)». Registra una vista principal representativa por app, idioma y tema. Estas parejas no están incluidas en los 88 WebP publicados ni en los 4 borradores.
 
 Patrón de nombres sugerido: `main-gray-en.webp`, `main-gray-es.webp`, `main-light-en.webp` y `main-light-es.webp` dentro de `public/screenshots/<slug>/`. En apps sin ficha pública, usar `docs/draft-screenshots/<slug>/` hasta la publicación. Versión, escala, fecha, archivo, peso, alt y pie se completan al capturar; el estado pasa a `capturada`, `validada` o `publicada` según avance.
 
@@ -178,7 +189,7 @@ Patrón de nombres sugerido: `main-gray-en.webp`, `main-gray-es.webp`, `main-lig
 | CyberWords | Principal | ES | - | Claro | - | - | - | - | - | - | pendiente |
 ## Pendientes de ilustración documental
 
-Bloque de control interno para el pendiente «Ilustración de wikis y documentación» de [docs/screenshots.md](./screenshots.md). Cubre las 14 wikis bilingües. Son capturas de contexto: pueden mostrar un paso, un menú o un estado, no hace falta que sean ventanas completas de escaparate. Cada pareja EN/ES debe usar la misma escena.
+Bloque de control interno para el pendiente «Ilustración de wikis y documentación». Cubre las 14 wikis bilingües. Son capturas de contexto: pueden mostrar un paso, un menú o un estado, no hace falta que sean ventanas completas de escaparate. Cada pareja EN/ES debe usar la misma escena.
 
 Un README solo añadirá una imagen adicional si aclara una opción no evidente. Esa imagen se contabiliza aparte y respeta el máximo de dos capturas por sección acordado para la galería del sitio.
 

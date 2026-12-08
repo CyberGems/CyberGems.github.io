@@ -112,7 +112,7 @@ Todas las páginas son estáticas, amigables con SEO y se sirven desde un domini
 * **`src/data/ui.json`** — cadenas de UI compartidas para navegación, encabezado, secciones y pie de página (`en` / `es`), editables en el CMS.
 * **`src/pages/`** — `/` (inglés) y `/es/` (español), más `/apps/[slug]` páginas por app en ambos idiomas, más `changelog` y `docs`.
 * **`public/screenshots/`** contiene capturas estáticas opcionales. Se usa una explicación conceptual configurada hasta que se aporte una captura real.
-* **Producción de capturas:** el [plan de captura bilingüe](docs/screenshots.md) define las escenas requeridas, el contenido de demostración, la preparación de imágenes y el trabajo pendiente de galería localizada.
+* **Capturas:** las parejas EN/ES viven en `public/screenshots/<slug>/` y mantienen la misma escala, tamaño y disposición en ambos idiomas.
 * **`wikis/` + `public/wikis/`** — generados; no editar a mano (ver abajo).
 
 Para actualizar una app: edita su JSON en `src/data/apps/` o usa el CMS visual en `/admin` — la página de inicio, las páginas de app, el changelog y los docs lo recogen automáticamente.

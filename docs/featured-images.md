@@ -2,7 +2,7 @@
 
 Documento interno de `CyberGems/CyberGems.github.io`. Describe el generador automatizado de imágenes destacadas (`featured images`) para portada en la web y en la cabecera de los READMEs de cada aplicación.
 
-Las capturas de documentación y wikis en `public/screenshots/` permanecen limpias, sin marcos ni fondos añadidos, tal como define [screenshots.md](file:///C:/CyberGems/_Website/docs/screenshots.md). El generador de featured images toma esas mismas capturas reales EN/ES e íconos oficiales y los compone dentro de una plantilla única renderizada con Playwright y Sharp.
+Las capturas de documentación y wikis en `public/screenshots/` permanecen limpias, sin marcos ni fondos añadidos. El generador de featured images toma esas mismas capturas reales EN/ES e íconos oficiales y los compone dentro de una plantilla única renderizada con Playwright y Sharp.
 
 ## Arquitectura y archivos
 
