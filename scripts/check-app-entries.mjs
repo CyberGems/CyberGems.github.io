@@ -51,6 +51,7 @@ const REPO_DIRS = {
   cybermanager: 'CyberManager',
   cybernotes: 'CyberNotes',
   cyberpaste: 'CyberPaste',
+  cyberpdf: 'CyberPDF',
   cyberviewer: 'CyberViewer',
   cybersnap: 'CyberSnap',
 };
@@ -212,6 +213,20 @@ const PROBES = [
             matchNumber(models, /max_items:\s*(\d+)/),
             matchNumber(panel, /max="(\d+)"/),
           ];
+        },
+      },
+    ],
+  },
+  {
+    slug: 'cyberpdf',
+    claims: [
+      {
+        claim: /live switching between (\w+) languages/i,
+        derive() {
+          const source = readSibling('CyberPDF', 'src/CyberPDF.Common/I18n/Languages.cs');
+          if (!source) return null;
+          const block = source.match(/public static IReadOnlyList<Lang> All \{ get; \} =\s*\[([^\]]+)\]/);
+          return block ? block[1].split(',').filter((name) => name.trim()).length : null;
         },
       },
     ],
