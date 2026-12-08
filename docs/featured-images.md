@@ -31,7 +31,7 @@ Las 10 aplicaciones publicadas en el sitio ya tienen su entrada bilingüe config
 
 | App | Preset | Capturas usadas (`{lang}` = `en`, `es`) | Estado |
 | --- | --- | --- | --- |
-| CyberClock | `single` | `main-{lang}.webp` | Configurada |
+| CyberClock | `maximized` | `main-{lang}.webp` | Configurada |
 | CyberFeeds | `single` | `main-{lang}.webp` | Configurada |
 | CyberLauncher | `maximized` | `main-{lang}.webp` | Configurada |
 | CyberManager | `duo` | `main-{lang}.webp`, `compact-{lang}.webp` | Configurada |
@@ -76,6 +76,12 @@ Opciones disponibles del script:
 2. Si la app cambia de formato o suma una vista secundaria (por ejemplo pasar de `single` a `duo`), actualizar su bloque en `scripts/featured/featured.config.json`.
 3. Ejecutar `npm run featured -- --apps <slug> --langs en,es --compare` (hacia carpeta temporal si es prueba, o hacia la carpeta final al publicar).
 4. Inspeccionar visualmente las salidas y la comparativa claro/oscuro antes de publicarlas en el sitio y en los `README.md` y `README.es.md` del repositorio de la app.
+
+## Reglas específicas de captura
+
+- **`CyberClock`:** la captura principal debe usar siempre la esfera analógica predeterminada (`clockDesign: 1`, **Segments / Segmentos**) y el preset `maximized` respetando visible la barra de tareas inferior.
+- **`CyberTray` y `CyberLauncher`:** usan el preset `maximized` ocupando toda el área de trabajo por encima de la barra de tareas.
+- **`CyberSnap`:** la captura de overlay se renderiza directamente sobre el fondo exportado con `--export-screen` y se compone en la laptop con el preset `fullscreen`.
 
 ## Dónde se integran automáticamente
 

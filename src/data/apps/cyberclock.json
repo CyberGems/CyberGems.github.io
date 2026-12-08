@@ -237,12 +237,12 @@
     "es": "/screenshots/cyberclock/main-es.webp"
   },
   "screenshotAlt": {
-    "en": "CyberClock main window showing the Quantum analog dial, digital header clock, three-month calendar ribbon, upcoming notes and today summary",
-    "es": "Ventana principal de CyberClock con esfera analógica Cuántica, reloj digital superior, calendario trimestral, notas próximas y resumen del día"
+    "en": "CyberClock main window showing the Segments analog dial, digital header clock, three-month calendar ribbon, upcoming notes and today summary",
+    "es": "Ventana principal de CyberClock con esfera analógica Segmentos, reloj digital superior, calendario trimestral, notas próximas y resumen del día"
   },
   "screenshotCaption": {
-    "en": "Full mode view with the Quantum dial design, three-month calendar ribbon, upcoming agenda notes and today summary.",
-    "es": "Vista en modo completo con esfera Cuántica, calendario de tres meses, notas próximas de agenda y resumen del día actual."
+    "en": "Full mode view with the Segments dial design, three-month calendar ribbon, upcoming agenda notes and today summary.",
+    "es": "Vista en modo completo con esfera Segmentos, calendario de tres meses, notas próximas de agenda y resumen del día actual."
   },
   "gallery": [
     {

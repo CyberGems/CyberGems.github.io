@@ -4,7 +4,7 @@
   "height": 960,
   "apps": {
     "cyberclock": {
-      "preset": "single",
+      "preset": "maximized",
       "appIcon": "public/icons/apps/cyberclock.png",
       "slots": [
         {
