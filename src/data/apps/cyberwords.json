@@ -91,6 +91,14 @@
     {
       "en": "Interface in six languages (English, Spanish, German, French, Italian and Brazilian Portuguese), 3 themes (CyberWords, Gray and Light) plus System, system tray mode and portable ZIP edition",
       "es": "Interfaz en seis idiomas (inglés, español, alemán, francés, italiano y portugués de Brasil), 3 temas (CyberWords, Gris y Claro) más Sistema, modo en bandeja del sistema y edición portable en ZIP"
+    },
+    {
+      "en": "Seven accent tints for CyberWords and Light; Gray stays silver and System follows Windows",
+      "es": "Siete tintes de acento para CyberWords y Claro; Gris sigue plateado y Sistema sigue a Windows"
+    },
+    {
+      "en": "Three-step first-run guide for language, theme, tint, shortcuts and click capture, reopenable from About",
+      "es": "Guía de primer arranque en tres pasos para idioma, tema, tinte, atajos y captura con clic, reabrible desde Acerca de"
     }
   ],
   "useCases": {
