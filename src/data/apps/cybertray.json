@@ -21,8 +21,8 @@
     "es": "Tus accesos, a un clic de la bandeja"
   },
   "description": {
-    "en": "Your taskbar runs out of room, the Start menu takes three clicks and the files you use end up buried in folders. CyberTray keeps a launchpad one click away in the system tray: a shelf of apps, files, folders and URLs with search, categories and drag-and-drop, summoned by Alt+Shift+T, a screen corner or the tray icon and hidden again when you are done.\n\nBeside it, live RAM, CPU, disk and VRAM system metrics from your PC, a process viewer that can end what is misbehaving, and a PIN-protected vault you can sweep the desktop into.\n\nPortable mode and scheduled backups to a folder you pick keep the whole setup with you.",
-    "es": "La barra de tareas se queda sin espacio, el Menú Inicio exige tres clics y los archivos que usas acaban enterrados en carpetas. CyberTray mantiene un lanzador a un clic en la bandeja del sistema: una estantería de apps, archivos, carpetas y enlaces con búsqueda, categorías y arrastrar y soltar, que aparece con Alt+Shift+T, una esquina activa o el icono de la bandeja y se oculta en cuanto terminas.\n\nJunto a ella, métricas locales de RAM, CPU, disco y VRAM de tu PC, un visor de procesos capaz de finalizar lo que falla y una bóveda protegida con PIN donde puedes barrer el escritorio.\n\nEl modo portable y las copias programadas en la carpeta que elijas mantienen toda la configuración contigo."
+    "en": "Your taskbar runs out of room, the Start menu takes three clicks and the files you use end up buried in folders. CyberTray keeps a launchpad one click away in the system tray: a shelf of apps, files, folders and URLs with search, categories and drag-and-drop, summoned by Alt+Shift+T, a screen corner or the tray icon and hidden again when you are done.\n\nBeside it, live RAM, CPU, disk and VRAM system metrics from your PC, a process viewer that can end what is misbehaving.\n\nPortable mode and scheduled backups to a folder you pick keep the whole setup with you.",
+    "es": "La barra de tareas se queda sin espacio, el Menú Inicio exige tres clics y los archivos que usas acaban enterrados en carpetas. CyberTray mantiene un lanzador a un clic en la bandeja del sistema: una estantería de apps, archivos, carpetas y enlaces con búsqueda, categorías y arrastrar y soltar, que aparece con Alt+Shift+T, una esquina activa o el icono de la bandeja y se oculta en cuanto terminas.\n\nJunto a ella, métricas locales de RAM, CPU, disco y VRAM de tu PC, un visor de procesos capaz de finalizar lo que falla.\n\nEl modo portable y las copias programadas en la carpeta que elijas mantienen toda la configuración contigo."
   },
   "highlightsTitle": {
     "en": "A command center that stays out of your way",
@@ -40,9 +40,9 @@
       "text": { "en": "See live memory and disk information, plus CPU, VRAM and uptime details, without opening another dashboard.", "es": "Consulta memoria y disco en vivo, además de detalles de CPU, VRAM y tiempo de actividad, sin abrir otro panel." }
     },
     {
-      "icon": "@shield-check",
-      "title": { "en": "Put files behind a PIN", "es": "Protege archivos con un PIN" },
-      "text": { "en": "Move files into Cyber-Vault, lock it with a PIN and choose when it locks again.", "es": "Mueve archivos a Cyber-Vault, bloquéala con un PIN y elige cuándo volverá a bloquearse." }
+      "icon": "@keyboard",
+      "title": { "en": "Open it from anywhere", "es": "Ábrelo desde cualquier lugar" },
+      "text": { "en": "Summon the shelf with a global hotkey, a hot corner or the tray icon, wherever you are working.", "es": "Invoca el estante con un atajo global, una esquina activa o el icono de la bandeja, donde estés trabajando." }
     }
   ],
   "featuresHeading": {
@@ -75,10 +75,6 @@
       "es": "Visor de procesos con capacidad de finalizarlos"
     },
     {
-      "en": "PIN-protected Cyber-Vault with desktop sweep",
-      "es": "Cyber-Vault protegido con PIN y barrido del escritorio"
-    },
-    {
       "en": "5 accent colors, custom backgrounds and grid or list layout",
       "es": "5 colores de acento, fondos personalizados y vista de cuadrícula o lista"
     },
@@ -106,7 +102,7 @@
       {
         "icon": "🗂️",
         "title": { "en": "Desktop organizers", "es": "Quienes organizan su escritorio" },
-        "text": { "en": "Give frequently used files a home in the shelf and move sensitive ones into a PIN-protected vault.", "es": "Da un lugar a tus archivos frecuentes en la estantería y mueve los sensibles a una bóveda protegida con PIN." }
+        "text": { "en": "Give frequently used files a home in the shelf, grouped in folders instead of scattered across the desktop.", "es": "Da un lugar a tus archivos frecuentes en la estantería, agrupados en carpetas en vez de dispersos por el escritorio." }
       },
       {
         "icon": "🖥️",
@@ -131,9 +127,9 @@
         "text": { "en": "Glance at system information or find a running process and end it if needed.", "es": "Consulta los datos del sistema o encuentra un proceso en ejecución y finalízalo si hace falta." }
       },
       {
-        "icon": "🔐",
+        "icon": "🧹",
         "title": { "en": "Clear a cluttered desktop", "es": "Despeja un escritorio cargado" },
-        "text": { "en": "Use Desktop Sweep to move desktop files and folders into Cyber-Vault behind your PIN.", "es": "Usa el barrido del escritorio para mover archivos y carpetas a Cyber-Vault detrás de tu PIN." }
+        "text": { "en": "Drag desktop files into the shelf once; from then on launch them from the tray instead of the icons.", "es": "Arrastra los archivos del escritorio a la estantería una vez; de ahí en adelante ábrelos desde la bandeja en vez de entre iconos." }
       }
     ]
   },
