@@ -21,6 +21,7 @@ function parseArgs(argv) {
     exportScreen: null,
     overrideMain: null,
     overrideLight: null,
+    overridePreset: null,
     format: 'webp',
   };
 
@@ -48,6 +49,8 @@ function parseArgs(argv) {
       opts.overrideMain = argv[++i];
     } else if (arg === '--override-light' && argv[i + 1]) {
       opts.overrideLight = argv[++i];
+    } else if (arg === '--override-preset' && argv[i + 1]) {
+      opts.overridePreset = argv[++i].trim().toLowerCase();
     } else if (arg === '--format' && argv[i + 1]) {
       const fmt = argv[++i].trim().toLowerCase();
       if (!VALID_FORMATS.includes(fmt)) {
@@ -363,13 +366,17 @@ async function main() {
 
     for (const slug of targetApps) {
       const appCfg = config.apps[slug];
+      const effectivePreset = opts.overridePreset || appCfg.preset;
+      const baseSlots = opts.overridePreset === 'single'
+        ? (appCfg.slots || []).filter((slot) => slot.role === 'main')
+        : (appCfg.slots || []);
       for (const lang of opts.langs) {
         const outputName = `${slug}-${lang}`;
         const payload = {
-          preset: appCfg.preset,
+          preset: effectivePreset,
           clock: appCfg.clock || config.clock || '10:20',
           appIcon: toDataUri(appCfg.appIcon),
-          slots: (appCfg.slots || []).map((slot) => {
+          slots: baseSlots.map((slot) => {
             const isMainOverride = slot.role === 'main' && opts.overrideMain;
             const srcRel = isMainOverride
               ? opts.overrideMain.replaceAll('{lang}', lang)
@@ -397,7 +404,7 @@ async function main() {
         };
         const res = await renderItem(page, outDir, outputName, payload, width, height, opts.format);
         renderedForCompare.push({
-          label: `${slug} (${appCfg.preset} · ${lang.toUpperCase()})`,
+          label: `${slug} (${effectivePreset} · ${lang.toUpperCase()})`,
           dataUri: `data:image/png;base64,${res.rawPng.toString('base64')}`,
         });
       }
