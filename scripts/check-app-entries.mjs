@@ -150,7 +150,7 @@ const PROBES = [
       {
         claim: /(\d+) accent colors/i,
         derive() {
-          const panel = readSibling('CyberTray', 'src/components/SettingsPanel.tsx');
+          const panel = readSibling('CyberTray', 'src/components/SettingsAppearanceTab.tsx');
           if (!panel) return null;
           const start = panel.indexOf('Presets de Color');
           const end = panel.indexOf('].map((preset)', start);
@@ -489,7 +489,7 @@ const DERIVATIONS = {
     return [...everywhere, ...seconds, ...shortOnly, seconds[0]];
   },
   'cybertray-accents': () => {
-    const panel = readSibling('CyberTray', 'src/components/SettingsPanel.tsx');
+    const panel = readSibling('CyberTray', 'src/components/SettingsAppearanceTab.tsx');
     if (!panel) return null;
     const start = panel.indexOf('Presets de Color');
     const end = panel.indexOf('].map((preset)', start);
@@ -609,7 +609,7 @@ const WIKI_PROBES = [
         pages: ['FAQ'],
         claim: /one of the (five|six|seven|four|three) accent colors/gi,
         derive() {
-          const panel = readSibling('CyberTray', 'src/components/SettingsPanel.tsx');
+          const panel = readSibling('CyberTray', 'src/components/SettingsAppearanceTab.tsx');
           if (!panel) return null;
           const start = panel.indexOf('Presets de Color');
           const end = panel.indexOf('].map((preset)', start);
