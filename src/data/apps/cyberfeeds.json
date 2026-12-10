@@ -218,14 +218,28 @@
     "es": "main-es.webp"
   },
   "screenshotAlt": {
-    "en": "CyberFeeds three-panel window with folders, sources, article list and open reader",
-    "es": "Ventana de tres paneles de CyberFeeds con carpetas, fuentes, lista de artículos y lector abierto"
+    "en": "CyberFeeds three-panel window showing folders, colorful source icons with unread badges, 16:9 article previews with a video badge, five open tabs and a hero photograph in the reader",
+    "es": "Ventana de tres paneles de CyberFeeds con carpetas, iconos de fuentes a color, miniaturas 16:9 con insignia de vídeo, cinco pestañas abiertas y fotografía hero en el lector"
   },
   "screenshotCaption": {
-    "en": "Three-panel dark view showing folders and sources on the left, articles in the center, and a full article open in the reader.",
-    "es": "Vista oscura de tres paneles con carpetas y fuentes a la izquierda, lista de artículos al centro y un artículo completo abierto en el lector."
+    "en": "Three-panel dark view with colorful source icons, 16:9 previews, open reader tabs and an illustrated article open in the reader.",
+    "es": "Vista oscura de tres paneles con iconos de fuentes a color, miniaturas 16:9, pestañas abiertas y un artículo ilustrado abierto en el lector."
   },
   "gallery": [
+    {
+      "file": {
+        "en": "main-light-en.webp",
+        "es": "main-light-es.webp"
+      },
+      "alt": {
+        "en": "CyberFeeds three-panel window in Light theme showing folders, colorful source icons with unread badges, 16:9 article previews with a video badge, five open tabs and a hero photograph in the reader",
+        "es": "Ventana de tres paneles de CyberFeeds en tema Claro con carpetas, iconos de fuentes a color, miniaturas 16:9 con insignia de vídeo, cinco pestañas abiertas y fotografía hero en el lector"
+      },
+      "caption": {
+        "en": "Three-panel Light theme view with colorful source icons, 16:9 previews, open reader tabs and an illustrated article open in the reader.",
+        "es": "Vista en tema Claro con iconos de fuentes a color, miniaturas 16:9, pestañas abiertas y un artículo ilustrado abierto en el lector."
+      }
+    },
     {
       "file": {
         "en": "welcome-en.webp",

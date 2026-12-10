@@ -21,6 +21,8 @@ function parseArgs(argv) {
     exportScreen: null,
     overrideMain: null,
     overrideLight: null,
+    overrideSecondary: null,
+    overrideSecondaryLight: null,
     overridePreset: null,
     format: 'webp',
   };
@@ -49,6 +51,10 @@ function parseArgs(argv) {
       opts.overrideMain = argv[++i];
     } else if (arg === '--override-light' && argv[i + 1]) {
       opts.overrideLight = argv[++i];
+    } else if (arg === '--override-secondary' && argv[i + 1]) {
+      opts.overrideSecondary = argv[++i];
+    } else if (arg === '--override-secondary-light' && argv[i + 1]) {
+      opts.overrideSecondaryLight = argv[++i];
     } else if (arg === '--override-preset' && argv[i + 1]) {
       opts.overridePreset = argv[++i].trim().toLowerCase();
     } else if (arg === '--format' && argv[i + 1]) {
@@ -378,14 +384,21 @@ async function main() {
           appIcon: toDataUri(appCfg.appIcon),
           slots: baseSlots.map((slot) => {
             const isMainOverride = slot.role === 'main' && opts.overrideMain;
+            const isSecondaryOverride = slot.role === 'secondary' && opts.overrideSecondary;
             const srcRel = isMainOverride
               ? opts.overrideMain.replaceAll('{lang}', lang)
-              : slot.src.replaceAll('{lang}', lang);
+              : isSecondaryOverride
+                ? opts.overrideSecondary.replaceAll('{lang}', lang)
+                : slot.src.replaceAll('{lang}', lang);
 
             let lightSrc = null;
             if (slot.split !== false && appCfg.split !== false) {
               if (slot.role === 'main' && opts.overrideLight) {
                 lightSrc = toDataUri(opts.overrideLight.replaceAll('{lang}', lang));
+              } else if (slot.role === 'secondary' && opts.overrideSecondaryLight) {
+                if (opts.overrideSecondaryLight.toLowerCase() !== 'none') {
+                  lightSrc = toDataUri(opts.overrideSecondaryLight.replaceAll('{lang}', lang));
+                }
               } else if (slot.lightSrc) {
                 lightSrc = toDataUri(slot.lightSrc.replaceAll('{lang}', lang));
               } else if (slot.role === 'main' && !isMainOverride) {

@@ -133,6 +133,20 @@
   "gallery": [
     {
       "file": {
+        "en": "/screenshots/cyberviewer/main-light-en.webp",
+        "es": "/screenshots/cyberviewer/main-light-es.webp"
+      },
+      "alt": {
+        "en": "CyberViewer multi-tab workspace in Light theme showing project artwork, thumbnail sidebar and quick inspector actions",
+        "es": "Espacio con pestañas de CyberViewer en tema Claro mostrando gráficos del proyecto, barra lateral de miniaturas y acciones rápidas"
+      },
+      "caption": {
+        "en": "Multi-tab image viewer in Light theme with a folder thumbnail strip, fit and 1:1 controls, quick editing icons and a status bar with zoom, dimensions and file size.",
+        "es": "Visor de imágenes multipestaña en tema Claro con tira de miniaturas de carpeta, controles de ajustar y 1:1, iconos de edición rápida y barra de estado con zoom, dimensiones y tamaño de archivo."
+      }
+    },
+    {
+      "file": {
         "en": "/screenshots/cyberviewer/audio-en.webp",
         "es": "/screenshots/cyberviewer/audio-es.webp"
       },

@@ -348,6 +348,44 @@
       object-fit: contain;
     }
 
+    /* PRESET: maximized-duo (maximized main window edge-to-edge above taskbar + compact floating foreground lower-right) */
+    .desktop-area[data-preset="maximized-duo"] {
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 36px;
+      padding: 0;
+      display: block;
+      background: #040814;
+    }
+    .desktop-area[data-preset="maximized-duo"] .app-window.slot-main {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: 0;
+      box-shadow: none;
+      background: #040814;
+      z-index: 12;
+    }
+    .desktop-area[data-preset="maximized-duo"] .app-window.slot-main img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .desktop-area[data-preset="maximized-duo"] .app-window.slot-secondary {
+      position: absolute;
+      right: 28px;
+      bottom: 22px;
+      width: 45%;
+      border-radius: 10px;
+      z-index: 24;
+      box-shadow:
+        0 24px 58px rgba(0, 0, 0, 0.56),
+        0 8px 20px rgba(0, 0, 0, 0.34),
+        0 0 0 1px rgba(15, 23, 42, 0.28);
+    }
+
     /* Modern Glass Taskbar */
     .taskbar {
       position: absolute;
