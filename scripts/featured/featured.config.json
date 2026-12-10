@@ -37,18 +37,13 @@
       ]
     },
     "cybermanager": {
-      "preset": "duo",
+      "preset": "single",
       "appIcon": "public/icons/apps/cybermanager.png",
       "slots": [
         {
           "role": "main",
           "src": "public/screenshots/cybermanager/main-{lang}.webp",
           "alt": "CyberManager"
-        },
-        {
-          "role": "secondary",
-          "src": "public/screenshots/cybermanager/compact-{lang}.webp",
-          "alt": "CyberManager Compact"
         }
       ]
     },
