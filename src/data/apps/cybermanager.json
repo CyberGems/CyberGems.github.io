@@ -164,6 +164,20 @@
     },
     {
       "file": {
+        "en": "/screenshots/cybermanager/widget-en.webp",
+        "es": "/screenshots/cybermanager/widget-es.webp"
+      },
+      "alt": {
+        "en": "CyberManager floating desktop widget in expanded sparkline and compact usage ring layouts across Default, Gray and Light themes",
+        "es": "Widget flotante de CyberManager en vista expandida con gráficas y vista compacta con anillos en los temas Oscuro, Gris y Claro"
+      },
+      "caption": {
+        "en": "Always-on-top floating CPU and RAM widget in expanded sparkline and compact usage ring layouts across CyberManager, Gray and Light themes with disk activity LED.",
+        "es": "Widget flotante siempre visible de CPU y RAM en vista expandida con gráficas y vista compacta con anillos en los temas CyberManager, Gris y Claro con LED de actividad de disco."
+      }
+    },
+    {
+      "file": {
         "en": "/screenshots/cybermanager/performance-en.webp",
         "es": "/screenshots/cybermanager/performance-es.webp"
       },
