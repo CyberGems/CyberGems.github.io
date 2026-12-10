@@ -108,19 +108,9 @@
       ]
     },
     "cyberwall": {
-      "preset": "trio-fan",
+      "preset": "single",
       "appIcon": "public/icons/apps/cyberwall.png",
       "slots": [
-        {
-          "role": "left",
-          "src": "public/screenshots/cyberwall/traffic-{lang}.webp",
-          "alt": "CyberWall Traffic"
-        },
-        {
-          "role": "right",
-          "src": "public/screenshots/cyberwall/connections-{lang}.webp",
-          "alt": "CyberWall Connections"
-        },
         {
           "role": "main",
           "src": "public/screenshots/cyberwall/main-{lang}.webp",

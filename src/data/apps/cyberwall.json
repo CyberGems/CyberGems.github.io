@@ -130,6 +130,20 @@
   "gallery": [
     {
       "file": {
+        "en": "/screenshots/cyberwall/main-light-en.webp",
+        "es": "/screenshots/cyberwall/main-light-es.webp"
+      },
+      "alt": {
+        "en": "CyberWall main window in Light theme with live 60s network traffic graph, Allowed and Blocked rule groups, country flags and active throughput pills",
+        "es": "Ventana principal de CyberWall en tema Claro con gráfico de tráfico de red en vivo de 60s, grupos de reglas Permitidas y Bloqueadas, banderas por país y consumo activo"
+      },
+      "caption": {
+        "en": "Light theme Windows Filtering Platform dashboard with live upload/download traffic chart, rule toggles, destination country indicators and bandwidth activity badges.",
+        "es": "Panel en tema Claro sobre Windows Filtering Platform con gráfica de subida y bajada en vivo, interruptores por regla, país de destino e indicadores de ancho de banda."
+      }
+    },
+    {
+      "file": {
         "en": "/screenshots/cyberwall/traffic-en.webp",
         "es": "/screenshots/cyberwall/traffic-es.webp"
       },
