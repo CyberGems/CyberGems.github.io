@@ -207,6 +207,20 @@
   "gallery": [
     {
       "file": {
+        "en": "/screenshots/cyberpaste/main-light-en.webp",
+        "es": "/screenshots/cyberpaste/main-light-es.webp"
+      },
+      "alt": {
+        "en": "CyberPaste Full mode in Light theme with 3x3 clip grid, colorful folders, type filter counts and integrated Details panel",
+        "es": "Modo Pantalla Completa de CyberPaste en tema Claro con cuadrícula 3×3 de clips, carpetas a color, filtros por tipo y panel de detalles integrado"
+      },
+      "caption": {
+        "en": "Full mode in Light theme with a 3x3 clipboard grid, colorful folders, live filter counts, pinned clips and the Details column.",
+        "es": "Modo Pantalla Completa en tema Claro con cuadrícula 3×3 buscable, carpetas a color, filtros con conteos en vivo, clips fijados y columna de detalles."
+      }
+    },
+    {
+      "file": {
         "en": "/screenshots/cyberpaste/compact-en.webp",
         "es": "/screenshots/cyberpaste/compact-es.webp"
       },

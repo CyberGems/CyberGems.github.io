@@ -64,7 +64,7 @@
       ]
     },
     "cyberpaste": {
-      "preset": "duo",
+      "preset": "maximized-duo",
       "appIcon": "public/icons/apps/cyberpaste.png",
       "slots": [
         {
