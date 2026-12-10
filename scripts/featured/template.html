@@ -194,6 +194,17 @@
       object-fit: contain;
     }
 
+    .app-window .split-light-overlay {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      clip-path: polygon(100% 0, 100% 100%, 0 100%);
+      pointer-events: none;
+      z-index: 2;
+    }
+
     /* PRESET: blank */
     .desktop-area[data-preset="blank"] {
       display: none;
@@ -759,6 +770,14 @@
         img.src = slot.src;
         img.alt = slot.alt || '';
         wrap.appendChild(img);
+        if (slot.lightSrc) {
+          const lightImg = document.createElement('img');
+          lightImg.className = 'split-light-overlay';
+          lightImg.src = slot.lightSrc;
+          lightImg.alt = '';
+          wrap.appendChild(lightImg);
+          imgs.push(lightImg);
+        }
         desktop.appendChild(wrap);
         imgs.push(img);
       }

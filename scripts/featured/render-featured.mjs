@@ -19,6 +19,8 @@ function parseArgs(argv) {
     blank: false,
     compare: false,
     exportScreen: null,
+    overrideMain: null,
+    overrideLight: null,
     format: 'webp',
   };
 
@@ -42,6 +44,10 @@ function parseArgs(argv) {
       opts.compare = true;
     } else if (arg === '--export-screen' && argv[i + 1]) {
       opts.exportScreen = argv[++i];
+    } else if (arg === '--override-main' && argv[i + 1]) {
+      opts.overrideMain = argv[++i];
+    } else if (arg === '--override-light' && argv[i + 1]) {
+      opts.overrideLight = argv[++i];
     } else if (arg === '--format' && argv[i + 1]) {
       const fmt = argv[++i].trim().toLowerCase();
       if (!VALID_FORMATS.includes(fmt)) {
@@ -75,6 +81,16 @@ function toDataUri(relOrAbsPath) {
         : 'image/png';
   const buf = fs.readFileSync(fullPath);
   return `data:${mime};base64,${buf.toString('base64')}`;
+}
+
+function resolveSiblingLightSrc(srcPath) {
+  const match = srcPath.match(/^(.*)(main)-([a-z]{2})(\.(?:webp|png))$/i);
+  if (!match) return null;
+  const candidateRel = `${match[1]}${match[2]}-light-${match[3]}${match[4]}`;
+  const candidateAbs = path.isAbsolute(candidateRel)
+    ? candidateRel
+    : path.resolve(WEBSITE_ROOT, candidateRel);
+  return fs.existsSync(candidateAbs) ? candidateRel : null;
 }
 
 function buildComparisonHtml(items) {
@@ -353,11 +369,31 @@ async function main() {
           preset: appCfg.preset,
           clock: appCfg.clock || config.clock || '10:20',
           appIcon: toDataUri(appCfg.appIcon),
-          slots: (appCfg.slots || []).map((slot) => ({
-            role: slot.role,
-            alt: slot.alt || slug,
-            src: toDataUri(slot.src.replaceAll('{lang}', lang)),
-          })),
+          slots: (appCfg.slots || []).map((slot) => {
+            const isMainOverride = slot.role === 'main' && opts.overrideMain;
+            const srcRel = isMainOverride
+              ? opts.overrideMain.replaceAll('{lang}', lang)
+              : slot.src.replaceAll('{lang}', lang);
+
+            let lightSrc = null;
+            if (slot.split !== false && appCfg.split !== false) {
+              if (slot.role === 'main' && opts.overrideLight) {
+                lightSrc = toDataUri(opts.overrideLight.replaceAll('{lang}', lang));
+              } else if (slot.lightSrc) {
+                lightSrc = toDataUri(slot.lightSrc.replaceAll('{lang}', lang));
+              } else if (slot.role === 'main' && !isMainOverride) {
+                const siblingRel = resolveSiblingLightSrc(srcRel);
+                if (siblingRel) lightSrc = toDataUri(siblingRel);
+              }
+            }
+
+            return {
+              role: slot.role,
+              alt: slot.alt || slug,
+              src: toDataUri(srcRel),
+              lightSrc,
+            };
+          }),
         };
         const res = await renderItem(page, outDir, outputName, payload, width, height, opts.format);
         renderedForCompare.push({
