@@ -254,12 +254,12 @@
     "es": "/screenshots/cyberlauncher/main-es.webp"
   },
   "screenshotAlt": {
-    "en": "CyberLauncher radial dock wheel surrounded by tool category hubs, shortcuts and bottom launch history",
-    "es": "Rueda radial de CyberLauncher rodeada de categorías de herramientas, atajos e historial de lanzamientos inferior"
+    "en": "CyberLauncher full-screen workspace with categories sidebar, favorites, shortcut grid, most used and most recent panels, system telemetry and CyberBot",
+    "es": "Espacio de trabajo a pantalla completa de CyberLauncher con barra lateral de categorías, favoritos, rejilla de accesos, paneles de más usados y recientes, telemetría del sistema y CyberBot"
   },
   "screenshotCaption": {
-    "en": "Radial dock with icon-rich tool shortcuts, centered date readout, workspace categories and recent launch history.",
-    "es": "Dock radial con accesos directos, lectura central de fecha, categorías de trabajo e historial reciente de lanzamientos."
+    "en": "Full-screen launcher workspace: categories sidebar, shortcut grid, most used and most recent lists, live telemetry and CyberBot.",
+    "es": "Espacio de trabajo del lanzador a pantalla completa: barra lateral de categorías, rejilla de accesos, listas de más usados y recientes, telemetría en vivo y CyberBot."
   },
   "gallery": [
     {
