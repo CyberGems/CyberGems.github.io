@@ -213,5 +213,60 @@
   },
   "repo": "https://github.com/CyberGems/CyberFeeds",
   "wiki": "https://github.com/CyberGems/CyberFeeds/wiki",
-  "screenshot": null
+  "screenshot": {
+    "en": "/screenshots/cyberfeeds/main-en.webp",
+    "es": "/screenshots/cyberfeeds/main-es.webp"
+  },
+  "screenshotAlt": {
+    "en": "CyberFeeds three-panel window showing folder groups, colorful source icons with unread badges, five open tabs and a hero photograph in the reader",
+    "es": "Ventana de tres paneles de CyberFeeds con grupos de carpetas, iconos de fuentes a color con insignias de no leídos, cinco pestañas abiertas y fotografía hero en el lector"
+  },
+  "screenshotCaption": {
+    "en": "Three-panel dark view with folder groups, colorful source icons, open reader tabs and an illustrated article open in the reader.",
+    "es": "Vista oscura de tres paneles con grupos de carpetas, iconos de fuentes a color, pestañas abiertas y un artículo ilustrado abierto en el lector."
+  },
+  "gallery": [
+    {
+      "file": {
+        "en": "/screenshots/cyberfeeds/main-light-en.webp",
+        "es": "/screenshots/cyberfeeds/main-light-es.webp"
+      },
+      "alt": {
+        "en": "CyberFeeds three-panel window in Light theme showing folder groups, colorful source icons with unread badges, five open tabs and a hero photograph in the reader",
+        "es": "Ventana de tres paneles de CyberFeeds en tema Claro con grupos de carpetas, iconos de fuentes a color con insignias de no leídos, cinco pestañas abiertas y fotografía hero en el lector"
+      },
+      "caption": {
+        "en": "Three-panel Light theme view with folder groups, colorful source icons, open reader tabs and an illustrated article open in the reader.",
+        "es": "Vista en tema Claro de tres paneles con grupos de carpetas, iconos de fuentes a color, pestañas abiertas y un artículo ilustrado abierto en el lector."
+      }
+    },
+    {
+      "file": {
+        "en": "/screenshots/cyberfeeds/welcome-en.webp",
+        "es": "/screenshots/cyberfeeds/welcome-es.webp"
+      },
+      "alt": {
+        "en": "CyberFeeds three-panel window with hero-image article card, folder groups and Reading Space welcome overview",
+        "es": "Ventana de tres paneles de CyberFeeds con tarjeta de artículo con portada, grupos de carpetas y panel de bienvenida Su espacio de lectura"
+      },
+      "caption": {
+        "en": "Article list with a hero preview alongside the Reading Space overview showing pending counts and keyboard shortcuts.",
+        "es": "Lista de artículos con portada destacada junto al panel de bienvenida Su espacio de lectura con resumen de pendientes y atajos rápidos."
+      }
+    },
+    {
+      "file": {
+        "en": "/screenshots/cyberfeeds/reader-en.webp",
+        "es": "/screenshots/cyberfeeds/reader-es.webp"
+      },
+      "alt": {
+        "en": "CyberFeeds distraction-free single-panel Focus Reader view with toolbar and clean article typography",
+        "es": "Vista de lector enfocado en un solo panel de CyberFeeds con barra de lectura limpia y tipografía clara"
+      },
+      "caption": {
+        "en": "Distraction-free single-panel Focus Reader hiding the sidebar and article list for focused reading.",
+        "es": "Modo de lectura enfocada en un solo panel que oculta la barra lateral y la lista de artículos."
+      }
+    }
+  ]
 }
