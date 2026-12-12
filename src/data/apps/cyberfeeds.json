@@ -89,6 +89,10 @@
       "es": "Organiza con carpetas, favoritos, estados de lectura y papelera"
     },
     {
+      "en": "Search feeds in the sidebar by title or URL, with matching folders expanding automatically",
+      "es": "Busca feeds en la barra lateral por título o URL, con las carpetas coincidentes desplegándose automáticamente"
+    },
+    {
       "en": "Watch videos with visual card badges and instant indexed media filtering",
       "es": "Mira videos con insignias visuales en tarjetas y filtrado multimedia indexado al instante"
     },
