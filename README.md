@@ -13,7 +13,7 @@
 [![Website](https://img.shields.io/badge/Website-cybergems.org-0a66c2?style=for-the-badge&logo=google-chrome&logoColor=white)](https://cybergems.org)
 [![Astro](https://img.shields.io/badge/Astro-5.12-BC52EE?style=for-the-badge&logo=astro&logoColor=white)](https://astro.build)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-v4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
-[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue?style=for-the-badge&logo=gnu&logoColor=white)](https://www.gnu.org/licenses/gpl-3.0)
+[![License: GPL-3.0-only](https://img.shields.io/badge/License-GPL--3.0--only-blue?style=for-the-badge&logo=gnu&logoColor=white)](https://www.gnu.org/licenses/gpl-3.0)
 
 ![Bilingual](https://img.shields.io/badge/Bilingual-EN%20%2F%20ES-00b894?style=flat-square)
 ![Platform](https://img.shields.io/badge/Platform-Web-0078D6?style=flat-square&logo=google-chrome&logoColor=white)
@@ -26,7 +26,7 @@
 
 ### ✨ About
 
-> **CyberGems** crafts free and open-source Windows applications that respect your privacy. The apps use local storage and have no hidden telemetry. Optional online features remain under your control. All projects are **GPLv3** licensed.
+> **CyberGems** crafts free and open-source Windows applications that respect your privacy. The apps use local storage and have no hidden telemetry. Optional online features remain under your control. All projects use the **GPL-3.0-only** license.
 
 This repository powers **[cybergems.org](https://cybergems.org)** — the official landing for the suite. It showcases published apps, per-app detail pages, a cross-repo changelog and auto-synced documentation, with English and Spanish site navigation. Wiki articles use available Spanish translations and show their source language.
 
@@ -199,7 +199,7 @@ Copyright (C) 2026 CyberGems
 
 ### 🤝 Contributing & Support
 
-All CyberGems apps are **GPLv3** — free forever. Contributions, bug reports and stars are welcome!
+All CyberGems apps use **GPL-3.0-only** — free forever. Contributions, bug reports and stars are welcome!
 
 * ⭐ Star this repo or any app you like — it helps a lot
 * 🐛 Open an issue if you find a bug
