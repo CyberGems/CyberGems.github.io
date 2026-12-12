@@ -13,7 +13,7 @@
 [![Website](https://img.shields.io/badge/Website-cybergems.org-0a66c2?style=for-the-badge&logo=google-chrome&logoColor=white)](https://cybergems.org)
 [![Astro](https://img.shields.io/badge/Astro-5.12-BC52EE?style=for-the-badge&logo=astro&logoColor=white)](https://astro.build)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-v4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
-[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue?style=for-the-badge&logo=gnu&logoColor=white)](https://www.gnu.org/licenses/gpl-3.0)
+[![License: GPL-3.0-only](https://img.shields.io/badge/License-GPL--3.0--only-blue?style=for-the-badge&logo=gnu&logoColor=white)](https://www.gnu.org/licenses/gpl-3.0)
 
 ![Bilingual](https://img.shields.io/badge/Bilingual-EN%20%2F%20ES-00b894?style=flat-square)
 ![Platform](https://img.shields.io/badge/Platform-Web-0078D6?style=flat-square&logo=google-chrome&logoColor=white)
@@ -26,7 +26,7 @@
 
 ### ✨ Acerca de
 
-> **CyberGems** crea aplicaciones de Windows gratuitas y de código abierto que respetan tu privacidad. Las apps usan almacenamiento local y no tienen telemetría oculta. Las funciones en línea opcionales siguen bajo tu control. Todos los proyectos tienen licencia **GPLv3**.
+> **CyberGems** crea aplicaciones de Windows gratuitas y de código abierto que respetan tu privacidad. Las apps usan almacenamiento local y no tienen telemetría oculta. Las funciones en línea opcionales siguen bajo tu control. Todos los proyectos usan la licencia **GPL-3.0-only**.
 
 Este repositorio alimenta **[cybergems.org](https://cybergems.org)** — la página de inicio oficial de la suite. Muestra las apps publicadas, las páginas de detalle por app, un changelog agregado entre repos y documentación auto-sincronizada, con navegación del sitio en inglés y español. Los artículos wiki usan las traducciones al español disponibles y muestran su idioma de origen.
 
@@ -199,7 +199,7 @@ Copyright (C) 2026 CyberGems
 
 ### 🤝 Contribuir y soporte
 
-Todas las apps de CyberGems son **GPLv3** — gratis para siempre. ¡Son bienvenidas las contribuciones, los reportes de errores y las estrellas!
+Todas las apps de CyberGems usan **GPL-3.0-only** — gratis para siempre. ¡Son bienvenidas las contribuciones, los reportes de errores y las estrellas!
 
 * ⭐ Dale una estrella a este repo o a cualquier app que te guste — ayuda mucho
 * 🐛 Abre un issue si encuentras un error
