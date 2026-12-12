@@ -283,7 +283,7 @@
       "m1Text": "Run the .exe and follow the installation steps. Recommended for everyday use.",
       "m2Title": "Portable version",
       "m2Text": "No installation. Extract the ZIP or run the portable EXE, where available.",
-      "m3Note": "Scriptable installs and upgrades. The id is on each app page when published.",
+      "m3Note": "Installs and upgrades from a terminal. Each app page shows its package id.",
       "reqStack": "Windows 10 or 11, 64-bit. See each app page for its specific requirements.",
       "signText": "“Unknown publisher” is expected until the project is approved for the free code signing provided by SignPath Foundation. Verify with the release SHA / VirusTotal or build from source.",
       "ssAnchor": "smartscreen",
@@ -352,7 +352,7 @@
       "searchPh": "Search apps…",
       "updated": "updated",
       "verLink": "SHA256 ↗",
-      "wingetText": "One command per app, straight from any terminal, scriptable and always the latest published version.",
+      "wingetText": "One command per app, straight from any terminal. WinGet publishes each version after review, so the feed can lag behind the newest release.",
       "wingetTitle": "Install with winget"
     },
     "es": {
@@ -364,7 +364,7 @@
       "m1Text": "Ejecuta el archivo .exe y sigue los pasos de instalación. Recomendado para el uso diario.",
       "m2Title": "Versión portable",
       "m2Text": "Sin instalación. Extrae el ZIP o ejecuta el EXE portable, cuando esté disponible.",
-      "m3Note": "Instalación y upgrades scripteables. El id está en cada página cuando se publica.",
+      "m3Note": "Instalación y actualizaciones desde una terminal. La ficha de cada app muestra su id de paquete.",
       "reqStack": "Windows 10 u 11 de 64 bits. Consulta los requisitos específicos en la ficha de cada app.",
       "signText": "“Editor desconocido” es esperado hasta que el proyecto sea aprobado para la firma de código gratuita de SignPath Foundation. Verifica con el SHA del release / VirusTotal o compilando.",
       "ssAnchor": "smartscreen",
@@ -433,7 +433,7 @@
       "searchPh": "Buscar apps…",
       "updated": "actualizada",
       "verLink": "SHA256 ↗",
-      "wingetText": "Un comando por app, directo desde cualquier terminal, scripteable y siempre con la última versión publicada.",
+      "wingetText": "Un comando por app, directo desde cualquier terminal. WinGet publica cada versión tras una revisión, así que el catálogo puede ir por detrás de la última release.",
       "wingetTitle": "Instala con winget"
     }
   },
