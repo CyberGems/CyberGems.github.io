@@ -2,7 +2,7 @@
   "about": {
     "en": {
       "metaTitle": "About — CyberGems",
-      "metaDesc": "CyberGems is an independent one-person project: a set of free, open-source Windows apps built for daily use and shared with the world. No ads, no tracking, no account, GPLv3.",
+      "metaDesc": "CyberGems is an independent one-person project: a set of free, open-source Windows apps built for daily use and shared with the world. No ads, no tracking, no account, GPL-3.0-only.",
       "badge": "One-person independent project",
       "title": "Built for daily use. Shared for free.",
       "introLead": "CyberGems began as a personal toolkit born from frustration with everyday Windows applications.",
@@ -35,7 +35,7 @@
       ],
       "quickFacts": [
         "{appCount} Windows apps",
-        "GPLv3 open source",
+        "GPL-3.0-only open source",
         "Offline-first",
         "No account needed"
       ],
@@ -48,7 +48,7 @@
       "yesLabel": "It is",
       "yesItems": [
         "An independent developer building tools I use every day",
-        "Desktop apps for Windows, GPLv3, public source and builds",
+        "Desktop apps for Windows, GPL-3.0-only, public source and builds",
         "A long-term project: I maintain what I depend on"
       ],
       "noLabel": "It is not",
@@ -75,7 +75,7 @@
         {
           "icon": "📖",
           "t": "Open source",
-          "d": "GPLv3 licensed. You can audit, modify and redistribute the code freely."
+          "d": "GPL-3.0-only licensed. You can audit, modify and redistribute the code freely."
         },
         {
           "icon": "🎁",
@@ -98,7 +98,7 @@
     },
     "es": {
       "metaTitle": "Acerca de — CyberGems",
-      "metaDesc": "CyberGems es un proyecto independiente de una sola persona: apps gratuitas y de código abierto para Windows, creadas para el uso diario y compartidas con el mundo. Sin anuncios, sin rastreo, GPLv3.",
+      "metaDesc": "CyberGems es un proyecto independiente de una sola persona: apps gratuitas y de código abierto para Windows, creadas para el uso diario y compartidas con el mundo. Sin anuncios, sin rastreo, GPL-3.0-only.",
       "badge": "Proyecto independiente de una persona",
       "title": "Hechas para usarlas. Compartidas gratis.",
       "introLead": "CyberGems nació como un kit de herramientas personal, motivado por mi frustración con las aplicaciones cotidianas de Windows.",
@@ -131,7 +131,7 @@
       ],
       "quickFacts": [
         "{appCount} apps Windows",
-        "GPLv3 open source",
+        "GPL-3.0-only open source",
         "Offline primero",
         "Sin cuenta"
       ],
@@ -144,7 +144,7 @@
       "yesLabel": "Sí es",
       "yesItems": [
         "Un desarrollador independiente que crea las herramientas que usa cada día",
-        "Aplicaciones de escritorio para Windows, GPLv3, código y versiones públicas",
+        "Aplicaciones de escritorio para Windows, GPL-3.0-only, código y versiones públicas",
         "Un proyecto a largo plazo: mantengo lo que yo mismo dependo"
       ],
       "noLabel": "No es",
@@ -171,7 +171,7 @@
         {
           "icon": "📖",
           "t": "Código abierto",
-          "d": "Licencia GPLv3. Puedes auditar, modificar y distribuir el código libremente."
+          "d": "Licencia GPL-3.0-only. Puedes auditar, modificar y distribuir el código libremente."
         },
         {
           "icon": "🎁",
@@ -205,7 +205,7 @@
         "Network requests are limited to the features each app documents: update checks, public lookup tables and connectivity probes. None of them sends usage data.",
         "Update checks only contact api.github.com, the public GitHub Releases API. CyberWall also downloads a public IP-to-country table from jsDelivr or unpkg to label connections, and probes public endpoints to show whether you are online.",
         "Every app includes its own PRIVACY.md file with the exact connections it makes and how to disable them.",
-        "Verifiable: full source under GPLv3, public builds on GitHub."
+        "Verifiable: full source under GPL-3.0-only, public builds on GitHub."
       ],
       "siteTitle": "This website",
       "siteItems": [
@@ -244,7 +244,7 @@
         "Las peticiones de red se limitan a las funciones que documenta cada app: comprobación de actualizaciones, tablas públicas de consulta y sondas de conectividad. Ninguna envía datos de uso.",
         "La comprobación de actualizaciones solo contacta api.github.com, la API pública de releases de GitHub. CyberWall además descarga una tabla pública de IP a país desde jsDelivr o unpkg para etiquetar las conexiones, y sondea endpoints públicos para mostrar si tienes conexión.",
         "Cada app incluye su propio archivo PRIVACY.md con las conexiones exactas que hace y cómo desactivarlas.",
-        "Verificable: código completo bajo GPLv3, builds públicos en GitHub."
+        "Verificable: código completo bajo GPL-3.0-only, builds públicos en GitHub."
       ],
       "siteTitle": "Este sitio",
       "siteItems": [
@@ -283,7 +283,7 @@
       "m1Text": "Run the .exe and follow the installation steps. Recommended for everyday use.",
       "m2Title": "Portable version",
       "m2Text": "No installation. Extract the ZIP or run the portable EXE, where available.",
-      "m3Note": "Installs and upgrades from a terminal. Each app page shows its package id.",
+      "m3Note": "Installs and upgrades from a terminal. WinGet carries CyberSnap only for now, so only its page shows a package id.",
       "reqStack": "Windows 10 or 11, 64-bit. See each app page for its specific requirements.",
       "signText": "“Unknown publisher” is expected until the project is approved for the free code signing provided by SignPath Foundation. Verify with the release SHA / VirusTotal or build from source.",
       "ssAnchor": "smartscreen",
@@ -364,7 +364,7 @@
       "m1Text": "Ejecuta el archivo .exe y sigue los pasos de instalación. Recomendado para el uso diario.",
       "m2Title": "Versión portable",
       "m2Text": "Sin instalación. Extrae el ZIP o ejecuta el EXE portable, cuando esté disponible.",
-      "m3Note": "Instalación y actualizaciones desde una terminal. La ficha de cada app muestra su id de paquete.",
+      "m3Note": "Instalación y actualizaciones desde una terminal. WinGet solo tiene CyberSnap por ahora, así que solo su ficha muestra el id de paquete.",
       "reqStack": "Windows 10 u 11 de 64 bits. Consulta los requisitos específicos en la ficha de cada app.",
       "signText": "“Editor desconocido” es esperado hasta que el proyecto sea aprobado para la firma de código gratuita de SignPath Foundation. Verifica con el SHA del release / VirusTotal o compilando.",
       "ssAnchor": "smartscreen",

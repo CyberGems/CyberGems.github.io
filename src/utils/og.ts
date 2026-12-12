@@ -213,8 +213,8 @@ function background(accent: string, width = WIDTH, height = HEIGHT): string {
 
 function footer(lang: Lang): string {
   const trust = lang === 'es'
-    ? 'GRATIS PARA SIEMPRE  ·  SIN ANUNCIOS  ·  SIN CUENTA  ·  GPLv3'
-    : 'FREE FOREVER  ·  NO ADS  ·  NO ACCOUNT  ·  GPLv3';
+    ? 'GRATIS PARA SIEMPRE  ·  SIN ANUNCIOS  ·  SIN CUENTA  ·  GPL-3.0-only'
+    : 'FREE FOREVER  ·  NO ADS  ·  NO ACCOUNT  ·  GPL-3.0-only';
   return `
   <rect x="72" y="538" width="1056" height="1" fill="white" opacity="0.1" />
   <text x="72" y="582" fill="#9a9aa5" font-family="Segoe UI, system-ui, sans-serif" font-size="16" font-weight="600" letter-spacing="0.6">${trust}</text>
