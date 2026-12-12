@@ -73,6 +73,7 @@
   ],
   "repo": "https://github.com/CyberGems/CyberSnap",
   "wiki": "https://github.com/CyberGems/CyberSnap/wiki",
+  "winget": "CyberGems.CyberSnap",
   "useCases": {
     "roles": [
       { "icon": "💻", "title": { "en": "Software Development", "es": "Desarrollo de software" }, "text": { "en": "Report bugs with annotated screenshots and MP4 reproductions; repeat-last-area captures before/after states without realigning.", "es": "Reporta errores con capturas anotadas y reproducciones MP4; recaptura la misma zona para el antes/después sin reencuadrar." } },
