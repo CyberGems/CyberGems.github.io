@@ -191,7 +191,7 @@ To refresh wikis locally without a full build: `node scripts/fetch-wikis.mjs`.
 
 ### 📄 License
 
-The CyberGems website is distributed under the terms of the GNU General Public License v3.0. See [`LICENSE`](LICENSE) for the full license text.
+The CyberGems website is distributed under the terms of the GNU General Public License v3.0 only (GPL-3.0-only). See [`LICENSE`](LICENSE) for the full license text.
 
 Copyright (C) 2026 CyberGems
 
