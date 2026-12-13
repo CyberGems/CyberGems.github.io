@@ -191,7 +191,7 @@ Para actualizar las wikis localmente sin una compilación completa: `node script
 
 ### 📄 Licencia
 
-El sitio web de CyberGems se distribuye bajo los términos de la Licencia Pública General GNU v3.0. Consulta [`LICENSE`](LICENSE) para el texto completo de la licencia.
+El sitio web de CyberGems se distribuye bajo los términos de la Licencia Pública General GNU v3.0 únicamente (GPL-3.0-only). Consulta [`LICENSE`](LICENSE) para el texto completo de la licencia.
 
 Copyright (C) 2026 CyberGems
 
