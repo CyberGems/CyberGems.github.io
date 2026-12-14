@@ -164,6 +164,20 @@
     },
     {
       "file": {
+        "en": "/screenshots/cybertray/tray-menu-light-en.webp",
+        "es": "/screenshots/cybertray/tray-menu-light-es.webp"
+      },
+      "alt": {
+        "en": "CyberTray tray menu on the Light surface with the shelf toggle, recent shortcuts and the recents flyout open",
+        "es": "Menú de bandeja de CyberTray en la superficie clara con el interruptor del estante, los accesos recientes y el panel flotante abierto"
+      },
+      "caption": {
+        "en": "The tray menu follows the Light surface: pale cards, dark labels and the accent kept on the hotkey badge and the section label.",
+        "es": "El menú de bandeja también sigue la superficie clara: tarjetas pálidas, etiquetas oscuras y el acento conservado en la insignia de atajo y la sección."
+      }
+    },
+    {
+      "file": {
         "en": "/screenshots/cybertray/tray-menu-en.webp",
         "es": "/screenshots/cybertray/tray-menu-es.webp"
       },
