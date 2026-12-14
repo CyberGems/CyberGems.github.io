@@ -192,6 +192,20 @@
     },
     {
       "file": {
+        "en": "/screenshots/cybertray/tray-menu-gray-en.webp",
+        "es": "/screenshots/cybertray/tray-menu-gray-es.webp"
+      },
+      "alt": {
+        "en": "CyberTray tray menu on the Gray surface with the shelf toggle, recent shortcuts and the recents flyout aligned with its trigger row",
+        "es": "Menú de bandeja de CyberTray en la superficie gris con el interruptor del estante, los accesos recientes y el panel flotante alineado con su fila"
+      },
+      "caption": {
+        "en": "The tray menu follows the Gray surface: sober gray cards, light labels and the accent reduced to the hotkey badge and the section label, with the recents flyout aligned to the row that opens it.",
+        "es": "El menú de bandeja también sigue la superficie gris: tarjetas grises sobrias, etiquetas claras y el acento reducido a la insignia de atajo y la sección, con el panel de recientes alineado con la fila que lo abre."
+      }
+    },
+    {
+      "file": {
         "en": "/screenshots/cybertray/tray-menu-en.webp",
         "es": "/screenshots/cybertray/tray-menu-es.webp"
       },
