@@ -150,6 +150,20 @@
   "gallery": [
     {
       "file": {
+        "en": "/screenshots/cybertray/main-light-en.webp",
+        "es": "/screenshots/cybertray/main-light-es.webp"
+      },
+      "alt": {
+        "en": "CyberTray shelf on the Light surface with categorized sample shortcut tiles, a folder sidebar, the search bar and a system metrics footer",
+        "es": "Estante de CyberTray en la superficie clara con accesos de muestra por categorías, barra lateral de carpetas, buscador y pie con métricas del sistema"
+      },
+      "caption": {
+        "en": "The same shelf on the Light surface: pale shortcut tiles, a warm off-white backdrop and the accent kept on the sidebar and footer.",
+        "es": "La misma estantería en la superficie clara: fichas pálidas, fondo blanco cálido y el acento conservado en la barra lateral y el pie."
+      }
+    },
+    {
+      "file": {
         "en": "/screenshots/cybertray/tray-menu-en.webp",
         "es": "/screenshots/cybertray/tray-menu-es.webp"
       },
