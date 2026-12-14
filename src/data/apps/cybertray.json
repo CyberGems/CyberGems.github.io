@@ -164,6 +164,20 @@
     },
     {
       "file": {
+        "en": "/screenshots/cybertray/main-gray-en.webp",
+        "es": "/screenshots/cybertray/main-gray-es.webp"
+      },
+      "alt": {
+        "en": "CyberTray shelf on the Gray surface with categorized sample shortcut tiles, a nested folder sidebar, the search bar and a system metrics footer",
+        "es": "Estante de CyberTray en la superficie gris con accesos de muestra por categorías, barra lateral de carpetas anidadas, buscador y pie con métricas del sistema"
+      },
+      "caption": {
+        "en": "The same shelf on the Gray surface: sober gray panels, the preset backdrop softened behind them and the cyan accent kept only on the branding.",
+        "es": "La misma estantería en la superficie gris: paneles grises sobrios, el fondo preestablecido suavizado tras ellos y el acento cian conservado solo en la marca."
+      }
+    },
+    {
+      "file": {
         "en": "/screenshots/cybertray/tray-menu-light-en.webp",
         "es": "/screenshots/cybertray/tray-menu-light-es.webp"
       },
