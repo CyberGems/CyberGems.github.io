@@ -264,6 +264,62 @@
   "gallery": [
     {
       "file": {
+        "en": "/screenshots/cyberlauncher/main-light-en.webp",
+        "es": "/screenshots/cyberlauncher/main-light-es.webp"
+      },
+      "alt": {
+        "en": "CyberLauncher full-screen workspace on the Light surface with categories sidebar, favorites, shortcut grid, most used and most recent panels, system telemetry and CyberBot",
+        "es": "Espacio de trabajo a pantalla completa de CyberLauncher en la superficie clara con barra lateral de categorías, favoritos, rejilla de accesos, paneles de más usados y recientes, telemetría del sistema y CyberBot"
+      },
+      "caption": {
+        "en": "The same workspace on the Light surface: pale shortcut cards, a soft off-white backdrop and the cyan accent kept on the header badges.",
+        "es": "El mismo espacio de trabajo en la superficie clara: tarjetas pálidas, fondo blanco cálido suave y el acento cian conservado en las insignias de la cabecera."
+      }
+    },
+    {
+      "file": {
+        "en": "/screenshots/cyberlauncher/main-gray-en.webp",
+        "es": "/screenshots/cyberlauncher/main-gray-es.webp"
+      },
+      "alt": {
+        "en": "CyberLauncher full-screen workspace on the Gray surface with categories sidebar, favorites, shortcut grid, most used and most recent panels, system telemetry and CyberBot",
+        "es": "Espacio de trabajo a pantalla completa de CyberLauncher en la superficie gris con barra lateral de categorías, favoritos, rejilla de accesos, paneles de más usados y recientes, telemetría del sistema y CyberBot"
+      },
+      "caption": {
+        "en": "The same workspace on the Gray surface: sober gray panels over the preset backdrop, with the cyan accent kept only on the branding and status colors.",
+        "es": "El mismo espacio de trabajo en la superficie gris: paneles grises sobrios sobre el fondo preestablecido, con el acento cian solo en la marca y los colores de estado."
+      }
+    },
+    {
+      "file": {
+        "en": "/screenshots/cyberlauncher/tray-menu-light-en.webp",
+        "es": "/screenshots/cyberlauncher/tray-menu-light-es.webp"
+      },
+      "alt": {
+        "en": "CyberLauncher system tray menu on the Light surface with the Quick Launch flyout open and aligned with its trigger row",
+        "es": "Menú en la bandeja del sistema de CyberLauncher en la superficie clara con el submenú Lanzamiento rápido abierto y alineado con su fila"
+      },
+      "caption": {
+        "en": "The tray menu follows the Light surface: pale card, dark labels and the accent kept on the hotkey badges and the floating CyberBot toggle.",
+        "es": "El menú de bandeja sigue la superficie clara: tarjeta pálida, etiquetas oscuras y el acento conservado en los atajos y el interruptor de CyberBot flotante."
+      }
+    },
+    {
+      "file": {
+        "en": "/screenshots/cyberlauncher/tray-menu-gray-en.webp",
+        "es": "/screenshots/cyberlauncher/tray-menu-gray-es.webp"
+      },
+      "alt": {
+        "en": "CyberLauncher system tray menu on the Gray surface with the Quick Launch flyout open and aligned with its trigger row",
+        "es": "Menú en la bandeja del sistema de CyberLauncher en la superficie gris con el submenú Lanzamiento rápido abierto y alineado con su fila"
+      },
+      "caption": {
+        "en": "The tray menu follows the Gray surface: sober gray cards, light labels and the accent reduced to the branding wordmarks.",
+        "es": "El menú de bandeja sigue la superficie gris: tarjetas grises sobrias, etiquetas claras y el acento reducido a las marcas de la cabecera."
+      }
+    },
+    {
+      "file": {
         "en": "/screenshots/cyberlauncher/terminal-en.webp",
         "es": "/screenshots/cyberlauncher/terminal-es.webp"
       },
