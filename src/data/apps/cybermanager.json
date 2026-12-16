@@ -233,6 +233,34 @@
         "en": "Services tab with search, state filters, process links and start, stop and restart actions that require confirmation.",
         "es": "Pestaña Servicios con búsqueda, filtros de estado, vínculos a procesos y acciones de iniciar, detener y reiniciar con confirmación."
       }
+    },
+    {
+      "file": {
+        "en": "/screenshots/cybermanager/settings-en.webp",
+        "es": "/screenshots/cybermanager/settings-es.webp"
+      },
+      "alt": {
+        "en": "CyberManager Settings view with language, theme cards, accent tints and general preferences",
+        "es": "Vista de Configuración de CyberManager con idioma, tarjetas de tema, tintes de acento y preferencias generales"
+      },
+      "caption": {
+        "en": "Settings view with the interface language, three theme previews, accent tints and the welcome guide, all readable in Full mode.",
+        "es": "Vista Configuración con el idioma, las tres vistas previas de tema, los tintes de acento y la guía de bienvenida, legible en modo Completo."
+      }
+    },
+    {
+      "file": {
+        "en": "/screenshots/cybermanager/tray-en.webp",
+        "es": "/screenshots/cybermanager/tray-es.webp"
+      },
+      "alt": {
+        "en": "CyberManager notification-area menu with version header, quick actions, widget switch and Help submenu",
+        "es": "Menú del área de notificación de CyberManager con cabecera de versión, acciones rápidas, interruptor del widget y submenú Ayuda"
+      },
+      "caption": {
+        "en": "Tray menu opened through the app's own icon message, with the installed version, process and system actions, widget toggle and help entries.",
+        "es": "Menú de bandeja abierto mediante el mensaje propio de la app, con la versión instalada, acciones de procesos y sistema, interruptor del widget y entradas de ayuda."
+      }
     }
   ]
 }
