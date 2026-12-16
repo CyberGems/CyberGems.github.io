@@ -59,7 +59,7 @@
     { "en": "Choose a temporary permission or save a persistent per-app rule", "es": "Elige un permiso temporal o guarda una regla permanente por aplicación" },
     { "en": "Unanswered prompts can be blocked automatically after a timeout", "es": "Los avisos sin respuesta pueden bloquearse automáticamente tras un plazo" },
     { "en": "Restores a usable firewall policy if it stops unexpectedly; a clean shutdown restores and verifies the captured inbound policy", "es": "Restaura una directiva de firewall usable si se detiene de forma inesperada; un cierre limpio restaura y verifica la directiva entrante capturada" },
-    { "en": "Shows the protection state in the tray icon and verifies the installer checksum before updating", "es": "Muestra el estado de la protección en el icono de la bandeja y verifica la suma del instalador antes de actualizar" },
+    { "en": "Shows the protection state in the tray icon and a taskbar overlay badge, and verifies the installer checksum before updating", "es": "Muestra el estado de la protección en el icono de la bandeja y un badge en la barra de tareas, y verifica la suma del instalador antes de actualizar" },
     { "en": "Uses the built-in Windows Filtering Platform and Advanced Firewall, reads WFP drop events, and installs no third-party kernel driver", "es": "Usa Windows Filtering Platform y el Firewall avanzado integrados en Windows, lee los eventos de descarte WFP y no instala controladores de kernel de terceros" }
   ],
   "useCases": {
