@@ -21,8 +21,8 @@
     "es": "Cada proceso de Windows, bajo control"
   },
   "description": {
-    "en": "When a PC slows down, Task Manager is often the first thing to freeze or to hide the process you wanted. CyberManager reads the process list directly from Windows instead of the slower management APIs, so search, sorting and scrolling stay responsive with large process lists.\n\nSearch by name, PID or path, sort by CPU or memory, and use live graphs, heatmap colors and a heaviest-processes filter to spot what needs attention. End a process or its whole tree, then restart, suspend, resume or reprioritize a single process or a group of instances with the same name.\n\nMonitor all disks or one physical disk, and keep a floating CPU/RAM widget on screen while the app waits on a global hotkey. The Startup tab reviews every sign-in app in one place and lets you enable or disable them with confirmation and automatic backup.",
-    "es": "Cuando el PC se ralentiza, el Administrador de tareas suele ser lo primero que se bloquea o lo que esconde el proceso que buscabas. CyberManager lee la lista de procesos directamente de Windows en lugar de las APIs de administración más lentas, así que buscar, ordenar y desplazarse sigue siendo ágil incluso con listas grandes de procesos.\n\nBusca por nombre, PID o ruta, ordena por CPU o memoria y usa gráficas en vivo, colores de mapa de calor y un filtro de procesos más pesados. Finaliza un proceso o todo su árbol; después reinicia, suspende, reanuda o cambia la prioridad de un proceso o de un grupo de instancias con el mismo nombre.\n\nMonitoriza todos los discos o uno físico y mantén un widget flotante de CPU/RAM en pantalla mientras la app espera tras un atajo global. La pestaña Inicio revisa todas las apps de arranque en un solo lugar y permite habilitarlas o deshabilitarlas con confirmación y respaldo automático."
+    "en": "When a PC slows down, Task Manager is often the first thing to freeze or to hide the process you wanted. CyberManager reads the process list directly from Windows instead of the slower management APIs, so search, sorting and scrolling stay responsive with large process lists.\n\nSearch by name, PID or path, sort by CPU or memory, and use live graphs, heatmap colors and a heaviest-processes filter to spot what needs attention. End a process or its whole tree, then restart, suspend, resume or reprioritize a single process or a group of instances with the same name.\n\nMonitor all disks or one physical disk, and keep a floating CPU/RAM widget on screen while the app waits on a global hotkey. The Startup tab reviews every sign-in app in one place and lets you enable or disable them with confirmation and automatic backup. The Services tab lists local Windows services with confirmed control actions, and the Performance view shows GPU models and dedicated VRAM sampled only while it is visible.",
+    "es": "Cuando el PC se ralentiza, el Administrador de tareas suele ser lo primero que se bloquea o lo que esconde el proceso que buscabas. CyberManager lee la lista de procesos directamente de Windows en lugar de las APIs de administración más lentas, así que buscar, ordenar y desplazarse sigue siendo ágil incluso con listas grandes de procesos.\n\nBusca por nombre, PID o ruta, ordena por CPU o memoria y usa gráficas en vivo, colores de mapa de calor y un filtro de procesos más pesados. Finaliza un proceso o todo su árbol; después reinicia, suspende, reanuda o cambia la prioridad de un proceso o de un grupo de instancias con el mismo nombre.\n\nMonitoriza todos los discos o uno físico y mantén un widget flotante de CPU/RAM en pantalla mientras la app espera tras un atajo global. La pestaña Inicio revisa todas las apps de arranque en un solo lugar y permite habilitarlas o deshabilitarlas con confirmación y respaldo automático. La pestaña Servicios lista los servicios locales de Windows con acciones confirmadas, y la vista Rendimiento muestra modelos GPU y VRAM dedicada muestreados solo mientras está visible."
   },
   "highlightsTitle": {
     "en": "Know what is happening on your PC",
@@ -70,6 +70,8 @@
     { "en": "Track process lifecycle state with a dedicated Status column and smooth animated fade highlights for new and exited processes", "es": "Sigue el ciclo de vida con la columna Estado y suaves animaciones de desvanecimiento para procesos nuevos y finalizados" },
     { "en": "Redesigned context menu with native Windows Acrylic blur, centered hairline dividers and quick access to End Task", "es": "Menú contextual rediseñado con desenfoque Acrylic nativo de Windows, separadores centrados y acceso inmediato a Finalizar tarea" },
     { "en": "Review and enable or disable startup apps in the Startup tab, with confirmation and automatic backup of the original value", "es": "Revisa y habilita o deshabilita apps de arranque en la pestaña Inicio, con confirmación y respaldo automático del valor original" },
+    { "en": "Review local Windows services with search, state filters, process links and confirmed start, stop and restart actions", "es": "Revisa los servicios locales de Windows con búsqueda, filtros de estado, vínculos a procesos y acciones confirmadas de iniciar, detener y reiniciar" },
+    { "en": "See GPU models and dedicated VRAM in the Performance Summary, sampled only while the view is visible", "es": "Consulta modelos GPU y VRAM dedicada en el Resumen de Rendimiento, muestreados solo mientras la vista está visible" },
     { "en": "Three themes, adjustable row size and an interface in six languages", "es": "Tres temas, tamaño de fila ajustable e interfaz en seis idiomas" }
   ],
   "useCases": {
@@ -183,11 +185,11 @@
       },
       "alt": {
         "en": "CyberManager Performance tab showing Summary view with CPU and Memory history graphs and hardware topology cards",
-        "es": "Pestaña Rendimiento de CyberManager mostrando la vista Resumen con historiales de CPU y Memoria y tarjetas de topología"
+        "es": "Pestaña Rendimiento de CyberManager mostrando el Resumen con historiales de CPU y Memoria, modelo GPU, VRAM dedicada y tarjetas de topología"
       },
       "caption": {
-        "en": "Performance view with real-time CPU, memory and commit-charge histories alongside kernel, physical RAM and topology telemetry.",
-        "es": "Vista Rendimiento con historiales en tiempo real de CPU, memoria y carga de commit junto a métricas del kernel, RAM física y topología."
+        "en": "Performance view with real-time CPU, memory and commit-charge histories, GPU model and dedicated VRAM alongside kernel, physical RAM and topology telemetry.",
+        "es": "Vista Rendimiento con historiales en tiempo real de CPU, memoria y carga de commit, modelo GPU y VRAM dedicada junto a métricas del kernel, RAM física y topología."
       }
     },
     {
@@ -202,6 +204,34 @@
       "caption": {
         "en": "Startup tab reviewing sign-in applications from the registry and startup folders with reversible toggles and automatic backup.",
         "es": "Pestaña Inicio para revisar aplicaciones de arranque desde el registro y carpetas de inicio, con cambios reversibles y respaldo automático."
+      }
+    },
+    {
+      "file": {
+        "en": "/screenshots/cybermanager/gpu-en.webp",
+        "es": "/screenshots/cybermanager/gpu-es.webp"
+      },
+      "alt": {
+        "en": "CyberManager Performance Summary showing GPU model, dedicated VRAM and usage bars beside CPU and memory histories",
+        "es": "Resumen de Rendimiento de CyberManager con modelo GPU, VRAM dedicada y barras de uso junto a los historiales de CPU y memoria"
+      },
+      "caption": {
+        "en": "GPU model and dedicated VRAM sampled only while the Performance Summary is visible, with a shared hardware overview and scale-checked inks.",
+        "es": "Modelo GPU y VRAM dedicada muestreados solo mientras el Resumen está visible, con un resumen de hardware compartido y tintas de contraste verificado."
+      }
+    },
+    {
+      "file": {
+        "en": "/screenshots/cybermanager/services-en.webp",
+        "es": "/screenshots/cybermanager/services-es.webp"
+      },
+      "alt": {
+        "en": "CyberManager Services tab listing local Windows services with state filters, details and confirmed control actions",
+        "es": "Pestaña Servicios de CyberManager mostrando servicios locales de Windows con filtros de estado, detalles y acciones confirmadas"
+      },
+      "caption": {
+        "en": "Services tab with search, state filters, process links and start, stop and restart actions that require confirmation.",
+        "es": "Pestaña Servicios con búsqueda, filtros de estado, vínculos a procesos y acciones de iniciar, detener y reiniciar con confirmación."
       }
     }
   ]
