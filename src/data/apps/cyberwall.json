@@ -158,6 +158,20 @@
     },
     {
       "file": {
+        "en": "/screenshots/cyberwall/widget-en.webp",
+        "es": "/screenshots/cyberwall/widget-es.webp"
+      },
+      "alt": {
+        "en": "CyberWall floating traffic widget showcase displaying full telemetry and compact 60s graph modes across Default, Gray and Light themes",
+        "es": "Vitrina del widget flotante de tráfico de CyberWall mostrando la vista completa de telemetría y el modo compacto de 60 s en temas Predeterminado, Gris y Claro"
+      },
+      "caption": {
+        "en": "Always-on-top floating traffic widget in Full telemetry and Compact 60s graph modes across Default, Gray and Light themes.",
+        "es": "Widget flotante de tráfico siempre visible en vista completa de telemetría y modo compacto de 60 s en los temas Predeterminado, Gris y Claro."
+      }
+    },
+    {
+      "file": {
         "en": "/screenshots/cyberwall/connections-en.webp",
         "es": "/screenshots/cyberwall/connections-es.webp"
       },
