@@ -52,6 +52,7 @@
   },
   "features": [
     { "en": "Open images or folders by dragging, pasting or using Windows Explorer", "es": "Abre imágenes o carpetas al arrastrar, pegar o usar el Explorador de Windows" },
+    { "en": "Preview images in the Windows Explorer right-click menu and open them in CyberViewer", "es": "Previsualiza imágenes en el menú contextual del Explorador de Windows y ábrelas en CyberViewer" },
     { "en": "Browse thumbnails and jump between images with keyboard shortcuts", "es": "Recorre miniaturas y cambia entre imágenes con atajos de teclado" },
     { "en": "Zoom from 5% to 2000%, pan and play animated GIFs", "es": "Amplía del 5 % al 2000 %, desplázate y reproduce GIF animados" },
     { "en": "Keep images together in tabs and restore your previous session", "es": "Agrupa imágenes en pestañas y restaura tu sesión anterior" },
