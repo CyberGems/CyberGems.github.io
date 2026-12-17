@@ -9,6 +9,7 @@ import { apps } from '../data/apps';
 import type { Lang } from '../data/ui';
 import { fetchLatestDownloads } from '../data/releases';
 import pagesData from '../data/pages.json';
+import { site } from '../data/site';
 
 interface Props { lang: Lang; }
 const { lang } = Astro.props;
@@ -298,6 +299,25 @@ const breadcrumbLd = {
       <p id="dl-empty" class="hidden mt-6 text-center text-sm text-[#9a9aa5]">{c.noResults}</p>
     </section>
 
+    <section class="mt-6 card p-5 text-left flex flex-col sm:flex-row sm:items-center gap-4">
+      <span class="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/5" aria-hidden="true">
+        <NavIcon name="github" size={24} class="opacity-90" />
+      </span>
+      <div class="min-w-0 flex-1">
+        <h2 class="font-bold">{c.ossTitle}</h2>
+        <p class="mt-1 text-sm leading-relaxed text-[#9a9aa5]">{c.ossText}</p>
+        <p class="mt-2 font-mono text-xs text-[var(--text-dim)]">{c.ossRepo}</p>
+      </div>
+      <a
+        href={site.githubOrg}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="shrink-0 self-start rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-semibold transition-colors hover:border-white/20 hover:text-white sm:self-center"
+        data-umami-event="source_click"
+      >
+        {c.ossCta}<span aria-hidden="true"> ↗</span>
+      </a>
+    </section>
 
     <details class="cg-collapse cg-collapse-arrow mt-10 scroll-mt-20" id="install-help">
       <summary class="cg-collapse-title">{en ? "Installation help and requirements" : "Ayuda de instalación y requisitos"}</summary>
