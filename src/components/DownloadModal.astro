@@ -34,6 +34,7 @@ const t = ui[lang];
     <div class="cg-dm-actions">
       <a
         href="#"
+        target="_self"
         class="cg-dm-again"
         data-cg-dm-again
         data-download-start
@@ -68,12 +69,16 @@ const t = ui[lang];
 
 <style>
   .cg-dm {
+    position: fixed;
+    inset: 0;
+    margin: auto;
     width: min(92vw, 28rem);
+    height: fit-content;
     max-height: min(88vh, 44rem);
     padding: 0;
     border: 1px solid var(--border-color);
     border-radius: 1rem;
-    background: var(--card);
+    background: var(--bg);
     color: var(--text);
     overflow-y: auto;
   }
@@ -122,16 +127,33 @@ const t = ui[lang];
     text-align: center;
   }
 
+  @keyframes cg-dm-pop {
+    50% {
+      transform: translateY(-4px);
+    }
+  }
+
   .cg-dm-icon {
     width: 72px;
     height: 72px;
     margin: 0 auto 1rem;
     border: 1px solid var(--border-color);
     border-radius: 1rem;
-    background: var(--bg);
+    background: rgba(255, 255, 255, 0.03);
     display: flex;
     align-items: center;
     justify-content: center;
+  }
+
+  .cg-dm[open] .cg-dm-icon {
+    animation: 1.6s ease-in-out infinite cg-dm-pop;
+    will-change: transform;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cg-dm[open] .cg-dm-icon {
+      animation: none;
+    }
   }
 
   .cg-dm-title {
@@ -226,15 +248,6 @@ const t = ui[lang];
     const fill = (template: string, values: Record<string, string>) =>
       template.replace(/\{(\w+)\}/g, (_match, key: string) => values[key] || '');
 
-    const startDownload = (url: string) => {
-      const link = document.createElement('a');
-      link.href = url;
-      link.style.display = 'none';
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-    };
-
     document.addEventListener('click', (event) => {
       if (!(event.target instanceof Element)) return;
 
@@ -248,8 +261,6 @@ const t = ui[lang];
 
       const url = trigger.dataset.downloadUrl || '';
       if (!url) return;
-
-      event.preventDefault();
 
       const values = {
         app: trigger.dataset.downloadApp || '',
@@ -266,7 +277,6 @@ const t = ui[lang];
 
       lastTrigger = trigger;
       if (!dialog.open) dialog.showModal();
-      startDownload(url);
     });
 
     dialog.addEventListener('click', (event) => {

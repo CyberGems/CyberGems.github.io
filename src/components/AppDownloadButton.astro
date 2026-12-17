@@ -24,7 +24,7 @@ const sizeLabel = installer && installer.size > 0 ? fmtSize(installer.size) : ''
 const exeName = installer?.name || `${app.name.replace(/\s+/g, '-')}-Setup.exe`;
 const labelSuffix = sizeLabel || version ? ` · ${sizeLabel || version}` : '';
 ---
-<a href={href} class="btn-primary"
+<a href={href} target="_self" class="btn-primary"
   data-download-modal-open
   data-download-url={directUrl}
   data-download-app={app.name}
