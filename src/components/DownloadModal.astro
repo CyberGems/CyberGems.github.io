@@ -1,0 +1,281 @@
+---
+import type { Lang } from '../data/ui';
+import { ui } from '../data/ui';
+import WindowsIcon from './WindowsIcon.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+---
+
+<dialog id="cg-download-modal" class="cg-dm" aria-labelledby="cg-dm-title">
+  <div class="cg-dm-head">
+    <span class="cg-dm-platform">
+      <WindowsIcon size={16} class="text-[#4fc3f7]" />
+      <span>Windows</span>
+    </span>
+    <button type="button" class="cg-dm-close" data-cg-dm-close aria-label={t.downloadModalClose}>
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+        <path d="M6 6l12 12M18 6L6 18" />
+      </svg>
+    </button>
+  </div>
+
+  <div class="cg-dm-body">
+    <div class="cg-dm-icon">
+      <WindowsIcon size={34} class="text-[#4fc3f7]" />
+    </div>
+    <h2 id="cg-dm-title" class="cg-dm-title">{t.downloadModalTitle}</h2>
+    <p class="cg-dm-meta" data-cg-dm-meta data-template={t.downloadModalMeta}></p>
+
+    <div class="cg-dm-actions">
+      <a
+        href="#"
+        class="cg-dm-again"
+        data-cg-dm-again
+        data-download-start
+        data-umami-event="download_click"
+        data-umami-event-format="installer"
+        data-umami-event-source="download-modal"
+      >
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+          <path d="m7 10 5 5 5-5M12 15V3" />
+        </svg>
+        <span>{t.downloadModalAgain}</span>
+      </a>
+    </div>
+
+    <ol class="cg-dm-steps">
+      <li>
+        <span class="cg-dm-num" aria-hidden="true">1</span>
+        <p data-cg-dm-step1 data-template={t.downloadModalStep1}></p>
+      </li>
+      <li>
+        <span class="cg-dm-num" aria-hidden="true">2</span>
+        <p>{t.downloadModalStep2}</p>
+      </li>
+      <li>
+        <span class="cg-dm-num" aria-hidden="true">3</span>
+        <p data-cg-dm-step3 data-template={t.downloadModalStep3}></p>
+      </li>
+    </ol>
+  </div>
+</dialog>
+
+<style>
+  .cg-dm {
+    width: min(92vw, 28rem);
+    max-height: min(88vh, 44rem);
+    padding: 0;
+    border: 1px solid var(--border-color);
+    border-radius: 1rem;
+    background: var(--card);
+    color: var(--text);
+    overflow-y: auto;
+  }
+
+  .cg-dm::backdrop {
+    background: rgba(0, 0, 0, 0.72);
+  }
+
+  .cg-dm-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .cg-dm-platform {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .cg-dm-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text-dim);
+    cursor: pointer;
+  }
+
+  .cg-dm-close:hover {
+    border-color: var(--border-color);
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text);
+  }
+
+  .cg-dm-body {
+    padding: 1.25rem;
+    text-align: center;
+  }
+
+  .cg-dm-icon {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 1rem;
+    background: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .cg-dm-title {
+    margin: 0;
+    font-size: 1.25rem;
+  }
+
+  .cg-dm-meta {
+    margin: 0.4rem 0 1.25rem;
+    font-size: 13px;
+    color: var(--text-dim);
+  }
+
+  .cg-dm-actions {
+    display: flex;
+    justify-content: center;
+  }
+
+  .cg-dm-again {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0.6rem 1.1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .cg-dm-again:hover {
+    border-color: var(--accent);
+  }
+
+  .cg-dm-steps {
+    margin: 1.5rem 0 0;
+    padding: 1.25rem 0 0;
+    border-top: 1px solid var(--border-color);
+    list-style: none;
+    display: grid;
+    gap: 14px;
+    text-align: left;
+  }
+
+  .cg-dm-steps li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .cg-dm-num {
+    flex: 0 0 22px;
+    height: 22px;
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    color: var(--text-dim);
+  }
+
+  .cg-dm-steps p {
+    margin: 2px 0 0;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--text-dim);
+  }
+
+  @media (max-width: 480px) {
+    .cg-dm {
+      width: calc(100vw - 1.5rem);
+    }
+  }
+</style>
+
+<script>
+  (function () {
+    const dialog = document.getElementById('cg-download-modal') as HTMLDialogElement | null;
+    if (!dialog) return;
+
+    const meta = dialog.querySelector<HTMLElement>('[data-cg-dm-meta]');
+    const step1 = dialog.querySelector<HTMLElement>('[data-cg-dm-step1]');
+    const step3 = dialog.querySelector<HTMLElement>('[data-cg-dm-step3]');
+    const again = dialog.querySelector<HTMLAnchorElement>('[data-cg-dm-again]');
+    if (!meta || !step1 || !step3 || !again) return;
+
+    let lastTrigger: HTMLElement | null = null;
+
+    const fill = (template: string, values: Record<string, string>) =>
+      template.replace(/\{(\w+)\}/g, (_match, key: string) => values[key] || '');
+
+    const startDownload = (url: string) => {
+      const link = document.createElement('a');
+      link.href = url;
+      link.style.display = 'none';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+    };
+
+    document.addEventListener('click', (event) => {
+      if (!(event.target instanceof Element)) return;
+
+      if (event.target.closest('[data-cg-dm-close]')) {
+        dialog.close();
+        return;
+      }
+
+      const trigger = event.target.closest<HTMLElement>('[data-download-modal-open]');
+      if (!trigger) return;
+
+      const url = trigger.dataset.downloadUrl || '';
+      if (!url) return;
+
+      event.preventDefault();
+
+      const values = {
+        app: trigger.dataset.downloadApp || '',
+        version: trigger.dataset.downloadVersion || '',
+        size: trigger.dataset.downloadSize || '',
+        exe: trigger.dataset.downloadExe || '',
+      };
+
+      meta.textContent = fill(meta.dataset.template || '', values);
+      step1.textContent = fill(step1.dataset.template || '', values);
+      step3.textContent = fill(step3.dataset.template || '', values);
+      again.href = url;
+      again.dataset.umamiEventApp = values.app;
+
+      lastTrigger = trigger;
+      if (!dialog.open) dialog.showModal();
+      startDownload(url);
+    });
+
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+
+    dialog.addEventListener('close', () => {
+      lastTrigger?.focus();
+      lastTrigger = null;
+    });
+  })();
+</script>
