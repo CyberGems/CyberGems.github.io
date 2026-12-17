@@ -304,6 +304,10 @@
       "dlg2Note": "Click \"More info\" to expand the warning and see details.",
       "allTitle": "All apps",
       "dlLink": "Download",
+      "ossTitle": "Every CyberGems app is open source",
+      "ossText": "The source code for every app is public on GitHub. Explore how each one works, follow updates, or build from source.",
+      "ossRepo": "CyberGems on GitHub",
+      "ossCta": "View organization",
       "relLink": "All releases ↗",
       "cmpCols": [
         "Setup .exe",
@@ -385,6 +389,10 @@
       "dlg2Note": "Haz clic en \"Más información\" para ver los detalles completos.",
       "allTitle": "Todas las apps",
       "dlLink": "Descargar",
+      "ossTitle": "Todas las apps CyberGems son de código abierto",
+      "ossText": "El código fuente de cada app está publicado en GitHub. Explora cómo funciona, sigue las actualizaciones o compila desde el código.",
+      "ossRepo": "CyberGems en GitHub",
+      "ossCta": "Ver organización",
       "relLink": "Versiones ↗",
       "cmpCols": [
         "Setup .exe",

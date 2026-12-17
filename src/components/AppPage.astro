@@ -29,6 +29,7 @@ const shortDesc = app.tagline[lang];
 const description = shortDesc.length > 155 ? `${shortDesc.slice(0, 152)}...` : `${shortDesc} ${app.stack} for Windows. ${app.license}.`;
 const releasesUrl = `${app.repo}/releases/latest`;
 const releasesAtomUrl = `${app.repo}/releases.atom`;
+const repoPath = app.repo.replace(/^https?:\/\/github\.com\//, '').replace(/\/$/, '');
 const c = (pagesData.download as Record<string, any>)[lang];
     const exeName = app.name.replace(/\s+/g, '-') + '-Setup.exe';
 const ogImage = lang === 'es' ? `/og/es/${app.slug}.png` : `/og/${app.slug}.png`;
@@ -523,6 +524,27 @@ const hasStarWebp = fs.existsSync(path.resolve('public', 'media', 'star', `${app
       <h2 class="text-xl font-bold">{lang === 'en' ? `Try ${app.name}` : `Prueba ${app.name}`}</h2>
       <p class="mt-2 mb-5 text-sm text-[var(--text-dim)]">{lang === 'en' ? 'Free for Windows 10 and 11. No account required.' : 'Gratis para Windows 10 y 11. Sin necesidad de cuenta.'}</p>
       <AppDownloadButton app={app} lang={lang} source="app-page-bottom" />
+    </section>
+
+    <section class="mt-3 card p-5 text-left flex flex-col sm:flex-row sm:items-center gap-4">
+      <span class="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/5" aria-hidden="true">
+        <NavIcon name="github" size={24} class="opacity-90" />
+      </span>
+      <div class="min-w-0 flex-1">
+        <h2 class="font-bold">{t.openSourceTitle.replace('{app}', app.name)}</h2>
+        <p class="mt-1 text-sm leading-relaxed text-[#9a9aa5]">{t.openSourceText}</p>
+        <p class="mt-2 font-mono text-xs text-[var(--text-dim)]">{repoPath}</p>
+      </div>
+      <a
+        href={app.repo}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="shrink-0 self-start rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-semibold transition-colors hover:border-white/20 hover:text-white sm:self-center"
+        data-umami-event="source_click"
+        data-umami-event-app={app.slug}
+      >
+        {t.openSourceCta}<span aria-hidden="true"> ↗</span>
+      </a>
     </section>
 
     <SmartScreenDialog exeName={exeName} texts={c} />
