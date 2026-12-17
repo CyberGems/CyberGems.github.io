@@ -73,20 +73,20 @@
       "es": "Edición enriquecida con títulos, listas, enlaces, imágenes, bloques de código y atajos markdown, más cinco transformaciones de mayúsculas y minúsculas con Mayús+F3"
     },
     {
-      "en": "Colorful folders, drag and drop, favorites, tabs and floating notes in 10 vibrant colors with mouse-wheel access to hidden toolbar actions",
-      "es": "Carpetas de colores, arrastrar y soltar, favoritos, pestañas y notas flotantes en 10 colores vibrantes; desplaza su barra con la rueda del mouse para llegar a las acciones ocultas"
+      "en": "Colorful folders, drag and drop, favorites, tabs and floating notes in 10 vibrant colors, with overflowing toolbar actions in a More menu",
+      "es": "Carpetas de colores, arrastrar y soltar, favoritos, pestañas y notas flotantes en 10 colores vibrantes, con las acciones desbordadas de la barra en un menú Más"
     },
     {
-      "en": "Full-text search across titles and content, plus recent-note history",
-      "es": "Búsqueda de texto completo en títulos y contenido, más historial de notas recientes"
+      "en": "Full-text search across titles and content that ignores accents and case, plus recent-note history",
+      "es": "Búsqueda de texto completo en títulos y contenido que ignora acentos y mayúsculas, más historial de notas recientes"
     },
     {
       "en": "Autosave, session restore, timestamped save feedback in the editor and floating notes, plus export to Markdown, HTML or JSON backup",
       "es": "Autoguardado, restauración de sesión, estados de guardado con hora en el editor y las notas flotantes, y exportación a Markdown, HTML o copia JSON"
     },
     {
-      "en": "Optional Caps Lock shutoff after keyboard inactivity, title-bar countdown and keyboard status indicators",
-      "es": "Apagado opcional de Bloq Mayús por inactividad, cuenta regresiva en la barra de título e indicadores de estado del teclado"
+      "en": "Optional Caps Lock shutoff after keyboard inactivity, title-bar countdown, on-screen lock-key toast for Caps Lock, Num Lock, Scroll Lock and Insert, shared sound and keyboard status indicators",
+      "es": "Apagado opcional de Bloq Mayús por inactividad, cuenta regresiva en la barra de título, aviso en pantalla de teclas de bloqueo para Bloq Mayús, Bloq Num, Bloq Despl e Insert, sonido compartido e indicadores de estado del teclado"
     },
     {
       "en": "Optional password or PIN access lock, auto-lock and privacy shield (notes are not encrypted)",
@@ -95,6 +95,10 @@
     {
       "en": "Local notes without an account or built-in cloud sync; configurable global shortcuts for main window (Alt+Shift+N) and floating notes (Alt+Shift+F)",
       "es": "Notas locales sin cuenta ni sincronización en la nube integrada; atajos globales configurables para ventana principal (Alt+Shift+N) y notas flotantes (Alt+Shift+F)"
+    },
+    {
+      "en": "Searchable keyboard shortcuts sheet with Ctrl+/: filter by group, copy one or all shortcuts, reset customized global hotkeys and see conflict warnings",
+      "es": "Hoja de atajos de teclado con búsqueda mediante Ctrl+/: filtra por grupo, copia uno o todos los atajos, restablece los atajos globales personalizados y ve avisos de conflicto"
     },
     {
       "en": "Three themes, custom backgrounds, glass effects and interface scaling for menus and controls",
