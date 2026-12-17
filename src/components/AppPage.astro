@@ -5,10 +5,12 @@ import AppName from './AppName.astro';
 import FeatureSymbol from './FeatureSymbol.astro';
 import AppFlowExplainer from './AppFlowExplainer.astro';
 import AppDownloadButton from './AppDownloadButton.astro';
+import DownloadModal from './DownloadModal.astro';
 import NavIcon from './NavIcon.astro';
 import WindowsIcon from './WindowsIcon.astro';
 import { ui, type Lang } from '../data/ui';
 import { apps, type CyberApp } from '../data/apps';
+import { fetchLatestDownloads } from '../data/releases';
 import fs from 'node:fs';
 import path from 'node:path';
 import pagesData from '../data/pages.json';
@@ -31,7 +33,9 @@ const releasesUrl = `${app.repo}/releases/latest`;
 const releasesAtomUrl = `${app.repo}/releases.atom`;
 const repoPath = app.repo.replace(/^https?:\/\/github\.com\//, '').replace(/\/$/, '');
 const c = (pagesData.download as Record<string, any>)[lang];
-    const exeName = app.name.replace(/\s+/g, '-') + '-Setup.exe';
+const { downloads } = await fetchLatestDownloads();
+const download = downloads[app.slug];
+const exeName = app.name.replace(/\s+/g, '-') + '-Setup.exe';
 const ogImage = lang === 'es' ? `/og/es/${app.slug}.png` : `/og/${app.slug}.png`;
 const breadcrumbLd = {
   '@context': 'https://schema.org',
@@ -157,7 +161,7 @@ const hasStarWebp = fs.existsSync(path.resolve('public', 'media', 'star', `${app
 
     <!-- CTAs -->
     <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
-      <AppDownloadButton app={app} lang={lang} />
+      <AppDownloadButton app={app} lang={lang} download={download} />
       {docsAvailable ? (
         <a href={`${homePath}docs/${app.slug}/`} class="btn-ghost"><NavIcon name="book" />{t.wikiCta}</a>
       ) : (
@@ -523,7 +527,7 @@ const hasStarWebp = fs.existsSync(path.resolve('public', 'media', 'star', `${app
     <section class="mt-10 rounded-2xl border border-base-300 bg-base-200 p-6 text-center">
       <h2 class="text-xl font-bold">{lang === 'en' ? `Try ${app.name}` : `Prueba ${app.name}`}</h2>
       <p class="mt-2 mb-5 text-sm text-[var(--text-dim)]">{lang === 'en' ? 'Free for Windows 10 and 11. No account required.' : 'Gratis para Windows 10 y 11. Sin necesidad de cuenta.'}</p>
-      <AppDownloadButton app={app} lang={lang} source="app-page-bottom" />
+      <AppDownloadButton app={app} lang={lang} source="app-page-bottom" download={download} />
     </section>
 
     <section class="mt-3 card p-5 text-left flex flex-col sm:flex-row sm:items-center gap-4">
@@ -716,6 +720,7 @@ const hasStarWebp = fs.existsSync(path.resolve('public', 'media', 'star', `${app
       </div>
     </section>
   </article>
+  <DownloadModal lang={lang} />
 </BaseLayout>
 
 <style is:global>
@@ -947,68 +952,6 @@ const hasStarWebp = fs.existsSync(path.resolve('public', 'media', 'star', `${app
   });
 
   refreshAutoplay();
-</script>
-
-<script is:inline>
-  // Resolve the "Download latest" buttons to the direct .exe asset of each
-  // repo's latest GitHub release (asset names include the version, so the
-  // static /releases/latest/download/<name> shortcut does not apply).
-  // Falls back silently to the release page on API failure, and caches the
-  // resolved URL for 10 minutes to stay well within the API rate limit.
-  (function () {
-    var TTL = 10 * 60 * 1000;
-    var requests = {};
-
-    function pickInstaller(assets) {
-      var exe = (assets || []).filter(function (a) {
-        return /\.exe$/i.test(a.name) && !/portable/i.test(a.name);
-      });
-      if (exe.length === 0) return null;
-      return (
-        exe.find(function (a) { return /setup|install/i.test(a.name); }) || exe[0]
-      );
-    }
-
-    function resolveButton(btn) {
-      var repo = btn.getAttribute('data-gh-repo');
-      if (!repo) return;
-
-      try {
-        var cache = JSON.parse(localStorage.getItem('cg-rel-' + repo) || 'null');
-        if (cache && cache.url && Date.now() - cache.ts < TTL) {
-          btn.href = cache.url;
-          showVersion(btn, cache.tag);
-          return;
-        }
-      } catch (e) { /* ignore cache errors */ }
-
-      var request = requests[repo] || (requests[repo] = fetch('https://api.github.com/repos/' + repo + '/releases/latest', {
-        headers: { Accept: 'application/vnd.github+json' },
-      })
-        .then(function (res) { return res.ok ? res.json() : null; }));
-      request.then(function (release) {
-          if (!release || !release.assets) return;
-          var asset = pickInstaller(release.assets);
-          if (!asset) return;
-          btn.href = asset.browser_download_url;
-          showVersion(btn, release.tag_name);
-          try {
-            localStorage.setItem(
-              'cg-rel-' + repo,
-              JSON.stringify({ url: asset.browser_download_url, tag: release.tag_name, ts: Date.now() })
-            );
-          } catch (e) { /* storage unavailable */ }
-        })
-        .catch(function () { /* keep the release page as fallback */ });
-    }
-
-    function showVersion(btn, tag) {
-      var span = btn.querySelector('[data-gh-version]');
-      if (span && tag) span.textContent = ' · ' + tag;
-    }
-
-    document.querySelectorAll('a[data-gh-repo]').forEach(resolveButton);
-  })();
 </script>
 
 <script is:inline>
