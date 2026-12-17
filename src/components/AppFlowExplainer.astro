@@ -305,7 +305,7 @@ const copy = kind === 'clock-flow' ? clockCopy : kind === 'paste-flow' ? pasteCo
           ) : kind === 'notes-flow' ? (
             <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6h24l4 4v32H10zM34 6v6h6M16 18h16M16 25h16M16 32h11"/></svg>
           ) : kind === 'manager-flow' ? (
-            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="7" width="38" height="34" rx="4"/><path d="M10 31h5l5-11 6 16 5-10h7M11 14h10"/></svg>
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 24c4-6 11-10 20-10s16 4 20 10c-4 6-11 10-20 10S8 30 4 24Z"/><circle cx="24" cy="24" r="6"/></svg>
           ) : kind === 'tray-flow' ? (
             <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="38" height="32" rx="4"/><path d="M5 17h38M14 25h8M27 25h8M14 32h8M27 32h8"/></svg>
           ) : kind === 'feed-flow' ? (
@@ -378,8 +378,8 @@ const copy = kind === 'clock-flow' ? clockCopy : kind === 'paste-flow' ? pasteCo
   }
   .step-card { background: linear-gradient(145deg, #1d2530e8, #131722eb); box-shadow: 0 16px 45px #0003; }
   .step-number { position: absolute; top: 16px; right: 18px; color: #98a2b4; font-size: 11px; font-weight: 800; letter-spacing: .18em; }
-  .step-icon { display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; border: 1px solid color-mix(in srgb, var(--explainer-accent) 42%, transparent); border-radius: 16px; color: var(--explainer-accent); background: color-mix(in srgb, var(--explainer-accent) 12%, #151a24); }
-  .step-icon svg { width: 30px; height: 30px; }
+  .step-icon { display: inline-flex; align-items: center; justify-content: center; color: var(--explainer-accent); }
+  .step-icon svg { width: 48px; height: 48px; }
   .choice { padding: 5px 7px; border: 1px solid #ffffff20; border-radius: 6px; color: #cbd3dd; background: #ffffff0b; }
   @media (min-width: 640px) {
     .step-card:not(:last-child)::after { content: '→'; position: absolute; z-index: 2; top: 46%; right: -20px; color: var(--explainer-accent); font-size: 24px; font-weight: 700; }
