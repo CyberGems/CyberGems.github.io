@@ -148,6 +148,34 @@
     },
     {
       "file": {
+        "en": "/screenshots/cyberviewer/home-en.webp",
+        "es": "/screenshots/cyberviewer/home-es.webp"
+      },
+      "alt": {
+        "en": "CyberViewer Home screen with Open, Paste image and YouTube link buttons and a collapsible Recent list showing file thumbnails",
+        "es": "Pantalla de Inicio de CyberViewer con los botones Abrir, Pegar imagen y Enlace de YouTube y una lista de Recientes con miniaturas de archivos"
+      },
+      "caption": {
+        "en": "Home tab with quick Open, Paste image and YouTube link actions, shared action icons and a collapsible Recent list with file thumbnails.",
+        "es": "Pestaña de Inicio con accesos rápidos para Abrir, Pegar imagen y Enlace de YouTube, iconos compartidos y una lista de Recientes colapsable con miniaturas de archivos."
+      }
+    },
+    {
+      "file": {
+        "en": "/screenshots/cyberviewer/home-light-en.webp",
+        "es": "/screenshots/cyberviewer/home-light-es.webp"
+      },
+      "alt": {
+        "en": "CyberViewer Home screen in Light theme with Open, Paste image and YouTube link buttons and a collapsible Recent list showing file thumbnails",
+        "es": "Pantalla de Inicio de CyberViewer en tema Claro con los botones Abrir, Pegar imagen y Enlace de YouTube y una lista de Recientes con miniaturas de archivos"
+      },
+      "caption": {
+        "en": "Home screen in Light theme with quick Open, Paste image and YouTube link actions and a collapsible Recent list with thumbnails.",
+        "es": "Pantalla de Inicio en tema Claro con accesos rápidos para Abrir, Pegar imagen y Enlace de YouTube y una lista de Recientes colapsable con miniaturas."
+      }
+    },
+    {
+      "file": {
         "en": "/screenshots/cyberviewer/audio-en.webp",
         "es": "/screenshots/cyberviewer/audio-es.webp"
       },
