@@ -28,6 +28,7 @@
     "cyberlauncher": {
       "preset": "maximized",
       "appIcon": "public/icons/apps/cyberlauncher.png",
+      "split": false,
       "slots": [
         {
           "role": "main",
