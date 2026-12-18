@@ -1,0 +1,137 @@
+{
+  "cybersnap": {
+    "os": { "en": "Windows 10 version 2004 (build 19041) or later", "es": "Windows 10 versión 2004 (compilación 19041) o posterior" },
+    "architecture": "x64",
+    "processor": { "en": "Dual-core 2 GHz or equivalent", "es": "Doble núcleo a 2 GHz o equivalente" },
+    "ram": "4 GB",
+    "disk": { "en": "~500 MB plus space for captures", "es": "~500 MB más espacio para capturas" },
+    "runtime": { "en": ".NET 10 Desktop Runtime included", "es": "Runtime de escritorio .NET 10 incluido" },
+    "privileges": { "en": "Standard user", "es": "Usuario estándar" }
+  },
+  "cyberpaste": {
+    "os": { "en": "Windows 10 (64-bit) or later", "es": "Windows 10 de 64 bits o posterior" },
+    "architecture": "x64",
+    "processor": { "en": "Dual-core 1 GHz or equivalent", "es": "Doble núcleo a 1 GHz o equivalente" },
+    "ram": "2 GB",
+    "disk": { "en": "~50 MB", "es": "~50 MB" },
+    "runtime": { "en": "WebView2 Evergreen Runtime (installer bootstraps it; portable needs it present)", "es": "WebView2 Evergreen Runtime (el instalador lo descarga; la versión portable lo requiere instalado)" },
+    "privileges": { "en": "Standard user", "es": "Usuario estándar" }
+  },
+  "cyberfeeds": {
+    "os": { "en": "Windows 10 (64-bit) or later", "es": "Windows 10 de 64 bits o posterior" },
+    "architecture": "x64",
+    "processor": { "en": "Dual-core 2 GHz or equivalent", "es": "Doble núcleo a 2 GHz o equivalente" },
+    "ram": "4 GB",
+    "disk": { "en": "~150 MB", "es": "~150 MB" },
+    "runtime": { "en": "None (Electron bundles all dependencies)", "es": "Ninguno (Electron incluye todas las dependencias)" },
+    "privileges": { "en": "Standard user", "es": "Usuario estándar" }
+  },
+  "cybernotes": {
+    "os": { "en": "Windows 10 (64-bit) or later", "es": "Windows 10 de 64 bits o posterior" },
+    "architecture": "x64",
+    "processor": { "en": "Dual-core 2 GHz or equivalent", "es": "Doble núcleo a 2 GHz o equivalente" },
+    "ram": "4 GB",
+    "disk": { "en": "~200 MB", "es": "~200 MB" },
+    "runtime": { "en": "None (Electron bundles all dependencies)", "es": "Ninguno (Electron incluye todas las dependencias)" },
+    "privileges": { "en": "Standard user", "es": "Usuario estándar" }
+  },
+  "cyberviewer": {
+    "os": { "en": "Windows 10 or Windows 11, 64-bit", "es": "Windows 10 u 11 de 64 bits" },
+    "architecture": "x64",
+    "processor": { "en": "Dual-core 2 GHz or equivalent", "es": "Doble núcleo a 2 GHz o equivalente" },
+    "ram": "4 GB",
+    "disk": { "en": "~250 MB", "es": "~250 MB" },
+    "runtime": { "en": "None (Electron bundles all dependencies)", "es": "Ninguno (Electron incluye todas las dependencias)" },
+    "privileges": { "en": "Standard user", "es": "Usuario estándar" }
+  },
+  "cyberlauncher": {
+    "os": { "en": "Windows 10 or Windows 11, 64-bit", "es": "Windows 10 u 11 de 64 bits" },
+    "architecture": "x64",
+    "processor": { "en": "Dual-core 1 GHz or equivalent", "es": "Doble núcleo a 1 GHz o equivalente" },
+    "ram": "2 GB",
+    "disk": { "en": "~150 MB", "es": "~150 MB" },
+    "runtime": { "en": "None (Electron bundles all dependencies)", "es": "Ninguno (Electron incluye todas las dependencias)" },
+    "privileges": { "en": "Standard user", "es": "Usuario estándar" }
+  },
+  "cyberwall": {
+    "os": { "en": "Windows 10 (64-bit) or later", "es": "Windows 10 de 64 bits o posterior" },
+    "architecture": "x64",
+    "processor": { "en": "Dual-core 1 GHz or equivalent", "es": "Doble núcleo a 1 GHz o equivalente" },
+    "ram": "2 GB",
+    "disk": { "en": "~100 MB", "es": "~100 MB" },
+    "runtime": { "en": ".NET 10 Desktop Runtime included", "es": "Runtime de escritorio .NET 10 incluido" },
+    "privileges": { "en": "Administrator (required for WFP filtering)", "es": "Administrador (necesario para el filtrado WFP)" }
+  },
+  "cybermanager": {
+    "os": { "en": "Windows 10 (64-bit) or later", "es": "Windows 10 de 64 bits o posterior" },
+    "architecture": "x64",
+    "processor": { "en": "Dual-core 2 GHz or equivalent", "es": "Doble núcleo a 2 GHz o equivalente" },
+    "ram": "2 GB",
+    "disk": { "en": "~100 MB", "es": "~100 MB" },
+    "runtime": { "en": ".NET 10 Desktop Runtime included", "es": "Runtime de escritorio .NET 10 incluido" },
+    "privileges": { "en": "Standard user after install (installer may request Administrator)", "es": "Usuario estándar tras la instalación (el instalador puede pedir Administrador)" }
+  },
+  "cyberclock": {
+    "os": { "en": "Windows 10 (64-bit) or later", "es": "Windows 10 de 64 bits o posterior" },
+    "architecture": "x64",
+    "processor": { "en": "Dual-core 1 GHz or equivalent", "es": "Doble núcleo a 1 GHz o equivalente" },
+    "ram": "2 GB",
+    "disk": { "en": "~100 MB", "es": "~100 MB" },
+    "runtime": { "en": "WebView2 Evergreen Runtime (installer bootstraps it)", "es": "WebView2 Evergreen Runtime (el instalador lo descarga)" },
+    "privileges": { "en": "Standard user", "es": "Usuario estándar" }
+  },
+  "cybertray": {
+    "os": { "en": "Windows 10 or Windows 11, 64-bit", "es": "Windows 10 u 11 de 64 bits" },
+    "architecture": "x64",
+    "processor": { "en": "Dual-core 1 GHz or equivalent", "es": "Doble núcleo a 1 GHz o equivalente" },
+    "ram": "2 GB",
+    "disk": { "en": "~100 MB", "es": "~100 MB" },
+    "runtime": { "en": "None (Electron bundles all dependencies)", "es": "Ninguno (Electron incluye todas las dependencias)" },
+    "privileges": { "en": "Standard user", "es": "Usuario estándar" }
+  },
+  "cyberfiles": {
+    "os": { "en": "Windows 10 or Windows 11, 64-bit", "es": "Windows 10 u 11 de 64 bits" },
+    "architecture": "x64",
+    "processor": { "en": "Dual-core 2 GHz or equivalent", "es": "Doble núcleo a 2 GHz o equivalente" },
+    "ram": "4 GB",
+    "disk": { "en": "~150 MB", "es": "~150 MB" },
+    "runtime": { "en": "WebView2 Evergreen Runtime", "es": "WebView2 Evergreen Runtime" },
+    "privileges": { "en": "Standard user (system-wide install may require Administrator)", "es": "Usuario estándar (la instalación global puede pedir Administrador)" }
+  },
+  "cybergo": {
+    "os": { "en": "Windows 10 or Windows 11, 64-bit", "es": "Windows 10 u 11 de 64 bits" },
+    "architecture": "x64",
+    "processor": { "en": "Dual-core 2 GHz or equivalent", "es": "Doble núcleo a 2 GHz o equivalente" },
+    "ram": "4 GB",
+    "disk": { "en": "~150 MB", "es": "~150 MB" },
+    "runtime": { "en": "None (Electron bundles all dependencies)", "es": "Ninguno (Electron incluye todas las dependencias)" },
+    "privileges": { "en": "Standard user", "es": "Usuario estándar" }
+  },
+  "cyberpdf": {
+    "os": { "en": "Windows 10 (64-bit) or later", "es": "Windows 10 de 64 bits o posterior" },
+    "architecture": "x64",
+    "processor": { "en": "Dual-core 2 GHz or equivalent", "es": "Doble núcleo a 2 GHz o equivalente" },
+    "ram": "2 GB",
+    "disk": { "en": "~150 MB", "es": "~150 MB" },
+    "runtime": { "en": "None (self-contained build)", "es": "Ninguno (compilación autocontenida)" },
+    "privileges": { "en": "Standard user", "es": "Usuario estándar" }
+  },
+  "cyberwords": {
+    "os": { "en": "Windows 10 or Windows 11, 64-bit", "es": "Windows 10 u 11 de 64 bits" },
+    "architecture": "x64",
+    "processor": { "en": "Dual-core 1 GHz or equivalent", "es": "Doble núcleo a 1 GHz o equivalente" },
+    "ram": "2 GB",
+    "disk": { "en": "~100 MB", "es": "~100 MB" },
+    "runtime": { "en": "WebView2 Evergreen Runtime (included by default in Windows 10 and 11)", "es": "WebView2 Evergreen Runtime (incluido por defecto en Windows 10 y 11)" },
+    "privileges": { "en": "Standard user", "es": "Usuario estándar" }
+  },
+  "cybertrade": {
+    "os": { "en": "Windows 10/11, macOS or Linux", "es": "Windows 10/11, macOS o Linux" },
+    "architecture": "x64 or ARM64",
+    "processor": { "en": "Dual-core 1 GHz or equivalent", "es": "Doble núcleo a 1 GHz o equivalente" },
+    "ram": "2 GB",
+    "disk": { "en": "~100 MB", "es": "~100 MB" },
+    "runtime": { "en": "Python 3.10 or newer", "es": "Python 3.10 o posterior" },
+    "privileges": { "en": "Standard user", "es": "Usuario estándar" }
+  }
+}
