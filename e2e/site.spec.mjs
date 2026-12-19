@@ -160,3 +160,51 @@ test('every published app page renders cleanly in EN and ES', async ({ page, bas
   expect(sameOriginFailures).toEqual([]);
   expect(pageErrors).toEqual([]);
 });
+
+test('gallery leads with dark views, closes with light and gray twins, and filters by theme', async ({ page, baseURL }) => {
+  const { pageErrors, sameOriginFailures } = attachMonitors(page, baseURL);
+
+  // CyberLauncher publishes dark, gray and light captures.
+  await page.goto('/apps/cyberlauncher/', { waitUntil: 'load' });
+  const gallery = page.locator('[data-shot-gallery]');
+  await expect(gallery).toBeVisible();
+
+  const themes = await gallery.locator('[data-shot-slide]').evaluateAll((nodes) =>
+    nodes.map((node) => node.getAttribute('data-shot-theme'))
+  );
+  expect(themes.length).toBeGreaterThan(3);
+  const firstNonDark = themes.findIndex((theme) => theme !== 'dark');
+  expect(firstNonDark).toBeGreaterThan(0);
+  expect(themes.slice(firstNonDark).every((theme) => theme === 'light' || theme === 'gray')).toBe(true);
+
+  const filters = gallery.locator('[data-shot-filter]');
+  await expect(filters).toHaveText(['All', 'Dark', 'Gray', 'Light']);
+
+  // Filtering to Light keeps only light slides visible and counts them.
+  const lightCount = themes.filter((theme) => theme === 'light').length;
+  await gallery.locator('[data-shot-filter="light"]').click();
+  await expect(gallery.locator('[data-shot-filter="light"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(gallery.locator('[data-shot-slide]:not(.hidden)')).toHaveCount(1);
+  await expect(gallery.locator('[data-shot-slide]:not(.hidden)')).toHaveAttribute('data-shot-theme', 'light');
+  await expect(gallery.locator('[data-shot-counter]')).toHaveText(`1 / ${lightCount}`);
+  await expect(gallery.locator('[data-shot-thumb]:not(.hidden)')).toHaveCount(lightCount);
+
+  // Next stays inside the filtered set instead of falling back to dark slides.
+  await gallery.locator('[data-shot-next]').click();
+  await expect(gallery.locator('[data-shot-slide]:not(.hidden)')).toHaveAttribute('data-shot-theme', 'light');
+  await expect(gallery.locator('[data-shot-counter]')).toHaveText(`2 / ${lightCount}`);
+
+  // Back to All restores the full list; the Spanish page localizes the chips.
+  await gallery.locator('[data-shot-filter="all"]').click();
+  await expect(gallery.locator('[data-shot-thumb]:not(.hidden)')).toHaveCount(themes.length);
+  await page.goto('/es/apps/cyberlauncher/', { waitUntil: 'load' });
+  await expect(page.locator('[data-shot-filter]')).toHaveText(['Todos', 'Oscuro', 'Gris', 'Claro']);
+
+  // An app with dark captures only never shows the filter row.
+  await page.goto('/apps/cyberclock/', { waitUntil: 'load' });
+  await expect(page.locator('[data-shot-gallery]')).toBeVisible();
+  await expect(page.locator('[data-shot-filters]')).toHaveCount(0);
+
+  expect(sameOriginFailures).toEqual([]);
+  expect(pageErrors).toEqual([]);
+});

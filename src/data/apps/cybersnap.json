@@ -138,6 +138,7 @@
         "en": "/screenshots/cybersnap/editor-light-en.webp",
         "es": "/screenshots/cybersnap/editor-light-es.webp"
       },
+      "theme": "light",
       "alt": {
         "en": "CyberSnap Annotations Editor in Light theme showing left tool palette, color swatches, rulers, and vector annotations with numbered steps, highlight, arrow, and text",
         "es": "Editor de anotaciones de CyberSnap en tema Claro mostrando herramientas laterales, paleta de colores, reglas y anotaciones vectoriales con pasos, resaltado, flecha y texto"

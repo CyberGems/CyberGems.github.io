@@ -140,6 +140,7 @@
         "en": "/screenshots/cybermanager/main-light-en.webp",
         "es": "/screenshots/cybermanager/main-light-es.webp"
       },
+      "theme": "light",
       "alt": {
         "en": "CyberManager main window in Light theme with real-time CPU and RAM sparklines, process table, category filters and path column",
         "es": "Ventana principal de CyberManager en tema Claro con gráficos de CPU y RAM en tiempo real, tabla de procesos, filtros por categoría y columna Ruta"

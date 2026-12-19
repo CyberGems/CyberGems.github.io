@@ -74,6 +74,15 @@ const shotSrc = shotFile
   : null;
 const shotAlt = (app.screenshotAlt?.[lang] || '') || (shotSrc ? `${app.name} — ${app.tagline[lang]}` : '');
 const shotCaption = app.screenshotCaption?.[lang] || null;
+// Gallery items may name their capture theme ("light" or "gray"); anything else
+// is the default dark face. Dark views lead the carousel and the light/gray
+// twins close it, so two near-identical slides never sit back to back. The sort
+// is stable, so each group keeps the order declared in the data file.
+const shotThemes = ['dark', 'gray', 'light'];
+const resolveShotTheme = (value: unknown) => {
+  const theme = typeof value === 'string' ? value.toLowerCase() : 'dark';
+  return shotThemes.includes(theme) ? theme : 'dark';
+};
 const galleryItems = (app.gallery ?? [])
   .map((item, idx) => {
     const file = item.file?.[lang] ?? null;
@@ -81,9 +90,10 @@ const galleryItems = (app.gallery ?? [])
     const src = file.startsWith('/') ? file : `/screenshots/${app.slug}/${file}`;
     const alt = item.alt?.[lang] || `${app.name} — ${app.tagline[lang]}`;
     const caption = item.caption?.[lang] || null;
-    return { id: `gallery-${idx}`, src, alt, caption, compact: Boolean(item.compact) };
+    return { id: `gallery-${idx}`, src, alt, caption, compact: Boolean(item.compact), theme: resolveShotTheme(item.theme) };
   })
-  .filter((item): item is NonNullable<typeof item> => item !== null);
+  .filter((item): item is NonNullable<typeof item> => item !== null)
+  .sort((a, b) => Number(a.theme !== 'dark') - Number(b.theme !== 'dark'));
 const featuredRel = `/featured/${app.slug}-${lang}.webp`;
 const hasFeatured = fs.existsSync(path.resolve('public', 'featured', `${app.slug}-${lang}.webp`));
 const featuredShot = hasFeatured
@@ -95,14 +105,20 @@ const featuredShot = hasFeatured
         ? `${app.name} desktop overview on Windows`
         : `Vista general de ${app.name} en Windows`,
       compact: false,
+      theme: 'dark',
       featured: true,
     }]
   : [];
 const allShots = [
   ...featuredShot,
-  ...(shotSrc ? [{ id: 'main', src: shotSrc, alt: shotAlt, caption: shotCaption, compact: false, featured: false }] : []),
+  ...(shotSrc ? [{ id: 'main', src: shotSrc, alt: shotAlt, caption: shotCaption, compact: false, theme: 'dark', featured: false }] : []),
   ...galleryItems.map((item) => ({ ...item, featured: false })),
 ];
+const presentShotThemes = shotThemes.filter((theme) => allShots.some((shot) => shot.theme === theme));
+const showThemeFilter = presentShotThemes.length > 1;
+const themeFilterLabels: Record<string, string> = lang === 'en'
+  ? { all: 'All', dark: 'Dark', gray: 'Gray', light: 'Light' }
+  : { all: 'Todos', dark: 'Oscuro', gray: 'Gris', light: 'Claro' };
 const related = apps.filter((a) => a.slug !== app.slug).slice(0, 3);
 const downloadPath = lang === 'en' ? '/download' : '/es/download';
 const faqPath = lang === 'en' ? '/faq' : '/es/faq';
@@ -223,6 +239,33 @@ const hasStarWebp = fs.existsSync(path.resolve('public', 'media', 'star', `${app
         aria-roledescription="carousel"
         aria-label={lang === 'en' ? `${app.name} screenshots` : `Capturas de ${app.name}`}
       >
+        {showThemeFilter && (
+          <div
+            data-shot-filters
+            role="group"
+            aria-label={lang === 'en' ? 'Filter screenshots by theme' : 'Filtrar capturas por tema'}
+            class="mb-3 flex flex-wrap items-center gap-2"
+          >
+            <button
+              type="button"
+              data-shot-filter="all"
+              aria-pressed="true"
+              class="cg-shot-filter inline-flex cursor-pointer items-center rounded-full border px-3 py-1 text-[11px] font-medium transition-colors"
+            >
+              {themeFilterLabels.all}
+            </button>
+            {presentShotThemes.map((theme) => (
+              <button
+                type="button"
+                data-shot-filter={theme}
+                aria-pressed="false"
+                class="cg-shot-filter inline-flex cursor-pointer items-center rounded-full border px-3 py-1 text-[11px] font-medium transition-colors"
+              >
+                {themeFilterLabels[theme]}
+              </button>
+            ))}
+          </div>
+        )}
         <div
           class="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-white/10 bg-[#0b0e17]"
           style={`background: radial-gradient(110% 90% at 50% 0%, ${app.accent}12 0%, transparent 65%), #0b0e17;`}
@@ -231,6 +274,7 @@ const hasStarWebp = fs.existsSync(path.resolve('public', 'media', 'star', `${app
             <button
               type="button"
               data-shot-slide={idx}
+              data-shot-theme={shot.theme}
               data-shot-open={idx}
               data-src={shot.src}
               data-alt={shot.alt}
@@ -284,6 +328,7 @@ const hasStarWebp = fs.existsSync(path.resolve('public', 'media', 'star', `${app
                 type="button"
                 role="tab"
                 data-shot-thumb={idx}
+                data-shot-theme={shot.theme}
                 aria-selected={idx === 0 ? 'true' : 'false'}
                 aria-label={shot.caption ? shot.caption : (lang === 'en' ? `Screenshot ${idx + 1}` : `Captura ${idx + 1}`)}
                 class="cg-shot-thumb relative aspect-[16/10] w-24 sm:w-28 shrink-0 overflow-hidden rounded-lg border bg-[#0b0e17] transition-all cursor-pointer"
@@ -758,6 +803,21 @@ const hasStarWebp = fs.existsSync(path.resolve('public', 'media', 'star', `${app
     border-color: var(--gallery-accent, #00f2ff);
     box-shadow: 0 0 0 2px color-mix(in srgb, var(--gallery-accent, #00f2ff) 35%, transparent);
   }
+  .cg-shot-filter {
+    border-color: rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.05);
+    color: rgba(255, 255, 255, 0.85);
+  }
+  .cg-shot-filter:hover {
+    border-color: rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+  }
+  .cg-shot-filter[aria-pressed='true'] {
+    border-color: var(--gallery-accent, #00f2ff);
+    background: color-mix(in srgb, var(--gallery-accent, #00f2ff) 16%, transparent);
+    color: #fff;
+  }
   .cg-shot-thumbs {
     scrollbar-width: thin;
     scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
@@ -768,6 +828,7 @@ const hasStarWebp = fs.existsSync(path.resolve('public', 'media', 'star', `${app
   const gallery = document.querySelector<HTMLElement>('[data-shot-gallery]');
   const slides = gallery ? Array.from(gallery.querySelectorAll<HTMLButtonElement>('[data-shot-slide]')) : [];
   const thumbs = gallery ? Array.from(gallery.querySelectorAll<HTMLButtonElement>('[data-shot-thumb]')) : [];
+  const filterButtons = gallery ? Array.from(gallery.querySelectorAll<HTMLButtonElement>('[data-shot-filter]')) : [];
   const thumbsTrack = gallery?.querySelector<HTMLElement>('[data-shot-thumbs]') ?? null;
   const captionEl = gallery?.querySelector<HTMLElement>('[data-shot-caption]') ?? null;
   const counterEl = gallery?.querySelector<HTMLElement>('[data-shot-counter]') ?? null;
@@ -782,6 +843,8 @@ const hasStarWebp = fs.existsSync(path.resolve('public', 'media', 'star', `${app
   const lbCounter = lightbox?.querySelector<HTMLElement>('[data-lightbox-counter]') ?? null;
 
   let activeIndex = 0;
+  let activeFilter = 'all';
+  const slideThemes = slides.map((slide) => slide.dataset.shotTheme || 'dark');
   let shotsData: Array<{ src: string; alt: string; caption: string }> = [];
   if (lightbox?.dataset.shots) {
     try {
@@ -789,6 +852,15 @@ const hasStarWebp = fs.existsSync(path.resolve('public', 'media', 'star', `${app
     } catch {
       shotsData = [];
     }
+  }
+
+  // Indices (into allShots) that pass the active theme filter. Navigation,
+  // autoplay, thumbnails, the counter and the lightbox all walk this list.
+  function visibleSlideIndexes(): number[] {
+    const total = slides.length || shotsData.length;
+    const indexes = Array.from({ length: total }, (_, idx) => idx);
+    if (activeFilter === 'all') return indexes;
+    return indexes.filter((idx) => (slideThemes[idx] || 'dark') === activeFilter);
   }
 
   const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
@@ -824,11 +896,11 @@ const hasStarWebp = fs.existsSync(path.resolve('public', 'media', 'star', `${app
   function refreshAutoplay() {
     clearAutoTimer();
     updateAutoplayUI();
-    if (slides.length <= 1 || userPaused || isHovering || isFocused || !isInView || lightbox?.open || document.hidden) {
+    if (visibleSlideIndexes().length <= 1 || userPaused || isHovering || isFocused || !isInView || lightbox?.open || document.hidden) {
       return;
     }
     autoTimer = window.setInterval(() => {
-      setSlide(activeIndex + 1, { fromUser: false });
+      stepSlide(1);
     }, 5500);
   }
 
@@ -842,7 +914,9 @@ const hasStarWebp = fs.existsSync(path.resolve('public', 'media', 'star', `${app
       lbCaption.classList.toggle('opacity-0', !item.caption);
     }
     if (lbCounter) {
-      lbCounter.textContent = `${index + 1} / ${shotsData.length}`;
+      const visible = visibleSlideIndexes();
+      const position = visible.indexOf(index);
+      lbCounter.textContent = `${Math.max(position, 0) + 1} / ${Math.max(visible.length, 1)}`;
     }
   }
 
@@ -854,7 +928,10 @@ const hasStarWebp = fs.existsSync(path.resolve('public', 'media', 'star', `${app
 
   function setSlide(index: number, { fromUser = false, scrollThumb = true }: { fromUser?: boolean; scrollThumb?: boolean } = {}) {
     if (slides.length === 0) return;
-    activeIndex = ((index % slides.length) + slides.length) % slides.length;
+    const visible = visibleSlideIndexes();
+    if (visible.length === 0) return;
+    const target = visible.includes(index) ? index : visible[0];
+    activeIndex = target;
     slides.forEach((slide, idx) => {
       const isCurrent = idx === activeIndex;
       slide.classList.toggle('flex', isCurrent);
@@ -862,13 +939,16 @@ const hasStarWebp = fs.existsSync(path.resolve('public', 'media', 'star', `${app
       slide.setAttribute('aria-hidden', String(!isCurrent));
     });
     thumbs.forEach((thumb, idx) => {
-      const isCurrent = idx === activeIndex;
+      const isVisible = visible.includes(idx);
+      const isCurrent = isVisible && idx === activeIndex;
+      thumb.classList.toggle('hidden', !isVisible);
       thumb.setAttribute('aria-selected', String(isCurrent));
       if (isCurrent && scrollThumb) {
         scrollThumbInsideTrack(thumb);
       }
     });
-    if (counterEl) counterEl.textContent = `${activeIndex + 1} / ${slides.length}`;
+    const position = visible.indexOf(activeIndex);
+    if (counterEl) counterEl.textContent = `${position + 1} / ${visible.length}`;
     if (captionEl) captionEl.textContent = slides[activeIndex]?.dataset.caption ?? '';
     syncLightbox(activeIndex);
     if (fromUser) {
@@ -877,10 +957,31 @@ const hasStarWebp = fs.existsSync(path.resolve('public', 'media', 'star', `${app
     }
   }
 
-  gallery?.querySelector<HTMLButtonElement>('[data-shot-prev]')?.addEventListener('click', () => setSlide(activeIndex - 1, { fromUser: true }));
-  gallery?.querySelector<HTMLButtonElement>('[data-shot-next]')?.addEventListener('click', () => setSlide(activeIndex + 1, { fromUser: true }));
+  function stepSlide(delta: number, { fromUser = false }: { fromUser?: boolean } = {}) {
+    const visible = visibleSlideIndexes();
+    if (visible.length === 0) return;
+    const position = Math.max(0, visible.indexOf(activeIndex));
+    const next = visible[((position + delta) % visible.length + visible.length) % visible.length];
+    setSlide(next, { fromUser });
+  }
+
+  function setFilter(filter: string) {
+    if (filter !== 'all' && !slideThemes.includes(filter)) return;
+    activeFilter = filter;
+    filterButtons.forEach((button) => {
+      button.setAttribute('aria-pressed', String((button.dataset.shotFilter || 'all') === filter));
+    });
+    const visible = visibleSlideIndexes();
+    setSlide(visible.includes(activeIndex) ? activeIndex : visible[0], { fromUser: true });
+  }
+
+  gallery?.querySelector<HTMLButtonElement>('[data-shot-prev]')?.addEventListener('click', () => stepSlide(-1, { fromUser: true }));
+  gallery?.querySelector<HTMLButtonElement>('[data-shot-next]')?.addEventListener('click', () => stepSlide(1, { fromUser: true }));
   thumbs.forEach((thumb, idx) => {
     thumb.addEventListener('click', () => setSlide(idx, { fromUser: true }));
+  });
+  filterButtons.forEach((button) => {
+    button.addEventListener('click', () => setFilter(button.dataset.shotFilter || 'all'));
   });
 
   autoplayBtn?.addEventListener('click', () => {
@@ -930,14 +1031,14 @@ const hasStarWebp = fs.existsSync(path.resolve('public', 'media', 'star', `${app
 
   if (lightbox) {
     lightbox.querySelector<HTMLButtonElement>('[data-lightbox-prev]')?.addEventListener('click', () => {
-      if (slides.length > 0) setSlide(activeIndex - 1, { fromUser: true });
+      if (slides.length > 0) stepSlide(-1, { fromUser: true });
       else if (shotsData.length > 1) {
         activeIndex = (activeIndex - 1 + shotsData.length) % shotsData.length;
         syncLightbox(activeIndex);
       }
     });
     lightbox.querySelector<HTMLButtonElement>('[data-lightbox-next]')?.addEventListener('click', () => {
-      if (slides.length > 0) setSlide(activeIndex + 1, { fromUser: true });
+      if (slides.length > 0) stepSlide(1, { fromUser: true });
       else if (shotsData.length > 1) {
         activeIndex = (activeIndex + 1) % shotsData.length;
         syncLightbox(activeIndex);
@@ -956,16 +1057,18 @@ const hasStarWebp = fs.existsSync(path.resolve('public', 'media', 'star', `${app
     if (!isLightboxOpen && !isGalleryFocused) return;
     if (event.key === 'ArrowLeft') {
       event.preventDefault();
-      setSlide(activeIndex - 1, { fromUser: true });
+      stepSlide(-1, { fromUser: true });
     } else if (event.key === 'ArrowRight') {
       event.preventDefault();
-      setSlide(activeIndex + 1, { fromUser: true });
+      stepSlide(1, { fromUser: true });
     } else if (event.key === 'Home') {
       event.preventDefault();
-      setSlide(0, { fromUser: true });
+      const visible = visibleSlideIndexes();
+      if (visible.length > 0) setSlide(visible[0], { fromUser: true });
     } else if (event.key === 'End') {
       event.preventDefault();
-      setSlide(slides.length - 1, { fromUser: true });
+      const visible = visibleSlideIndexes();
+      if (visible.length > 0) setSlide(visible[visible.length - 1], { fromUser: true });
     }
   });
 

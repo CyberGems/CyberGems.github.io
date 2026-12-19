@@ -137,6 +137,7 @@
         "en": "/screenshots/cyberviewer/main-light-en.webp",
         "es": "/screenshots/cyberviewer/main-light-es.webp"
       },
+      "theme": "light",
       "alt": {
         "en": "CyberViewer multi-tab workspace in Light theme showing project artwork, thumbnail sidebar and quick inspector actions",
         "es": "Espacio con pestañas de CyberViewer en tema Claro mostrando gráficos del proyecto, barra lateral de miniaturas y acciones rápidas"
@@ -165,6 +166,7 @@
         "en": "/screenshots/cyberviewer/home-light-en.webp",
         "es": "/screenshots/cyberviewer/home-light-es.webp"
       },
+      "theme": "light",
       "alt": {
         "en": "CyberViewer Home screen in Light theme with Open, Paste image and YouTube link buttons and a collapsible Recent list showing file thumbnails",
         "es": "Pantalla de Inicio de CyberViewer en tema Claro con los botones Abrir, Pegar imagen y Enlace de YouTube y una lista de Recientes con miniaturas de archivos"

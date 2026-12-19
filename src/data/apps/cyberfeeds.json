@@ -235,6 +235,7 @@
         "en": "/screenshots/cyberfeeds/main-light-en.webp",
         "es": "/screenshots/cyberfeeds/main-light-es.webp"
       },
+      "theme": "light",
       "alt": {
         "en": "CyberFeeds three-panel window in Light theme showing folder groups, colorful source icons with unread badges, five open tabs and a hero photograph in the reader",
         "es": "Ventana de tres paneles de CyberFeeds en tema Claro con grupos de carpetas, iconos de fuentes a color con insignias de no leídos, cinco pestañas abiertas y fotografía hero en el lector"
