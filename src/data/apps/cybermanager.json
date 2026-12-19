@@ -57,7 +57,7 @@
     { "en": "End a task or process tree, suspend and resume, or set priority", "es": "Finaliza una tarea o árbol de procesos, suspende y reanuda, o cambia la prioridad" },
     { "en": "Select several processes and end them together with one confirmation", "es": "Selecciona varios procesos y finalízalos juntos con una sola confirmación" },
     { "en": "Restart a process from its executable without hunting for the shortcut", "es": "Reinicia un proceso desde su ejecutable sin buscar el acceso directo" },
-    { "en": "Pause detection to freeze the list while CPU and memory graphs keep updating", "es": "Pausa la detección para congelar la lista mientras las gráficas de CPU y memoria siguen actualizándose" },
+    { "en": "Pause process monitoring to hold the list while CPU and memory graphs keep updating", "es": "Pausa el monitoreo de procesos para detener la lista mientras las gráficas de CPU y memoria siguen actualizándose" },
     { "en": "Show or hide columns, keep your sorting, and hide system processes on request", "es": "Muestra u oculta columnas, conserva tu orden y oculta procesos del sistema a petición" },
     { "en": "Inspect process properties or open its file location", "es": "Examina las propiedades de un proceso o abre la ubicación de su archivo" },
     { "en": "Copy a process path or its full information (name, path, metadata and usage) from the context menu, the properties window or Ctrl+I", "es": "Copia la ruta de un proceso o su información completa (nombre, ruta, metadatos y uso) desde el menú contextual, la ventana de propiedades o Ctrl+I" },
@@ -260,6 +260,20 @@
       "caption": {
         "en": "Tray menu opened through the app's own icon message, with the installed version, process and system actions, widget toggle and help entries.",
         "es": "Menú de bandeja abierto mediante el mensaje propio de la app, con la versión instalada, acciones de procesos y sistema, interruptor del widget y entradas de ayuda."
+      }
+    },
+    {
+      "file": {
+        "en": "/screenshots/cybermanager/shortcuts-en.webp",
+        "es": "/screenshots/cybermanager/shortcuts-es.webp"
+      },
+      "alt": {
+        "en": "CyberManager keyboard shortcuts sheet listing general and navigation key combinations with key chips and a search box",
+        "es": "Hoja de atajos de teclado de CyberManager con las combinaciones generales y de navegación, chips de teclas y un buscador"
+      },
+      "caption": {
+        "en": "Searchable shortcuts sheet opened with Ctrl+/, grouping every fixed key combination CyberManager listens to, plus your global hotkeys.",
+        "es": "Hoja de atajos con búsqueda abierta con Ctrl+/, que agrupa todas las combinaciones fijas que escucha CyberManager, además de tus atajos globales."
       }
     }
   ]
