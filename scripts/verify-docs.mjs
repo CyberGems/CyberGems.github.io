@@ -117,7 +117,25 @@ for (const name of readdirSync(appsDir).filter((entry) => entry.endsWith('.json'
     files.push(...Object.values(card.screenshot));
   }
   for (const entry of card.gallery ?? []) {
-    if (entry?.file && typeof entry.file === 'object') files.push(...Object.values(entry.file));
+    if (entry?.file && typeof entry.file === 'object') {
+      const galleryFiles = Object.values(entry.file);
+      files.push(...galleryFiles);
+      // Gallery items declare their theme so the page can group and filter them.
+      // A light or gray capture whose file name says so must carry the matching
+      // theme tag; a missing tag would silently file it with the dark views.
+      if (entry.theme !== undefined && !['dark', 'light', 'gray'].includes(entry.theme)) {
+        errors.push(`src/data/apps/${name}: gallery entry has an unknown theme: ${entry.theme}`);
+      }
+      for (const file of galleryFiles) {
+        if (typeof file !== 'string') continue;
+        const themed = file.match(/-(light|gray)[-.]/i);
+        if (themed && entry.theme !== themed[1].toLowerCase()) {
+          errors.push(
+            `src/data/apps/${name}: gallery entry ${file} must declare "theme": "${themed[1].toLowerCase()}" (got ${entry.theme ?? 'none'})`,
+          );
+        }
+      }
+    }
   }
   for (const file of files.filter((value) => typeof value === 'string' && value.startsWith('/'))) {
     assetCount += 1;
