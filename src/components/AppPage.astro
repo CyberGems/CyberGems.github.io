@@ -13,7 +13,7 @@ import { apps, type CyberApp } from '../data/apps';
 import { fetchLatestDownloads } from '../data/releases';
 import fs from 'node:fs';
 import path from 'node:path';
-import sharp from 'sharp';
+import { getAppFavicon } from '../utils/appFavicon';
 import pagesData from '../data/pages.json';
 import systemRequirements from '../data/system-requirements.json';
 import SmartScreenDialog from './SmartScreenDialog.astro';
@@ -41,20 +41,7 @@ const req = (systemRequirements as Record<string, any>)[app.slug];
 const reqText = (value: string | { en: string; es: string }) => typeof value === 'string' ? value : value[lang];
 const exeName = app.name.replace(/\s+/g, '-') + '-Setup.exe';
 const ogImage = lang === 'es' ? `/og/es/${app.slug}.png` : `/og/${app.slug}.png`;
-// App pages use the official app icon as their favicon. Read its intrinsic
-// size so crawlers get a valid sizes attribute even after the icon sync
-// replaces the source image with a different resolution.
-const favicon = app.icon;
-let faviconSizes: string | undefined;
-if (favicon) {
-  try {
-    const iconPath = path.resolve('public', favicon.replace(/^\/+/, ''));
-    const { width, height } = await sharp(iconPath).metadata();
-    if (width && height) faviconSizes = `${width}x${height}`;
-  } catch {
-    // An unreadable icon keeps the generic CyberGems favicon from BaseLayout.
-  }
-}
+const favicon = await getAppFavicon(app);
 const breadcrumbLd = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
@@ -155,7 +142,7 @@ const hasStarGif = fs.existsSync(path.resolve('public', 'media', 'star', `${app.
 const hasStarWebp = fs.existsSync(path.resolve('public', 'media', 'star', `${app.slug}-star-${lang}.webp`));
 ---
 
-<BaseLayout title={title} description={description} lang={lang} path={lang === 'en' ? `/apps/${app.slug}` : `/es/apps/${app.slug}`} ogImage={ogImage} favicon={faviconSizes ? favicon : undefined} faviconSizes={faviconSizes} jsonLd={[breadcrumbLd, appLd]}>
+<BaseLayout title={title} description={description} lang={lang} path={lang === 'en' ? `/apps/${app.slug}` : `/es/apps/${app.slug}`} ogImage={ogImage} favicon={favicon?.href} faviconSizes={favicon?.sizes} jsonLd={[breadcrumbLd, appLd]}>
   <nav aria-label="Breadcrumb" class="max-w-5xl mx-auto px-5 pt-6">
     <ol class="flex flex-wrap items-center gap-1.5 text-sm text-[#9a9aa5]">
       <li><a href={homePath} class="hover:text-white transition-colors">{lang === 'en' ? 'Home' : 'Inicio'}</a></li>

@@ -5,6 +5,7 @@ import NavIcon from './NavIcon.astro';
 import { getApp } from '../data/apps';
 import { listDocs, docTitle, docBaseSlug, localizedDoc, addHeadingIds, wikiHeadings, localizedAnchor, wrapTables, sanitize, WIKIS_DIR, type DocPage } from '../data/docs';
 import type { Lang } from '../data/ui';
+import { getAppFavicon } from '../utils/appFavicon';
 import fs from 'node:fs';
 import path from 'node:path';
 import { marked } from 'marked';
@@ -14,6 +15,7 @@ const { doc, lang } = Astro.props;
 const en = lang === 'en';
 const appSlug = doc.appDir.toLowerCase();
 const app = getApp(appSlug);
+const favicon = await getAppFavicon(app);
 const allPages = listDocs();
 const siblings = allPages.filter((page) => page.appDir === doc.appDir);
 const bases = [...new Set(siblings.map((page) => docBaseSlug(page.slug)))].sort((a, b) => a === '' ? -1 : b === '' ? 1 : a.localeCompare(b));
@@ -74,7 +76,7 @@ const breadcrumbLd = {
   ],
 };
 ---
-<BaseLayout title={title} description={description} lang={lang} path={pagePath} ogImage={en ? `/og/${appSlug}.png` : `/og/es/${appSlug}.png`} jsonLd={breadcrumbLd}>
+<BaseLayout title={title} description={description} lang={lang} path={pagePath} ogImage={en ? `/og/${appSlug}.png` : `/og/es/${appSlug}.png`} favicon={favicon?.href} faviconSizes={favicon?.sizes} jsonLd={breadcrumbLd}>
   <nav aria-label={en ? 'Breadcrumb' : 'Ruta de navegación'} class="max-w-6xl mx-auto px-5 pt-6">
     <ol class="flex flex-wrap items-center gap-2 text-sm text-[var(--text-dim)]">
       <li><a href={home} class="hover:text-white">{en ? 'Home' : 'Inicio'}</a></li><li aria-hidden="true">/</li>
