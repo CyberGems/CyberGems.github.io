@@ -267,6 +267,7 @@
         "en": "/screenshots/cyberlauncher/main-light-en.webp",
         "es": "/screenshots/cyberlauncher/main-light-es.webp"
       },
+      "theme": "light",
       "alt": {
         "en": "CyberLauncher full-screen workspace on the Light surface with categories sidebar, favorites, shortcut grid, most used and most recent panels, system telemetry and CyberBot",
         "es": "Espacio de trabajo a pantalla completa de CyberLauncher en la superficie clara con barra lateral de categorías, favoritos, rejilla de accesos, paneles de más usados y recientes, telemetría del sistema y CyberBot"
@@ -281,6 +282,7 @@
         "en": "/screenshots/cyberlauncher/main-gray-en.webp",
         "es": "/screenshots/cyberlauncher/main-gray-es.webp"
       },
+      "theme": "gray",
       "alt": {
         "en": "CyberLauncher full-screen workspace on the Gray surface with categories sidebar, favorites, shortcut grid, most used and most recent panels, system telemetry and CyberBot",
         "es": "Espacio de trabajo a pantalla completa de CyberLauncher en la superficie gris con barra lateral de categorías, favoritos, rejilla de accesos, paneles de más usados y recientes, telemetría del sistema y CyberBot"
@@ -295,6 +297,7 @@
         "en": "/screenshots/cyberlauncher/tray-menu-light-en.webp",
         "es": "/screenshots/cyberlauncher/tray-menu-light-es.webp"
       },
+      "theme": "light",
       "alt": {
         "en": "CyberLauncher system tray menu on the Light surface with the Quick Launch flyout open and aligned with its trigger row",
         "es": "Menú en la bandeja del sistema de CyberLauncher en la superficie clara con el submenú Lanzamiento rápido abierto y alineado con su fila"
@@ -309,6 +312,7 @@
         "en": "/screenshots/cyberlauncher/tray-menu-gray-en.webp",
         "es": "/screenshots/cyberlauncher/tray-menu-gray-es.webp"
       },
+      "theme": "gray",
       "alt": {
         "en": "CyberLauncher system tray menu on the Gray surface with the Quick Launch flyout open and aligned with its trigger row",
         "es": "Menú en la bandeja del sistema de CyberLauncher en la superficie gris con el submenú Lanzamiento rápido abierto y alineado con su fila"

@@ -153,6 +153,7 @@
         "en": "/screenshots/cybertray/main-light-en.webp",
         "es": "/screenshots/cybertray/main-light-es.webp"
       },
+      "theme": "light",
       "alt": {
         "en": "CyberTray shelf on the Light surface with categorized sample shortcut tiles, a folder sidebar, the search bar and a system metrics footer",
         "es": "Estante de CyberTray en la superficie clara con accesos de muestra por categorías, barra lateral de carpetas, buscador y pie con métricas del sistema"
@@ -167,6 +168,7 @@
         "en": "/screenshots/cybertray/main-gray-en.webp",
         "es": "/screenshots/cybertray/main-gray-es.webp"
       },
+      "theme": "gray",
       "alt": {
         "en": "CyberTray shelf on the Gray surface with categorized sample shortcut tiles, a nested folder sidebar, the search bar and a system metrics footer",
         "es": "Estante de CyberTray en la superficie gris con accesos de muestra por categorías, barra lateral de carpetas anidadas, buscador y pie con métricas del sistema"
@@ -181,6 +183,7 @@
         "en": "/screenshots/cybertray/tray-menu-light-en.webp",
         "es": "/screenshots/cybertray/tray-menu-light-es.webp"
       },
+      "theme": "light",
       "alt": {
         "en": "CyberTray tray menu on the Light surface with the shelf toggle, recent shortcuts and the recents flyout open",
         "es": "Menú de bandeja de CyberTray en la superficie clara con el interruptor del estante, los accesos recientes y el panel flotante abierto"
@@ -195,6 +198,7 @@
         "en": "/screenshots/cybertray/tray-menu-gray-en.webp",
         "es": "/screenshots/cybertray/tray-menu-gray-es.webp"
       },
+      "theme": "gray",
       "alt": {
         "en": "CyberTray tray menu on the Gray surface with the shelf toggle, recent shortcuts and the recents flyout aligned with its trigger row",
         "es": "Menú de bandeja de CyberTray en la superficie gris con el interruptor del estante, los accesos recientes y el panel flotante alineado con su fila"
