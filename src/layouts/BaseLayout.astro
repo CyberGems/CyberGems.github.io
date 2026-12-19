@@ -12,13 +12,17 @@ interface Props {
   path: string;
   /** Absolute OG image URL path, e.g. "/og.png" or "/og/cybersnap.png" */
   ogImage?: string;
+  /** App-specific favicon path. App pages use their official app icon. */
+  favicon?: string;
+  /** Intrinsic size of the app-specific favicon, e.g. "512x512" */
+  faviconSizes?: string;
   /** Optional JSON-LD object to inject */
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   /** If true, emits <meta name="robots" content="noindex, nofollow"> */
   noIndex?: boolean;
 }
 
-const { title, description, lang, path, ogImage, jsonLd, noIndex } = Astro.props;
+const { title, description, lang, path, ogImage, favicon, faviconSizes, jsonLd, noIndex } = Astro.props;
 const t = ui[lang];
 const switchHref = lang === 'en' ? (path === '/' ? '/es/' : `/es${path}`) : path.replace(/^\/es/, '') || '/';
 const homeHref = lang === 'en' ? '/' : '/es/';
@@ -60,8 +64,14 @@ const ogLocaleAlt = lang === 'es' ? 'en_US' : 'es_ES';
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={description} />
     {noIndex && <meta name="robots" content="noindex, nofollow" />}
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" type="image/png" href="/branding/cybergems-favicon.png" sizes="512x512" />
+    {favicon ? (
+      <link rel="icon" type="image/png" href={favicon} sizes={faviconSizes ?? 'any'} />
+    ) : (
+      <>
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <link rel="icon" type="image/png" href="/branding/cybergems-favicon.png" sizes="512x512" />
+      </>
+    )}
     <link rel="preconnect" href="https://api.github.com" />
     <link rel="canonical" href={canonicalHref} />
     <link rel="alternate" hreflang="en" href={enHref} />
