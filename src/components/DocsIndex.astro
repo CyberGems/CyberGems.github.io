@@ -13,10 +13,8 @@ const { lang } = Astro.props;
 const t = ui[lang];
 const homeHref = lang === 'en' ? '/' : '/es/';
 const path_ = lang === 'en' ? '/docs' : '/es/docs';
-const title = lang === 'en' ? 'Documentation — CyberGems' : 'Documentación — CyberGems';
-const description = lang === 'en'
-  ? 'Official guides for every CyberGems app, synced from GitHub wikis. Choose an app to browse docs.'
-  : 'Guías oficiales de cada aplicación CyberGems, sincronizadas desde las wikis de GitHub. Elige una aplicación para ver la documentación.';
+const title = t.docsMetaTitle;
+const description = t.docsMetaDescription;
 
 // Apps whose wiki was fetched by the prebuild hook.
 const docsApps = listDocs();
