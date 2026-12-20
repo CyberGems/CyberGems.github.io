@@ -72,6 +72,8 @@
     { "en": "Review and enable or disable startup apps in the Startup tab, with confirmation and automatic backup of the original value", "es": "Revisa y habilita o deshabilita aplicaciones de arranque en la pestaña Inicio, con confirmación y respaldo automático del valor original" },
     { "en": "Review local Windows services with search, state filters, process links and confirmed start, stop and restart actions", "es": "Revisa los servicios locales de Windows con búsqueda, filtros de estado, vínculos a procesos y acciones confirmadas de iniciar, detener y reiniciar" },
     { "en": "See GPU models and dedicated VRAM in the Performance Summary, sampled only while the view is visible", "es": "Consulta modelos GPU y VRAM dedicada en el Resumen de Rendimiento, muestreados solo mientras la vista está visible" },
+    { "en": "Find any setting instantly with Ctrl+F, with accent-insensitive matching and a search row that stays pinned while you scroll", "es": "Encuentra cualquier ajuste al instante con Ctrl+F, con coincidencia sin acentos y una fila de búsqueda que sigue visible al desplazarte" },
+    { "en": "Browse every command in the built-in keyboard shortcuts sheet with Ctrl+/, grouped by context and including your current global hotkeys", "es": "Consulta todos los comandos en la hoja integrada de atajos con Ctrl+/, agrupados por contexto e incluidos tus atajos globales actuales" },
     { "en": "Three themes, adjustable row size and an interface in six languages", "es": "Tres temas, tamaño de fila ajustable e interfaz en seis idiomas" }
   ],
   "useCases": {
