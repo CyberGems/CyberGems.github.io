@@ -1,16 +1,15 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import type { Lang } from '../data/ui';
+import { ui, type Lang } from '../data/ui';
 import { site } from '../data/site';
 import faqsData from '../data/faqs.json';
 
 interface Props { lang: Lang; }
 const { lang } = Astro.props;
+const t = ui[lang];
 const en = lang === 'en';
 const title = en ? 'FAQ & Support — CyberGems' : 'FAQ y Soporte — CyberGems';
-const description = en
-  ? 'Is it really free? Is it portable? How do I report a bug? Answers plus where to get help for any CyberGems app.'
-  : '¿De verdad es gratis? ¿Es portable? ¿Cómo reporto un bug? Respuestas y dónde pedir ayuda para cualquier aplicación CyberGems.';
+const description = t.faqMetaDescription;
 const path = en ? '/faq' : '/es/faq';
 
 const faqs: { q: string; a: string; linkLabel?: string; linkHref?: string }[] = (faqsData as Record<string, { q: string; a: string; linkLabel?: string; linkHref?: string }[]>)[lang] ?? [];
