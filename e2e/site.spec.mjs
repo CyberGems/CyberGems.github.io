@@ -505,3 +505,39 @@ test('Landing section strings are catalog-backed and editable in the CMS', async
     expect(doc, `${file} still uses the old CMS name`).not.toContain('Decap CMS');
   }
 });
+
+test('home keeps the five commitments in one strip and uses real use cases below', async ({ page }) => {
+  const en = async () => (await page.locator('body').innerText()) || '';
+  await page.goto('/', { waitUntil: 'load' });
+  const enBody = await en();
+  expect(enBody).toContain('Built for real tasks.');
+  expect(enBody).toContain('Capture and explain');
+  expect(enBody).toContain('Find what you copied');
+  expect(enBody).not.toContain('Privacy-first');
+  expect(enBody).not.toContain('100% Free');
+  expect(enBody).not.toContain('Sober design');
+  expect(enBody).not.toContain('no ads or accounts');
+  const enStrip = page.locator('[aria-label="Our commitments"]');
+  await expect(enStrip).toContainText('Free forever');
+  await expect(enStrip).toContainText('No ads');
+  await expect(enStrip).toContainText('No account');
+  await expect(enStrip).toContainText('No app tracking');
+  await expect(enStrip).toContainText('Open source (GPL-3.0-only)');
+
+  const es = async () => (await page.locator('body').innerText()) || '';
+  await page.goto('/es/', { waitUntil: 'load' });
+  const esBody = await es();
+  expect(esBody).toContain('Hechas para tareas reales.');
+  expect(esBody).toContain('Captura y explica');
+  expect(esBody).toContain('Recupera lo que copiaste');
+  expect(esBody).not.toContain('Privacidad primero');
+  expect(esBody).not.toContain('100% Gratuito');
+  expect(esBody).not.toContain('Diseño sobrio');
+  expect(esBody).not.toContain('sin anuncios ni cuentas');
+  const esStrip = page.locator('[aria-label="Nuestros compromisos"]');
+  await expect(esStrip).toContainText('Gratis para siempre');
+  await expect(esStrip).toContainText('Sin anuncios');
+  await expect(esStrip).toContainText('Sin cuenta');
+  await expect(esStrip).toContainText('Sin rastreo en aplicaciones');
+  await expect(esStrip).toContainText('Código abierto (GPL-3.0-only)');
+});
