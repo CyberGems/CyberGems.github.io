@@ -199,6 +199,45 @@ test('planet app links are exposed to assistive technology and stay focusable', 
   expect(pageErrors).toEqual([]);
 });
 
+test('planet orbit pauses on node hover and keyboard focus without changing mouse behavior', async ({ page, baseURL }, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop', 'Mouse and focus pause check runs on desktop');
+  const { pageErrors, sameOriginFailures } = attachMonitors(page, baseURL);
+  await page.goto('/', { waitUntil: 'load' });
+  const track = page.locator('.hero-orbit-track');
+  await expect(track).toHaveCSS('animation-play-state', 'running');
+
+  const body = page.locator('.hero-node-body').first();
+  await body.dispatchEvent('mouseenter');
+  await expect(track).toHaveCSS('animation-play-state', 'paused');
+  await body.dispatchEvent('mouseleave');
+  await expect(track).toHaveCSS('animation-play-state', 'running');
+
+  await page.locator('.hero-node-link').first().focus();
+  await expect(track).toHaveCSS('animation-play-state', 'paused');
+  await page.evaluate(() => (document.activeElement instanceof HTMLElement) && document.activeElement.blur());
+  await expect(track).toHaveCSS('animation-play-state', 'running');
+
+  expect(sameOriginFailures).toEqual([]);
+  expect(pageErrors).toEqual([]);
+});
+
+test('touching the planet pauses the orbit and resumes after a short hold', async ({ page, baseURL }, testInfo) => {
+  test.skip(testInfo.project.name !== 'mobile', 'Touch pause check runs on mobile');
+  const { pageErrors, sameOriginFailures } = attachMonitors(page, baseURL);
+  await page.goto('/', { waitUntil: 'load' });
+  const track = page.locator('.hero-orbit-track');
+  await expect(track).toHaveCSS('animation-play-state', 'running');
+
+  const link = page.locator('.hero-node-link').first();
+  await link.dispatchEvent('pointerdown', { pointerType: 'touch' });
+  await link.dispatchEvent('pointerup', { pointerType: 'touch' });
+  await expect(track).toHaveCSS('animation-play-state', 'paused');
+  await expect(track).toHaveCSS('animation-play-state', 'running', { timeout: 8000 });
+
+  expect(sameOriginFailures).toEqual([]);
+  expect(pageErrors).toEqual([]);
+});
+
 test('no rendered focusable control is hidden or unnamed on any page type', async ({ page, baseURL }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop', 'Accessibility tree check runs once on desktop');
   const { pageErrors, sameOriginFailures } = attachMonitors(page, baseURL);
