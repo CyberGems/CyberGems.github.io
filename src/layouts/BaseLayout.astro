@@ -130,7 +130,7 @@ const ogLocaleAlt = lang === 'es' ? 'en_US' : 'es_ES';
       <span class="sr-only">{t.navGitHub}</span>
     </a>
     <header class="sticky top-0 z-50 backdrop-blur-md bg-[#0d0f17]/80 border-b border-white/5">
-      <nav aria-label="Primary" class="max-w-6xl mx-auto px-5 lg:pr-24 h-16 flex items-center justify-between">
+      <nav aria-label={t.navPrimary} class="max-w-6xl mx-auto px-5 lg:pr-24 h-16 flex items-center justify-between">
         <a href={homeHref} class="inline-flex min-w-0 shrink-0 md:shrink items-center" aria-label="CyberGems">
           <img src="/branding/cybergems-header.svg" alt="CyberGems" width="192" height="32" class="h-5 w-auto min-[360px]:h-6 sm:h-8" />
         </a>
@@ -252,7 +252,7 @@ const ogLocaleAlt = lang === 'es' ? 'en_US' : 'es_ES';
             <p class="mt-4 text-sm text-[#9a9aa5] leading-relaxed">{t.madeBy}</p>
           </div>
         </div>
-        <nav aria-label="Explore">
+        <nav aria-label={t.navExplore}>
           <p class="text-xs font-bold uppercase tracking-wider text-white/60">{t.footerExplore}</p>
           <ul class="mt-3 space-y-2 text-sm text-[#9a9aa5]">
             <li><a href={`${homeHref}#apps`} class="hover:text-white transition-colors">{t.navApps}</a></li>
@@ -262,7 +262,7 @@ const ogLocaleAlt = lang === 'es' ? 'en_US' : 'es_ES';
             <li><a href={lang === 'en' ? '/donate' : '/es/donate'} class="hover:text-white transition-colors">♥ {t.navDonate}</a></li>
           </ul>
         </nav>
-        <nav aria-label="Resources">
+        <nav aria-label={t.navResources}>
           <p class="text-xs font-bold uppercase tracking-wider text-white/60">{t.footerResources}</p>
           <ul class="mt-3 space-y-2 text-sm text-[#9a9aa5]">
             <li><a href={lang === 'en' ? '/docs' : '/es/docs'} class="hover:text-white transition-colors">{t.navDocs}</a></li>
@@ -272,7 +272,7 @@ const ogLocaleAlt = lang === 'es' ? 'en_US' : 'es_ES';
             <li><a href="https://github.com/CyberGems" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">{t.navGitHub} ↗</a></li>
           </ul>
         </nav>
-        <nav aria-label="Project">
+        <nav aria-label={t.navProject}>
           <p class="text-xs font-bold uppercase tracking-wider text-white/60">{t.footerProject}</p>
           <ul class="mt-3 space-y-2 text-sm text-[#9a9aa5]">
             <li><a href={lang === 'en' ? '/privacy' : '/es/privacy'} class="hover:text-white transition-colors">{t.navPrivacy}</a></li>

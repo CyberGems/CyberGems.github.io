@@ -107,6 +107,25 @@ test('language switcher preserves EN <-> ES round-trip on home and app pages', a
   expect(pageErrors).toEqual([]);
 });
 
+test('navigation landmark labels are localized on Spanish pages', async ({ page, baseURL }) => {
+  const { pageErrors, sameOriginFailures } = attachMonitors(page, baseURL);
+  await page.goto('/es/', { waitUntil: 'load' });
+  for (const label of ['Principal', 'Explorar', 'Recursos', 'Proyecto']) {
+    await expect(page.locator(`nav[aria-label="${label}"]`)).toHaveCount(1);
+  }
+  for (const label of ['Primary', 'Explore', 'Resources', 'Project']) {
+    await expect(page.locator(`nav[aria-label="${label}"]`)).toHaveCount(0);
+  }
+
+  await page.goto('/', { waitUntil: 'load' });
+  for (const label of ['Primary', 'Explore', 'Resources', 'Project']) {
+    await expect(page.locator(`nav[aria-label="${label}"]`)).toHaveCount(1);
+  }
+
+  expect(sameOriginFailures).toEqual([]);
+  expect(pageErrors).toEqual([]);
+});
+
 test('navigation menus expose all published apps in desktop and mobile layouts', async ({ page, baseURL }, testInfo) => {
   const { pageErrors, sameOriginFailures } = attachMonitors(page, baseURL);
   await page.goto('/', { waitUntil: 'load' });
