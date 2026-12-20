@@ -327,6 +327,10 @@ collections:
               - { name: tagline, widget: string }
               - { name: navApps, widget: string }
               - { name: navGitHub, widget: string }
+              - { name: navPrimary, widget: string }
+              - { name: navExplore, widget: string }
+              - { name: navResources, widget: string }
+              - { name: navProject, widget: string }
               - { name: heroBadge, widget: string }
               - { name: heroTitle1, widget: string }
               - { name: heroTitle2, widget: string }
@@ -382,6 +386,10 @@ collections:
               - { name: tagline, widget: string }
               - { name: navApps, widget: string }
               - { name: navGitHub, widget: string }
+              - { name: navPrimary, widget: string }
+              - { name: navExplore, widget: string }
+              - { name: navResources, widget: string }
+              - { name: navProject, widget: string }
               - { name: heroBadge, widget: string }
               - { name: heroTitle1, widget: string }
               - { name: heroTitle2, widget: string }
