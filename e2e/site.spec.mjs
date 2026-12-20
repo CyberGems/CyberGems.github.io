@@ -110,6 +110,7 @@ test('language switcher preserves EN <-> ES round-trip on home and app pages', a
 test('navigation landmark labels are localized on Spanish pages', async ({ page, baseURL }) => {
   const { pageErrors, sameOriginFailures } = attachMonitors(page, baseURL);
   await page.goto('/es/', { waitUntil: 'load' });
+  await expect(page.locator('[data-orbit-status]')).toHaveText('Órbita pausada');
   for (const label of ['Principal', 'Explorar', 'Recursos', 'Proyecto']) {
     await expect(page.locator(`nav[aria-label="${label}"]`)).toHaveCount(1);
   }
@@ -204,18 +205,24 @@ test('planet orbit pauses on node hover and keyboard focus without changing mous
   const { pageErrors, sameOriginFailures } = attachMonitors(page, baseURL);
   await page.goto('/', { waitUntil: 'load' });
   const track = page.locator('.hero-orbit-track');
+  const status = page.locator('[data-orbit-status]');
   await expect(track).toHaveCSS('animation-play-state', 'running');
+  await expect(status).toBeHidden();
 
   const body = page.locator('.hero-node-body').first();
   await body.dispatchEvent('mouseenter');
   await expect(track).toHaveCSS('animation-play-state', 'paused');
+  await expect(status).toHaveText('Orbit paused');
   await body.dispatchEvent('mouseleave');
   await expect(track).toHaveCSS('animation-play-state', 'running');
+  await expect(status).toBeHidden();
 
   await page.locator('.hero-node-link').first().focus();
   await expect(track).toHaveCSS('animation-play-state', 'paused');
+  await expect(status).toBeVisible();
   await page.evaluate(() => (document.activeElement instanceof HTMLElement) && document.activeElement.blur());
   await expect(track).toHaveCSS('animation-play-state', 'running');
+  await expect(status).toBeHidden();
 
   expect(sameOriginFailures).toEqual([]);
   expect(pageErrors).toEqual([]);
@@ -226,13 +233,17 @@ test('touching the planet pauses the orbit and resumes after a short hold', asyn
   const { pageErrors, sameOriginFailures } = attachMonitors(page, baseURL);
   await page.goto('/', { waitUntil: 'load' });
   const track = page.locator('.hero-orbit-track');
+  const status = page.locator('[data-orbit-status]');
   await expect(track).toHaveCSS('animation-play-state', 'running');
+  await expect(status).toBeHidden();
 
   const link = page.locator('.hero-node-link').first();
   await link.dispatchEvent('pointerdown', { pointerType: 'touch' });
   await link.dispatchEvent('pointerup', { pointerType: 'touch' });
   await expect(track).toHaveCSS('animation-play-state', 'paused');
+  await expect(status).toHaveText('Orbit paused');
   await expect(track).toHaveCSS('animation-play-state', 'running', { timeout: 8000 });
+  await expect(status).toBeHidden();
 
   expect(sameOriginFailures).toEqual([]);
   expect(pageErrors).toEqual([]);

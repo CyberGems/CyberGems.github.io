@@ -59,6 +59,7 @@ const jsonLd = [
       </div>
       <div class="hero-stage-container mt-12 sm:mt-16">
         <h2 class="sr-only">{t.heroPlanetApps}</h2>
+        <p data-orbit-status class="hero-orbit-status" aria-live="polite" hidden>{t.heroOrbitPaused}</p>
         <div class="hero-stage">
           <div class="hero-horizon">
             <div class="horizon-crest-glow" aria-hidden="true"></div>
@@ -169,74 +170,24 @@ const jsonLd = [
   if (controls) controls.hidden = false;
 </script>
 <script>
+  import { pauseOnInteraction } from '../utils/interactionPause';
+
   (function () {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const stage = document.querySelector('.hero-stage-container');
-    const track = document.querySelector('.hero-orbit-track');
-    const bodies = document.querySelectorAll<HTMLElement>('.hero-node-body');
+    const stage = document.querySelector<HTMLElement>('.hero-stage-container');
+    const track = document.querySelector<HTMLElement>('.hero-orbit-track');
+    const bodies = Array.from(document.querySelectorAll<HTMLElement>('.hero-node-body'));
+    const status = document.querySelector<HTMLElement>('[data-orbit-status]');
     if (!stage || !track || bodies.length === 0) return;
 
-    let hoverCount = 0;
-    let focusActive = false;
-    let touchPause = false;
-    let touchTimer = 0;
-
-    const pause = () => {
-      track.style.animationPlayState = 'paused';
-      bodies.forEach((body) => (body.style.animationPlayState = 'paused'));
-    };
-    const resume = () => {
-      track.style.animationPlayState = '';
-      bodies.forEach((body) => (body.style.animationPlayState = ''));
-    };
-    const sync = () => {
-      if (hoverCount > 0 || focusActive || touchPause) pause();
-      else resume();
-    };
-
-    // Keep the original mouse behavior: pause only over a node, not empty space.
-    bodies.forEach((body) => {
-      body.addEventListener('mouseenter', () => {
-        hoverCount += 1;
-        sync();
-      });
-      body.addEventListener('mouseleave', () => {
-        hoverCount = Math.max(0, hoverCount - 1);
-        sync();
-      });
-    });
-
-    stage.addEventListener('focusin', () => {
-      focusActive = true;
-      sync();
-    });
-    stage.addEventListener('focusout', (event) => {
-      if (!stage.contains(event.relatedTarget as Node)) {
-        focusActive = false;
-        sync();
-      }
-    });
-
-    const holdTouch = () => {
-      window.clearTimeout(touchTimer);
-      touchPause = true;
-      sync();
-    };
-    const releaseTouch = () => {
-      window.clearTimeout(touchTimer);
-      touchTimer = window.setTimeout(() => {
-        touchPause = false;
-        sync();
-      }, 4000);
-    };
-    stage.addEventListener('pointerdown', (event) => {
-      if (event.pointerType === 'touch') holdTouch();
-    });
-    stage.addEventListener('pointerup', (event) => {
-      if (event.pointerType === 'touch') releaseTouch();
-    });
-    stage.addEventListener('pointercancel', (event) => {
-      if (event.pointerType === 'touch') releaseTouch();
+    pauseOnInteraction({
+      stage,
+      animated: [track, ...bodies],
+      hoverTargets: bodies,
+      holdMs: 4000,
+      onChange: (paused) => {
+        if (status) status.hidden = !paused;
+      },
     });
   })();
 </script>
@@ -258,6 +209,24 @@ const jsonLd = [
     margin-inline: auto;
     isolation: isolate;
   }
+  .hero-orbit-status {
+    position: absolute;
+    top: 0.5rem;
+    left: 50%;
+    z-index: 6;
+    transform: translateX(-50%);
+    display: inline-flex;
+    align-items: center;
+    padding: 0.2rem 0.6rem;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 9999px;
+    background: rgba(13, 15, 23, 0.85);
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 700;
+    pointer-events: none;
+  }
+  .hero-orbit-status[hidden] { display: none; }
   .hero-stage {
     position: relative;
     width: 100%;
