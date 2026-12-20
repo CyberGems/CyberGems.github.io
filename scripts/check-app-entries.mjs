@@ -139,6 +139,15 @@ const PROBES = [
         },
       },
       {
+        claim: /(\d+) accent tints/i,
+        derive() {
+          const source = readSibling('CyberClock', 'src/shared/tint.js');
+          if (!source) return null;
+          const block = source.match(/const PRESETS = \[([\s\S]*?)\n    \];/);
+          return block ? count(block[1], /\{ id: "[a-z]+",\s+seed:/g) : null;
+        },
+      },
+      {
         claim: /to (\d+)%, (\d+)% or (\d+)% after (\d+) or (\d+) seconds, or (\d+)% after (\d+) seconds/i,
         derive: 'cyberclock-fade-presets',
       },

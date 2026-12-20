@@ -3,7 +3,7 @@ import path from 'node:path';
 
 const root = path.resolve(import.meta.dirname, '..');
 const ui = JSON.parse(fs.readFileSync(path.join(root, 'src/data/ui.json'), 'utf8'));
-const config = fs.readFileSync(path.join(root, 'public/admin/config.yml'), 'utf8');
+const config = fs.readFileSync(path.join(root, 'public/admin/config.yml'), 'utf8').replace(/\r\n/g, '\n');
 
 function cmsKeys(lang) {
   const uiStart = config.indexOf('- name: ui');
