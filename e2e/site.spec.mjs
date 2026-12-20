@@ -144,6 +144,33 @@ test('navigation menus expose all published apps in desktop and mobile layouts',
   expect(pageErrors).toEqual([]);
 });
 
+test('planet app links are exposed to assistive technology and stay focusable', async ({ page, baseURL }) => {
+  const { pageErrors, sameOriginFailures } = attachMonitors(page, baseURL);
+  await page.goto('/', { waitUntil: 'load' });
+
+  const stage = page.locator('.hero-stage-container');
+  await expect(stage).not.toHaveAttribute('aria-hidden', 'true');
+
+  const links = stage.locator('.hero-node-link');
+  await expect(links).toHaveCount(publishedApps.length);
+  const hiddenLinks = await links.evaluateAll((nodes) =>
+    nodes.filter((node) => node.closest('[aria-hidden="true"]')).length
+  );
+  expect(hiddenLinks).toBe(0);
+
+  const decorative = stage.locator('.horizon-crest-glow, .horizon-inner-aurora, .horizon-rim-sweep');
+  await expect(decorative).toHaveCount(4);
+  for (const node of await decorative.all()) {
+    await expect(node).toHaveAttribute('aria-hidden', 'true');
+  }
+
+  await links.first().focus();
+  await expect(links.first()).toBeFocused();
+
+  expect(sameOriginFailures).toEqual([]);
+  expect(pageErrors).toEqual([]);
+});
+
 test('every published app page renders cleanly in EN and ES', async ({ page, baseURL }) => {
   const { pageErrors, sameOriginFailures } = attachMonitors(page, baseURL);
   expect(publishedApps.length).toBeGreaterThan(0);
