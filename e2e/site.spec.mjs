@@ -107,6 +107,26 @@ test('language switcher preserves EN <-> ES round-trip on home and app pages', a
   expect(pageErrors).toEqual([]);
 });
 
+test('404 pages omit canonical and use the locale of the missing URL', async ({ page }) => {
+  await page.goto('/404.html', { waitUntil: 'load' });
+  await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
+  await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(0);
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, nofollow');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(page.locator('[data-404-locale="en"] h1')).toBeVisible();
+  await expect(page.locator('[data-404-locale="es"] h1')).toBeHidden();
+
+  const html = fs.readFileSync(path.resolve(import.meta.dirname, '..', 'dist', '404.html'), 'utf8');
+  await page.route('**/es/nope', (route) => route.fulfill({ status: 404, contentType: 'text/html', body: html }));
+  await page.goto('/es/nope', { waitUntil: 'load' });
+  await expect(page.locator('html')).toHaveAttribute('lang', 'es');
+  expect(await page.title()).toContain('Página no encontrada');
+  await expect(page.locator('[data-404-locale="es"] h1')).toBeVisible();
+  await expect(page.locator('[data-404-locale="en"] h1')).toBeHidden();
+  await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
+  await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(0);
+});
+
 test('navigation landmark labels are localized on Spanish pages', async ({ page, baseURL }) => {
   const { pageErrors, sameOriginFailures } = attachMonitors(page, baseURL);
   await page.goto('/es/', { waitUntil: 'load' });

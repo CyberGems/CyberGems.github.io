@@ -1,18 +1,58 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-const title = '404 — Page not found — CyberGems';
-const description = 'The page you are looking for does not exist.';
+
+// GitHub Pages only serves dist/404.html, so this single document carries both
+// locales and selects one at runtime from the missing URL's path prefix.
+const locales = [
+  {
+    lang: 'en',
+    title: '404 — Page not found — CyberGems',
+    description: 'The page you are looking for does not exist.',
+    heading: 'Page not found',
+    text: 'The page you are looking for does not exist or was moved.',
+    homeHref: '/',
+    homeLabel: 'Go home',
+    altHref: '/es/',
+    altLabel: 'Ir al inicio',
+  },
+  {
+    lang: 'es',
+    title: '404 — Página no encontrada — CyberGems',
+    description: 'La página que buscas no existe o fue movida.',
+    heading: 'Página no encontrada',
+    text: 'La página que buscas no existe o fue movida.',
+    homeHref: '/es/',
+    homeLabel: 'Ir al inicio',
+    altHref: '/',
+    altLabel: 'Go home',
+  },
+];
 ---
 
-<BaseLayout title={title} description={description} lang="en" path="/404" ogImage="/og.png" noIndex>
-  <div class="max-w-2xl mx-auto px-5 py-24 text-center">
-    <div class="text-7xl mb-6" aria-hidden="true">💎</div>
-    <h1 class="text-4xl font-extrabold tracking-tight">Page not found</h1>
-    <p class="mt-4 text-[#9a9aa5]">The page you are looking for does not exist or was moved.</p>
-    <div class="mt-8 flex flex-wrap justify-center gap-3">
-      <a href="/" class="btn-primary">Go home</a>
-      <a href="/es/" class="btn-ghost">Ir al inicio</a>
-      <a href="https://github.com/CyberGems" target="_blank" rel="noopener noreferrer" class="btn-ghost">GitHub ↗</a>
+<BaseLayout title={locales[0].title} description={locales[0].description} lang="en" path="/404" ogImage="/og.png" noIndex noCanonical>
+  {locales.map((c) => (
+    <div class:list={['max-w-2xl mx-auto px-5 py-24 text-center', c.lang === 'en' ? '' : 'hidden']} data-404-locale={c.lang}>
+      <div class="text-7xl mb-6" aria-hidden="true">💎</div>
+      <h1 class="text-4xl font-extrabold tracking-tight">{c.heading}</h1>
+      <p class="mt-4 text-[#9a9aa5]">{c.text}</p>
+      <div class="mt-8 flex flex-wrap justify-center gap-3">
+        <a href={c.homeHref} class="btn-primary">{c.homeLabel}</a>
+        <a href={c.altHref} class="btn-ghost">{c.altLabel}</a>
+        <a href="https://github.com/CyberGems" target="_blank" rel="noopener noreferrer" class="btn-ghost">GitHub ↗</a>
+      </div>
     </div>
-  </div>
+  ))}
+  <script is:inline define:vars={{ locales }}>
+    (function () {
+      const es = location.pathname.startsWith('/es/');
+      const active = es ? locales[1] : locales[0];
+      document.documentElement.lang = active.lang;
+      document.title = active.title;
+      const meta = document.querySelector('meta[name="description"]');
+      if (meta) meta.setAttribute('content', active.description);
+      document.querySelectorAll('[data-404-locale]').forEach((node) => {
+        node.classList.toggle('hidden', node.getAttribute('data-404-locale') !== active.lang);
+      });
+    })();
+  </script>
 </BaseLayout>

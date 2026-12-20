@@ -20,9 +20,11 @@ interface Props {
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   /** If true, emits <meta name="robots" content="noindex, nofollow"> */
   noIndex?: boolean;
+  /** If true, omits canonical and hreflang links, used by error pages. */
+  noCanonical?: boolean;
 }
 
-const { title, description, lang, path, ogImage, favicon, faviconSizes, jsonLd, noIndex } = Astro.props;
+const { title, description, lang, path, ogImage, favicon, faviconSizes, jsonLd, noIndex, noCanonical } = Astro.props;
 const t = ui[lang];
 const switchHref = lang === 'en' ? (path === '/' ? '/es/' : `/es${path}`) : path.replace(/^\/es/, '') || '/';
 const homeHref = lang === 'en' ? '/' : '/es/';
@@ -73,10 +75,14 @@ const ogLocaleAlt = lang === 'es' ? 'en_US' : 'es_ES';
       </>
     )}
     <link rel="preconnect" href="https://api.github.com" />
-    <link rel="canonical" href={canonicalHref} />
-    <link rel="alternate" hreflang="en" href={enHref} />
-    <link rel="alternate" hreflang="es" href={esHref} />
-    <link rel="alternate" hreflang="x-default" href={xDefaultHref} />
+    {!noCanonical && (
+      <>
+        <link rel="canonical" href={canonicalHref} />
+        <link rel="alternate" hreflang="en" href={enHref} />
+        <link rel="alternate" hreflang="es" href={esHref} />
+        <link rel="alternate" hreflang="x-default" href={xDefaultHref} />
+      </>
+    )}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
