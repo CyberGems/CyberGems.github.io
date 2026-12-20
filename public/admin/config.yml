@@ -333,6 +333,7 @@ collections:
               - { name: heroText, widget: text }
               - { name: heroCta, widget: string }
               - { name: heroCta2, widget: string }
+              - { name: heroPlanetApps, widget: string }
               - { name: stripFree, widget: string }
               - { name: stripNoAds, widget: string }
               - { name: stripNoAccount, widget: string }
@@ -387,6 +388,7 @@ collections:
               - { name: heroText, widget: text }
               - { name: heroCta, widget: string }
               - { name: heroCta2, widget: string }
+              - { name: heroPlanetApps, widget: string }
               - { name: stripFree, widget: string }
               - { name: stripNoAds, widget: string }
               - { name: stripNoAccount, widget: string }

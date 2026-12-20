@@ -171,6 +171,37 @@ test('planet app links are exposed to assistive technology and stay focusable', 
   expect(pageErrors).toEqual([]);
 });
 
+test('no focusable element sits inside aria-hidden content on any page type', async ({ page, baseURL }, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop', 'Accessibility tree check runs once on desktop');
+  const { pageErrors, sameOriginFailures } = attachMonitors(page, baseURL);
+  expect(publishedApps.length).toBeGreaterThan(0);
+  const firstSlug = publishedApps[0].slug;
+  const routes = [
+    ...CORE_ROUTES.map(([route]) => route),
+    ...publishedApps.flatMap((app) => [`/apps/${app.slug}/`, `/es/apps/${app.slug}/`]),
+    '/docs/', '/es/docs/',
+    `/docs/${firstSlug}/`, `/es/docs/${firstSlug}/`,
+  ];
+
+  for (const route of routes) {
+    await page.goto(route, { waitUntil: 'load' });
+    const violations = await page.evaluate(() => {
+      const focusable = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+      return Array.from(document.querySelectorAll(focusable))
+        .filter((node) => {
+          const style = window.getComputedStyle(node);
+          const rendered = style.display !== 'none' && style.visibility !== 'hidden' && node.getClientRects().length > 0;
+          return rendered && node.closest('[aria-hidden="true"]');
+        })
+        .map((node) => `${node.tagName.toLowerCase()}:${node.getAttribute('aria-label') || node.textContent?.trim().slice(0, 40) || '(empty)'}`);
+    });
+    expect(violations, `Focusable content inside aria-hidden on ${route}`).toEqual([]);
+  }
+
+  expect(sameOriginFailures).toEqual([]);
+  expect(pageErrors).toEqual([]);
+});
+
 test('every published app page renders cleanly in EN and ES', async ({ page, baseURL }) => {
   const { pageErrors, sameOriginFailures } = attachMonitors(page, baseURL);
   expect(publishedApps.length).toBeGreaterThan(0);
