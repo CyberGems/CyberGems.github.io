@@ -255,6 +255,15 @@ test('gallery leads with dark views, closes with light and gray twins, and filte
   // Back to All restores the full list; the Spanish page localizes the chips.
   await gallery.locator('[data-shot-filter="all"]').click();
   await expect(gallery.locator('[data-shot-thumb]:not(.hidden)')).toHaveCount(themes.length);
+
+  const thumbs = gallery.locator('[data-shot-thumbs]');
+  await expect(thumbs).toHaveAttribute('role', 'group');
+  await expect(gallery.locator('[role="tab"]')).toHaveCount(0);
+  await expect(gallery.locator('[data-shot-thumb][aria-selected]')).toHaveCount(0);
+  await expect(gallery.locator('[data-shot-thumb][aria-pressed="true"]')).toHaveCount(1);
+  await gallery.locator('[data-shot-thumb]').nth(2).click();
+  await expect(gallery.locator('[data-shot-thumb]').nth(2)).toHaveAttribute('aria-pressed', 'true');
+
   await page.goto('/es/apps/cyberlauncher/', { waitUntil: 'load' });
   await expect(page.locator('[data-shot-filter]')).toHaveText(['Todos', 'Oscuro', 'Gris', 'Claro']);
 
