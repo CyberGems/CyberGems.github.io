@@ -10,7 +10,7 @@
   "license": "GPL-3.0-only",
   "tagline": {
     "en": "Clock, calendar, timers, soundscapes and an optional talking clock in one lightweight app.",
-    "es": "Reloj, calendario, temporizadores, paisajes sonoros y reloj parlante opcional en una app ligera.",
+    "es": "Reloj, calendario, temporizadores, paisajes sonoros y reloj parlante opcional en una aplicación ligera.",
     "de": "Uhr, Kalender, Timer, Klanglandschaften und eine optionale sprechende Uhr in einer leichten App.",
     "fr": "Horloge, calendrier, minuteurs, paysages sonores et horloge parlante en option dans une application légère.",
     "it": "Orologio, calendario, timer, paesaggi sonori e un orologio parlante opzionale in un’app leggera.",
@@ -181,7 +181,7 @@
     },
     {
       "en": "About window: 5 random CyberGems suite apps with inline More badge, concise description, and context-menu entry in all widgets",
-      "es": "Ventana Acerca de: 5 apps aleatorias de la suite CyberGems con insignia Más en línea, descripción concisa y entrada en todos los menús contextuales"
+      "es": "Ventana Acerca de: 5 aplicaciones aleatorias de la suite CyberGems con insignia Más en línea, descripción concisa y entrada en todos los menús contextuales"
     }
   ],
   "useCases": {
@@ -194,7 +194,7 @@
       {
         "icon": "💻",
         "title": { "en": "Desk workers", "es": "Quienes trabajan en el escritorio" },
-        "text": { "en": "Keep a small clock in sight and open a floating timer without covering the app you are using.", "es": "Deja un reloj pequeño a la vista y abre un temporizador flotante sin tapar la app que usas." }
+        "text": { "en": "Keep a small clock in sight and open a floating timer without covering the app you are using.", "es": "Deja un reloj pequeño a la vista y abre un temporizador flotante sin tapar la aplicación que usas." }
       },
       {
         "icon": "🍳",

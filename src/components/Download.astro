@@ -6,13 +6,14 @@ import FeatureSymbol from './FeatureSymbol.astro';
 import WindowsIcon from './WindowsIcon.astro';
 import { appTask } from '../data/catalog';
 import { apps } from '../data/apps';
-import type { Lang } from '../data/ui';
+import { ui, type Lang } from '../data/ui';
 import { fetchLatestDownloads } from '../data/releases';
 import pagesData from '../data/pages.json';
 import { site } from '../data/site';
 
 interface Props { lang: Lang; }
 const { lang } = Astro.props;
+const t = ui[lang];
 const en = lang === 'en';
 const c = (pagesData.download as Record<string, any>)[lang];
 const path = en ? '/download' : '/es/download';
@@ -73,7 +74,7 @@ const breadcrumbLd = {
           class="cg-input w-full sm:w-72 bg-base-100"
         />
       </div>
-      <p id="dl-count" data-label={en ? '{count} apps shown' : '{count} apps disponibles'} class="mt-3 text-sm text-[var(--text-dim)]" aria-live="polite" aria-atomic="true">{apps.length} {en ? 'apps shown' : 'apps disponibles'}</p>
+      <p id="dl-count" data-label={t.catalogCount} class="mt-3 text-sm text-[var(--text-dim)]" aria-live="polite" aria-atomic="true">{t.catalogCount.replace('{count}', String(apps.length))}</p>
       <div id="dl-grid" class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
         {apps.map((app) => {
           const dl = downloads[app.slug];

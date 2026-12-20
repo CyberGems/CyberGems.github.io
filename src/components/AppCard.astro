@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import type { CyberApp } from '../data/apps';
-import type { Lang } from '../data/ui';
+import { ui, type Lang } from '../data/ui';
 import type { LatestDownload } from '../data/releases';
 import { appTask } from '../data/catalog';
 import AppName from './AppName.astro';
@@ -16,6 +16,7 @@ interface Props {
 }
 
 const { app, lang, download } = Astro.props;
+const t = ui[lang];
 const task = appTask(app.slug);
 const featuredRel = `/featured/${app.slug}-${lang}.webp`;
 const hasFeatured = fs.existsSync(path.resolve('public', 'featured', `${app.slug}-${lang}.webp`));
@@ -106,7 +107,7 @@ const formattedDate = download?.publishedAt
         <h3 class="text-xl font-bold tracking-tight text-white transition-colors group-hover:text-accent">
           <AppName name={app.name} />
         </h3>
-        <p class="text-xs text-[var(--text-dim)]">{lang === 'en' ? 'Desktop App' : 'App de escritorio'}</p>
+        <p class="text-xs text-[var(--text-dim)]">{t.desktopApp}</p>
       </div>
     </div>
 
@@ -192,7 +193,7 @@ const formattedDate = download?.publishedAt
         href={href}
         class="font-medium text-accent hover:underline flex items-center gap-1 group/link"
       >
-        <span>{lang === 'en' ? 'App details' : 'Detalles de la app'}</span>
+        <span>{t.appDetails}</span>
         <span class="transition-transform group-hover/link:translate-x-0.5" aria-hidden="true">→</span>
       </a>
 

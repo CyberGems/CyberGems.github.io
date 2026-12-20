@@ -114,7 +114,7 @@ test('FAQ stack, About privacy note and privacy date are accurate', async ({ pag
   expect(await text()).toContain('Each app uses the stack shown on its page');
   expect(await text()).not.toContain('Most apps run on .NET');
   await page.goto('/es/faq', { waitUntil: 'load' });
-  expect(await text()).toContain('Cada app usa el stack que se muestra en su página');
+  expect(await text()).toContain('Cada aplicación usa el stack que se muestra en su página');
 
   await page.goto('/about', { waitUntil: 'load' });
   expect(await text()).toContain('Everything that can be verified (source, releases, issues) is public on GitHub');
@@ -145,7 +145,7 @@ test('signing guidance matches the current unsigned state in both locales', asyn
   const esRoutes = [
     ['/es/faq', 'ninguna cumple todavía'],
     ['/es/download', 'aún no están firmados'],
-    ['/es/privacy', 'Ninguna app de CyberGems cumple todavía'],
+    ['/es/privacy', 'Ninguna aplicación de CyberGems cumple todavía'],
     ['/es/apps/cyberwall/', 'no están firmados'],
   ];
   for (const [route, expected] of esRoutes) {
@@ -456,4 +456,52 @@ test('gallery leads with dark views, closes with light and gray twins, and filte
 
   expect(sameOriginFailures).toEqual([]);
   expect(pageErrors).toEqual([]);
+});
+
+test('Spanish UI uses consistent application wording and localized download label', async ({ page }) => {
+  const body = async () => (await page.locator('body').innerText()) || '';
+
+  await page.goto('/es/', { waitUntil: 'load' });
+  const home = await body();
+  expect(home).toContain('Explorar las aplicaciones');
+  expect(home).toContain('Todas las aplicaciones');
+  expect(home).toContain('Aplicaciones');
+  expect(home, 'Spanish home still mixes the loanword app with aplicaciones').not.toMatch(/\bapps?\b/i);
+  await expect(page.locator('header a[href="/es/download"]').first()).toHaveText('Descargas');
+
+  await page.goto('/', { waitUntil: 'load' });
+  await expect(page.locator('header a[href="/download"]').first()).toHaveText('Downloads');
+  expect(await body()).not.toMatch(/\bDescargas\b/);
+});
+
+test('Landing section strings are catalog-backed and editable in the CMS', async () => {
+  const root = path.resolve(import.meta.dirname, '..');
+  const ui = JSON.parse(fs.readFileSync(path.resolve(root, 'src/data/ui.json'), 'utf8'));
+  const config = fs.readFileSync(path.resolve(root, 'public/admin/config.yml'), 'utf8');
+  const keys = [
+    'homeTitle', 'homeDescription', 'appsMenuLabel', 'seeAllApps', 'showAppShortcuts',
+    'commitmentsLabel', 'whyTitle', 'whySubtitle', 'desktopApp', 'appDetails',
+    'exploreMoreApps', 'howToInstall', 'ourStory', 'commonQuestions',
+  ];
+
+  for (const lang of ['en', 'es']) {
+    for (const key of keys) {
+      expect(ui[lang][key], `ui.json is missing ${lang}.${key}`).toBeTruthy();
+    }
+    const start = config.indexOf(`- name: ${lang}\n`, config.indexOf('- name: ui'));
+    expect(start, `CMS config is missing the ${lang} UI block`).toBeGreaterThan(-1);
+    const next = config.indexOf('\n          - name: ', start + 10);
+    const end = next > -1 ? next : config.indexOf('\n  - name: pages', start);
+    const block = config.slice(start, end);
+    const schemaKeys = new Set([...block.matchAll(/- \{ name: (\w+),/g)].map((match) => match[1]));
+    for (const key of Object.keys(ui[lang])) {
+      expect(schemaKeys.has(key), `CMS schema is missing ${lang}.${key}`).toBe(true);
+    }
+  }
+
+  for (const file of ['README.md', 'README.es.md']) {
+    const doc = fs.readFileSync(path.resolve(root, file), 'utf8');
+    expect(doc, `${file} must name the CMS that /admin actually loads`).toContain('Sveltia CMS');
+    expect(doc, `${file} still uses the old CMS name`).not.toContain('Decap CMS');
+  }
 });

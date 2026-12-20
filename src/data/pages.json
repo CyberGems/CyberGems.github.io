@@ -98,7 +98,7 @@
     },
     "es": {
       "metaTitle": "Acerca de — CyberGems",
-      "metaDesc": "CyberGems es un proyecto independiente de una sola persona: apps gratuitas y de código abierto para Windows, creadas para el uso diario y compartidas con el mundo. Sin anuncios, sin rastreo, GPL-3.0-only.",
+      "metaDesc": "CyberGems es un proyecto independiente de una sola persona: aplicaciones gratuitas y de código abierto para Windows, creadas para el uso diario y compartidas con el mundo. Sin anuncios, sin rastreo, GPL-3.0-only.",
       "badge": "Proyecto independiente de una persona",
       "title": "Hechas para usarlas. Compartidas gratis.",
       "introLead": "CyberGems nació como un kit de herramientas personal, motivado por mi frustración con las aplicaciones cotidianas de Windows.",
@@ -121,7 +121,7 @@
         {
           "icon": "🔄",
           "t": "Reemplazo",
-          "d": "Sustituí casi todas mis apps por alternativas propias."
+          "d": "Sustituí casi todas mis aplicaciones por alternativas propias."
         },
         {
           "icon": "🎁",
@@ -130,7 +130,7 @@
         }
       ],
       "quickFacts": [
-        "{appCount} apps Windows",
+        "{appCount} aplicaciones para Windows",
         "GPL-3.0-only open source",
         "Offline primero",
         "Sin cuenta"
@@ -161,7 +161,7 @@
         {
           "icon": "🔒",
           "t": "Privacidad primero",
-          "d": "Almacenamiento local y sin telemetría oculta en las apps. Tú eliges cuándo usar funciones en línea."
+          "d": "Almacenamiento local y sin telemetría oculta en las aplicaciones. Tú eliges cuándo usar funciones en línea."
         },
         {
           "icon": "💻",
@@ -176,12 +176,12 @@
         {
           "icon": "🎁",
           "t": "100% Gratuito",
-          "d": "Sin anuncios, sin compras in-app, sin limitaciones. Software libre en su máxima expresión."
+          "d": "Sin anuncios, sin compras en la aplicación, sin limitaciones. Software libre en su máxima expresión."
         },
         {
           "icon": "⚡",
           "t": "Hechas para el día a día",
-          "d": "Apps de escritorio centradas en su tarea, con la tecnología adecuada para cada una."
+          "d": "Aplicaciones de escritorio centradas en su tarea, con la tecnología adecuada para cada una."
         },
         {
           "icon": "✨",
@@ -189,7 +189,7 @@
           "d": "Interfaces limpias sin distracciones. Cada elemento tiene un propósito claro."
         }
       ],
-      "exploreCta": "Explorar las apps ↓",
+      "exploreCta": "Explorar las aplicaciones ↓",
       "donateCta": "Apoyar el proyecto"
     }
   },
@@ -235,15 +235,15 @@
     },
     "es": {
       "metaTitle": "Privacidad — CyberGems",
-      "metaDesc": "Las apps CyberGems no recogen nada. Sin cuentas, sin telemetría, sin anuncios. Este sitio usa analítica agregada y respetuosa con la privacidad, sin cookies ni perfiles personales.",
-      "subtitle": "Versión corta: las apps no recogen nada. Este sitio usa analítica mínima y anónima para entender qué páginas son útiles.",
-      "appsTitle": "Las apps",
+      "metaDesc": "Las aplicaciones CyberGems no recogen nada. Sin cuentas, sin telemetría, sin anuncios. Este sitio usa analítica agregada y respetuosa con la privacidad, sin cookies ni perfiles personales.",
+      "subtitle": "Versión corta: las aplicaciones no recogen nada. Este sitio usa analítica mínima y anónima para entender qué páginas son útiles.",
+      "appsTitle": "Las aplicaciones",
       "appsItems": [
         "Sin telemetría, sin crash reporting, sin SDKs de analítica.",
         "Sin cuentas, sin sync en la nube — tus archivos se quedan en tu PC.",
-        "Las peticiones de red se limitan a las funciones que documenta cada app: comprobación de actualizaciones, tablas públicas de consulta y sondas de conectividad. Ninguna envía datos de uso.",
+        "Las peticiones de red se limitan a las funciones que documenta cada aplicación: comprobación de actualizaciones, tablas públicas de consulta y sondas de conectividad. Ninguna envía datos de uso.",
         "La comprobación de actualizaciones solo contacta api.github.com, la API pública de releases de GitHub. CyberWall además descarga una tabla pública de IP a país desde jsDelivr o unpkg para etiquetar las conexiones, y sondea endpoints públicos para mostrar si tienes conexión.",
-        "Cada app incluye su propio archivo PRIVACY.md con las conexiones exactas que hace y cómo desactivarlas.",
+        "Cada aplicación incluye su propio archivo PRIVACY.md con las conexiones exactas que hace y cómo desactivarlas.",
         "Verificable: código completo bajo GPL-3.0-only, builds públicos en GitHub."
       ],
       "siteTitle": "Este sitio",
@@ -256,7 +256,7 @@
       "analyticsItems": [
         "Este sitio usa Umami Analytics para contar visitas y entender qué páginas son útiles.",
         "No usa cookies publicitarias, identificadores entre sitios, fingerprinting ni perfiles de usuario.",
-        "Solo usamos métricas agregadas; la analítica está separada de las apps, que no tienen telemetría ni SDKs de analítica.",
+        "Solo usamos métricas agregadas; la analítica está separada de las aplicaciones, que no tienen telemetría ni SDKs de analítica.",
         "Los clics en botones de descarga y los inicios de descarga directa se registran como eventos anónimos separados para poder filtrarlos de forma independiente.",
         "Como los archivos los sirve GitHub, el sitio no puede confirmar que una descarga terminó; el segundo evento significa que el navegador fue enviado a una URL directa de .exe o .zip.",
         "El script de analítica se carga desde cloud.umami.is, solo en producción, y no se carga cuando el navegador envía Do Not Track o Global Privacy Control."
@@ -264,9 +264,9 @@
       "analyticsPolicyText": "Detalles del proveedor:",
       "analyticsPolicyLink": "FAQ de privacidad de Umami ↗",
       "signTitle": "SmartScreen / antivirus",
-      "signText": "Windows puede avisar de editor desconocido, algo esperado mientras las compilaciones no están firmadas. Ninguna app de CyberGems cumple todavía los requisitos de la firma gratuita para código abierto y ninguna tiene certificado de firma de código. Puedes verificar cualquier descarga: compara el SHA con el release de GitHub, revisa VirusTotal o compila desde el código.",
+      "signText": "Windows puede avisar de editor desconocido, algo esperado mientras las compilaciones no están firmadas. Ninguna aplicación de CyberGems cumple todavía los requisitos de la firma gratuita para código abierto y ninguna tiene certificado de firma de código. Puedes verificar cualquier descarga: compara el SHA con el release de GitHub, revisa VirusTotal o compila desde el código.",
       "storeTitle": "Distribución por Microsoft Store",
-      "storeText": "Las apps instaladas desde Microsoft Store también están sujetas a las prácticas de privacidad de Microsoft: Windows y la Store recopilan datos de instalación y diagnóstico según la Declaración de privacidad de Microsoft. Esto no cambia el comportamiento de las apps de CyberGems: funcionan sin conexión, no recopilan nada y no envían nada.",
+      "storeText": "Las aplicaciones instaladas desde Microsoft Store también están sujetas a las prácticas de privacidad de Microsoft: Windows y la Store recopilan datos de instalación y diagnóstico según la Declaración de privacidad de Microsoft. Esto no cambia el comportamiento de las aplicaciones de CyberGems: funcionan sin conexión, no recopilan nada y no envían nada.",
       "contactTitle": "Dudas",
       "contactText": "Para cualquier duda o solicitud sobre privacidad, escríbenos por la",
       "contactLink": "página de contacto",
@@ -360,9 +360,9 @@
     },
     "es": {
       "metaTitle": "Descargas: CyberGems",
-      "metaDesc": "Cómo instalar cualquier app CyberGems: instalador Setup .exe o zip portable. Windows 10/11 64 bits. Gratis, sin anuncios, sin rastreo.",
+      "metaDesc": "Cómo instalar cualquier aplicación CyberGems: instalador Setup .exe o zip portable. Windows 10/11 64 bits. Gratis, sin anuncios, sin rastreo.",
       "pageTitle": "Descargas",
-      "subtitle": "Apps gratuitas para Windows 10 y 11. Elige el instalador o la versión portable, cuando esté disponible.",
+      "subtitle": "Aplicaciones gratuitas para Windows 10 y 11. Elige el instalador o la versión portable, cuando esté disponible.",
       "m1Title": "Instalador (recomendado)",
       "m1Text": "Ejecuta el archivo .exe y sigue los pasos de instalación. Recomendado para el uso diario.",
       "m2Title": "Versión portable",
@@ -385,10 +385,10 @@
       "dlg2App": "Aplicación: CyberTray-Setup-v2.1.0.exe",
       "dlg2Editor": "Editor: Editor desconocido",
       "dlg2Note": "Haz clic en \"Más información\" para ver los detalles completos.",
-      "allTitle": "Todas las apps",
+      "allTitle": "Todas las aplicaciones",
       "dlLink": "Descargar",
-      "ossTitle": "Todas las apps CyberGems son de código abierto",
-      "ossText": "El código fuente de cada app está publicado en GitHub. Explora cómo funciona, sigue las actualizaciones o compila desde el código.",
+      "ossTitle": "Todas las aplicaciones CyberGems son de código abierto",
+      "ossText": "El código fuente de cada aplicación está publicado en GitHub. Explora cómo funciona, sigue las actualizaciones o compila desde el código.",
       "ossRepo": "CyberGems en GitHub",
       "ossCta": "Ver organización",
       "relLink": "Versiones ↗",
@@ -417,7 +417,7 @@
         {
           "label": "Actualizaciones",
           "v": [
-            "Check de updates en la app",
+            "Comprobación de actualizaciones en la aplicación",
             "Re-descargar",
             "winget upgrade"
           ]
@@ -435,11 +435,11 @@
       "copiedBtn": "Copiado ✓",
       "copyBtn": "Copiar",
       "dataWarn": "No se pudo contactar la API de GitHub al compilar: se muestran solo enlaces de releases.",
-      "noResults": "Ninguna app coincide con tu búsqueda.",
-      "searchPh": "Buscar apps…",
+      "noResults": "Ninguna aplicación coincide con tu búsqueda.",
+      "searchPh": "Buscar aplicaciones…",
       "updated": "actualizada",
       "verLink": "SHA256 ↗",
-      "wingetText": "Un comando por app, directo desde cualquier terminal. WinGet publica cada versión tras una revisión, así que el catálogo puede ir por detrás de la última release.",
+      "wingetText": "Un comando por aplicación, directo desde cualquier terminal. WinGet publica cada versión tras una revisión, así que el catálogo puede ir por detrás de la última release.",
       "wingetTitle": "Instala con winget"
     }
   },
@@ -500,13 +500,13 @@
       "intro": "CyberGems ya se publica en inglés, español, alemán, francés, italiano y portugués de Brasil. La forma más rápida de ayudar es corregir una cadena que puedes mejorar.",
       "ctaPrimary": "Contribuir",
       "ctaSecondary": "Traducciones",
-      "note": "Las correcciones van al catálogo de idioma del repositorio de la app, no a este sitio. Cada pull request se verifica contra los demás idiomas antes de integrarse.",
+      "note": "Las correcciones van al catálogo de idioma del repositorio de la aplicación, no a este sitio. Cada pull request se verifica contra los demás idiomas antes de integrarse.",
       "stepsTitle": "Cómo funciona",
       "steps": [
         {
           "icon": "1",
           "t": "Elige un idioma",
-          "d": "Escoge uno de los seis idiomas publicados y busca la cadena en el catálogo de la app."
+          "d": "Escoge uno de los seis idiomas publicados y busca la cadena en el catálogo de la aplicación."
         },
         {
           "icon": "2",
@@ -516,24 +516,24 @@
         {
           "icon": "3",
           "t": "Ejecuta la verificación",
-          "d": "Ejecuta la comprobación de localización de la app y abre un pull request por idioma."
+          "d": "Ejecuta la comprobación de localización de la aplicación y abre un pull request por idioma."
         }
       ],
       "guidesTitle": "Guías de traducción",
-      "guidesIntro": "Cada app indica la ruta de su catálogo y el comando de verificación en su página de idiomas.",
+      "guidesIntro": "Cada aplicación indica la ruta de su catálogo y el comando de verificación en su página de idiomas.",
       "guideRepo": "Repositorio",
       "guideWiki": "Guía de idiomas",
       "newTitle": "Un idioma nuevo",
       "newBody": "Añadir un séptimo idioma afecta al registro, todos los catálogos, el instalador y las guardias de localización. Abre un issue primero para planificarlo.",
       "statusTitle": "Estado de las traducciones",
-      "statusIntro": "El estado viene de SUITE-I18N.md. Todas las apps con catálogo publican seis idiomas.",
-      "statusApp": "App",
+      "statusIntro": "El estado viene de SUITE-I18N.md. Todas las aplicaciones con catálogo publican seis idiomas.",
+      "statusApp": "Aplicación",
       "statusLanguages": "Idiomas",
       "statusNative": "Revisión nativa",
       "statusVisual": "Revisión visual",
       "statusPending": "Pendiente",
       "statusUnspecified": "Sin nota",
-      "statusFootnote": "Aquí aparecen solo las apps publicadas. Sin nota significa que la fuente no registra una revisión. El recuento describe catálogos publicados, no aprobación por hablantes nativos.",
+      "statusFootnote": "Aquí aparecen solo las aplicaciones publicadas. Sin nota significa que la fuente no registra una revisión. El recuento describe catálogos publicados, no aprobación por hablantes nativos.",
       "statusReviewIssue": "Abrir el issue de revisión nativa de {lang} en {app}"
     }
   }

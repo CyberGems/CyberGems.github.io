@@ -1,7 +1,7 @@
 import type { LocalizedText } from './apps';
 
 export const catalogGroups = [
-  { id: 'all', label: { en: 'All apps', es: 'Todas las apps' } },
+  { id: 'all', label: { en: 'All apps', es: 'Todas las aplicaciones' } },
   { id: 'productivity', label: { en: 'Productivity', es: 'Productividad' } },
   { id: 'media', label: { en: 'Capture & media', es: 'Capturas y contenido' } },
   { id: 'system', label: { en: 'System & security', es: 'Sistema y seguridad' } },

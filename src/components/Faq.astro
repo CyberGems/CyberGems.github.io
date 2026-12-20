@@ -10,7 +10,7 @@ const en = lang === 'en';
 const title = en ? 'FAQ & Support — CyberGems' : 'FAQ y Soporte — CyberGems';
 const description = en
   ? 'Is it really free? Is it portable? How do I report a bug? Answers plus where to get help for any CyberGems app.'
-  : '¿De verdad es gratis? ¿Es portable? ¿Cómo reporto un bug? Respuestas y dónde pedir ayuda para cualquier app CyberGems.';
+  : '¿De verdad es gratis? ¿Es portable? ¿Cómo reporto un bug? Respuestas y dónde pedir ayuda para cualquier aplicación CyberGems.';
 const path = en ? '/faq' : '/es/faq';
 
 const faqs: { q: string; a: string; linkLabel?: string; linkHref?: string }[] = (faqsData as Record<string, { q: string; a: string; linkLabel?: string; linkHref?: string }[]>)[lang] ?? [];
@@ -39,7 +39,7 @@ const faqs: { q: string; a: string; linkLabel?: string; linkHref?: string }[] = 
     </div>
     <section class="mt-8 card p-6 text-center">
       <h2 class="font-bold">{en ? 'Need human help?' : '¿Necesitas ayuda humana?'}</h2>
-      <p class="mt-2 text-sm text-[#9a9aa5]">{en ? 'Bugs and ideas live per-app so they get fixed faster.' : 'Bugs e ideas viven por app para arreglarse más rápido.'}</p>
+      <p class="mt-2 text-sm text-[#9a9aa5]">{en ? 'Bugs and ideas live per-app so they get fixed faster.' : 'Bugs e ideas viven por aplicación para arreglarse más rápido.'}</p>
       <div class="mt-4 flex flex-wrap justify-center gap-3">
         <a href={site.githubOrg} target="_blank" rel="noopener noreferrer" class="btn-ghost">GitHub ↗</a>
         <a href={site.discussions} target="_blank" rel="noopener noreferrer" class="btn-ghost">Discussions ↗</a>

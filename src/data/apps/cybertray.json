@@ -10,7 +10,7 @@
   "license": "GPL-3.0-only",
   "tagline": {
     "en": "Keep favorite apps, files and links one gesture away without crowding your taskbar.",
-    "es": "Ten apps, archivos y enlaces favoritos a un gesto sin saturar la barra de tareas.",
+    "es": "Ten aplicaciones, archivos y enlaces favoritos a un gesto sin saturar la barra de tareas.",
     "de": "Lieblings-Apps, Dateien und Links mit einer Geste erreichbar, ohne die Taskleiste zu füllen.",
     "fr": "Gardez vos applications, fichiers et liens préférés à un geste, sans encombrer la barre des tâches.",
     "it": "Tieni app, file e link preferiti a un gesto, senza affollare la barra delle applicazioni.",
@@ -22,7 +22,7 @@
   },
   "description": {
     "en": "Your taskbar runs out of room, the Start menu takes three clicks and the files you use end up buried in folders. CyberTray keeps a launchpad one click away in the system tray: a shelf of apps, files, folders and URLs with search, categories and drag-and-drop, summoned by Alt+Shift+T, a screen corner or the tray icon and hidden again when you are done.\n\nBeside it, live RAM, CPU, disk and VRAM system metrics from your PC, a process viewer that can end what is misbehaving.\n\nPortable mode and scheduled backups to a folder you pick keep the whole setup with you.",
-    "es": "La barra de tareas se queda sin espacio, el Menú Inicio exige tres clics y los archivos que usas acaban enterrados en carpetas. CyberTray mantiene un lanzador a un clic en la bandeja del sistema: una estantería de apps, archivos, carpetas y enlaces con búsqueda, categorías y arrastrar y soltar, que aparece con Alt+Shift+T, una esquina activa o el icono de la bandeja y se oculta en cuanto terminas.\n\nJunto a ella, métricas locales de RAM, CPU, disco y VRAM de tu PC, un visor de procesos capaz de finalizar lo que falla.\n\nEl modo portable y las copias programadas en la carpeta que elijas mantienen toda la configuración contigo."
+    "es": "La barra de tareas se queda sin espacio, el Menú Inicio exige tres clics y los archivos que usas acaban enterrados en carpetas. CyberTray mantiene un lanzador a un clic en la bandeja del sistema: una estantería de aplicaciones, archivos, carpetas y enlaces con búsqueda, categorías y arrastrar y soltar, que aparece con Alt+Shift+T, una esquina activa o el icono de la bandeja y se oculta en cuanto terminas.\n\nJunto a ella, métricas locales de RAM, CPU, disco y VRAM de tu PC, un visor de procesos capaz de finalizar lo que falla.\n\nEl modo portable y las copias programadas en la carpeta que elijas mantienen toda la configuración contigo."
   },
   "highlightsTitle": {
     "en": "A command center that stays out of your way",
@@ -32,7 +32,7 @@
     {
       "icon": "@grid",
       "title": { "en": "Keep shortcuts close", "es": "Ten tus accesos a mano" },
-      "text": { "en": "Build a searchable shelf for apps, files, folders and URLs, grouped in categories and favorites.", "es": "Crea una estantería con búsqueda para apps, archivos, carpetas y enlaces, agrupados en categorías y favoritos." }
+      "text": { "en": "Build a searchable shelf for apps, files, folders and URLs, grouped in categories and favorites.", "es": "Crea una estantería con búsqueda para aplicaciones, archivos, carpetas y enlaces, agrupados en categorías y favoritos." }
     },
     {
       "icon": "@activity",
@@ -56,7 +56,7 @@
     },
     {
       "en": "Filter the grid by destination: programs, Microsoft Store apps, Steam games, links, scripts or files",
-      "es": "Filtra la cuadrícula por destino: programas, apps de Microsoft Store, juegos de Steam, enlaces, scripts o archivos"
+      "es": "Filtra la cuadrícula por destino: programas, aplicaciones de Microsoft Store, juegos de Steam, enlaces, scripts o archivos"
     },
     {
       "en": "Watches the desktop and Start menu and offers to add anything new that appears",
@@ -92,7 +92,7 @@
       {
         "icon": "🧑‍💻",
         "title": { "en": "Busy multitaskers", "es": "Quienes hacen varias cosas a la vez" },
-        "text": { "en": "Keep work apps and project folders together without pinning everything to the taskbar.", "es": "Reúne apps de trabajo y carpetas de proyectos sin fijarlo todo a la barra de tareas." }
+        "text": { "en": "Keep work apps and project folders together without pinning everything to the taskbar.", "es": "Reúne aplicaciones de trabajo y carpetas de proyectos sin fijarlo todo a la barra de tareas." }
       },
       {
         "icon": "🎨",
@@ -119,7 +119,7 @@
       {
         "icon": "📁",
         "title": { "en": "Organize a project", "es": "Organiza un proyecto" },
-        "text": { "en": "Put its apps, folders and links in one category, then launch the group when you need it.", "es": "Reúne sus apps, carpetas y enlaces en una categoría y abre el grupo cuando lo necesites." }
+        "text": { "en": "Put its apps, folders and links in one category, then launch the group when you need it.", "es": "Reúne sus aplicaciones, carpetas y enlaces en una categoría y abre el grupo cuando lo necesites." }
       },
       {
         "icon": "📊",

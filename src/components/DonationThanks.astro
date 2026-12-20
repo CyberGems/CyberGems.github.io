@@ -2,15 +2,16 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import NavIcon from './NavIcon.astro';
 import FeatureSymbol from './FeatureSymbol.astro';
-import type { Lang } from '../data/ui';
+import { ui, type Lang } from '../data/ui';
 
 interface Props { lang: Lang; }
 const { lang } = Astro.props;
+const t = ui[lang];
 const en = lang === 'en';
 const title = en ? 'Thank you — CyberGems' : 'Gracias — CyberGems';
 const description = en
   ? 'Thank you for supporting CyberGems. Your donation keeps the apps free, independent and open source.'
-  : 'Gracias por apoyar CyberGems. Tu donación mantiene las apps gratis, independientes y de código abierto.';
+  : 'Gracias por apoyar CyberGems. Tu donación mantiene las aplicaciones gratis, independientes y de código abierto.';
 const path = en ? '/donate/thanks' : '/es/donate/thanks';
 const homeHref = en ? '/' : '/es/';
 const appsHref = `${homeHref}#apps`;
@@ -47,7 +48,7 @@ const donateHref = en ? '/donate' : '/es/donate';
       <p class="thanks-lead mx-auto">
         {en
           ? 'Your support keeps every CyberGems app independent, ad-free and open source. No feature is locked behind a donation, now or ever.'
-          : 'Tu apoyo mantiene cada app CyberGems independiente, sin anuncios y de código abierto. Ninguna función se bloquea a cambio de una donación, ahora ni nunca.'}
+          : 'Tu apoyo mantiene cada aplicación CyberGems independiente, sin anuncios y de código abierto. Ninguna función se bloquea a cambio de una donación, ahora ni nunca.'}
       </p>
 
       <div class="mt-10 grid gap-4 text-left sm:grid-cols-3" aria-label={en ? 'What your support funds' : 'En qué se usa tu apoyo'}>
@@ -75,7 +76,7 @@ const donateHref = en ? '/donate' : '/es/donate';
       </div>
 
       <div class="mt-10 flex flex-wrap justify-center gap-3">
-        <a href={appsHref} class="btn-primary"><NavIcon name="apps" size={17} />{en ? 'Explore the apps' : 'Explorar las apps'}</a>
+        <a href={appsHref} class="btn-primary"><NavIcon name="apps" size={17} />{t.heroCta}</a>
         <a href={changelogHref} class="btn-ghost"><NavIcon name="newspaper" size={17} />{en ? 'See what is new' : 'Ver novedades'}</a>
         <a href={homeHref} class="btn-ghost">{en ? 'Back home' : 'Volver al inicio'}</a>
       </div>

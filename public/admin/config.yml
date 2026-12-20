@@ -325,7 +325,12 @@ collections:
             widget: object
             fields:
               - { name: tagline, widget: string }
+              - { name: homeTitle, widget: string }
+              - { name: homeDescription, widget: string }
               - { name: navApps, widget: string }
+              - { name: appsMenuLabel, widget: string }
+              - { name: seeAllApps, widget: string }
+              - { name: showAppShortcuts, widget: string }
               - { name: navGitHub, widget: string }
               - { name: navPrimary, widget: string }
               - { name: navExplore, widget: string }
@@ -348,26 +353,54 @@ collections:
               - { name: stripNoAccount, widget: string }
               - { name: stripNoTrack, widget: string }
               - { name: stripOss, widget: string }
+              - { name: commitmentsLabel, widget: string }
               - { name: appsTitle, widget: string }
               - { name: appsSubtitle, widget: string }
+              - { name: whyTitle, widget: string }
+              - { name: whySubtitle, widget: string }
+              - { name: howToInstall, widget: string }
+              - { name: ourStory, widget: string }
+              - { name: commonQuestions, widget: string }
               - { name: catalogFilter, widget: string }
               - { name: catalogSearch, widget: string }
               - { name: catalogCount, widget: string }
               - { name: catalogEmpty, widget: string }
               - { name: featuresTitle, widget: string }
+              - { name: desktopApp, widget: string }
+              - { name: appDetails, widget: string }
+              - { name: exploreMoreApps, widget: string }
               - { name: useCasesTitle, widget: string }
               - { name: downloadCta, widget: string }
               - { name: releasesCta, widget: string }
               - { name: repoCta, widget: string }
+              - { name: openSourceTitle, widget: string }
+              - { name: openSourceText, widget: string }
+              - { name: openSourceCta, widget: string }
+              - { name: downloadModalTitle, widget: string }
+              - { name: downloadModalMeta, widget: string }
+              - { name: downloadModalAgain, widget: string }
+              - { name: downloadModalStep1, widget: string }
+              - { name: downloadModalStep2, widget: string }
+              - { name: downloadModalStep3, widget: string }
+              - { name: downloadModalClose, widget: string }
+              - { name: reqOs, widget: string }
+              - { name: reqArchitecture, widget: string }
+              - { name: reqProcessor, widget: string }
+              - { name: reqRam, widget: string }
+              - { name: reqDisk, widget: string }
+              - { name: reqRuntime, widget: string }
+              - { name: reqPrivileges, widget: string }
               - { name: wikiCta, widget: string }
               - { name: backHome, widget: string }
               - { name: shotPlaceholder, widget: string }
+              - { name: shotConceptNote, widget: string }
               - { name: wingetHint, widget: string }
               - { name: madeBy, widget: string }
               - { name: langSwitch, widget: string }
               - { name: navChangelog, widget: string }
               - { name: navDownload, widget: string }
               - { name: navAbout, widget: string }
+              - { name: navTranslations, widget: string }
               - { name: navFaq, widget: string }
               - { name: navContact, widget: string }
               - { name: navDonate, widget: string }
@@ -384,12 +417,27 @@ collections:
               - { name: docsSubtitle, widget: string }
               - { name: docsUnavailable, widget: text }
               - { name: docsOpen, widget: string }
+              - { name: backToTop, widget: string }
+              - { name: changelogAll, widget: string }
+              - { name: changelogCollapse, widget: string }
+              - { name: changelogExpand, widget: string }
+              - { name: changelogFilter, widget: string }
+              - { name: changelogLatest, widget: string }
+              - { name: changelogShowing, widget: string }
+              - { name: changelogShowMore, widget: string }
+              - { name: navPrivacy, widget: string }
+              - { name: skipToContent, widget: string }
           - name: es
             label: Español
             widget: object
             fields:
               - { name: tagline, widget: string }
+              - { name: homeTitle, widget: string }
+              - { name: homeDescription, widget: string }
               - { name: navApps, widget: string }
+              - { name: appsMenuLabel, widget: string }
+              - { name: seeAllApps, widget: string }
+              - { name: showAppShortcuts, widget: string }
               - { name: navGitHub, widget: string }
               - { name: navPrimary, widget: string }
               - { name: navExplore, widget: string }
@@ -412,26 +460,54 @@ collections:
               - { name: stripNoAccount, widget: string }
               - { name: stripNoTrack, widget: string }
               - { name: stripOss, widget: string }
+              - { name: commitmentsLabel, widget: string }
               - { name: appsTitle, widget: string }
               - { name: appsSubtitle, widget: string }
+              - { name: whyTitle, widget: string }
+              - { name: whySubtitle, widget: string }
+              - { name: howToInstall, widget: string }
+              - { name: ourStory, widget: string }
+              - { name: commonQuestions, widget: string }
               - { name: catalogFilter, widget: string }
               - { name: catalogSearch, widget: string }
               - { name: catalogCount, widget: string }
               - { name: catalogEmpty, widget: string }
               - { name: featuresTitle, widget: string }
+              - { name: desktopApp, widget: string }
+              - { name: appDetails, widget: string }
+              - { name: exploreMoreApps, widget: string }
               - { name: useCasesTitle, widget: string }
               - { name: downloadCta, widget: string }
               - { name: releasesCta, widget: string }
               - { name: repoCta, widget: string }
+              - { name: openSourceTitle, widget: string }
+              - { name: openSourceText, widget: string }
+              - { name: openSourceCta, widget: string }
+              - { name: downloadModalTitle, widget: string }
+              - { name: downloadModalMeta, widget: string }
+              - { name: downloadModalAgain, widget: string }
+              - { name: downloadModalStep1, widget: string }
+              - { name: downloadModalStep2, widget: string }
+              - { name: downloadModalStep3, widget: string }
+              - { name: downloadModalClose, widget: string }
+              - { name: reqOs, widget: string }
+              - { name: reqArchitecture, widget: string }
+              - { name: reqProcessor, widget: string }
+              - { name: reqRam, widget: string }
+              - { name: reqDisk, widget: string }
+              - { name: reqRuntime, widget: string }
+              - { name: reqPrivileges, widget: string }
               - { name: wikiCta, widget: string }
               - { name: backHome, widget: string }
               - { name: shotPlaceholder, widget: string }
+              - { name: shotConceptNote, widget: string }
               - { name: wingetHint, widget: string }
               - { name: madeBy, widget: string }
               - { name: langSwitch, widget: string }
               - { name: navChangelog, widget: string }
               - { name: navDownload, widget: string }
               - { name: navAbout, widget: string }
+              - { name: navTranslations, widget: string }
               - { name: navFaq, widget: string }
               - { name: navContact, widget: string }
               - { name: navDonate, widget: string }
@@ -448,6 +524,16 @@ collections:
               - { name: docsSubtitle, widget: string }
               - { name: docsUnavailable, widget: text }
               - { name: docsOpen, widget: string }
+              - { name: backToTop, widget: string }
+              - { name: changelogAll, widget: string }
+              - { name: changelogCollapse, widget: string }
+              - { name: changelogExpand, widget: string }
+              - { name: changelogFilter, widget: string }
+              - { name: changelogLatest, widget: string }
+              - { name: changelogShowing, widget: string }
+              - { name: changelogShowMore, widget: string }
+              - { name: navPrivacy, widget: string }
+              - { name: skipToContent, widget: string }
 
   - name: pages
     label: '📄 Pages'
