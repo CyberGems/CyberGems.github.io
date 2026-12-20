@@ -107,6 +107,34 @@ test('language switcher preserves EN <-> ES round-trip on home and app pages', a
   expect(pageErrors).toEqual([]);
 });
 
+test('signing guidance matches the current unsigned state in both locales', async ({ page }) => {
+  const enRoutes = [
+    ['/faq', 'not signed yet'],
+    ['/download', 'are not signed yet'],
+    ['/privacy', 'No CyberGems app currently qualifies'],
+    ['/apps/cyberwall/', 'not signed yet'],
+  ];
+  for (const [route, expected] of enRoutes) {
+    await page.goto(route, { waitUntil: 'load' });
+    const body = (await page.locator('body').textContent()) || '';
+    expect(body, `${route} still mentions SignPath`).not.toContain('SignPath');
+    expect(body, `${route} should state the apps are unsigned`).toContain(expected);
+  }
+
+  const esRoutes = [
+    ['/es/faq', 'ninguna cumple todavía'],
+    ['/es/download', 'aún no están firmados'],
+    ['/es/privacy', 'Ninguna app de CyberGems cumple todavía'],
+    ['/es/apps/cyberwall/', 'no están firmados'],
+  ];
+  for (const [route, expected] of esRoutes) {
+    await page.goto(route, { waitUntil: 'load' });
+    const body = (await page.locator('body').textContent()) || '';
+    expect(body, `${route} still mentions SignPath`).not.toContain('SignPath');
+    expect(body, `${route} should state the apps are unsigned`).toContain(expected);
+  }
+});
+
 test('404 pages omit canonical and use the locale of the missing URL', async ({ page, baseURL }) => {
   await page.goto('/404.html', { waitUntil: 'load' });
   await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
