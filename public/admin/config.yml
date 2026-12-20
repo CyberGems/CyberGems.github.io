@@ -549,6 +549,10 @@ collections:
               - { name: flowClockOnce, widget: string }
               - { name: flowClockAlways, widget: string }
               - { name: flowClockBlock, widget: string }
+              - { name: downloadLicenseChip, widget: string }
+              - { name: downloadFreeChip, widget: string }
+              - { name: downloadHelp, widget: string }
+              - { name: faqMetaDescription, widget: string }
           - name: es
             label: Español
             widget: object
@@ -778,6 +782,10 @@ collections:
               - { name: flowClockOnce, widget: string }
               - { name: flowClockAlways, widget: string }
               - { name: flowClockBlock, widget: string }
+              - { name: downloadLicenseChip, widget: string }
+              - { name: downloadFreeChip, widget: string }
+              - { name: downloadHelp, widget: string }
+              - { name: faqMetaDescription, widget: string }
 
   - name: pages
     label: '📄 Pages'

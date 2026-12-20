@@ -224,7 +224,11 @@
     "flowClockThirdText": "Play an ambient soundscape or follow a breathing guide when you need a break.",
     "flowClockOnce": "Clock",
     "flowClockAlways": "Timer",
-    "flowClockBlock": "Relax"
+    "flowClockBlock": "Relax",
+    "downloadLicenseChip": "GPL-3.0-only",
+    "downloadFreeChip": "100% free",
+    "downloadHelp": "Need help installing?",
+    "faqMetaDescription": "Is it really free? Is it portable? How do I report a bug? Answers plus where to get help for any CyberGems app."
   },
   "es": {
     "tagline": "Gratis, sin anuncios, sin rastreo en aplicaciones, sin cuenta.",
@@ -451,6 +455,10 @@
     "flowClockThirdText": "Escucha un paisaje sonoro o sigue una guía de respiración cuando quieras descansar.",
     "flowClockOnce": "Reloj",
     "flowClockAlways": "Temporizador",
-    "flowClockBlock": "Relajación"
+    "flowClockBlock": "Relajación",
+    "downloadLicenseChip": "GPL-3.0-only",
+    "downloadFreeChip": "100% gratis",
+    "downloadHelp": "¿Necesitas ayuda para instalar?",
+    "faqMetaDescription": "¿De verdad es gratis? ¿Es portable? ¿Cómo reporto un bug? Respuestas y dónde pedir ayuda para cualquier aplicación CyberGems."
   }
 }
