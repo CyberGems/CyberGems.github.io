@@ -171,7 +171,7 @@ test('planet app links are exposed to assistive technology and stay focusable', 
   expect(pageErrors).toEqual([]);
 });
 
-test('no focusable element sits inside aria-hidden content on any page type', async ({ page, baseURL }, testInfo) => {
+test('no rendered focusable control is hidden or unnamed on any page type', async ({ page, baseURL }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop', 'Accessibility tree check runs once on desktop');
   const { pageErrors, sameOriginFailures } = attachMonitors(page, baseURL);
   expect(publishedApps.length).toBeGreaterThan(0);
@@ -185,17 +185,37 @@ test('no focusable element sits inside aria-hidden content on any page type', as
 
   for (const route of routes) {
     await page.goto(route, { waitUntil: 'load' });
-    const violations = await page.evaluate(() => {
+    const { hidden, unnamed } = await page.evaluate(() => {
       const focusable = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
-      return Array.from(document.querySelectorAll(focusable))
-        .filter((node) => {
-          const style = window.getComputedStyle(node);
-          const rendered = style.display !== 'none' && style.visibility !== 'hidden' && node.getClientRects().length > 0;
-          return rendered && node.closest('[aria-hidden="true"]');
-        })
-        .map((node) => `${node.tagName.toLowerCase()}:${node.getAttribute('aria-label') || node.textContent?.trim().slice(0, 40) || '(empty)'}`);
+      const hidden = [];
+      const unnamed = [];
+      const accessibleName = (node) => {
+        const label = node.getAttribute('aria-label')?.trim();
+        if (label) return label;
+        const labelledBy = node.getAttribute('aria-labelledby');
+        if (labelledBy) {
+          const text = labelledBy.split(/\s+/)
+            .map((id) => document.getElementById(id)?.textContent?.trim() || '')
+            .join(' ')
+            .trim();
+          if (text) return text;
+        }
+        const text = node.textContent?.replace(/\s+/g, ' ').trim();
+        if (text) return text;
+        return node.querySelector('img[alt]:not([alt=""])')?.getAttribute('alt') || '';
+      };
+      for (const node of document.querySelectorAll(focusable)) {
+        const style = window.getComputedStyle(node);
+        const rendered = style.display !== 'none' && style.visibility !== 'hidden' && node.getClientRects().length > 0;
+        if (!rendered) continue;
+        const id = `${node.tagName.toLowerCase()}:${accessibleName(node).slice(0, 40) || '(empty)'}`;
+        if (node.closest('[aria-hidden="true"]')) hidden.push(id);
+        if (!accessibleName(node) && !node.getAttribute('title')) unnamed.push(id);
+      }
+      return { hidden, unnamed };
     });
-    expect(violations, `Focusable content inside aria-hidden on ${route}`).toEqual([]);
+    expect(hidden, `Focusable content inside aria-hidden on ${route}`).toEqual([]);
+    expect(unnamed, `Control without accessible name on ${route}`).toEqual([]);
   }
 
   expect(sameOriginFailures).toEqual([]);
@@ -263,6 +283,10 @@ test('gallery leads with dark views, closes with light and gray twins, and filte
   await expect(gallery.locator('[data-shot-thumb][aria-pressed="true"]')).toHaveCount(1);
   await gallery.locator('[data-shot-thumb]').nth(2).click();
   await expect(gallery.locator('[data-shot-thumb]').nth(2)).toHaveAttribute('aria-pressed', 'true');
+  await gallery.locator('[data-shot-thumb]').nth(2).focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(gallery.locator('[data-shot-thumb]').nth(3)).toBeFocused();
+  await expect(gallery.locator('[data-shot-thumb]').nth(3)).toHaveAttribute('aria-pressed', 'true');
 
   await page.goto('/es/apps/cyberlauncher/', { waitUntil: 'load' });
   await expect(page.locator('[data-shot-filter]')).toHaveText(['Todos', 'Oscuro', 'Gris', 'Claro']);
