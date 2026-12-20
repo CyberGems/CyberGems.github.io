@@ -321,17 +321,16 @@ const hasStarWebp = fs.existsSync(path.resolve('public', 'media', 'star', `${app
 
           <div
             data-shot-thumbs
-            role="tablist"
+            role="group"
             aria-label={lang === 'en' ? 'Select screenshot' : 'Seleccionar captura'}
             class="cg-shot-thumbs flex items-center justify-start gap-2.5 overflow-x-auto px-1 py-1.5"
           >
             {allShots.map((shot, idx) => (
               <button
                 type="button"
-                role="tab"
                 data-shot-thumb={idx}
                 data-shot-theme={shot.theme}
-                aria-selected={idx === 0 ? 'true' : 'false'}
+                aria-pressed={idx === 0 ? 'true' : 'false'}
                 aria-label={shot.caption ? shot.caption : (lang === 'en' ? `Screenshot ${idx + 1}` : `Captura ${idx + 1}`)}
                 class="cg-shot-thumb relative aspect-[16/10] w-24 sm:w-28 shrink-0 overflow-hidden rounded-lg border bg-[#0b0e17] transition-all cursor-pointer"
               >
@@ -800,7 +799,7 @@ const hasStarWebp = fs.existsSync(path.resolve('public', 'media', 'star', `${app
     opacity: 0.94;
     border-color: rgba(255, 255, 255, 0.34);
   }
-  .cg-shot-thumb[aria-selected='true'] {
+  .cg-shot-thumb[aria-pressed='true'] {
     opacity: 1;
     border-color: var(--gallery-accent, #00f2ff);
     box-shadow: 0 0 0 2px color-mix(in srgb, var(--gallery-accent, #00f2ff) 35%, transparent);
@@ -944,7 +943,7 @@ const hasStarWebp = fs.existsSync(path.resolve('public', 'media', 'star', `${app
       const isVisible = visible.includes(idx);
       const isCurrent = isVisible && idx === activeIndex;
       thumb.classList.toggle('hidden', !isVisible);
-      thumb.setAttribute('aria-selected', String(isCurrent));
+      thumb.setAttribute('aria-pressed', String(isCurrent));
       if (isCurrent && scrollThumb) {
         scrollThumbInsideTrack(thumb);
       }
