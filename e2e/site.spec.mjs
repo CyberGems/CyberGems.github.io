@@ -541,3 +541,33 @@ test('home keeps the five commitments in one strip and uses real use cases below
   await expect(esStrip).toContainText('Sin rastreo en aplicaciones');
   await expect(esStrip).toContainText('Código abierto (GPL-3.0-only)');
 });
+
+test('download cards split stack and license while home cards stay compact', async ({ page }) => {
+  await page.goto('/download/', { waitUntil: 'load' });
+  const enCard = page.locator('.dl-card').first();
+  await expect(enCard).toContainText('Stack');
+  await expect(enCard).toContainText('License');
+  await expect(enCard).not.toContainText('License & Stack');
+  await expect(enCard).toContainText('Open Source');
+
+  await page.goto('/es/download/', { waitUntil: 'load' });
+  const esCard = page.locator('.dl-card').first();
+  await expect(esCard).toContainText('Tecnología');
+  await expect(esCard).toContainText('Licencia');
+  await expect(esCard).not.toContainText('Licencia y Stack');
+  await expect(esCard).toContainText('Código abierto');
+
+  await page.goto('/', { waitUntil: 'load' });
+  const homeCard = page.locator('[data-app-group]').first();
+  await expect(homeCard).not.toContainText('Stack');
+  await expect(homeCard).not.toContainText('License');
+  await expect(homeCard).toContainText('Target');
+  await expect(homeCard).toContainText('Updated');
+
+  await page.goto('/es/', { waitUntil: 'load' });
+  const esHomeCard = page.locator('[data-app-group]').first();
+  await expect(esHomeCard).not.toContainText('Tecnología');
+  await expect(esHomeCard).not.toContainText('Licencia');
+  await expect(esHomeCard).toContainText('Plataforma');
+  await expect(esHomeCard).toContainText('Actualización');
+});

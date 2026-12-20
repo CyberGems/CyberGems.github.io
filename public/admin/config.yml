@@ -553,6 +553,9 @@ collections:
               - { name: downloadFreeChip, widget: string }
               - { name: downloadHelp, widget: string }
               - { name: faqMetaDescription, widget: string }
+              - { name: specStack, widget: string }
+              - { name: specLicense, widget: string }
+              - { name: licenseOpenSource, widget: string }
           - name: es
             label: Español
             widget: object
@@ -786,6 +789,9 @@ collections:
               - { name: downloadFreeChip, widget: string }
               - { name: downloadHelp, widget: string }
               - { name: faqMetaDescription, widget: string }
+              - { name: specStack, widget: string }
+              - { name: specLicense, widget: string }
+              - { name: licenseOpenSource, widget: string }
 
   - name: pages
     label: '📄 Pages'

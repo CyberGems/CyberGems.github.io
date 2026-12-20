@@ -197,10 +197,18 @@ const breadcrumbLd = {
                   </div>
                   <div class="flex items-center justify-between gap-3">
                     <span class="text-[11px] font-mono uppercase tracking-wider text-[var(--text-dim)] opacity-75">
-                      {en ? 'License & Stack' : 'Licencia y Stack'}
+                      {t.specStack}
                     </span>
-                    <span class="font-medium text-white/90 text-right truncate max-w-[62%]" title={`${app.license} · ${app.stack}`}>
-                      {app.license} · {app.stack}
+                    <span class="font-medium text-white/90 text-right truncate max-w-[62%]" title={app.stack}>
+                      {app.stack}
+                    </span>
+                  </div>
+                  <div class="flex items-center justify-between gap-3">
+                    <span class="text-[11px] font-mono uppercase tracking-wider text-[var(--text-dim)] opacity-75">
+                      {t.specLicense}
+                    </span>
+                    <span class="font-medium text-white/90 text-right">
+                      {app.license} · {t.licenseOpenSource}
                     </span>
                   </div>
                   {app.winget && (
