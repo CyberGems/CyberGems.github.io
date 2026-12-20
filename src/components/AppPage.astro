@@ -981,6 +981,18 @@ const hasStarWebp = fs.existsSync(path.resolve('public', 'media', 'star', `${app
   thumbs.forEach((thumb, idx) => {
     thumb.addEventListener('click', () => setSlide(idx, { fromUser: true }));
   });
+  thumbsTrack?.addEventListener('keydown', (event) => {
+    if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+    const visible = thumbs.filter((thumb) => !thumb.classList.contains('hidden'));
+    if (visible.length === 0) return;
+    event.preventDefault();
+    const current = visible.indexOf(document.activeElement as HTMLButtonElement);
+    const delta = event.key === 'ArrowRight' ? 1 : -1;
+    const next = visible[((current + delta) % visible.length + visible.length) % visible.length];
+    next.focus();
+    const idx = thumbs.indexOf(next);
+    if (idx >= 0) setSlide(idx, { fromUser: true });
+  });
   filterButtons.forEach((button) => {
     button.addEventListener('click', () => setFilter(button.dataset.shotFilter || 'all'));
   });
@@ -1056,6 +1068,7 @@ const hasStarWebp = fs.existsSync(path.resolve('public', 'media', 'star', `${app
     const isLightboxOpen = Boolean(lightbox?.open);
     const isGalleryFocused = Boolean(gallery && (gallery === document.activeElement || gallery.contains(document.activeElement)));
     if (!isLightboxOpen && !isGalleryFocused) return;
+    if (thumbsTrack && event.target instanceof Node && thumbsTrack.contains(event.target)) return;
     if (event.key === 'ArrowLeft') {
       event.preventDefault();
       stepSlide(-1, { fromUser: true });
