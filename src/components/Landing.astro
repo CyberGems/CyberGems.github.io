@@ -171,11 +171,16 @@ const jsonLd = [
 <script>
   (function () {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const stage = document.querySelector('.hero-stage-container');
     const track = document.querySelector('.hero-orbit-track');
-    const bodies = document.querySelectorAll('.hero-node-body');
-    if (!track || bodies.length === 0) return;
+    const bodies = document.querySelectorAll<HTMLElement>('.hero-node-body');
+    if (!stage || !track || bodies.length === 0) return;
 
-    let active = 0;
+    let hoverCount = 0;
+    let focusActive = false;
+    let touchPause = false;
+    let touchTimer = 0;
+
     const pause = () => {
       track.style.animationPlayState = 'paused';
       bodies.forEach((body) => (body.style.animationPlayState = 'paused'));
@@ -184,16 +189,54 @@ const jsonLd = [
       track.style.animationPlayState = '';
       bodies.forEach((body) => (body.style.animationPlayState = ''));
     };
+    const sync = () => {
+      if (hoverCount > 0 || focusActive || touchPause) pause();
+      else resume();
+    };
 
-    // Detener la animación de los íconos solo cuando el puntero está sobre
-    // un ícono (o su zona: ícono + etiqueta), no sobre el espacio vacío.
+    // Keep the original mouse behavior: pause only over a node, not empty space.
     bodies.forEach((body) => {
       body.addEventListener('mouseenter', () => {
-        if (++active === 1) pause();
+        hoverCount += 1;
+        sync();
       });
       body.addEventListener('mouseleave', () => {
-        if (--active === 0) resume();
+        hoverCount = Math.max(0, hoverCount - 1);
+        sync();
       });
+    });
+
+    stage.addEventListener('focusin', () => {
+      focusActive = true;
+      sync();
+    });
+    stage.addEventListener('focusout', (event) => {
+      if (!stage.contains(event.relatedTarget as Node)) {
+        focusActive = false;
+        sync();
+      }
+    });
+
+    const holdTouch = () => {
+      window.clearTimeout(touchTimer);
+      touchPause = true;
+      sync();
+    };
+    const releaseTouch = () => {
+      window.clearTimeout(touchTimer);
+      touchTimer = window.setTimeout(() => {
+        touchPause = false;
+        sync();
+      }, 4000);
+    };
+    stage.addEventListener('pointerdown', (event) => {
+      if (event.pointerType === 'touch') holdTouch();
+    });
+    stage.addEventListener('pointerup', (event) => {
+      if (event.pointerType === 'touch') releaseTouch();
+    });
+    stage.addEventListener('pointercancel', (event) => {
+      if (event.pointerType === 'touch') releaseTouch();
     });
   })();
 </script>
