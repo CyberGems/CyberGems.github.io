@@ -107,6 +107,27 @@ test('language switcher preserves EN <-> ES round-trip on home and app pages', a
   expect(pageErrors).toEqual([]);
 });
 
+test('FAQ stack, About privacy note and privacy date are accurate', async ({ page }) => {
+  const text = async () => (await page.locator('body').textContent()) || '';
+
+  await page.goto('/faq', { waitUntil: 'load' });
+  expect(await text()).toContain('Each app uses the stack shown on its page');
+  expect(await text()).not.toContain('Most apps run on .NET');
+  await page.goto('/es/faq', { waitUntil: 'load' });
+  expect(await text()).toContain('Cada app usa el stack que se muestra en su página');
+
+  await page.goto('/about', { waitUntil: 'load' });
+  expect(await text()).toContain('Everything that can be verified (source, releases, issues) is public on GitHub');
+  expect(await text()).not.toContain('Everything verifiable');
+  await page.goto('/es/about', { waitUntil: 'load' });
+  expect(await text()).toContain('Todo lo que se puede verificar (código, releases, issues) es público en GitHub');
+
+  await page.goto('/privacy', { waitUntil: 'load' });
+  expect(await text()).toContain('Last updated: December 2026');
+  await page.goto('/es/privacy', { waitUntil: 'load' });
+  expect(await text()).toContain('Última actualización: diciembre de 2026');
+});
+
 test('signing guidance matches the current unsigned state in both locales', async ({ page }) => {
   const enRoutes = [
     ['/faq', 'not signed yet'],

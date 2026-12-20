@@ -57,7 +57,7 @@
         "No personal data collected, no accounts, no upsells",
         "No personal identity here by choice. My software is the credential"
       ],
-      "privacyNote": "Privacy note: I keep my personal identity private. Everything verifiable. Source, releases, issues — is public on GitHub.",
+      "privacyNote": "Privacy note: I keep my personal identity private. Everything that can be verified (source, releases, issues) is public on GitHub.",
       "aiNoteTitle": "AI-assisted, human-led",
       "aiNote": "AI coding assistants help draft code and documentation. Architecture, design decisions, review, testing and releases are handled by the maintainer. AI output is treated as a draft: every change is read, verified and committed deliberately, with no automated signatures. Full disclosure is available in each repository.",
       "principlesTitle": "Principles",
@@ -153,7 +153,7 @@
         "Sin recogida de datos, sin cuentas, sin ventas adicionales",
         "Sin identidad personal por decisión — mi software es la credencial"
       ],
-      "privacyNote": "Nota de privacidad: mantengo mi identidad personal en privado. Todo lo verificable — código, releases, issues — es público en GitHub.",
+      "privacyNote": "Nota de privacidad: mantengo mi identidad personal en privado. Todo lo que se puede verificar (código, releases, issues) es público en GitHub.",
       "aiNoteTitle": "Asistido por IA, dirigido por personas",
       "aiNote": "Los asistentes de IA ayudan a redactar código y documentación. La arquitectura, las decisiones de diseño, la revisión, las pruebas y los releases los hace el mantenedor. La salida de IA se trata como un borrador: cada cambio se lee, se verifica y se publica de forma deliberada, sin firmas automáticas. La declaración completa está en cada repositorio.",
       "principlesTitle": "Principios",
@@ -231,7 +231,7 @@
       "contactTitle": "Questions",
       "contactText": "For any privacy question or request, reach us through the",
       "contactLink": "contact page",
-      "lastUpdated": "Last updated: September 2026"
+      "lastUpdated": "Last updated: December 2026"
     },
     "es": {
       "metaTitle": "Privacidad — CyberGems",
@@ -270,7 +270,7 @@
       "contactTitle": "Dudas",
       "contactText": "Para cualquier duda o solicitud sobre privacidad, escríbenos por la",
       "contactLink": "página de contacto",
-      "lastUpdated": "Última actualización: septiembre de 2026"
+      "lastUpdated": "Última actualización: diciembre de 2026"
     }
   },
   "download": {
