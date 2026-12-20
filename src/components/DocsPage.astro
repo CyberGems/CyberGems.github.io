@@ -4,7 +4,7 @@ import DocsNav from './DocsNav.astro';
 import NavIcon from './NavIcon.astro';
 import { getApp } from '../data/apps';
 import { listDocs, docTitle, docBaseSlug, localizedDoc, addHeadingIds, wikiHeadings, localizedAnchor, wrapTables, sanitize, WIKIS_DIR, type DocPage } from '../data/docs';
-import type { Lang } from '../data/ui';
+import { ui, type Lang } from '../data/ui';
 import { getAppFavicon } from '../utils/appFavicon';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -13,6 +13,7 @@ import { marked } from 'marked';
 interface Props { doc: DocPage; lang: Lang; }
 const { doc, lang } = Astro.props;
 const en = lang === 'en';
+const t = ui[lang];
 const appSlug = doc.appDir.toLowerCase();
 const app = getApp(appSlug);
 const favicon = await getAppFavicon(app);
@@ -77,7 +78,7 @@ const breadcrumbLd = {
 };
 ---
 <BaseLayout title={title} description={description} lang={lang} path={pagePath} ogImage={en ? `/og/${appSlug}.png` : `/og/es/${appSlug}.png`} favicon={favicon?.href} faviconSizes={favicon?.sizes} jsonLd={breadcrumbLd}>
-  <nav aria-label={en ? 'Breadcrumb' : 'Ruta de navegación'} class="max-w-6xl mx-auto px-5 pt-6">
+  <nav aria-label={t.breadcrumb} class="max-w-6xl mx-auto px-5 pt-6">
     <ol class="flex flex-wrap items-center gap-2 text-sm text-[var(--text-dim)]">
       <li><a href={home} class="hover:text-white">{en ? 'Home' : 'Inicio'}</a></li><li aria-hidden="true">/</li>
       <li><a href={docsHome} class="hover:text-white">{en ? 'Documentation' : 'Documentación'}</a></li><li aria-hidden="true">/</li>

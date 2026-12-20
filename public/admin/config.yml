@@ -331,6 +331,10 @@ collections:
               - { name: navExplore, widget: string }
               - { name: navResources, widget: string }
               - { name: navProject, widget: string }
+              - { name: breadcrumb, widget: string }
+              - { name: donatePayPal, widget: string }
+              - { name: donateKofi, widget: string }
+              - { name: donateBmc, widget: string }
               - { name: heroBadge, widget: string }
               - { name: heroTitle1, widget: string }
               - { name: heroTitle2, widget: string }
@@ -390,6 +394,10 @@ collections:
               - { name: navExplore, widget: string }
               - { name: navResources, widget: string }
               - { name: navProject, widget: string }
+              - { name: breadcrumb, widget: string }
+              - { name: donatePayPal, widget: string }
+              - { name: donateKofi, widget: string }
+              - { name: donateBmc, widget: string }
               - { name: heroBadge, widget: string }
               - { name: heroTitle1, widget: string }
               - { name: heroTitle2, widget: string }

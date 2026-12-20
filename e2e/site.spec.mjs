@@ -122,6 +122,15 @@ test('navigation landmark labels are localized on Spanish pages', async ({ page,
     await expect(page.locator(`nav[aria-label="${label}"]`)).toHaveCount(1);
   }
 
+  await page.goto('/es/apps/cyberclock/', { waitUntil: 'load' });
+  await expect(page.locator('nav[aria-label="Ruta de navegación"]')).toHaveCount(1);
+  await expect(page.locator('nav[aria-label="Breadcrumb"]')).toHaveCount(0);
+
+  await page.goto('/es/donate/', { waitUntil: 'load' });
+  for (const label of ['Donate via PayPal', 'Support on Ko-fi', 'Buy me a coffee']) {
+    await expect(page.locator(`[aria-label="${label}"]`)).toHaveCount(0);
+  }
+
   expect(sameOriginFailures).toEqual([]);
   expect(pageErrors).toEqual([]);
 });
@@ -204,10 +213,11 @@ test('no rendered focusable control is hidden or unnamed on any page type', asyn
 
   for (const route of routes) {
     await page.goto(route, { waitUntil: 'load' });
-    const { hidden, unnamed } = await page.evaluate(() => {
+    const { hidden, unnamed, dangling } = await page.evaluate(() => {
       const focusable = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
       const hidden = [];
       const unnamed = [];
+      const dangling = [];
       const accessibleName = (node) => {
         const label = node.getAttribute('aria-label')?.trim();
         if (label) return label;
@@ -231,10 +241,19 @@ test('no rendered focusable control is hidden or unnamed on any page type', asyn
         if (node.closest('[aria-hidden="true"]')) hidden.push(id);
         if (!accessibleName(node) && !node.getAttribute('title')) unnamed.push(id);
       }
-      return { hidden, unnamed };
+      for (const node of document.querySelectorAll('[aria-labelledby]')) {
+        const style = window.getComputedStyle(node);
+        const rendered = style.display !== 'none' && style.visibility !== 'hidden' && node.getClientRects().length > 0;
+        if (!rendered) continue;
+        for (const id of (node.getAttribute('aria-labelledby') || '').split(/\s+/).filter(Boolean)) {
+          if (!document.getElementById(id)) dangling.push(`${node.tagName.toLowerCase()}:${id}`);
+        }
+      }
+      return { hidden, unnamed, dangling };
     });
     expect(hidden, `Focusable content inside aria-hidden on ${route}`).toEqual([]);
     expect(unnamed, `Control without accessible name on ${route}`).toEqual([]);
+    expect(dangling, `aria-labelledby pointing to a missing id on ${route}`).toEqual([]);
   }
 
   expect(sameOriginFailures).toEqual([]);
