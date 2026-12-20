@@ -50,6 +50,8 @@ const locales = [
       document.title = active.title;
       const meta = document.querySelector('meta[name="description"]');
       if (meta) meta.setAttribute('content', active.description);
+      const ogUrl = document.querySelector('meta[property="og:url"]');
+      if (ogUrl) ogUrl.setAttribute('content', location.href);
       document.querySelectorAll('[data-404-locale]').forEach((node) => {
         node.classList.toggle('hidden', node.getAttribute('data-404-locale') !== active.lang);
       });

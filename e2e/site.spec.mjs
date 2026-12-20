@@ -107,7 +107,7 @@ test('language switcher preserves EN <-> ES round-trip on home and app pages', a
   expect(pageErrors).toEqual([]);
 });
 
-test('404 pages omit canonical and use the locale of the missing URL', async ({ page }) => {
+test('404 pages omit canonical and use the locale of the missing URL', async ({ page, baseURL }) => {
   await page.goto('/404.html', { waitUntil: 'load' });
   await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
   await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(0);
@@ -121,6 +121,7 @@ test('404 pages omit canonical and use the locale of the missing URL', async ({ 
   await page.goto('/es/nope', { waitUntil: 'load' });
   await expect(page.locator('html')).toHaveAttribute('lang', 'es');
   expect(await page.title()).toContain('Página no encontrada');
+  expect(await page.locator('meta[property="og:url"]').getAttribute('content')).toBe(`${baseURL}/es/nope`);
   await expect(page.locator('[data-404-locale="es"] h1')).toBeVisible();
   await expect(page.locator('[data-404-locale="en"] h1')).toBeHidden();
   await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
