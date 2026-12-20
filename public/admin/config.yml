@@ -409,6 +409,8 @@ collections:
               - { name: changelogError, widget: text }
               - { name: viewOnGitHub, widget: string }
               - { name: navDocs, widget: string }
+              - { name: docsMetaTitle, widget: string }
+              - { name: docsMetaDescription, widget: string }
               - { name: footerTagline, widget: string }
               - { name: footerExplore, widget: string }
               - { name: footerResources, widget: string }
@@ -427,8 +429,6 @@ collections:
               - { name: changelogShowMore, widget: string }
               - { name: navPrivacy, widget: string }
               - { name: skipToContent, widget: string }
-              - { name: docsMetaTitle, widget: string }
-              - { name: docsMetaDescription, widget: string }
               - { name: flowConnectionEyebrow, widget: string }
               - { name: flowConnectionTitle, widget: string }
               - { name: flowConnectionIntro, widget: string }
@@ -638,6 +638,8 @@ collections:
               - { name: changelogError, widget: text }
               - { name: viewOnGitHub, widget: string }
               - { name: navDocs, widget: string }
+              - { name: docsMetaTitle, widget: string }
+              - { name: docsMetaDescription, widget: string }
               - { name: footerTagline, widget: string }
               - { name: footerExplore, widget: string }
               - { name: footerResources, widget: string }
@@ -656,8 +658,6 @@ collections:
               - { name: changelogShowMore, widget: string }
               - { name: navPrivacy, widget: string }
               - { name: skipToContent, widget: string }
-              - { name: docsMetaTitle, widget: string }
-              - { name: docsMetaDescription, widget: string }
               - { name: flowConnectionEyebrow, widget: string }
               - { name: flowConnectionTitle, widget: string }
               - { name: flowConnectionIntro, widget: string }
@@ -827,6 +827,13 @@ collections:
                       - { name: icon, label: Icon, widget: string }
                       - { name: t, label: Title, widget: string }
                       - { name: d, label: Text, widget: text }
+                  - name: homeUseCases
+                    label: Home use cases
+                    widget: list
+                    fields:
+                      - { name: icon, label: Icon, widget: string }
+                      - { name: t, label: Title, widget: string }
+                      - { name: d, label: Text, widget: text }
                   - { name: exploreCta, widget: string }
                   - { name: donateCta, widget: string }
               - name: es
@@ -861,6 +868,13 @@ collections:
                   - { name: privacyNote, widget: text }
                   - { name: principlesTitle, widget: string }
                   - name: principles
+                    widget: list
+                    fields:
+                      - { name: icon, label: Icono, widget: string }
+                      - { name: t, label: Título, widget: string }
+                      - { name: d, label: Texto, widget: text }
+                  - name: homeUseCases
+                    label: Casos de uso de la portada
                     widget: list
                     fields:
                       - { name: icon, label: Icono, widget: string }
