@@ -27,6 +27,17 @@ const downloadLabel = isInstaller
   ? (lang === 'en' ? 'Download for Windows' : 'Descargar para Windows')
   : (lang === 'en' ? 'Latest release' : 'Última versión');
 
+const installer = download?.installer ?? null;
+const fmtSize = (bytes: number) =>
+  bytes >= 1048576 ? `${(bytes / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(bytes / 1024))} KB`;
+const modalData = {
+  url: installer?.url || '',
+  app: app.name,
+  version: download?.tag || '',
+  size: installer && installer.size > 0 ? fmtSize(installer.size) : '',
+  exe: installer?.name || `${app.name.replace(/\s+/g, '-')}-Setup.exe`,
+};
+
 const formattedDate = download?.publishedAt
   ? new Date(download.publishedAt).toLocaleDateString(lang === 'es' ? 'es-ES' : 'en-US', {
       month: 'short',
@@ -160,8 +171,15 @@ const formattedDate = download?.publishedAt
   <div class="p-5 pt-3 border-t border-white/5 bg-white/[0.015] flex flex-col gap-2.5">
     <a
       href={downloadHref}
+      target="_self"
       class="flex w-full min-h-11 items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-bold text-primary-content bg-primary hover:brightness-105 active:scale-[0.99] transition shadow-md shadow-primary/10"
       aria-label={`${downloadLabel} ${app.name}`}
+      data-download-modal-open
+      data-download-url={modalData.url}
+      data-download-app={modalData.app}
+      data-download-version={modalData.version}
+      data-download-size={modalData.size}
+      data-download-exe={modalData.exe}
       data-umami-event="download_click"
       data-umami-event-app={app.slug}
       data-umami-event-format="installer"

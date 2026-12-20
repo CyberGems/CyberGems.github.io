@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AppCard from './AppCard.astro';
+import DownloadModal from './DownloadModal.astro';
 import FeatureSymbol from './FeatureSymbol.astro';
 import NavIcon from './NavIcon.astro';
 import Starfield from './Starfield.astro';
@@ -130,6 +131,7 @@ const jsonLd = [
       <a href={lang === 'en' ? '/faq' : '/es/faq'} class="btn-ghost">{t.commonQuestions}</a>
     </div>
   </section>
+  <DownloadModal lang={lang} />
 </BaseLayout>
 <script>
   const controls = document.querySelector<HTMLElement>('[data-catalog-controls]');

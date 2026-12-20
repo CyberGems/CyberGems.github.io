@@ -477,7 +477,7 @@ test('Spanish UI uses consistent application wording and localized download labe
 test('Landing section strings are catalog-backed and editable in the CMS', async () => {
   const root = path.resolve(import.meta.dirname, '..');
   const ui = JSON.parse(fs.readFileSync(path.resolve(root, 'src/data/ui.json'), 'utf8'));
-  const config = fs.readFileSync(path.resolve(root, 'public/admin/config.yml'), 'utf8');
+  const config = fs.readFileSync(path.resolve(root, 'public/admin/config.yml'), 'utf8').replace(/\r\n/g, '\n');
   const keys = [
     'homeTitle', 'homeDescription', 'appsMenuLabel', 'seeAllApps', 'showAppShortcuts',
     'commitmentsLabel', 'whyTitle', 'whySubtitle', 'desktopApp', 'appDetails',
@@ -570,4 +570,34 @@ test('download cards split stack and license while home cards stay compact', asy
   await expect(esHomeCard).not.toContainText('Licencia');
   await expect(esHomeCard).toContainText('Plataforma');
   await expect(esHomeCard).toContainText('Actualización');
+});
+
+test('primary download buttons on home and downloads open the internal modal', async ({ page }) => {
+  const cases = [
+    { path: '/', selector: '[data-app-group] [data-download-modal-open]', title: 'Your download has started' },
+    { path: '/es/', selector: '[data-app-group] [data-download-modal-open]', title: 'Tu descarga ha comenzado' },
+    { path: '/download/', selector: '.dl-card [data-download-modal-open]', title: 'Your download has started' },
+    { path: '/es/download/', selector: '.dl-card [data-download-modal-open]', title: 'Tu descarga ha comenzado' },
+  ];
+
+  for (const item of cases) {
+    await page.goto(item.path, { waitUntil: 'load' });
+    await expect(page.locator('#cg-download-modal')).toHaveCount(1);
+
+    const buttons = page.locator(item.selector);
+    await expect(buttons).toHaveCount(publishedApps.length);
+    for (const button of await buttons.all()) {
+      await expect(button).toHaveAttribute('target', '_self');
+      await expect(button).toHaveAttribute('data-download-modal-open', '');
+    }
+
+    const button = page.locator(`${item.selector}[data-download-url]:not([data-download-url=""])`).first();
+    const before = page.url();
+    await button.dispatchEvent('click');
+    await expect(page.locator('#cg-download-modal')).toBeVisible();
+    await expect(page.locator('#cg-download-modal')).toContainText(item.title);
+    expect(page.url()).toBe(before);
+    await page.locator('[data-cg-dm-close]').click();
+    await expect(page.locator('#cg-download-modal')).toBeHidden();
+  }
 });
