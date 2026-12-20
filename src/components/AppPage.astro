@@ -143,7 +143,7 @@ const hasStarWebp = fs.existsSync(path.resolve('public', 'media', 'star', `${app
 ---
 
 <BaseLayout title={title} description={description} lang={lang} path={lang === 'en' ? `/apps/${app.slug}` : `/es/apps/${app.slug}`} ogImage={ogImage} favicon={favicon?.href} faviconSizes={favicon?.sizes} jsonLd={[breadcrumbLd, appLd]}>
-  <nav aria-label="Breadcrumb" class="max-w-5xl mx-auto px-5 pt-6">
+  <nav aria-label={t.breadcrumb} class="max-w-5xl mx-auto px-5 pt-6">
     <ol class="flex flex-wrap items-center gap-1.5 text-sm text-[#9a9aa5]">
       <li><a href={homePath} class="hover:text-white transition-colors">{lang === 'en' ? 'Home' : 'Inicio'}</a></li>
       <li aria-hidden="true">/</li>

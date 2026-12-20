@@ -1,11 +1,12 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import type { Lang } from '../data/ui';
+import { ui, type Lang } from '../data/ui';
 import { site } from '../data/site';
 
 interface Props { lang: Lang; }
 const { lang } = Astro.props;
 const en = lang === 'en';
+const t = ui[lang];
 const title = en ? 'Donate — Support CyberGems' : 'Donar — Apoya CyberGems';
 const description = en
   ? 'CyberGems apps are free forever with no ads or app tracking. Support the work through GitHub Sponsors, PayPal, Ko-fi, Buy Me a Coffee or crypto.'
@@ -87,20 +88,20 @@ const hasFiduciary = site.paypal || site.kofi || site.bmc;
         </p>
         <div class="mt-4 flex flex-wrap items-center justify-center gap-3">
           {site.paypal && (
-            <a href={site.paypal} target="_blank" rel="noopener noreferrer" aria-label="Donate via PayPal"
+            <a href={site.paypal} target="_blank" rel="noopener noreferrer" aria-label={t.donatePayPal}
                class="inline-flex items-center gap-2 font-bold rounded-xl px-5 py-3 bg-[#FFC439] text-[#003087] hover:brightness-95 transition">
               <span class="italic font-extrabold">Pay<span class="text-[#0079C1]">Pal</span></span>
               <span class="text-sm">{en ? 'Donate' : 'Donar'}</span>
             </a>
           )}
           {site.kofi && (
-            <a href={site.kofi} target="_blank" rel="noopener noreferrer" aria-label="Support on Ko-fi"
+            <a href={site.kofi} target="_blank" rel="noopener noreferrer" aria-label={t.donateKofi}
                class="inline-flex items-center gap-2 font-bold rounded-xl px-5 py-3 bg-[#FF5E5B] text-white hover:brightness-95 transition">
               <span aria-hidden="true">☕</span> Ko-fi
             </a>
           )}
           {site.bmc && (
-            <a href={site.bmc} target="_blank" rel="noopener noreferrer" aria-label="Buy me a coffee"
+            <a href={site.bmc} target="_blank" rel="noopener noreferrer" aria-label={t.donateBmc}
                class="inline-flex items-center gap-2 font-bold rounded-xl px-5 py-3 bg-[#FFDD00] text-black hover:brightness-95 transition">
               <span aria-hidden="true">☕</span> Buy me a coffee
             </a>
