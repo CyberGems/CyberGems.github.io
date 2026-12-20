@@ -22,7 +22,7 @@
   },
   "description": {
     "en": "Copy something, copy three more things, and the first one is already gone. CyberPaste keeps a searchable history of everything you copy, text, code, images, links and files, with rich HTML and RTF content preserved when the source provides it, in a local SQLite database.\n\nUse folders and pinning to organize clips, and edit them when needed. The integrated Full-mode details panel shows a live preview, clip slot and metadata, with previous/next navigation, persistent text zoom, and centered image zoom with pan. One global hotkey pastes straight into the app you were using; instant search and local OCR find a clip from weeks ago or the words inside an image, and an optional AI provider can summarize or transform a clip once you connect one.\n\nConfigurable retention, a PIN or password lock, quiet hours, a tray pause with flexible durations and automatic backups round it out, with no account required and no analytics or telemetry. Pressing Star in About uses your own GitHub CLI session.",
-    "es": "Copia algo, copia tres cosas más y la primera ya no está. CyberPaste guarda en una base de datos SQLite local un historial buscable de todo lo que copias: texto, código, imágenes, enlaces y archivos, con contenido enriquecido HTML y RTF preservado cuando la fuente lo ofrece.\n\nUsa carpetas y fijados para organizar los clips y edítalos cuando haga falta. El panel integrado de Pantalla Completa muestra vista previa, ranura y metadatos, con navegación anterior/siguiente, zoom persistente de texto y zoom centrado con paneo para imágenes. Un atajo global pega directamente en la app que estabas usando; la búsqueda instantánea y el OCR local encuentran un clip de hace semanas o las palabras dentro de una imagen, y un proveedor de IA opcional puede resumir o transformar un clip cuando conectas uno.\n\nLa retención configurable, el bloqueo con PIN o contraseña, el horario silencioso, la pausa desde el tray con duraciones flexibles y las copias automáticas completan el conjunto, sin necesidad de cuenta ni analíticas ni telemetría. Al pulsar Star en Acerca de se usa tu propia sesión de GitHub CLI."
+    "es": "Copia algo, copia tres cosas más y la primera ya no está. CyberPaste guarda en una base de datos SQLite local un historial buscable de todo lo que copias: texto, código, imágenes, enlaces y archivos, con contenido enriquecido HTML y RTF preservado cuando la fuente lo ofrece.\n\nUsa carpetas y fijados para organizar los clips y edítalos cuando haga falta. El panel integrado de Pantalla Completa muestra vista previa, ranura y metadatos, con navegación anterior/siguiente, zoom persistente de texto y zoom centrado con paneo para imágenes. Un atajo global pega directamente en la aplicación que estabas usando; la búsqueda instantánea y el OCR local encuentran un clip de hace semanas o las palabras dentro de una imagen, y un proveedor de IA opcional puede resumir o transformar un clip cuando conectas uno.\n\nLa retención configurable, el bloqueo con PIN o contraseña, el horario silencioso, la pausa desde el tray con duraciones flexibles y las copias automáticas completan el conjunto, sin necesidad de cuenta ni analíticas ni telemetría. Al pulsar Star en Acerca de se usa tu propia sesión de GitHub CLI."
   },
   "howItWorks": {
     "title": {
@@ -43,7 +43,7 @@
         "title": { "en": "Set your history rules", "es": "Define las reglas del historial" },
         "text": {
           "en": "Choose how long to keep clips, exclude sensitive apps, set up local backups and quiet hours, and enable long-term achievements if you want them.",
-          "es": "Elige cuánto conservar los clips, excluye apps sensibles, configura copias locales y horario silencioso, y activa logros a largo plazo si los deseas."
+          "es": "Elige cuánto conservar los clips, excluye aplicaciones sensibles, configura copias locales y horario silencioso, y activa logros a largo plazo si los deseas."
         }
       },
       {
@@ -72,7 +72,7 @@
       "title": { "en": "Powerful Search", "es": "Búsqueda potente" },
       "text": {
         "en": "Search across content, OCR text and source app. Filter chips with live counts help you find a clip from weeks ago in seconds.",
-        "es": "Búsqueda sobre contenido, texto OCR y app de origen. Los filtros con conteos en vivo te ayudan a encontrar un clip de hace semanas en segundos."
+        "es": "Búsqueda sobre contenido, texto OCR y aplicación de origen. Los filtros con conteos en vivo te ayudan a encontrar un clip de hace semanas en segundos."
       }
     },
     {
@@ -90,7 +90,7 @@
       "title": { "en": "Privacy First", "es": "Privacidad primero" },
       "text": {
         "en": "100% local SQLite, no analytics or telemetry, no account required. The optional Star action uses your own GitHub CLI session. Hide your clipboard history behind an optional PIN or password, ignore sensitive apps, or run AI offline with local Ollama.",
-        "es": "SQLite 100 % local, sin analíticas ni telemetría, sin necesidad de cuenta. La acción opcional de estrella usa tu propia sesión de GitHub CLI. Oculta el historial con un PIN o contraseña opcional, ignora apps sensibles o usa IA offline con Ollama local."
+        "es": "SQLite 100 % local, sin analíticas ni telemetría, sin necesidad de cuenta. La acción opcional de estrella usa tu propia sesión de GitHub CLI. Oculta el historial con un PIN o contraseña opcional, ignora aplicaciones sensibles o usa IA offline con Ollama local."
       }
     },
     {
@@ -108,7 +108,7 @@
       "title": { "en": "Lightweight & Native", "es": "Ligero y nativo" },
       "text": {
         "en": "Tauri + Rust app that lives quietly in your tray. NSIS setup or portable with an independent data profile. Installed builds offer optional Start with Windows and opt-in update installation.",
-        "es": "App Tauri + Rust discreta en la bandeja. Setup NSIS o portable con perfil de datos independiente. La versión instalada ofrece inicio con Windows e instalación de actualizaciones opcionales."
+        "es": "Aplicación Tauri + Rust discreta en la bandeja. Setup NSIS o portable con perfil de datos independiente. La versión instalada ofrece inicio con Windows e instalación de actualizaciones opcionales."
       }
     },
     {
@@ -151,7 +151,7 @@
   "features": [
     { "en": "Optional app lock with PIN or password, recovery key, lock-on-hide and Windows session lock", "es": "Bloqueo opcional con PIN o contraseña, clave de recuperación, bloqueo al ocultar y al bloquear Windows" },
     { "en": "Rich content: text, code (syntax highlighting, HTML included), images (OCR), rich text (RTF), files, URLs", "es": "Contenido rico: texto, código (resaltado de sintaxis, HTML incluido), imágenes (OCR), texto enriquecido (RTF), archivos, URLs" },
-    { "en": "Instant search with filter chips and live counts (content, OCR text, source app)", "es": "Búsqueda instantánea con filtros y conteos en vivo (contenido, OCR, app de origen)" },
+    { "en": "Instant search with filter chips and live counts (content, OCR text, source app)", "es": "Búsqueda instantánea con filtros y conteos en vivo (contenido, OCR, aplicación de origen)" },
     { "en": "AI actions — summarize, translate, explain code, fix grammar — plus custom prompts, any OpenAI-compatible provider", "es": "Acciones de IA — resumir, traducir, explicar código, corregir gramática — más prompts propios, cualquier proveedor compatible con OpenAI" },
     { "en": "Folders, pinning, bulk management and editable clips, with marquee highlighting limited to the selected cards", "es": "Carpetas, fijados, gestión por lotes y clips editables, con resaltado de arrastre limitado a las tarjetas elegidas" },
     { "en": "Integrated Full-mode details column (I) with live preview, clip slot, metadata, previous/next navigation and a selected-count preview for multiple clips", "es": "Columna de detalles integrada en Pantalla Completa (I) con vista previa, ranura, metadatos, navegación anterior/siguiente y recuento de selección múltiple" },
@@ -170,24 +170,24 @@
     { "en": "Configurable quiet hours suppress routine notifications and associated sounds while critical alerts remain available", "es": "El horario silencioso configurable suprime avisos rutinarios y sus sonidos, mientras las alertas críticas siguen disponibles" },
     { "en": "Pause notifications from the tray for 1, 6, 12 or 24 hours (24h suggested) or until resumed, with a matching Resume now banner in Settings > Notifications", "es": "Pausa las notificaciones desde el tray por 1, 6, 12 o 24 horas (24 h sugeridas) o hasta reanudarlas, con un banner «Reanudar ahora» en Configuración > Notificaciones" },
     { "en": "Dedicated Emoji Mode with the full Unicode emoji set, search in all six interface languages, category tabs, isolated history and pinned multi-injection", "es": "Modo Emojis dedicado con el conjunto Unicode completo, búsqueda en los seis idiomas de la interfaz, pestañas por categoría, historial aislado y multi-inyección al anclar" },
-    { "en": "Local SQLite, no analytics or telemetry, ignored apps, background auto-delete expiration policy and JSON backup with progress", "es": "SQLite local, sin analíticas ni telemetría, apps ignoradas, política de expiración automática de historial y copia JSON con progreso" }
+    { "en": "Local SQLite, no analytics or telemetry, ignored apps, background auto-delete expiration policy and JSON backup with progress", "es": "SQLite local, sin analíticas ni telemetría, aplicaciones ignoradas, política de expiración automática de historial y copia JSON con progreso" }
   ],
   "useCases": {
     "roles": [
       { "icon": "💻", "title": { "en": "Software Development", "es": "Desarrollo de software" }, "text": { "en": "Keep reusable snippets with syntax highlighting; explain or fix code with AI and paste with Enter.", "es": "Guarda fragmentos reutilizables con resaltado de sintaxis; explica o corrige código con IA y pega con Enter." } },
       { "icon": "✍️", "title": { "en": "Writing & Study", "es": "Escritura y estudio" }, "text": { "en": "Summarize long texts, translate, fix grammar and re-collect quotes or sources without losing anything.", "es": "Resume textos largos, traduce, corrige gramática y recupera citas o fuentes sin perder nada." } },
       { "icon": "🎧", "title": { "en": "Customer Support", "es": "Soporte al cliente" }, "text": { "en": "Answer tickets with pinned replies and folders per topic; bulk-manage canned responses in seconds.", "es": "Responde tickets con respuestas fijadas y carpetas por tema; gestiona respuestas tipo en lote en segundos." } },
-      { "icon": "🔬", "title": { "en": "Research", "es": "Investigación" }, "text": { "en": "Collect URLs, files and screenshots; OCR images into searchable text and filter by source app.", "es": "Recopila URLs, archivos y capturas; convierte imágenes en texto buscable con OCR y filtra por app de origen." } },
+      { "icon": "🔬", "title": { "en": "Research", "es": "Investigación" }, "text": { "en": "Collect URLs, files and screenshots; OCR images into searchable text and filter by source app.", "es": "Recopila URLs, archivos y capturas; convierte imágenes en texto buscable con OCR y filtra por aplicación de origen." } },
       { "icon": "📋", "title": { "en": "Office & Productivity", "es": "Oficina y productividad" }, "text": { "en": "Pin templates, forms and addresses on top; number clips and auto-paste them where you need.", "es": "Fija plantillas, formularios y direcciones arriba; numera clips y auto-pégalos donde los necesites." } },
       { "icon": "🔒", "title": { "en": "Privacy-minded", "es": "Privacidad" }, "text": { "en": "Everything stays in local SQLite with no analytics or telemetry; ignore password managers and run AI offline with local Ollama via the custom endpoint. The optional Star action uses your own GitHub CLI session.", "es": "Todo queda en SQLite local sin analíticas ni telemetría; ignora gestores de contraseñas y usa IA offline con Ollama local vía endpoint personalizado. La acción opcional de estrella usa tu propia sesión de GitHub CLI." } }
     ],
     "tasks": [
       { "icon": "📥", "title": { "en": "Capture Everything", "es": "Captura todo" }, "text": { "en": "Text, code (HTML included), rich text (RTF), images, links and files — including Ctrl+X cuts, deduped and ghost-filtered.", "es": "Texto, código (HTML incluido), texto enriquecido RTF, imágenes, enlaces y archivos — incluidos cortes Ctrl+X, sin duplicados ni clips fantasma." } },
-      { "icon": "🔍", "title": { "en": "Find Instantly", "es": "Encuentra al instante" }, "text": { "en": "Search over content, OCR and source app, plus type chips with live counts. Ctrl+F to jump in.", "es": "Búsqueda sobre contenido, OCR y app de origen, más filtros por tipo con conteos. Ctrl+F para saltar." } },
+      { "icon": "🔍", "title": { "en": "Find Instantly", "es": "Encuentra al instante" }, "text": { "en": "Search over content, OCR and source app, plus type chips with live counts. Ctrl+F to jump in.", "es": "Búsqueda sobre contenido, OCR y aplicación de origen, más filtros por tipo con conteos. Ctrl+F para saltar." } },
       { "icon": "🗂️", "title": { "en": "Organize & Edit", "es": "Organiza y edita" }, "text": { "en": "Folders, drag & drop, bulk actions, editable clips, integrated detail panel (I), selected-count preview and pin protection.", "es": "Carpetas, arrastrar y soltar, acciones en lote, clips editables, panel de detalles integrado (I), recuento de selección y protección de fijados." } },
       { "icon": "✨", "title": { "en": "Apply AI", "es": "Aplica IA" }, "text": { "en": "Right-click → AI Actions: summarize, translate, explain, fix grammar — copy or save the result.", "es": "Clic derecho → Acciones IA: resumir, traducir, explicar, corregir — copiar o guardar el resultado." } },
       { "icon": "🖼️", "title": { "en": "Read Images", "es": "Lee imágenes" }, "text": { "en": "Fullscreen viewer with zoom, pan, rotate and one-click local OCR that saves results as a new clip.", "es": "Visor a pantalla completa con zoom, paneo, rotación y OCR local en un clic que guarda el texto como clip nuevo." } },
-      { "icon": "⌨️", "title": { "en": "Paste Anywhere", "es": "Pega donde sea" }, "text": { "en": "Ctrl+Shift+V from any app, navigate with arrows, Enter to paste, auto-paste injection, multi-monitor aware.", "es": "Ctrl+Shift+V desde cualquier app, navega con flechas, Enter para pegar, auto-pegado y multi-monitor." } }
+      { "icon": "⌨️", "title": { "en": "Paste Anywhere", "es": "Pega donde sea" }, "text": { "en": "Ctrl+Shift+V from any app, navigate with arrows, Enter to paste, auto-paste injection, multi-monitor aware.", "es": "Ctrl+Shift+V desde cualquier aplicación, navega con flechas, Enter para pegar, auto-pegado y multi-monitor." } }
     ]
   },
   "repo": "https://github.com/CyberGems/CyberPaste",

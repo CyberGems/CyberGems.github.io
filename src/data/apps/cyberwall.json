@@ -10,7 +10,7 @@
   "license": "GPL-3.0-only",
   "tagline": {
     "en": "Choose which apps can connect, review new connections and keep rules you trust.",
-    "es": "Elige qué apps pueden conectarse, revisa las conexiones nuevas y conserva las reglas que te convengan.",
+    "es": "Elige qué aplicaciones pueden conectarse, revisa las conexiones nuevas y conserva las reglas que te convengan.",
     "de": "Wähle, welche Apps verbinden dürfen, prüfe neue Verbindungen und behalte Regeln, denen du vertraust.",
     "fr": "Choisissez quelles applications peuvent se connecter, examinez les nouvelles connexions et gardez des règles fiables.",
     "it": "Scegli quali app possono connettersi, rivedi le nuove connessioni e mantieni le regole di cui ti fidi.",
@@ -18,11 +18,11 @@
   },
   "bannerTagline": {
     "en": "Control which apps can connect",
-    "es": "Controla qué apps pueden conectarse"
+    "es": "Controla qué aplicaciones pueden conectarse"
   },
   "description": {
     "en": "Every program on your PC can reach the internet the moment it runs, and port-and-protocol rules are awkward to reason about. CyberWall is a default-deny firewall for Windows: Windows Firewall blocks unknown connection attempts until you allow that specific executable. Core service rules for DNS, DHCP, NTP and loopback stay allowed while protection is on.\n\nUnknown connections raise a simple prompt: allow once, always allow, or block with a persistent rule. The same window shows live connections, traffic statistics, rule management and a clear identity for each app.\n\nIt uses the built-in Windows Filtering Platform and Windows Advanced Firewall. CyberWall opens a WFP session, reads WFP drop events and applies decisions as Windows Firewall rules, with no third-party kernel driver.",
-    "es": "Cualquier programa de tu PC puede salir a internet en cuanto se ejecuta, y las reglas por puerto y protocolo son difíciles de razonar. CyberWall es un firewall de denegación por defecto para Windows: Windows Firewall bloquea los intentos desconocidos hasta que autorizas ese ejecutable concreto. Las reglas básicas de DNS, DHCP, NTP y loopback siguen permitidas mientras la protección está activa.\n\nLas conexiones desconocidas muestran un aviso simple: permitir una vez, permitir siempre o bloquear con una regla persistente. La misma ventana reúne conexiones en vivo, estadísticas de tráfico, gestión de reglas e identidad clara de cada app.\n\nUsa Windows Filtering Platform y el Firewall avanzado integrados en Windows. CyberWall abre una sesión WFP, lee los eventos de descarte y aplica las decisiones como reglas de Windows Firewall, sin controladores de kernel de terceros."
+    "es": "Cualquier programa de tu PC puede salir a internet en cuanto se ejecuta, y las reglas por puerto y protocolo son difíciles de razonar. CyberWall es un firewall de denegación por defecto para Windows: Windows Firewall bloquea los intentos desconocidos hasta que autorizas ese ejecutable concreto. Las reglas básicas de DNS, DHCP, NTP y loopback siguen permitidas mientras la protección está activa.\n\nLas conexiones desconocidas muestran un aviso simple: permitir una vez, permitir siempre o bloquear con una regla persistente. La misma ventana reúne conexiones en vivo, estadísticas de tráfico, gestión de reglas e identidad clara de cada aplicación.\n\nUsa Windows Filtering Platform y el Firewall avanzado integrados en Windows. CyberWall abre una sesión WFP, lee los eventos de descarte y aplica las decisiones como reglas de Windows Firewall, sin controladores de kernel de terceros."
   },
   "highlightsTitle": {
     "en": "Take control of each connection",
@@ -32,7 +32,7 @@
     {
       "icon": "@shield-check",
       "title": { "en": "Choose what connects", "es": "Decide qué se conecta" },
-      "text": { "en": "Unknown apps start blocked. Review a prompt and allow access once, allow it always, or block it.", "es": "Las apps desconocidas comienzan bloqueadas. Revisa el aviso y permite el acceso una vez, siempre o bloquéalo." }
+      "text": { "en": "Unknown apps start blocked. Review a prompt and allow access once, allow it always, or block it.", "es": "Las aplicaciones desconocidas comienzan bloqueadas. Revisa el aviso y permite el acceso una vez, siempre o bloquéalo." }
     },
     {
       "icon": "@list-checks",
@@ -42,7 +42,7 @@
     {
       "icon": "@activity",
       "title": { "en": "Understand network activity", "es": "Entiende la actividad de red" },
-      "text": { "en": "Inspect connection events and traffic statistics to see what your apps are doing online.", "es": "Consulta los eventos de conexión y las estadísticas de tráfico para saber qué hacen tus apps en línea." }
+      "text": { "en": "Inspect connection events and traffic statistics to see what your apps are doing online.", "es": "Consulta los eventos de conexión y las estadísticas de tráfico para saber qué hacen tus aplicaciones en línea." }
     }
   ],
   "featuresHeading": {
@@ -55,7 +55,7 @@
     { "en": "Switch between Automatic adapter selection and a specific network adapter across graphs and the widget", "es": "Alterna entre la selección automática de adaptador y un adaptador de red específico en los gráficos y el widget" },
     { "en": "Back up and selectively restore rules and settings with integrity-verified .cwbackup snapshots", "es": "Respalda y restaura selectivamente reglas y preferencias con copias .cwbackup verificadas" },
     { "en": "See upload and download speeds at a glance", "es": "Consulta las velocidades de subida y descarga de un vistazo" },
-    { "en": "Get notified when an app first tries to use the network", "es": "Recibe un aviso cuando una app intenta usar la red por primera vez" },
+    { "en": "Get notified when an app first tries to use the network", "es": "Recibe un aviso cuando una aplicación intenta usar la red por primera vez" },
     { "en": "Choose a temporary permission or save a persistent per-app rule", "es": "Elige un permiso temporal o guarda una regla permanente por aplicación" },
     { "en": "Unanswered prompts can be blocked automatically after a timeout", "es": "Los avisos sin respuesta pueden bloquearse automáticamente tras un plazo" },
     { "en": "Restores a usable firewall policy if it stops unexpectedly; a clean shutdown restores and verifies the captured inbound policy", "es": "Restaura una directiva de firewall usable si se detiene de forma inesperada; un cierre limpio restaura y verifica la directiva entrante capturada" },
@@ -77,18 +77,18 @@
       {
         "icon": "🔐",
         "title": { "en": "Privacy-minded people", "es": "Personas que cuidan su privacidad" },
-        "text": { "en": "Start from blocked access, then grant connectivity only to the apps you choose.", "es": "Comienza con el acceso bloqueado y autoriza la conexión solo a las apps que elijas." }
+        "text": { "en": "Start from blocked access, then grant connectivity only to the apps you choose.", "es": "Comienza con el acceso bloqueado y autoriza la conexión solo a las aplicaciones que elijas." }
       },
       {
         "icon": "🧭",
         "title": { "en": "Power users", "es": "Usuarios avanzados" },
-        "text": { "en": "Keep per-app rules organized and inspect activity when a connection surprises you.", "es": "Mantén organizadas las reglas por app y consulta la actividad cuando una conexión te sorprenda." }
+        "text": { "en": "Keep per-app rules organized and inspect activity when a connection surprises you.", "es": "Mantén organizadas las reglas por aplicación y consulta la actividad cuando una conexión te sorprenda." }
       }
     ],
     "tasks": [
       {
         "icon": "🛡️",
-        "title": { "en": "Review a new app", "es": "Revisa una app nueva" },
+        "title": { "en": "Review a new app", "es": "Revisa una aplicación nueva" },
         "text": { "en": "See its identity and destination in a connection prompt before choosing a temporary or lasting decision.", "es": "Consulta su identidad y destino en el aviso de conexión antes de tomar una decisión temporal o duradera." }
       },
       {
@@ -99,7 +99,7 @@
       {
         "icon": "🔎",
         "title": { "en": "Investigate a connection", "es": "Investiga una conexión" },
-        "text": { "en": "Filter the event log by app, address, port, or process to find the activity you need.", "es": "Filtra el registro por app, dirección, puerto o proceso para encontrar la actividad que buscas." }
+        "text": { "en": "Filter the event log by app, address, port, or process to find the activity you need.", "es": "Filtra el registro por aplicación, dirección, puerto o proceso para encontrar la actividad que buscas." }
       },
       {
         "icon": "📈",

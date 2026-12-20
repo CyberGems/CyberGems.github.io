@@ -772,7 +772,7 @@ const hasStarWebp = fs.existsSync(path.resolve('public', 'media', 'star', `${app
 
     <!-- Related apps -->
     <section class="mt-12">
-      <h2 class="text-xl font-bold">{lang === 'en' ? 'Explore more apps' : 'Explora más apps'}</h2>
+      <h2 class="text-xl font-bold">{t.exploreMoreApps}</h2>
       <div class="mt-4 grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-3">
         {related.map((r) => (
           <a href={lang === 'en' ? `/apps/${r.slug}` : `/es/apps/${r.slug}`} class="card min-w-0 p-4 block">

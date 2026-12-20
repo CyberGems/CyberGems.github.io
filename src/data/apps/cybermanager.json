@@ -22,7 +22,7 @@
   },
   "description": {
     "en": "When a PC slows down, Task Manager is often the first thing to freeze or to hide the process you wanted. CyberManager reads the process list directly from Windows instead of the slower management APIs, so search, sorting and scrolling stay responsive with large process lists.\n\nSearch by name, PID or path, sort by CPU or memory, and use live graphs, heatmap colors and a heaviest-processes filter to spot what needs attention. End a process or its whole tree, then restart, suspend, resume or reprioritize a single process or a group of instances with the same name.\n\nMonitor all disks or one physical disk, and keep a floating CPU/RAM widget on screen while the app waits on a global hotkey. The Startup tab reviews every sign-in app in one place and lets you enable or disable them with confirmation and automatic backup. The Services tab lists local Windows services with confirmed control actions, and the Performance view shows GPU models and dedicated VRAM sampled only while it is visible.",
-    "es": "Cuando el PC se ralentiza, el Administrador de tareas suele ser lo primero que se bloquea o lo que esconde el proceso que buscabas. CyberManager lee la lista de procesos directamente de Windows en lugar de las APIs de administración más lentas, así que buscar, ordenar y desplazarse sigue siendo ágil incluso con listas grandes de procesos.\n\nBusca por nombre, PID o ruta, ordena por CPU o memoria y usa gráficas en vivo, colores de mapa de calor y un filtro de procesos más pesados. Finaliza un proceso o todo su árbol; después reinicia, suspende, reanuda o cambia la prioridad de un proceso o de un grupo de instancias con el mismo nombre.\n\nMonitoriza todos los discos o uno físico y mantén un widget flotante de CPU/RAM en pantalla mientras la app espera tras un atajo global. La pestaña Inicio revisa todas las apps de arranque en un solo lugar y permite habilitarlas o deshabilitarlas con confirmación y respaldo automático. La pestaña Servicios lista los servicios locales de Windows con acciones confirmadas, y la vista Rendimiento muestra modelos GPU y VRAM dedicada muestreados solo mientras está visible."
+    "es": "Cuando el PC se ralentiza, el Administrador de tareas suele ser lo primero que se bloquea o lo que esconde el proceso que buscabas. CyberManager lee la lista de procesos directamente de Windows en lugar de las APIs de administración más lentas, así que buscar, ordenar y desplazarse sigue siendo ágil incluso con listas grandes de procesos.\n\nBusca por nombre, PID o ruta, ordena por CPU o memoria y usa gráficas en vivo, colores de mapa de calor y un filtro de procesos más pesados. Finaliza un proceso o todo su árbol; después reinicia, suspende, reanuda o cambia la prioridad de un proceso o de un grupo de instancias con el mismo nombre.\n\nMonitoriza todos los discos o uno físico y mantén un widget flotante de CPU/RAM en pantalla mientras la aplicación espera tras un atajo global. La pestaña Inicio revisa todas las aplicaciones de arranque en un solo lugar y permite habilitarlas o deshabilitarlas con confirmación y respaldo automático. La pestaña Servicios lista los servicios locales de Windows con acciones confirmadas, y la vista Rendimiento muestra modelos GPU y VRAM dedicada muestreados solo mientras está visible."
   },
   "highlightsTitle": {
     "en": "Know what is happening on your PC",
@@ -42,7 +42,7 @@
     {
       "icon": "@list-checks",
       "title": { "en": "Act with more control", "es": "Actúa con más control" },
-      "text": { "en": "Run a new task with reusable history, end a process or tree, act on several processes, restart an app, suspend and resume, or adjust priority.", "es": "Ejecuta una tarea nueva con historial reutilizable, finaliza un proceso o árbol, actúa sobre varios procesos, reinicia una app, suspende y reanuda, o ajusta la prioridad." }
+      "text": { "en": "Run a new task with reusable history, end a process or tree, act on several processes, restart an app, suspend and resume, or adjust priority.", "es": "Ejecuta una tarea nueva con historial reutilizable, finaliza un proceso o árbol, actúa sobre varios procesos, reinicia una aplicación, suspende y reanuda, o ajusta la prioridad." }
     }
   ],
   "featuresHeading": {
@@ -69,7 +69,7 @@
     { "en": "Filter processes by category chips in Full mode or dropdown in Compact mode, and inspect process owner user names", "es": "Filtra procesos por categorías en modo Completo o con menú desplegable en modo Compacto y consulta el usuario propietario" },
     { "en": "Track process lifecycle state with a dedicated Status column and smooth animated fade highlights for new and exited processes", "es": "Sigue el ciclo de vida con la columna Estado y suaves animaciones de desvanecimiento para procesos nuevos y finalizados" },
     { "en": "Redesigned context menu with native Windows Acrylic blur, centered hairline dividers and quick access to End Task", "es": "Menú contextual rediseñado con desenfoque Acrylic nativo de Windows, separadores centrados y acceso inmediato a Finalizar tarea" },
-    { "en": "Review and enable or disable startup apps in the Startup tab, with confirmation and automatic backup of the original value", "es": "Revisa y habilita o deshabilita apps de arranque en la pestaña Inicio, con confirmación y respaldo automático del valor original" },
+    { "en": "Review and enable or disable startup apps in the Startup tab, with confirmation and automatic backup of the original value", "es": "Revisa y habilita o deshabilita aplicaciones de arranque en la pestaña Inicio, con confirmación y respaldo automático del valor original" },
     { "en": "Review local Windows services with search, state filters, process links and confirmed start, stop and restart actions", "es": "Revisa los servicios locales de Windows con búsqueda, filtros de estado, vínculos a procesos y acciones confirmadas de iniciar, detener y reiniciar" },
     { "en": "See GPU models and dedicated VRAM in the Performance Summary, sampled only while the view is visible", "es": "Consulta modelos GPU y VRAM dedicada en el Resumen de Rendimiento, muestreados solo mientras la vista está visible" },
     { "en": "Three themes, adjustable row size and an interface in six languages", "es": "Tres temas, tamaño de fila ajustable e interfaz en seis idiomas" }
@@ -79,7 +79,7 @@
       {
         "icon": "💻",
         "title": { "en": "People with busy PCs", "es": "Quienes exigen mucho a su PC" },
-        "text": { "en": "Sort and filter a long process list without losing track of the app consuming resources.", "es": "Ordena y filtra una lista larga de procesos sin perder de vista la app que consume recursos." }
+        "text": { "en": "Sort and filter a long process list without losing track of the app consuming resources.", "es": "Ordena y filtra una lista larga de procesos sin perder de vista la aplicación que consume recursos." }
       },
       {
         "icon": "🎮",
@@ -105,7 +105,7 @@
       },
       {
         "icon": "🧊",
-        "title": { "en": "Handle a frozen app", "es": "Resuelve una app bloqueada" },
+        "title": { "en": "Handle a frozen app", "es": "Resuelve una aplicación bloqueada" },
         "text": { "en": "Search for its name, inspect it and end the task or its process tree when appropriate.", "es": "Busca su nombre, revísala y finaliza la tarea o su árbol de procesos cuando corresponda." }
       },
       {
@@ -260,7 +260,7 @@
       },
       "caption": {
         "en": "Tray menu opened through the app's own icon message, with the installed version, process and system actions, widget toggle and help entries.",
-        "es": "Menú de bandeja abierto mediante el mensaje propio de la app, con la versión instalada, acciones de procesos y sistema, interruptor del widget y entradas de ayuda."
+        "es": "Menú de bandeja abierto mediante el mensaje propio de la aplicación, con la versión instalada, acciones de procesos y sistema, interruptor del widget y entradas de ayuda."
       }
     },
     {

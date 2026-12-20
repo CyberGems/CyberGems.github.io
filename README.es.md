@@ -91,7 +91,7 @@ Todas las páginas son estáticas, amigables con SEO y se sirven desde un domini
 │   │   ├── apps/             # un JSON por app — editable en el CMS (/admin)
 │   │   ├── apps.ts           # tipos + loader para los archivos JSON
 │   │   ├── ui.json           # cadenas de UI compartidas (EN/ES) — editables en el CMS
-│   ├── admin/                # public/admin — panel Decap CMS
+│   ├── admin/                # public/admin — panel Sveltia CMS
 │   └── pages/
 │       ├── index.astro       # → /
 │       ├── es/index.astro    # → /es/

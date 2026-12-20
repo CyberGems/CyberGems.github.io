@@ -143,11 +143,11 @@ const ogLocaleAlt = lang === 'es' ? 'en_US' : 'es_ES';
         <div class="flex items-center gap-2 sm:gap-5">
           <div class="relative hidden md:inline-flex items-center gap-0.5" data-apps-dropdown>
             <a href={`${homeHref}#apps`} class:list={['inline-flex items-center gap-1.5 text-sm transition-colors hover:text-white', appsActive ? 'nav-link-active' : 'text-[#9a9aa5]']}><NavIcon name="apps" /><span>{t.navApps}</span></a>
-            <button type="button" class="rounded p-1 text-[#9a9aa5] hover:bg-white/5 hover:text-white focus-visible:outline-2 focus-visible:outline-[#00f2ff]" aria-label={lang === 'en' ? 'Show app shortcuts' : 'Mostrar accesos a las apps'} aria-controls="desktop-apps-menu" aria-expanded="false" data-apps-toggle>
+            <button type="button" class="rounded p-1 text-[#9a9aa5] hover:bg-white/5 hover:text-white focus-visible:outline-2 focus-visible:outline-[#00f2ff]" aria-label={t.showAppShortcuts} aria-controls="desktop-apps-menu" aria-expanded="false" data-apps-toggle>
               <svg class="h-3.5 w-3.5 transition-transform" data-apps-chevron viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m3 6 5 5 5-5" /></svg>
             </button>
             <div id="desktop-apps-menu" class="hidden absolute left-1/2 top-full z-50 mt-3 w-[440px] max-w-[calc(100vw-2rem)] -translate-x-1/2 rounded-2xl border border-white/10 bg-[#151a24] p-3 shadow-[0_22px_60px_#0009]" data-apps-panel>
-              <p class="px-2 pb-2 text-[11px] font-bold uppercase tracking-[0.16em] text-[#8e98a8]">{lang === 'en' ? 'Explore the apps' : 'Explora las apps'}</p>
+              <p class="px-2 pb-2 text-[11px] font-bold uppercase tracking-[0.16em] text-[#8e98a8]">{t.appsMenuLabel}</p>
               <div class="grid grid-cols-2 gap-1">
                 {apps.map((app) => {
                   const href = `${lang === 'en' ? '' : '/es'}/apps/${app.slug}`;
@@ -157,7 +157,7 @@ const ogLocaleAlt = lang === 'es' ? 'en_US' : 'es_ES';
                   </a>;
                 })}
               </div>
-              <a href={`${homeHref}#apps`} class="mt-2 flex items-center justify-between border-t border-white/10 px-2 pt-3 text-sm font-semibold text-[#72dff5] hover:text-white">{lang === 'en' ? 'See all apps' : 'Ver todas las apps'}<span aria-hidden="true">↗</span></a>
+              <a href={`${homeHref}#apps`} class="mt-2 flex items-center justify-between border-t border-white/10 px-2 pt-3 text-sm font-semibold text-[#72dff5] hover:text-white">{t.seeAllApps}<span aria-hidden="true">↗</span></a>
             </div>
           </div>
           <a href={lang === 'en' ? '/changelog' : '/es/changelog'} class={`${navLinkClass(lang === 'en' ? '/changelog' : '/es/changelog')} hidden md:inline-flex`} aria-current={isActive(lang === 'en' ? '/changelog' : '/es/changelog') ? 'page' : undefined}><NavIcon name="newspaper" /><span>{t.navChangelog}</span></a>
@@ -219,7 +219,7 @@ const ogLocaleAlt = lang === 'es' ? 'en_US' : 'es_ES';
         <nav aria-label={lang === 'en' ? 'Mobile navigation' : 'Navegación móvil'} class="max-w-6xl mx-auto px-5 py-3 grid grid-cols-2 gap-2">
           <div class="flex min-w-0 items-center rounded-lg text-sm text-[#c9c9d1] hover:bg-white/5">
             <a href={`${homeHref}#apps`} class="inline-flex min-w-0 flex-1 items-center gap-2 rounded-l-lg px-3 py-2.5 hover:text-white" data-mobile-menu-link><NavIcon name="apps" /><span>{t.navApps}</span></a>
-            <button type="button" class="shrink-0 rounded-r-lg px-2 py-2.5 hover:text-white focus-visible:outline-2 focus-visible:outline-[#00f2ff]" aria-label={lang === 'en' ? 'Show app shortcuts' : 'Mostrar accesos a las apps'} aria-controls="mobile-apps-list" aria-expanded="false" data-mobile-apps-toggle>
+            <button type="button" class="shrink-0 rounded-r-lg px-2 py-2.5 hover:text-white focus-visible:outline-2 focus-visible:outline-[#00f2ff]" aria-label={t.showAppShortcuts} aria-controls="mobile-apps-list" aria-expanded="false" data-mobile-apps-toggle>
               <svg class="h-4 w-4 transition-transform" data-mobile-apps-chevron viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m3 6 5 5 5-5" /></svg>
             </button>
           </div>

@@ -22,7 +22,7 @@
   },
   "description": {
     "en": "CyberNotes is a flexible writing space for Windows that keeps your notes on your device without an account or built-in cloud sync. Capture quick thoughts or build longer documents with formatting, lists, code and images.\n\nColorful folders, tabs, favorites and full-text search help you return to an idea, while floating notes keep a reference in view as you work. Autosave and session restore help you pick up where you left off.\n\nScheduled backups to a folder you choose keep notes and images safe. An optional password or PIN locks access to the app; the stored notes themselves are not encrypted.",
-    "es": "CyberNotes es un espacio de escritura flexible para Windows que guarda tus notas en tu dispositivo, sin cuenta ni sincronización en la nube integrada. Captura ideas rápidas o crea documentos más largos con formato, listas, código e imágenes.\n\nLas carpetas de colores, pestañas, favoritos y búsqueda de texto completo te ayudan a retomar una idea; las notas flotantes mantienen una referencia visible mientras trabajas. El autoguardado y la restauración de sesión te permiten continuar donde lo dejaste.\n\nLas copias programadas en la carpeta que elijas mantienen a salvo notas e imágenes. Una contraseña o un PIN opcional bloquean el acceso a la app; las notas almacenadas no están cifradas."
+    "es": "CyberNotes es un espacio de escritura flexible para Windows que guarda tus notas en tu dispositivo, sin cuenta ni sincronización en la nube integrada. Captura ideas rápidas o crea documentos más largos con formato, listas, código e imágenes.\n\nLas carpetas de colores, pestañas, favoritos y búsqueda de texto completo te ayudan a retomar una idea; las notas flotantes mantienen una referencia visible mientras trabajas. El autoguardado y la restauración de sesión te permiten continuar donde lo dejaste.\n\nLas copias programadas en la carpeta que elijas mantienen a salvo notas e imágenes. Una contraseña o un PIN opcional bloquean el acceso a la aplicación; las notas almacenadas no están cifradas."
   },
   "highlightsTitle": {
     "en": "A place for ideas that grow with you",
@@ -118,7 +118,7 @@
     },
     {
       "en": "Automatic backups on a 6-hour to weekly schedule in a folder of your choice, keeping 1 to 7 portable copies with the database and images that you can restore in-app",
-      "es": "Copias de seguridad automáticas cada 6 horas o cada semana en la carpeta que elijas, conservando de 1 a 7 copias portátiles con base de datos e imágenes restaurables desde la app"
+      "es": "Copias de seguridad automáticas cada 6 horas o cada semana en la carpeta que elijas, conservando de 1 a 7 copias portátiles con base de datos e imágenes restaurables desde la aplicación"
     },
     {
       "en": "Danger Zone to permanently delete all data on demand, with automatic backups preserved",
@@ -168,7 +168,7 @@
         },
         "text": {
           "en": "Float a reference note over another app while you write, study or follow instructions.",
-          "es": "Mantén una nota de referencia sobre otra app mientras escribes, estudias o sigues instrucciones."
+          "es": "Mantén una nota de referencia sobre otra aplicación mientras escribes, estudias o sigues instrucciones."
         }
       }
     ],
@@ -214,7 +214,7 @@
         },
         "text": {
           "en": "Detach a note into an always-on-top window and keep working in another app.",
-          "es": "Separa una nota en una ventana siempre visible y sigue trabajando en otra app."
+          "es": "Separa una nota en una ventana siempre visible y sigue trabajando en otra aplicación."
         }
       }
     ]

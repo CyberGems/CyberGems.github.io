@@ -9,12 +9,12 @@
     { "q": "How do I update?", "a": "Download the new Setup .exe from the app page. Portable builds: replace the folder. Your local data is preserved." }
   ],
   "es": [
-    { "q": "¿De verdad es gratis — incluso para empresas?", "a": "Sí. Todas las apps son GPL-3.0-only: gratis para siempre, incluido uso comercial. Sin anuncios, sin muros de pago, sin tier “pro”." },
+    { "q": "¿De verdad es gratis — incluso para empresas?", "a": "Sí. Todas las aplicaciones son GPL-3.0-only: gratis para siempre, incluido uso comercial. Sin anuncios, sin muros de pago, sin tier “pro”." },
     { "q": "¿Necesito cuenta? ¿Hay telemetría?", "a": "No y no. Todo funciona offline y local-first. La red solo se usa cuando tú lo pides (p. ej. buscar updates, subidas que configuras).", "linkLabel": "Ver política de privacidad →", "linkHref": "/es/privacy" },
-    { "q": "¿Requisitos del sistema?", "a": "Windows 10 / 11, 64 bits. Cada app usa el stack que se muestra en su página: .NET, Electron o Tauri. Sin admin para builds portables." },
+    { "q": "¿Requisitos del sistema?", "a": "Windows 10 / 11, 64 bits. Cada aplicación usa el stack que se muestra en su página: .NET, Electron o Tauri. Sin admin para builds portables." },
     { "q": "¿Instalador o portable?", "a": "Los releases incluyen Setup .exe; zips portables donde aplique. Consulta cada página para ver las opciones disponibles.", "linkLabel": "Ver opciones de descarga →", "linkHref": "/es/download" },
-    { "q": "Windows avisa de editor desconocido. ¿Es seguro?", "a": "Esperado — las apps aún no están firmadas: ninguna cumple todavía los requisitos de la firma gratuita para código abierto y no hay certificado de firma de código. Verifica con el SHA del release, VirusTotal o compilando desde el código. Si el proyecto recibe donaciones, se destinarían a adquirir un certificado." },
-    { "q": "¿Cómo reporto un bug o pido una feature?", "a": "Abre un issue en el repo de la app (cada página enlaza Código / Versiones). Incluye versión de Windows, versión de la app y pasos." },
+    { "q": "Windows avisa de editor desconocido. ¿Es seguro?", "a": "Esperado — las aplicaciones aún no están firmadas: ninguna cumple todavía los requisitos de la firma gratuita para código abierto y no hay certificado de firma de código. Verifica con el SHA del release, VirusTotal o compilando desde el código. Si el proyecto recibe donaciones, se destinarían a adquirir un certificado." },
+    { "q": "¿Cómo reporto un bug o pido una feature?", "a": "Abre un issue en el repo de la aplicación (cada página enlaza Código / Versiones). Incluye versión de Windows, versión de la aplicación y pasos." },
     { "q": "¿Cómo actualizo?", "a": "Descarga el nuevo Setup .exe desde la página. Portables: reemplaza la carpeta. Tus datos locales se conservan." }
   ]
 }

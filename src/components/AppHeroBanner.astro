@@ -1,5 +1,6 @@
 ---
 import type { CyberApp, Lang } from '../data/apps';
+import { ui } from '../data/ui';
 import AppName from './AppName.astro';
 import WindowsIcon from './WindowsIcon.astro';
 
@@ -9,6 +10,7 @@ interface Props {
 }
 
 const { app, lang } = Astro.props;
+const t = ui[lang];
 const platformLabel = 'Windows 10/11 (64-bit)';
 const benefits = lang === 'en'
   ? ['Free forever', 'No ads', 'No account', 'Open source']
@@ -44,7 +46,7 @@ const benefits = lang === 'en'
     </p>
     <h1 id={`app-title-${app.slug}`} class="app-hero-banner__title"><AppName name={app.name} /></h1>
     <p class="app-hero-banner__tagline">{app.tagline[lang]}</p>
-    <div class="app-hero-banner__meta" aria-label={lang === 'en' ? 'App details' : 'Detalles de la app'}>
+    <div class="app-hero-banner__meta" aria-label={t.appDetails}>
       {benefits.map((benefit, index) => (
         <>
           {index > 0 && <span aria-hidden="true">·</span>}

@@ -22,7 +22,7 @@
   },
   "description": {
     "en": "The Start menu was never built to find things: it searches a subset of your apps, ignores your files and buries everything three clicks deep. CyberLauncher opens full-screen on a hotkey and searches apps, Microsoft Store apps, shortcuts and files in the locations you configure as you type.\n\nCyber Terminal opens with Ctrl+J as a real PowerShell or CMD session that keeps its shell and working directory between openings. Schedule launches and commands with countdown alerts, keep RAM, CPU and disk in the top bar, and check every drive's free space in the Storage HUD.\n\nCyberBot narrates what is happening from the corner, while portable mode, per-app shortcuts and automatic configuration backups round it out. Floating CyberBot opens desktop shortcut search from the tray or with Alt+Shift+B by default, and power actions can be scheduled with a countdown.",
-    "es": "El Menú Inicio nunca se diseñó para encontrar cosas: busca solo algunas apps, ignora tus archivos y lo entierra todo a tres clics. CyberLauncher se abre a pantalla completa con un atajo y busca apps, apps de Microsoft Store, accesos directos y archivos en las ubicaciones que configuras mientras escribes.\n\nCyber Terminal se abre con Ctrl+J como una sesión real de PowerShell o CMD que conserva su intérprete y su directorio de trabajo entre aperturas. Programa aperturas y comandos con avisos de cuenta regresiva, mantén RAM, CPU y disco en la barra superior y consulta el espacio libre de cada unidad en el Storage HUD.\n\nCyberBot narra lo que ocurre desde una esquina, mientras el modo portable, los atajos por app y las copias automáticas de configuración completan el conjunto. CyberBot flotante abre el buscador de accesos del escritorio desde la bandeja o con Alt+Shift+B de forma predeterminada, y las acciones de energía se programan con cuenta atrás."
+    "es": "El Menú Inicio nunca se diseñó para encontrar cosas: busca solo algunas aplicaciones, ignora tus archivos y lo entierra todo a tres clics. CyberLauncher se abre a pantalla completa con un atajo y busca aplicaciones, aplicaciones de Microsoft Store, accesos directos y archivos en las ubicaciones que configuras mientras escribes.\n\nCyber Terminal se abre con Ctrl+J como una sesión real de PowerShell o CMD que conserva su intérprete y su directorio de trabajo entre aperturas. Programa aperturas y comandos con avisos de cuenta regresiva, mantén RAM, CPU y disco en la barra superior y consulta el espacio libre de cada unidad en el Storage HUD.\n\nCyberBot narra lo que ocurre desde una esquina, mientras el modo portable, los atajos por aplicación y las copias automáticas de configuración completan el conjunto. CyberBot flotante abre el buscador de accesos del escritorio desde la bandeja o con Alt+Shift+B de forma predeterminada, y las acciones de energía se programan con cuenta atrás."
   },
   "highlightsTitle": {
     "en": "Less searching, more doing",
@@ -33,11 +33,11 @@
       "icon": "@search",
       "title": {
         "en": "Find apps from a few letters",
-        "es": "Encuentra apps con unas letras"
+        "es": "Encuentra aplicaciones con unas letras"
       },
       "text": {
         "en": "Fuzzy matching finds an app when you remember only part of its name. System search handles indexed files.",
-        "es": "La búsqueda aproximada encuentra una app aunque solo recuerdes parte del nombre. La búsqueda del sistema se encarga de los archivos indexados."
+        "es": "La búsqueda aproximada encuentra una aplicación aunque solo recuerdes parte del nombre. La búsqueda del sistema se encarga de los archivos indexados."
       }
     },
     {
@@ -70,11 +70,11 @@
   "features": [
     {
       "en": "Search apps and indexed files in your configured locations",
-      "es": "Busca apps y archivos indexados en las ubicaciones configuradas"
+      "es": "Busca aplicaciones y archivos indexados en las ubicaciones configuradas"
     },
     {
       "en": "Open Microsoft Store apps, shortcuts and web links",
-      "es": "Abre apps de Microsoft Store, accesos directos y enlaces web"
+      "es": "Abre aplicaciones de Microsoft Store, accesos directos y enlaces web"
     },
     {
       "en": "Pin frequently used shortcuts, collapsible favorites and taskbar items, and organize them under All Items and color-coded categories with a collapsible sidebar",
@@ -102,7 +102,7 @@
     },
     {
       "en": "Assign or clear keyboard shortcuts for the launcher, floating CyberBot and individual apps",
-      "es": "Asigna o borra atajos de teclado para el lanzador, CyberBot flotante y cada app"
+      "es": "Asigna o borra atajos de teclado para el lanzador, CyberBot flotante y cada aplicación"
     },
     {
       "en": "Recover or remove missing shortcut targets directly when paths change or move",
@@ -110,7 +110,7 @@
     },
     {
       "en": "Schedule app launches (with inline shortcut search) or commands with standalone desktop alerts",
-      "es": "Programa la apertura de apps (con buscador inline de accesos) o comandos con alertas flotantes en el escritorio"
+      "es": "Programa la apertura de aplicaciones (con buscador inline de accesos) o comandos con alertas flotantes en el escritorio"
     },
     {
       "en": "Manage system power actions with a safety confirmation, immediately or scheduled in minutes",
@@ -185,7 +185,7 @@
         },
         "text": {
           "en": "Find notes and documents across drives and keep your study apps together.",
-          "es": "Encuentra notas y documentos entre unidades y mantén juntas tus apps de estudio."
+          "es": "Encuentra notas y documentos entre unidades y mantén juntas tus aplicaciones de estudio."
         }
       },
       {
@@ -205,7 +205,7 @@
         "icon": "⌨️",
         "title": {
           "en": "Open an app in a few keys",
-          "es": "Abre una app con pocas teclas"
+          "es": "Abre una aplicación con pocas teclas"
         },
         "text": {
           "en": "Call up the launcher, type part of a name and press Enter.",
@@ -231,7 +231,7 @@
         },
         "text": {
           "en": "Schedule an app or command to launch when your workflow needs it.",
-          "es": "Programa una app o comando para que se abra cuando tu rutina lo necesite."
+          "es": "Programa una aplicación o comando para que se abra cuando tu rutina lo necesite."
         }
       },
       {
