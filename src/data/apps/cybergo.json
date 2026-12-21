@@ -17,8 +17,8 @@
   },
   "bannerTitleAccent": "#90CAF9",
   "description": {
-    "en": "CyberGo is a desktop agenda for people who want a focused daily planner without an account, cloud sync, or a web dashboard. Create tasks and events, parse natural quick-add text in any of six languages, and receive local reminders from a dedicated window that keeps working even when the main window is closed. Everything is stored on your own machine with SQL.js, daily automatic backups protect it, and a password or PIN lock screen keeps the agenda private when you step away.",
-    "es": "CyberGo es una agenda de escritorio para quienes quieren un planificador diario sin cuenta, sin nube y sin panel web. Crea tareas y eventos, interpreta texto natural en cualquiera de los seis idiomas y recibe avisos locales desde una ventana propia que sigue funcionando aunque cierres la ventana principal. Todo se guarda en tu equipo con SQL.js, las copias automáticas diarias lo protegen, y un bloqueo con contraseña o PIN mantiene la agenda en privado cuando te alejas."
+    "en": "CyberGo is a desktop agenda for people who want a focused daily planner without an account, cloud sync, or a web dashboard. Create tasks and events, parse natural quick-add text in any of six languages, and receive local reminders from a dedicated window that keeps working even when the main window is closed. Everything is stored on your own machine with SQL.js, daily automatic backups protect it, and a password or PIN lock screen keeps the agenda private when you step away. A command palette, searchable settings, tray controls and a portable build make everyday planning quick.",
+    "es": "CyberGo es una agenda de escritorio para quienes quieren un planificador diario sin cuenta, sin nube y sin panel web. Crea tareas y eventos, interpreta texto natural en cualquiera de los seis idiomas y recibe avisos locales desde una ventana propia que sigue funcionando aunque cierres la ventana principal. Todo se guarda en tu equipo con SQL.js, las copias automáticas diarias lo protegen, y un bloqueo con contraseña o PIN mantiene la agenda en privado cuando te alejas. Una paleta de comandos, una configuración buscable, controles en la bandeja y una versión portable facilitan la planificación diaria."
   },
   "howItWorks": {
     "title": {
@@ -106,68 +106,136 @@
   },
   "features": [
     {
-      "en": "Tasks and events with importance, groups, colors, notes and all-day support",
-      "es": "Tareas y eventos con importancia, grupos, colores, notas y opción de día completo"
+      "en": "Tasks and events with start and end times, all-day events, importance, groups, colors and notes",
+      "es": "Tareas y eventos con hora de inicio y fin, opción de día completo, importancia, grupos, colores y notas"
     },
     {
-      "en": "Natural quick-add parsing in all six interface languages",
-      "es": "Interpretación de lenguaje natural en los seis idiomas de la interfaz"
+      "en": "Item reminders at the due time, 15 minutes, 1 hour, 1 day or a custom number of minutes before",
+      "es": "Recordatorios por elemento a la hora exacta, 15 minutos, 1 hora, 1 día o un número personalizado de minutos antes"
     },
     {
-      "en": "Daily, weekly, monthly and yearly recurrence with monthly and yearly day anchors",
-      "es": "Recurrencia diaria, semanal, mensual y anual con anclaje de día del mes y del año"
+      "en": "Natural-language Quick Add in any of the six languages, understanding relative dates, weekdays, times and recurrence",
+      "es": "Quick Add en lenguaje natural en cualquiera de los seis idiomas, con fechas relativas, días de la semana, horas y recurrencia"
     },
     {
-      "en": "List and calendar views with resizable columns and persisted widths",
-      "es": "Vistas de lista y calendario con columnas redimensionables y anchos guardados"
+      "en": "Global quick capture (Alt+G) to add a task or event from anywhere without opening the main window",
+      "es": "Captura rápida global (Alt+G) para añadir una tarea o un evento desde cualquier sitio sin abrir la ventana principal"
     },
     {
-      "en": "Reminder window grouped by day, with a quick filter and urgency states",
-      "es": "Ventana de avisos agrupada por día, con filtro rápido y estados de urgencia"
+      "en": "Daily, weekly, monthly and yearly recurrence with intervals, until dates, monthly weekday rules and monthly or yearly day anchors",
+      "es": "Recurrencia diaria, semanal, mensual y anual con intervalos, fechas límite, reglas de día de la semana del mes y anclajes de día mensuales o anuales"
     },
     {
-      "en": "Snooze presets, custom snooze, dismiss, dismiss all and open item",
-      "es": "Posponer con preajustes o a medida, descartar, descartar todo y abrir el elemento"
+      "en": "Month calendar with a day-detail panel, inline task completion and keyboard date navigation",
+      "es": "Calendario mensual con panel de detalle del día, finalización de tareas en línea y navegación por fechas con el teclado"
     },
     {
-      "en": "Multi-selection with Ctrl+click, by dragging a rectangle, or with Shift and the arrow keys",
-      "es": "Selección múltiple con Ctrl+clic, arrastrando un rectángulo o con Mayús y las flechas"
+      "en": "Sortable list view with resizable, persisted columns and item context menus for editing, completing and deleting",
+      "es": "Vista de lista ordenable con columnas redimensionables y persistentes y menús contextuales por elemento para editar, completar y eliminar"
     },
     {
-      "en": "A list that fits the space it has, with the name of the item never cut",
-      "es": "Una lista que cabe en el espacio que tiene, sin cortar el nombre del elemento"
+      "en": "Sidebar filters by date, kind, state and group, plus a trash view to restore or permanently empty deleted items",
+      "es": "Filtros laterales por fecha, tipo, estado y grupo, además de una papelera para restaurar o vaciar definitivamente los elementos eliminados"
     },
     {
-      "en": "Reminder window that remembers its size, with monitor and position selection",
-      "es": "Ventana de avisos que recuerda su tamaño, con selección de monitor y posición"
+      "en": "Reminder window grouped by day with urgency colors, live due phrases, counts and a quick filter",
+      "es": "Ventana de avisos agrupada por día con colores de urgencia, tiempos restantes en vivo, recuentos y filtro rápido"
     },
     {
-      "en": "Demo preview of the reminder window before any real alert",
+      "en": "Per-row reminder actions to snooze ten minutes, mark tasks as done or dismiss without opening the item",
+      "es": "Acciones rápidas en cada aviso para posponer diez minutos, marcar tareas como hechas o descartar sin abrir el elemento"
+    },
+    {
+      "en": "Snooze presets or custom amounts, snooze all, dismiss all with confirmation and open item from the selection bar",
+      "es": "Posponer con preajustes o cantidades personalizadas, posponer todo, descartar todo con confirmación y abrir el elemento desde la barra de selección"
+    },
+    {
+      "en": "Reminder multi-selection with Ctrl+click, rectangle drag, Shift+arrow and Ctrl+A, plus full keyboard navigation",
+      "es": "Selección múltiple de avisos con Ctrl+clic, arrastre de rectángulo, Mayús+flechas y Ctrl+A, además de navegación completa por teclado"
+    },
+    {
+      "en": "Reminder placement on any monitor or the active monitor, six screen positions, always-on-top mode and remembered window size",
+      "es": "Ubicación de los avisos en cualquier monitor o en el monitor activo, seis posiciones en pantalla, modo siempre visible y tamaño de ventana recordado"
+    },
+    {
+      "en": "Alert sound toggle, custom mp3, wav or ogg sound, built-in chime and a test preview",
+      "es": "Interruptor de sonido de aviso, sonido personalizado mp3, wav u ogg, campana integrada y botón de prueba"
+    },
+    {
+      "en": "Demo preview of the reminder window before the first real alert",
       "es": "Vista previa de demostración de la ventana de avisos antes del primer aviso real"
     },
     {
-      "en": "Password or PIN lock screen with three levels, from fully visible to fully silent",
-      "es": "Bloqueo con contraseña o PIN en tres niveles, de todo visible a totalmente en silencio"
+      "en": "Command palette (Ctrl+K) to create tasks or events, open reminders, settings or lock, jump to filters and search items",
+      "es": "Paleta de comandos (Ctrl+K) para crear tareas o eventos, abrir avisos, Configuración o el bloqueo, saltar a filtros y buscar elementos"
     },
     {
-      "en": "CSV export, plus CSV and ICS import, with validation feedback",
-      "es": "Exportación a CSV, e importación de CSV e ICS, con validación visible"
+      "en": "Searchable keyboard shortcuts sheet (Ctrl+/) grouped by context and openable from Help or the tray",
+      "es": "Hoja de atajos de teclado buscable (Ctrl+/) agrupada por contexto y accesible desde Ayuda o la bandeja"
     },
     {
-      "en": "Recovery from a damaged local database, which restores the newest usable backup",
-      "es": "Recuperación ante una base de datos local dañada, que restaura la copia más reciente"
+      "en": "Searchable settings drawer (Ctrl+F) across General, Reminders, Security and Backup & data with accent-insensitive matching and result counts",
+      "es": "Panel de Configuración buscable (Ctrl+F) en General, Avisos, Seguridad y Copia y datos, sin distinguir mayúsculas ni acentos y con recuento de resultados"
     },
     {
-      "en": "Automatic and manual backups with restore",
-      "es": "Copias de seguridad automáticas y manuales, con restauración"
+      "en": "Three-step first-run wizard for language, theme, accent tint, reminder placement and sound, replayable from Settings",
+      "es": "Asistente inicial de tres pasos para idioma, tema, tinte de acento, ubicación de avisos y sonido, repetible desde Configuración"
     },
     {
-      "en": "Three themes with accent tints, including a lower-contrast dark one",
-      "es": "Tres temas con tintes de acento, incluido uno oscuro de menor contraste"
+      "en": "Three themes (CyberGo, Gray and Light) with ten accent tints (Cyan, Blue, Violet, Pink, Rose, Red, Coral, Amber, Green and Silver) measured for contrast",
+      "es": "Tres temas (CyberGo, Gris y Claro) con diez tintes de acento (Cian, Azul, Violeta, Fucsia, Rosa, Rojo, Coral, Ámbar, Verde y Plata) medidos para garantizar contraste"
     },
     {
-      "en": "Keyboard-friendly controls and resizable table columns",
-      "es": "Controles amigables con teclado y columnas de tabla redimensionables"
+      "en": "Full interface in six languages across the app, reminder window, tray menu, context menus and installer",
+      "es": "Interfaz completa en seis idiomas en la app, la ventana de avisos, el menú de la bandeja, los menús contextuales y el instalador"
+    },
+    {
+      "en": "Password or PIN lock screen with three levels (Visible, Soft and Hard), hint and a recovery code",
+      "es": "Pantalla de bloqueo con contraseña o PIN en tres niveles (Visible, Suave y Duro), sugerencia y código de recuperación"
+    },
+    {
+      "en": "Access log of successful unlocks, failed attempts and recovery use, with recording optionally disabled and history cleared",
+      "es": "Registro de accesos correctos, intentos fallidos y recuperaciones, con opción de desactivar el registro y borrar el historial"
+    },
+    {
+      "en": "Start with Windows and start minimized in the tray, while manual launches still show the window",
+      "es": "Inicio con Windows e inicio minimizado en la bandeja, mientras que abrir la app a mano sigue mostrando la ventana"
+    },
+    {
+      "en": "Close-window prompt to keep CyberGo in the tray or quit, with a remember-my-choice option",
+      "es": "Aviso al cerrar la ventana para mantener CyberGo en la bandeja o salir, con opción de recordar la elección"
+    },
+    {
+      "en": "System tray menu with status, show or hide, quick capture, reminders, lock, help and CyberGems flyouts, plus an animated tray pin tip",
+      "es": "Menú de bandeja con estado, mostrar u ocultar, captura rápida, avisos, bloqueo, submenús de ayuda y CyberGems, además de un consejo animado para fijar el icono"
+    },
+    {
+      "en": "CSV export and CSV or ICS import with validation feedback",
+      "es": "Exportación a CSV e importación de CSV o ICS con validación visible"
+    },
+    {
+      "en": "Daily automatic backups with configurable retention, manual backups, restore and a pre-restore safety copy",
+      "es": "Copias automáticas diarias con retención configurable, copias manuales, restauración y una copia de seguridad previa a restaurar"
+    },
+    {
+      "en": "Recovery from a damaged local database by restoring the newest usable backup and keeping the damaged file aside",
+      "es": "Recuperación ante una base de datos local dañada restaurando la copia más reciente y conservando aparte el archivo dañado"
+    },
+    {
+      "en": "Floating update notice with release highlights, background download, cancel, skip version and SHA-256 verification before installing",
+      "es": "Aviso flotante de actualización con novedades, descarga en segundo plano, cancelación, omisión de versión y verificación SHA-256 antes de instalar"
+    },
+    {
+      "en": "About dialog with version, system information, diagnostics copy and manual update checks",
+      "es": "Diálogo Acerca de con versión, información del sistema, copia de diagnóstico y comprobación manual de actualizaciones"
+    },
+    {
+      "en": "Portable executable keeps the agenda, backups and settings in a data folder beside it",
+      "es": "Ejecutable portable que guarda la agenda, las copias y la configuración en una carpeta data junto a él"
+    },
+    {
+      "en": "Styled tooltips, keyboard-navigable dialogs with focus return and right-click context menus on editable fields in all six languages",
+      "es": "Descripciones emergentes con estilo, diálogos navegables por teclado que devuelven el foco y menús contextuales al clic derecho en campos editables en los seis idiomas"
     }
   ],
   "useCases": {
@@ -201,8 +269,8 @@
           "es": "Organizadores del hogar"
         },
         "text": {
-          "en": "Share one local agenda for bills, maintenance and appointments, on a machine that works without an internet connection.",
-          "es": "Comparte una agenda local para facturas, mantenimiento y citas, en un equipo que funciona sin conexión."
+          "en": "Keep one local agenda for bills, maintenance and appointments, on a machine that works without an internet connection.",
+          "es": "Mantén una agenda local para facturas, mantenimiento y citas, en un equipo que funciona sin conexión."
         }
       }
     ],
@@ -214,8 +282,8 @@
           "es": "Tareas recurrentes"
         },
         "text": {
-          "en": "Set a monthly anchor for the 15th and the repetition lands on that day every month, even when a short month shifts it.",
-          "es": "Fija un ancla mensual el día 15 y la repetición cae ese día cada mes, incluso cuando un mes corto la desplaza."
+          "en": "Set a monthly anchor for the 15th and the repetition lands on that day every month, returning to it after shorter months.",
+          "es": "Fija un ancla mensual el día 15 y la repetición cae ese día cada mes, volviendo a él después de los meses cortos."
         }
       },
       {
