@@ -21,12 +21,12 @@
   },
   "bannerTitleAccent": "#90CAF9",
   "description": {
-    "en": "CyberFiles keeps two folders side by side, each with its own tabs, history and saved view styles, while letting the keyboard drive everyday work. Queue copy, move, extraction and archive tasks with pause, resume and undo, inspect files in an inline properties panel with audio, video and PDF previews, and rely on real Windows Shell integration for native icons, drives, MTP devices and the Recycle Bin.\n\nEverything runs offline on your machine with atomic session snapshots, three customizable themes, an interface in six languages, zero telemetry and zero accounts.",
-    "es": "CyberFiles mantiene dos carpetas lado a lado, cada una con sus pestañas, historial y estilos de vista guardados, dejando que el teclado agilice el trabajo diario. Encola copias, movimientos, extracciones y archivos comprimidos con pausa, reanudación y deshacer, inspecciona archivos en el panel de propiedades con vistas previas de audio, vídeo y PDF, e intégrate con el Shell real de Windows para iconos nativos, unidades, dispositivos MTP y Papelera.\n\nTodo funciona sin conexión en tu equipo con instantáneas atómicas de sesión, tres temas personalizables, interfaz en seis idiomas, cero telemetría y sin cuentas."
+    "en": "CyberFiles keeps two folders side by side, each with its own tabs, history, filter and selection, while the keyboard drives everyday work. Queue copy, move, extraction and ZIP creation with pause, resume, cancel and per-item errors; preview text, code, Markdown, HTML, images, PDFs, audio, video and archive contents in an inline properties panel; and rely on real Windows Shell integration for native icons, thumbnails, drives, MTP/PTP devices, SMB shares and the Recycle Bin.\n\nOrganize work with saved layouts, tab sessions and workspaces, recover open tabs after a crash from atomic snapshots, search with patterns and regular expressions, and drag files in and out of Windows Explorer. Everything runs offline with three themes, ten accent tints, six interface languages, optional per-user Explorer and Win+E integration, built-in verified updates, a portable edition, zero telemetry and zero accounts.",
+    "es": "CyberFiles mantiene dos carpetas lado a lado, cada una con sus pestañas, historial, filtro y selección, mientras el teclado agiliza el trabajo diario. Encola copias, movimientos, extracciones y creación de ZIP con pausa, reanudación, cancelación y errores por elemento; previsualiza texto, código, Markdown, HTML, imágenes, PDF, audio, vídeo y contenido de archivos comprimidos en un panel de propiedades integrado; e intégrate con el Shell real de Windows para iconos nativos, miniaturas, unidades, dispositivos MTP/PTP, recursos SMB y la Papelera.\n\nOrganiza el trabajo con diseños, sesiones de pestañas y espacios guardados, recupera pestañas abiertas tras un cierre inesperado con instantáneas atómicas, busca con patrones y expresiones regulares y arrastra archivos dentro y fuera del Explorador de Windows. Todo funciona sin conexión con tres temas, diez tintes de acento, seis idiomas de interfaz, integración opcional con el Explorador y Win+E por usuario, actualizaciones verificadas integradas, edición portable, cero telemetría y sin cuentas."
   },
   "highlightsTitle": {
-    "en": "Two panes, queued transfers and native Shell speed",
-    "es": "Dos paneles, transferencias en cola y velocidad nativa del Shell"
+    "en": "Two panes, queued operations and native Windows integration",
+    "es": "Dos paneles, operaciones en cola e integración nativa con Windows"
   },
   "highlights": [
     {
@@ -36,8 +36,8 @@
         "es": "Doble panel, pestañas y espacios"
       },
       "text": {
-        "en": "Switch between vertical, horizontal or single-pane views with independent tabs, saved layouts and crash-resilient session recovery.",
-        "es": "Alterna entre vista vertical, horizontal o panel único con pestañas independientes, diseños guardados y recuperación ante cierres inesperados."
+        "en": "Work in dual vertical, dual horizontal or single-pane layouts, each pane with its own tabs, history, filter and per-folder styles. Save layouts, tab sessions and combined workspaces, open tabs from a searchable list, and recover your tabs after a crash or power cut.",
+        "es": "Trabaja con diseños dobles verticales, dobles horizontales o de panel único, cada panel con sus pestañas, historial, filtro y estilos por carpeta. Guarda diseños, sesiones de pestañas y espacios combinados, abre pestañas desde una lista buscable y recupéralas tras un cierre inesperado o un corte de luz."
       }
     },
     {
@@ -47,8 +47,8 @@
         "es": "Operaciones en cola y deshacer"
       },
       "text": {
-        "en": "Copy (`F5`), move (`F6`), extract ZIP and RAR archives, batch rename files and reverse supported actions from one Operations Center.",
-        "es": "Copia (`F5`), mueve (`F6`), extrae ZIP y RAR, renombra en lote y revierte acciones compatibles desde un único Centro de operaciones."
+        "en": "Copy (F5), move (F6), extract ZIP/RAR and create ZIP from a queue with pause, resume, cancel, per-item errors and archive password prompts. Batch-rename, edit timestamps and attributes, and undo the last 10 supported actions from the toolbar or pane context menu.",
+        "es": "Copia (F5), mueve (F6), extrae ZIP/RAR y crea ZIP desde una cola con pausa, reanudación, cancelación, errores por elemento y avisos de contraseña de archivos comprimidos. Renombra por lotes, edita fechas y atributos y deshaz las últimas 10 acciones compatibles desde la barra de herramientas o el menú contextual del panel."
       }
     },
     {
@@ -58,8 +58,8 @@
         "es": "Vistas previas e integración con Windows"
       },
       "text": {
-        "en": "Preview code, images, PDFs, audio and video inline, browse MTP/SMB devices, and optionally handle folders or Win+E for your account.",
-        "es": "Previsualiza código, imágenes, PDF, audio y vídeo al instante, explora dispositivos MTP/SMB y gestiona carpetas o Win+E de forma opcional."
+        "en": "Preview text, code, Markdown, HTML and images (including SVG), PDFs, audio, video and archive contents inline. Browse drives, SMB shares and MTP/PTP devices with native Shell icons, thumbnails, Properties, Recycle Bin handling, drag-and-drop and optional folder-handler or Win+E integration.",
+        "es": "Previsualiza texto, código, Markdown, HTML e imágenes (incluido SVG), PDF, audio, vídeo y contenido de archivos comprimidos al instante. Explora unidades, recursos SMB y dispositivos MTP/PTP con iconos nativos del Shell, miniaturas, Propiedades, gestión de la Papelera, arrastrar y soltar e integración opcional con carpetas o Win+E."
       }
     }
   ],
@@ -69,32 +69,144 @@
   },
   "features": [
     {
-      "en": "Dual vertical, dual horizontal and single-pane layouts with independent tabs, tab coloring, locking and crash recovery",
-      "es": "Diseños doble vertical, doble horizontal y panel único con pestañas independientes, colores, bloqueo y recuperación ante fallos"
+      "en": "Dual vertical, dual horizontal and single-pane layouts (Alt+1, Alt+2, Alt+3) with a draggable divider, independent per-pane tabs, history, filter and selection, and a collapsible locations panel (Ctrl+L)",
+      "es": "Diseños dobles verticales, dobles horizontales y de panel único (Alt+1, Alt+2, Alt+3) con divisor arrastrable, pestañas, historial, filtro y selección independientes por panel y panel de ubicaciones plegable (Ctrl+L)"
     },
     {
-      "en": "Native This PC discovery for drives, MTP/PTP phones and cameras, network SMB shares and Quick Access with custom folder icons",
-      "es": "Vista Este equipo nativa para unidades, dispositivos MTP/PTP, recursos de red SMB y Acceso rápido con iconos personalizados"
+      "en": "Tab control: duplicate right, below or in the opposite pane, rename, color, lock, reopen closed, close left/right/above/below/others, searchable tabs list, scroll arrows, hover-reveal truncated tabs, four tab-bar positions and horizontal or vertical sizing",
+      "es": "Control de pestañas: duplicar a la derecha, abajo o en el panel opuesto, renombrar, colorear, bloquear, reabrir cerradas, cerrar izquierda/derecha/arriba/abajo/otras, lista de pestañas buscable, flechas de desplazamiento, revelado de pestañas truncadas, cuatro posiciones de barra y tamaño horizontal o vertical"
     },
     {
-      "en": "Details, List, Large Icons and Tiles views with Shell thumbnails, relative size/date graphs and per-folder style memory",
-      "es": "Vistas Detalles, Lista, Iconos grandes y Mosaicos con miniaturas del Explorador, gráficos relativos y memoria de estilo por carpeta"
+      "en": "Layouts, tab sessions and workspaces (Alt+W) with auto-save, unsaved-change prompts, startup behavior (continue, This PC or saved session) and crash recovery from continuously written atomic session snapshots",
+      "es": "Diseños, sesiones de pestañas y espacios (Alt+W) con autoguardado, avisos de cambios sin guardar, comportamiento al iniciar (continuar, Este equipo o sesión guardada) y recuperación tras cierres inesperados con instantáneas atómicas continuas"
     },
     {
-      "en": "Queued copy, move, delete, ZIP creation and password-protected ZIP/RAR extraction with pause, resume and ten-step undo history",
-      "es": "Cola de copia, movimiento, borrado, creación ZIP y extracción ZIP/RAR con contraseña, pausa, reanudación e historial de deshacer"
+      "en": "This PC discovery for drives, MTP/PTP devices, common Windows folders, network locations and advanced Windows folders (Program Files, AppData, ProgramData, System32, Windows and the hosts file)",
+      "es": "Vista Este equipo para unidades, dispositivos MTP/PTP, carpetas comunes de Windows, ubicaciones de red y carpetas avanzadas (Program Files, AppData, ProgramData, System32, Windows y el archivo hosts)"
     },
     {
-      "en": "Batch rename studio, timestamp & attribute editor (Ctrl+Enter), instant filter bar and global regex file finder",
-      "es": "Estudio de renombrado por lotes, editor de fechas y atributos (Ctrl+Enter), filtro instantáneo y buscador global con regex"
+      "en": "Quick Access with up to 100 pinned folders, lazy folder tree, rename and remove, Manual/A-Z/Z-A sorting, drag or Alt+Up/Down ordering, offline badges and folder tooltips; Recents lists up to 500 opened or previewed files with per-item removal and clear history",
+      "es": "Acceso rápido con hasta 100 carpetas fijadas, árbol perezoso de carpetas, renombrar y quitar, orden Manual/A-Z/Z-A, arrastre o Alt+Arriba/Alt+Abajo, insignias de sin conexión y consejos de carpeta; Recientes lista hasta 500 archivos abiertos o previsualizados con eliminación por elemento y limpieza"
     },
     {
-      "en": "Properties panel with inline text, Markdown, code, HTML, SVG/HEIC image, PDF, audio and streaming video previews",
-      "es": "Panel de propiedades con vistas previas de texto, Markdown, código, HTML, imágenes SVG/HEIC, PDF, audio y vídeo en streaming"
+      "en": "LAN/SMB browsing with saved hosts (alias, note, pin, live SMB reachability badges and JSON export/import), UNC paths, drive mapping and disconnection, native credentials dialog and environment-variable paths such as %APPDATA%",
+      "es": "Exploración LAN/SMB con hosts guardados (alias, nota, fijado, insignias de disponibilidad SMB en vivo y exportación/importación JSON), rutas UNC, asignación y desconexión de unidades, diálogo nativo de credenciales y rutas con variables de entorno como %APPDATA%"
     },
     {
-      "en": "Command palette (Ctrl+K), Explorer context menu option, system tray menu, global hotkey and optional default folder / Win+E integration",
-      "es": "Paleta de comandos (Ctrl+K), opción en el menú del Explorador, bandeja del sistema, atajo global e integración opcional con Win+E"
+      "en": "Portable devices over mtp:\\ with thumbnails and previews, folder and text creation, clipboard image paste, rename, queued transfers, live connect/disconnect notices, locked-device guidance and explicit permanent-delete confirmation",
+      "es": "Dispositivos portátiles por mtp:\\ con miniaturas y vistas previas, creación de carpetas y textos, pegado de imágenes del portapapeles, renombrado, transferencias en cola, avisos de conexión/desconexión, ayuda para dispositivos bloqueados y confirmación explícita de borrado permanente"
+    },
+    {
+      "en": "Address bar with clickable breadcrumb segments, current-segment refresh, recent-folder chevron, environment-variable expansion, typed file paths opening in the default app, and drop-to-navigate or reveal behavior",
+      "es": "Barra de direcciones con segmentos clicables, actualización del segmento actual, desplegable de carpetas recientes, expansión de variables de entorno, rutas de archivo escritas que abren la app predeterminada y navegación o revelado al soltar"
+    },
+    {
+      "en": "Details, List, Large Icons and Tiles views (Ctrl+1 to Ctrl+4) with resizable and reorderable columns including R/H/S attributes, sorting, grouping by name/date/type/size, per-folder style memory, Style Lock and automatic default views",
+      "es": "Vistas Detalles, Lista, Iconos grandes y Mosaicos (Ctrl+1 a Ctrl+4) con columnas redimensionables y reordenables, incluidas R/O/S de atributos, orden, agrupación por nombre/fecha/tipo/tamaño, memoria de estilo por carpeta, Bloqueo de estilo y vistas predeterminadas automáticas"
+    },
+    {
+      "en": "Explorer-style Shell thumbnails for video frames, PDF and Office first pages, audio artwork and folder thumbnails, HEIC/AVIF when a Windows codec is installed, small Details thumbnails and a cached video-frame fallback",
+      "es": "Miniaturas del Shell para fotogramas de vídeo, primeras páginas de PDF y Office, carátulas de audio y carpetas, HEIC/AVIF cuando Windows tiene el códec, miniaturas pequeñas en Detalles y respaldo de fotogramas de vídeo en caché"
+    },
+    {
+      "en": "Large Icons and Tiles preview zoom through four cell sizes (Ctrl+wheel, pinch and Ctrl+=/Ctrl+-), remembered per folder, with optional relative size/date graphs (Ctrl+G), hidden files (Ctrl+H), extensions (Ctrl+E) and folder sizes on hover or from the Size column",
+      "es": "Zoom de vista previa en Iconos grandes y Mosaicos con cuatro tamaños (Ctrl+rueda, pinza y Ctrl+=/Ctrl+-), recordado por carpeta, con gráficos relativos opcionales de tamaño/fecha (Ctrl+G), archivos ocultos (Ctrl+H), extensiones (Ctrl+E) y tamaños de carpeta al pasar el cursor o desde la columna Tamaño"
+    },
+    {
+      "en": "Instant in-pane filter with filter chip, persistent history, pinned queries, quick clear and optional type-ahead jump mode; flat recursive view (Ctrl+B) up to 100,000 entries with confirmation from 20 subfolders; progressive loading and live external-change refreshes",
+      "es": "Filtro instantáneo en el panel con chip de filtro, historial persistente, consultas fijadas, limpieza rápida y modo opcional de salto por escritura; vista plana recursiva (Ctrl+B) hasta 100.000 entradas con confirmación desde 20 subcarpetas; carga progresiva y refresco en vivo de cambios externos"
+    },
+    {
+      "en": "Copy (F5) and move (F6) between panes, clipboard cut/copy/paste, clipboard image paste as a file, New Folder (F7), new text document, new shortcut (.lnk), inline rename (F2) and copy path (Alt+C), with distinct names on conflicts instead of silent overwrites",
+      "es": "Copia (F5) y mueve (F6) entre paneles, cortar/copiar/pegar del portapapeles, pegar imagen del portapapeles como archivo, Nueva carpeta (F7), nuevo texto, nuevo acceso directo (.lnk), renombrado en línea (F2) y copiar ruta (Alt+C), con nombres distintos en conflictos en lugar de sobrescrituras silenciosas"
+    },
+    {
+      "en": "Internal and Windows drag-and-drop between panes, folders, breadcrumbs, tabs, sidebar, address bar and This PC cards; inbound copy/move rules with Ctrl/Shift overrides and edge scrolling; outbound OLE handoff to Desktop, Explorer or other apps",
+      "es": "Arrastrar y soltar interno y de Windows entre paneles, carpetas, migas, pestañas, barra lateral, barra de direcciones y tarjetas de Este equipo; reglas de copia/movimiento con Ctrl/Mayús y desplazamiento en bordes; entrega OLE saliente a Escritorio, Explorador u otras apps"
+    },
+    {
+      "en": "Operations Center (Ctrl+J) queue for copy, move, extraction and ZIP creation with pause, resume, cancel, cancel all, retry, progress/speed/ETA, per-item errors and inline archive-password prompts; activity history and a status-bar badge count finished and failed work",
+      "es": "Cola del Centro de operaciones (Ctrl+J) para copiar, mover, extraer y crear ZIP con pausa, reanudación, cancelar, cancelar todo, reintentar, progreso/velocidad/tiempo restante, errores por elemento y contraseñas de archivos comprimidos; historial de actividad e insignia en la barra de estado con trabajos terminados y fallidos"
+    },
+    {
+      "en": "Undo history for the last 10 supported actions (rename, create, copy, move, extract, ZIP creation, Recycle Bin delete, restore, timestamps and attributes) from Ctrl+Z, the toolbar or the pane context menu, with reasons when an action cannot be reversed",
+      "es": "Historial de deshacer para las últimas 10 acciones compatibles (renombrar, crear, copiar, mover, extraer, crear ZIP, borrar a Papelera, restaurar, fechas y atributos) desde Ctrl+Z, la barra de herramientas o el menú contextual, con motivos cuando una acción no se puede revertir"
+    },
+    {
+      "en": "Batch Rename Studio (Ctrl+R) with find/replace and RegEx option, prefix/suffix, sequential numbering with start, step and zero padding, uppercase/lowercase, extension handling and live preview validation",
+      "es": "Estudio de renombrado por lotes (Ctrl+R) con buscar/reemplazar y opción RegEx, prefijo/sufijo, numeración secuencial con inicio, paso y ceros a la izquierda, mayúsculas/minúsculas, extensión y validación con vista previa en vivo"
+    },
+    {
+      "en": "Timestamps & Attributes editor (Ctrl+Enter) for Created/Modified/Accessed dates, current time, copy or shift dates from seconds to days, Read-Only/Hidden/System actions, subfolder depth none/1-9/Infinite, 50,000-target cap and Ctrl+Z undo",
+      "es": "Editor de fechas y atributos (Ctrl+Enter) para fechas de creación/modificación/acceso, hora actual, copiar o desplazar fechas de segundos a días, acciones Solo lectura/Oculto/Sistema, profundidad de subcarpetas ninguna/1-9/Infinita, límite de 50.000 destinos y deshacer con Ctrl+Z"
+    },
+    {
+      "en": "Recycle Bin deletions through the Windows Shell for local fixed and removable drives, with network paths, optical media, roots and symlinks rejected per item, Shift+Delete permanent option, remembered confirmation choice, restore and empty actions and inline sidebar status",
+      "es": "Borrado a la Papelera mediante el Shell de Windows para unidades locales fijas y extraíbles, rechazando por elemento rutas de red, medios ópticos, raíces y enlaces simbólicos; opción de borrado permanente con Mayús+Supr, confirmación recordada, restaurar y vaciar e insignia en línea en la barra lateral"
+    },
+    {
+      "en": "ZIP and RAR tools: archive preview in the Properties panel (first 500 entries, unsafe entries and missing volumes flagged), extract here or to a named folder, create ZIP up to 50,000 items, password prompts for protected archives and extraction limits",
+      "es": "Herramientas ZIP y RAR: vista previa en el panel de propiedades (primeras 500 entradas, entradas inseguras y volúmenes faltantes marcados), extraer aquí o a una carpeta, crear ZIP hasta 50.000 elementos, avisos de contraseña para archivos protegidos y límites de extracción"
+    },
+    {
+      "en": "Properties panel previews text, code, Markdown, HTML, PNG/JPEG/GIF/WebP/BMP/TIFF/ICO/CUR/SVG images, PDFs up to 100 MB and audio/video streamed from disk; unsupported formats offer Open with default app",
+      "es": "El panel de propiedades previsualiza texto, código, Markdown, HTML, imágenes PNG/JPEG/GIF/WebP/BMP/TIFF/ICO/CUR/SVG, PDF hasta 100 MB y audio/vídeo emitido desde disco; los formatos no compatibles ofrecen Abrir con la app predeterminada"
+    },
+    {
+      "en": "Properties metadata with size, modified date, full path copy, R/H/S attribute badges, folder file/folder counts, content type and total size, plus Open with default app and the original Windows Properties dialog",
+      "es": "Metadatos en propiedades con tamaño, fecha de modificación, copia de ruta completa, insignias de atributos R/O/S, recuento de archivos y carpetas, tipo de contenido y tamaño total, además de Abrir con la app predeterminada y las Propiedades originales de Windows"
+    },
+    {
+      "en": "Global File Finder (Ctrl+F) across all open tabs or recursively in the current folder, with RegEx, match case, extension, size and type filters, content search over previously previewed text, search history and locate/preview actions",
+      "es": "Buscador global de archivos (Ctrl+F) en todas las pestañas abiertas o recursivo en la carpeta actual, con RegEx, mayúsculas, filtros de extensión, tamaño y tipo, búsqueda de contenido en texto ya previsualizado, historial y acciones de localizar o previsualizar"
+    },
+    {
+      "en": "Command palette (Ctrl+K) for actions, layouts, views, tabs, locations, drives, Quick Access and recent folders, with disabled-reason hints",
+      "es": "Paleta de comandos (Ctrl+K) para acciones, diseños, vistas, pestañas, ubicaciones, unidades, Acceso rápido y carpetas recientes, con motivos cuando una opción está deshabilitada"
+    },
+    {
+      "en": "Searchable keyboard shortcuts guide (?) grouped into six sections, filtering by action, key or group while ignoring case and accents, with F1 opening About",
+      "es": "Guía de atajos de teclado buscable (?) agrupada en seis secciones, filtrable por acción, tecla o grupo sin distinguir mayúsculas ni acentos, con F1 para abrir Acerca de"
+    },
+    {
+      "en": "Command Prompt and PowerShell launchers (standard and administrator), Show in Windows Explorer, advanced Windows folder jumps and Edit hosts file (Administrator)",
+      "es": "Lanzadores de Símbolo del sistema y PowerShell (normales y como administrador), Mostrar en el Explorador de Windows, salto a carpetas avanzadas de Windows y Editar archivo hosts (administrador)"
+    },
+    {
+      "en": "Optional per-user Windows integration: Open in CyberFiles context menu, default folder and drive handler with per-folder Explorer exceptions (subfolders, badges and JSON import/export), Win+E handler with three already-open behaviors, Start with Windows and Start minimized; folder handler and Win+E apply to installed builds",
+      "es": "Integración opcional con Windows por usuario: menú contextual Abrir en CyberFiles, controlador predeterminado de carpetas y unidades con excepciones por carpeta (subcarpetas, insignias e importación/exportación JSON), controlador de Win+E con tres comportamientos si ya está abierto, Iniciar con Windows e Iniciar minimizado; el controlador de carpetas y Win+E aplican a versiones instaladas"
+    },
+    {
+      "en": "System tray card with live status, show/hide, pinned Quick Access and recent folders, Help links (docs, FAQ, changelog, website, donate, issues, keyboard shortcuts and About), Keep visible in tray guidance with a first-run tip, CyberGems suite flyout and keyboard navigation",
+      "es": "Tarjeta de bandeja con estado en vivo, mostrar/ocultar, Acceso rápido fijado y carpetas recientes, enlaces de Ayuda (documentación, FAQ, changelog, web, donativos, problemas, atajos y Acerca de), guía para mantener visible el icono con consejo inicial, menú de la suite CyberGems y navegación por teclado"
+    },
+    {
+      "en": "Configurable global shortcut (Alt+Shift+F default), single instance by default with optional multiple instances, close choice (minimize to tray or exit, remembered; Alt+F4 always quits) and restored window size, display, scale and maximized state",
+      "es": "Atajo global configurable (Alt+Shift+F por defecto), instancia única por defecto con opción de instancias múltiples, elección al cerrar (minimizar a bandeja o salir, recordada; Alt+F4 siempre sale) y restauración de tamaño, monitor, escala y estado maximizado"
+    },
+    {
+      "en": "Built-in updates: titlebar notice, localized release notes, installed and available versions, Skip version, background download with progress and cancel, restart; installed builds verify the minisign signature and portable builds verify the ZIP SHA-256, with auto-checks at launch and every six hours switchable in About",
+      "es": "Actualizaciones integradas: aviso en la barra de título, novedades localizadas, versiones instalada y disponible, Omitir versión, descarga en segundo plano con progreso y cancelación, reinicio; las versiones instaladas verifican la firma minisign y las portables el SHA-256 del ZIP, con comprobación al iniciar y cada seis horas desactivable en Acerca de"
+    },
+    {
+      "en": "Portable edition with settings and WebView2 profile in CyberFiles_Data, separate from the installed app and able to run alongside it; NSIS installer with six languages and per-user or system-wide install, and SHA-256 checksums for both packages",
+      "es": "Edición portable con configuración y perfil de WebView2 en CyberFiles_Data, separada de la instalación y ejecutable a la vez; instalador NSIS con seis idiomas e instalación por usuario o para todo el sistema, y sumas SHA-256 de ambos paquetes"
+    },
+    {
+      "en": "Three themes (CyberFiles, Gray and Light) with ten accent tints (Cyan, Blue, Violet, Pink, Rose, Red, Coral, Amber, Green and Silver), four lister text sizes, three date formats, recent/hidden item styles, toolbar label placement, notification duration and thumbnail toggles",
+      "es": "Tres temas (CyberFiles, Gris y Claro) con diez tintes de acento (Cian, Azul, Violeta, Fucsia, Rosa, Rojo, Coral, Ámbar, Verde y Plata), cuatro tamaños de texto de lista, tres formatos de fecha, estilos de recientes/ocultos, posición de etiquetas de barra, duración de notificaciones y miniaturas"
+    },
+    {
+      "en": "Five-tab Settings (General, Appearance, Navigation, Folders, Shortcuts) with Ctrl+F search across every tab, per-tab descriptions, factory reset that leaves files untouched and a replayable three-step welcome guide for language, theme, accent tint, folder style, startup and Explorer context menu",
+      "es": "Configuración de cinco pestañas (General, Apariencia, Navegación, Carpetas y Atajos) con búsqueda Ctrl+F en todas, descripciones por pestaña, restablecimiento de fábrica que no toca los archivos y guía de bienvenida de tres pasos repetible para idioma, tema, tinte, estilo de carpetas, inicio y menú contextual del Explorador"
+    },
+    {
+      "en": "Six interface languages (English, Spanish, German, French, Italian and Brazilian Portuguese) that follow Windows on first run, with a localized installer and searchable settings and shortcuts in each language",
+      "es": "Seis idiomas de interfaz (inglés, español, alemán, francés, italiano y portugués de Brasil) que siguen a Windows en el primer inicio, con instalador localizado y búsqueda de ajustes y atajos en cada idioma"
+    },
+    {
+      "en": "Offline and private by design: GPL-3.0-only, no account, ads, telemetry or analytics; the only automatic connection is the signed update manifest check, which can be disabled in About",
+      "es": "Sin conexión y privado por diseño: GPL-3.0-only, sin cuenta, anuncios, telemetría ni analítica; la única conexión automática es la comprobación del manifiesto firmado de actualizaciones, que se puede desactivar en Acerca de"
     }
   ],
   "useCases": {
@@ -117,8 +229,8 @@
           "es": "Desarrolladores y técnicos"
         },
         "text": {
-          "en": "Edit file timestamps, inspect archives and attributes, jump into elevated terminals and resolve environment paths directly.",
-          "es": "Modifica fechas y atributos, inspecciona comprimidos, abre terminales con elevación y resuelve variables de entorno al instante."
+          "en": "Edit file timestamps, inspect archives and attributes, jump into elevated terminals, open advanced Windows folders, edit the hosts file and resolve environment paths directly.",
+          "es": "Modifica fechas y atributos, inspecciona comprimidos, abre terminales con elevación, accede a carpetas avanzadas de Windows, edita el archivo hosts y resuelve variables de entorno al instante."
         }
       },
       {
@@ -141,8 +253,8 @@
           "es": "Verificar y mover carpetas grandes"
         },
         "text": {
-          "en": "Queue transfers with per-item progress and undo if anything needs to roll back.",
-          "es": "Encola transferencias con progreso por elemento y deshaz cuando necesites revertir una operación."
+          "en": "Queue transfers with per-item progress, distinct names on conflicts, and undo renames, moves, deletes and metadata edits when they need to roll back.",
+          "es": "Encola transferencias con progreso por elemento, nombres distintos en conflictos y deshaz renombrados, movimientos, borrados y cambios de metadatos cuando necesites revertir."
         }
       },
       {
@@ -152,8 +264,8 @@
           "es": "Inspeccionar archivos sin abrirlos"
         },
         "text": {
-          "en": "Check encoding, media streams, archive trees and PDFs right inside the properties sidebar.",
-          "es": "Consulta codificación, pistas multimedia, árboles de comprimidos y PDF directamente en la barra lateral."
+          "en": "Check metadata, attribute flags, folder contents, archive trees, media playback and PDFs right inside the properties sidebar.",
+          "es": "Consulta metadatos, atributos, contenido de carpetas, árboles de comprimidos, reproducción multimedia y PDF directamente en la barra lateral."
         }
       },
       {
