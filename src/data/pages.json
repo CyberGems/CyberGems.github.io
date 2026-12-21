@@ -274,7 +274,7 @@
       "siteTitle": "This website",
       "siteItems": [
         "Static site (Astro + GitHub Pages). No cookies, no fingerprinting, no A/B tests.",
-        "Download buttons query api.github.com at click-time to resolve the latest .exe — standard GitHub traffic, separate from the aggregate analytics described below.",
+        "Download buttons link directly to the release files. The latest version of each app is resolved when the site is built, so your browser does not call the GitHub API. The file itself is downloaded from GitHub — standard GitHub traffic, separate from the aggregate analytics described below.",
         "External links (GitHub, wikis) follow their own policies."
       ],
       "analyticsTitle": "Site analytics",
@@ -313,7 +313,7 @@
       "siteTitle": "Este sitio",
       "siteItems": [
         "Sitio estático (Astro + GitHub Pages). Sin cookies, sin fingerprinting, sin A/B tests.",
-        "Los botones consultan api.github.com al hacer clic para resolver el último .exe — tráfico normal de GitHub, separado de la analítica agregada descrita abajo.",
+        "Los botones de descarga enlazan directamente a los archivos del release. La última versión de cada aplicación se resuelve al compilar el sitio, así que tu navegador no llama a la API de GitHub. El archivo se descarga desde GitHub — tráfico normal de GitHub, separado de la analítica agregada descrita abajo.",
         "Los enlaces externos (GitHub, wikis) siguen sus propias políticas."
       ],
       "analyticsTitle": "Analítica del sitio",
