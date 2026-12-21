@@ -161,7 +161,7 @@ const hasStarWebp = fs.existsSync(path.resolve('public', 'media', 'star', `${app
   </nav>
   <article class="max-w-5xl mx-auto px-5 pt-6 pb-4">
 
-    <AppHeroBanner app={app} lang={lang} />
+    <AppHeroBanner app={app} lang={lang} version={download?.tag} />
 
     <!-- CTAs -->
     <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
@@ -570,6 +570,7 @@ const hasStarWebp = fs.existsSync(path.resolve('public', 'media', 'star', `${app
         <h2 class="font-bold">{t.openSourceTitle.replace('{app}', app.name)}</h2>
         <p class="mt-1 text-sm leading-relaxed text-[#9a9aa5]">{t.openSourceText}</p>
         <p class="mt-2 font-mono text-xs text-[var(--text-dim)]">{repoPath}</p>
+        <p class="mt-1 text-xs text-[#9a9aa5]">{t.specLicense}: <span class="font-mono text-[var(--text-dim)]">{app.license}</span></p>
       </div>
       <a
         href={app.repo}
@@ -600,10 +601,10 @@ const hasStarWebp = fs.existsSync(path.resolve('public', 'media', 'star', `${app
                 <tr><td class="py-1 pr-4 text-[#9a9aa5]">{t.reqDisk}</td><td>{reqText(req.disk)}</td></tr>
                 <tr><td class="py-1 pr-4 text-[#9a9aa5]">{t.reqRuntime}</td><td>{reqText(req.runtime)}</td></tr>
                 <tr><td class="py-1 pr-4 text-[#9a9aa5]">{t.reqPrivileges}</td><td>{reqText(req.privileges)}</td></tr>
+                <tr><td class="py-1 pr-4 text-[#9a9aa5]">{t.specStack}</td><td>{app.stack}</td></tr>
               </tbody>
             </table>
           </div>
-          <span class="mt-2 block text-xs text-[var(--text-dim)]">{app.stack}</span>
         </li>
         <li>
           · {app.winget

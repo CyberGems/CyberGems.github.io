@@ -8,9 +8,11 @@ import WindowsIcon from './WindowsIcon.astro';
 interface Props {
   app: CyberApp;
   lang: Lang;
+  /** Latest release tag, for example "v1.4.0" */
+  version?: string;
 }
 
-const { app, lang } = Astro.props;
+const { app, lang, version = '' } = Astro.props;
 const t = ui[lang];
 const eyebrowLabel = t.desktopApp;
 ---
@@ -45,7 +47,7 @@ const eyebrowLabel = t.desktopApp;
     <h1 id={`app-title-${app.slug}`} class="app-hero-banner__title"><AppName name={app.name} /></h1>
     <p class="app-hero-banner__tagline">{app.tagline[lang]}</p>
     <div class="app-hero-banner__specs" aria-label={t.appDetails}>
-      <AppSpecChips app={app} class="justify-center sm:justify-start" />
+      <AppSpecChips app={app} lang={lang} version={version} class="justify-center sm:justify-start" />
     </div>
   </div>
 </header>

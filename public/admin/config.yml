@@ -368,6 +368,7 @@ collections:
               - { name: catalogEmpty, widget: string }
               - { name: featuresTitle, widget: string }
               - { name: desktopApp, widget: string }
+              - { name: chipFree, widget: string }
               - { name: appDetails, widget: string }
               - { name: exploreMoreApps, widget: string }
               - { name: useCasesTitle, widget: string }
@@ -607,6 +608,7 @@ collections:
               - { name: catalogEmpty, widget: string }
               - { name: featuresTitle, widget: string }
               - { name: desktopApp, widget: string }
+              - { name: chipFree, widget: string }
               - { name: appDetails, widget: string }
               - { name: exploreMoreApps, widget: string }
               - { name: useCasesTitle, widget: string }
