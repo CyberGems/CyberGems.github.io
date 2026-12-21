@@ -1,5 +1,5 @@
 /**
- * Screenshot log and asset guard.
+ * Screenshot log, app-card asset and first-run wiki guard.
  *
  * docs/screenshots-log.md is public and holds only the capture table plus
  * verifiable notes; the work plan and recapture recipes live in the excluded
@@ -8,7 +8,9 @@
  *
  * Every row in the log that names a WebP file must point to a file that exists
  * and whose real pixel size and weight match the logged values. The app cards
- * must also reference images that exist in public/.
+ * must also reference images that exist in public/. Published apps must keep
+ * a First run / Primer arranque section in both Installation-and-Setup wiki
+ * pages with the same number of steps, so a new app cannot omit first-run docs.
  */
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import path from 'node:path';
@@ -47,6 +49,26 @@ function webpSize(buffer) {
     offset = data + size + (size % 2);
   }
   throw new Error('no image dimensions found');
+}
+
+function firstRunSection(markdown, heading) {
+  const lines = markdown.replace(/\r\n/g, '\n').split('\n');
+  const headingLine = `## ${heading}`;
+  const starts = [];
+  for (let index = 0; index < lines.length; index += 1) {
+    if (lines[index].trimEnd() === headingLine) starts.push(index);
+  }
+  if (starts.length === 0) return { error: `missing "${headingLine}" heading` };
+  if (starts.length > 1) return { error: `duplicate "${headingLine}" heading` };
+  let end = starts[0] + 1;
+  while (end < lines.length && !/^#{1,2}\s/.test(lines[end])) end += 1;
+  const body = lines.slice(starts[0] + 1, end);
+  if (!body.some((line) => line.trim() && line.trim() !== '---')) {
+    return { error: `"${headingLine}" section is empty` };
+  }
+  return {
+    steps: body.filter((line) => /^(?:\d+\.|[-*])\s+/.test(line)).length,
+  };
 }
 
 const log = readFileSync(logPath, 'utf8').replace(/\r\n/g, '\n');
@@ -110,6 +132,7 @@ for (const cells of rows) {
 
 const appsDir = path.join(root, 'src/data/apps');
 let assetCount = 0;
+let firstRunApps = 0;
 for (const name of readdirSync(appsDir).filter((entry) => entry.endsWith('.json'))) {
   const card = JSON.parse(readFileSync(path.join(appsDir, name), 'utf8'));
   const files = [];
@@ -143,6 +166,40 @@ for (const name of readdirSync(appsDir).filter((entry) => entry.endsWith('.json'
       errors.push(`src/data/apps/${name}: image not found in public: ${file}`);
     }
   }
+
+  if (card.published === true) {
+    const slug = name.replace(/\.json$/, '');
+    const pages = [
+      { file: 'Installation-and-Setup.md', heading: 'First run' },
+      { file: 'Installation-and-Setup-es.md', heading: 'Primer arranque' },
+    ];
+    const stepCounts = [];
+    for (const { file, heading } of pages) {
+      const relative = `wikis/${slug}/${file}`;
+      const absolute = path.join(root, 'wikis', slug, file);
+      if (!existsSync(absolute)) {
+        errors.push(`${relative}: missing page for published app`);
+        stepCounts.push(null);
+        continue;
+      }
+      const result = firstRunSection(readFileSync(absolute, 'utf8'), heading);
+      if (result.error) {
+        errors.push(`${relative}: ${result.error}`);
+        stepCounts.push(null);
+      } else {
+        stepCounts.push(result.steps);
+      }
+    }
+    if (stepCounts[0] !== null && stepCounts[1] !== null) {
+      if (stepCounts[0] !== stepCounts[1]) {
+        errors.push(
+          `wikis/${slug}/Installation-and-Setup.md: first-run section has ${stepCounts[0]} steps, Spanish has ${stepCounts[1]}`,
+        );
+      } else {
+        firstRunApps += 1;
+      }
+    }
+  }
 }
 
 if (errors.length > 0) {
@@ -155,4 +212,7 @@ const draftRows = rows.length - publishedRows;
 
 console.log(
   `Screenshot log verified: ${rows.length} rows (${publishedRows} published, ${draftRows} draft), ${checked} WebP files and ${assetCount} app-card images match their files${localOnlyDrafts ? `, ${localOnlyDrafts} draft files local-only` : ''}.`,
+);
+console.log(
+  `First-run wiki sections verified: ${firstRunApps} published apps, EN/ES headings and step counts aligned.`,
 );
