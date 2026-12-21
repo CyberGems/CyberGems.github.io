@@ -94,7 +94,7 @@ test('an unbacked language count fails the absence rule', (t) => {
   const site = tempSite(t, (apps) => {
     const file = path.join(apps, 'cyberpaste.json');
     const entry = JSON.parse(fs.readFileSync(file, 'utf8'));
-    entry.highlights[8].text.en = 'Code with 100+ language highlighting, preserved HTML/RTF.';
+    entry.highlights[0].text.en = 'Code with 100+ language highlighting, preserved HTML/RTF.';
     fs.writeFileSync(file, JSON.stringify(entry, null, 2));
   });
   const result = run(['--apps-root', appRoot], site);
