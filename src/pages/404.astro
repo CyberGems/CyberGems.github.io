@@ -29,7 +29,7 @@ const locales = [
 ];
 ---
 
-<BaseLayout title={locales[0].title} description={locales[0].description} lang="en" path="/404" ogImage="/og.png" noIndex noCanonical>
+<BaseLayout title={locales[0].title} description={locales[0].description} lang="en" path="/404" ogImage="/og.png" noIndex noCanonical langSwitchHome>
   {locales.map((c) => (
     <div class:list={['max-w-2xl mx-auto px-5 py-24 text-center', c.lang === 'en' ? '' : 'hidden']} data-404-locale={c.lang}>
       <div class="text-7xl mb-6" aria-hidden="true">💎</div>
