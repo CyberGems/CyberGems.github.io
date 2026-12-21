@@ -78,6 +78,10 @@ test('core EN and ES routes load cleanly with canonical, hreflang and no horizon
     await expect(page.locator('link[rel="canonical"]')).toHaveCount(1);
     await expect(page.locator('link[rel="alternate"][hreflang="en"]')).toHaveCount(1);
     await expect(page.locator('link[rel="alternate"][hreflang="es"]')).toHaveCount(1);
+    const enPath = route.startsWith('/es/') ? route.replace(/^\/es/, '') : route;
+    await expect(page.locator('link[rel="alternate"][hreflang="x-default"]'))
+      .toHaveAttribute('href', `https://cybergems.org${enPath}`);
+    await expect(page.locator('link[rel="preconnect"][href="https://api.github.com"]')).toHaveCount(0);
   }
 
   expect(sameOriginFailures).toEqual([]);
@@ -456,6 +460,8 @@ test('every published app page renders cleanly in EN and ES', async ({ page, bas
       expect(response?.status(), `Unexpected status for ${route}`).toBe(200);
       await expect(page.locator('main h1').first()).toBeVisible();
       await assertCleanPage(page, lang);
+      await expect(page.locator('link[rel="alternate"][hreflang="x-default"]'))
+        .toHaveAttribute('href', `https://cybergems.org/apps/${app.slug}/`);
     }
   }
 
