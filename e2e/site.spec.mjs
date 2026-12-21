@@ -186,16 +186,17 @@ test('404 pages omit canonical and use the locale of the missing URL', async ({ 
   await expect(page.locator('header a[lang="es"]')).toHaveAttribute('href', '/es/');
 });
 
-test('desktop header keeps logo and navigation apart at 1280 and 1440', async ({ page, baseURL }, testInfo) => {
+test('desktop header keeps logo and navigation apart from 1024 to 1440', async ({ page, baseURL }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop', 'Desktop header check runs on desktop');
   const { pageErrors, sameOriginFailures } = attachMonitors(page, baseURL);
 
-  for (const width of [1280, 1440]) {
+  for (const width of [1024, 1180, 1279, 1280, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     for (const route of ['/', '/es/']) {
       await page.goto(route, { waitUntil: 'load' });
       await expect(page.locator('[data-mobile-menu-toggle]')).toBeHidden();
       await expect(page.locator('[data-apps-toggle]')).toBeVisible();
+      await expect(page.locator('[data-more-toggle]')).toBeVisible();
       await expect(page.locator('header a[lang="en"]')).toBeVisible();
       await expect(page.locator('header a[lang="es"]')).toBeVisible();
 
@@ -275,6 +276,16 @@ test('navigation menus expose all published apps in desktop and mobile layouts',
     }
     await page.keyboard.press('Escape');
     await expect(panel).toBeHidden();
+
+    const moreToggle = page.locator('[data-more-toggle]');
+    const morePanel = page.locator('#desktop-more-menu');
+    await moreToggle.click();
+    await expect(morePanel).toBeVisible();
+    for (const href of ['/about', '/translations', '/faq', '/contact']) {
+      await expect(morePanel.locator(`a[href="${href}"]`)).toBeVisible();
+    }
+    await page.keyboard.press('Escape');
+    await expect(morePanel).toBeHidden();
   } else {
     const menuToggle = page.locator('[data-mobile-menu-toggle]');
     const mobileMenu = page.locator('#mobile-menu');
@@ -534,6 +545,26 @@ test('gallery leads with dark views, closes with light and gray twins, and filte
   expect(pageErrors).toEqual([]);
 });
 
+test('catalog search finds apps by features not present in the tagline', async ({ page }) => {
+  await page.goto('/es/', { waitUntil: 'load' });
+  const search = page.locator('[data-catalog-search]');
+  const clockCard = page.locator('[data-app-group]').filter({ has: page.locator('a[href="/es/apps/cyberclock/"]') });
+  const wallCard = page.locator('[data-app-group]').filter({ has: page.locator('a[href="/es/apps/cyberwall/"]') });
+
+  await search.fill('alarma');
+  await expect(clockCard).toBeVisible();
+  await expect(wallCard).toBeHidden();
+
+  await search.fill('texto sin coincidencias');
+  await expect(page.locator('[data-app-group]:visible')).toHaveCount(0);
+  await expect(page.locator('[data-catalog-empty]')).toBeVisible();
+
+  await page.goto('/', { waitUntil: 'load' });
+  await page.locator('[data-catalog-search]').fill('OCR');
+  const snapCard = page.locator('[data-app-group]').filter({ has: page.locator('a[href="/apps/cybersnap/"]') });
+  await expect(snapCard).toBeVisible();
+});
+
 test('Spanish UI uses consistent application wording and localized download label', async ({ page }) => {
   const body = async () => (await page.locator('body').innerText()) || '';
 
@@ -731,6 +762,18 @@ test('robots.txt advertises the sitemap.xml alias and both sitemap paths resolve
   expect(index.status(), '/sitemap-index.xml should resolve').toBe(200);
   expect(alias.status(), '/sitemap.xml should resolve').toBe(200);
   expect(await alias.text()).toBe(await index.text());
+});
+
+test('app pages show stack, license and platform chips in the header', async ({ page }) => {
+  for (const route of ['/apps/cybersnap/', '/es/apps/cybersnap/']) {
+    await page.goto(route, { waitUntil: 'load' });
+    const header = page.locator('article header');
+    await expect(header).toContainText('C# · WPF · .NET 10');
+    await expect(header).toContainText('GPL-3.0-only');
+    await expect(header).toContainText('Windows 10');
+    await expect(header).toContainText('Windows 11');
+    await expect(header).toContainText('64-bit');
+  }
 });
 
 test('JSON-LD exposes features, screenshots and versions', async ({ page }) => {

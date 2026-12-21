@@ -52,7 +52,7 @@ const formattedDate = download?.publishedAt
 <article
   class="card app-card group relative min-w-0 flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#12151f] hover:border-white/20 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-cyan-950/20"
   data-app-group={task.group}
-  data-app-search={`${app.name} ${task.label[lang]} ${app.tagline[lang]} ${app.stack} ${app.license}`}
+  data-app-search={`${app.name} ${task.label[lang]} ${app.tagline[lang]} ${app.features.map((feature) => feature[lang]).join(' ')} ${app.stack} ${app.license}`}
   style={`--app-accent: ${app.accent || '#00f2ff'};`}
 >
   {/* Top subtle accent glow */}

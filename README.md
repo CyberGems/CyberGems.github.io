@@ -108,7 +108,7 @@ All pages are static, SEO-friendly and served from a custom domain. The website 
 
 * **`src/data/apps/`** — one JSON file per app (`published`, `slug`, `name`, `emoji`, `accent`, `stack`, `license`, bilingual `tagline`/`description`/`features`, `repo`, `wiki`, optional `winget`, `screenshot`). Screenshots are optional: set `screenshot` to a file inside `/public/screenshots/<slug>/` (or an absolute `/screenshots/...` path, as written by the CMS) or leave it `null` to render its conceptual explainer, when configured, or the gradient placeholder.
 * **Publication:** every public app must explicitly set `published: true`. Missing or false means draft. The CMS defaults new entries to false. Draft source files remain available for editing, while app pages, documentation, navigation, releases, social images, generated wiki assets, app icons and `suite.json` exclude them. `npm run build` audits the complete output for draft references before deployment.
-* **`src/data/catalog.ts`** defines the task labels and discovery groups for the ten apps. Update this presentation mapping when adding an app.
+* **`src/data/catalog.ts`** defines the task labels and discovery groups for the published apps. Update this presentation mapping when adding an app.
 * **`src/data/ui.json`** — shared UI strings for nav, hero, sections and footer (`en` / `es`), editable in the CMS.
 * **`src/pages/`** — `/` (English) and `/es/` (Spanish), plus `/apps/[slug]` per-app pages in both languages, plus `changelog` and `docs`.
 * **`public/screenshots/`** contains optional static screenshots. A configured conceptual explainer is used until a real screenshot is supplied.

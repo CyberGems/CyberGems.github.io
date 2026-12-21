@@ -95,7 +95,7 @@ const breadcrumbLd = {
             <div
               class="dl-card card group relative min-w-0 flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#12151f] hover:border-white/20 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-cyan-950/20 scroll-mt-24"
               id={app.slug}
-              data-search={`${app.name} ${app.tagline[lang]} ${task.label[lang]} ${app.stack} ${app.license} ${app.winget || ''}`}
+              data-search={`${app.name} ${app.tagline[lang]} ${task.label[lang]} ${app.features.map((feature) => feature[lang]).join(' ')} ${app.stack} ${app.license} ${app.winget || ''}`}
               style={`--app-accent: ${app.accent || '#00f2ff'};`}
             >
               {/* Top subtle accent glow */}

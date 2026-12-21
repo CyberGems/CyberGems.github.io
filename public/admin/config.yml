@@ -328,6 +328,7 @@ collections:
               - { name: homeTitle, widget: string }
               - { name: homeDescription, widget: string }
               - { name: navApps, widget: string }
+              - { name: navMore, widget: string }
               - { name: appsMenuLabel, widget: string }
               - { name: seeAllApps, widget: string }
               - { name: showAppShortcuts, widget: string }
@@ -566,6 +567,7 @@ collections:
               - { name: homeTitle, widget: string }
               - { name: homeDescription, widget: string }
               - { name: navApps, widget: string }
+              - { name: navMore, widget: string }
               - { name: appsMenuLabel, widget: string }
               - { name: seeAllApps, widget: string }
               - { name: showAppShortcuts, widget: string }
