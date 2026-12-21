@@ -641,3 +641,25 @@ test('primary download buttons on home and downloads open the identified modal',
     await expect(modal).toBeHidden();
   }
 });
+
+test('download specs omit empty placeholders and footer headings use stronger contrast', async ({ page }) => {
+  for (const path of ['/download/', '/es/download/']) {
+    await page.goto(path, { waitUntil: 'load' });
+    for (const card of await page.locator('.dl-card').all()) {
+      const text = await card.innerText();
+      expect(text).not.toContain('Standard');
+      expect(text).not.toContain('Estándar');
+      expect(text).not.toContain('Active');
+      expect(text).not.toContain('Activo');
+    }
+  }
+
+  for (const route of ['/', '/es/']) {
+    await page.goto(route, { waitUntil: 'load' });
+    const headings = page.locator('footer p.text-xs.font-bold.uppercase');
+    await expect(headings).toHaveCount(3);
+    for (const heading of await headings.all()) {
+      await expect(heading).toHaveClass(/text-white\/75/);
+    }
+  }
+});
