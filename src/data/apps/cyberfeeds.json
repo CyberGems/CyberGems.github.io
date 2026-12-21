@@ -52,17 +52,6 @@
       }
     },
     {
-      "icon": "@database",
-      "title": {
-        "en": "Keep your library local",
-        "es": "Tu biblioteca se queda contigo"
-      },
-      "text": {
-        "en": "Your articles live in a local database, with backups and OPML export to help you keep control.",
-        "es": "Tus artículos viven en una base de datos local, con copias de seguridad y exportación OPML para conservar el control."
-      }
-    },
-    {
       "icon": "@shield-check",
       "title": {
         "en": "Notifications that respect your focus",
@@ -71,6 +60,39 @@
       "text": {
         "en": "Filter alerts by keyword and feed, snooze them, browse a searchable history and stay quiet during fullscreen games or videos.",
         "es": "Filtra los avisos por palabra clave y feed, posponlos, consulta un historial con búsqueda y silencia las notificaciones durante juegos o vídeos a pantalla completa."
+      }
+    },
+    {
+      "icon": "@activity",
+      "title": {
+        "en": "Built for large libraries",
+        "es": "Preparado para bibliotecas grandes"
+      },
+      "text": {
+        "en": "Feed fetching and full-content extraction run in worker threads over a local SQLite WAL database, with virtualized lists that stay smooth with thousands of articles.",
+        "es": "La obtención de feeds y la extracción de contenido completo se ejecutan en hilos worker sobre una base de datos SQLite en modo WAL, con listas virtualizadas que siguen fluidas con miles de artículos."
+      }
+    },
+    {
+      "icon": "@sliders",
+      "title": {
+        "en": "Make it yours",
+        "es": "Hazlo tuyo"
+      },
+      "text": {
+        "en": "Pick CyberFeeds dark, Gray or Light with nine accent tints, tune interface scale and reading typography, and switch between six languages.",
+        "es": "Elige CyberFeeds oscuro, Gris o Claro con nueve tintes de acento, ajusta la escala de interfaz y la tipografía de lectura, y cambia entre seis idiomas."
+      }
+    },
+    {
+      "icon": "@database",
+      "title": {
+        "en": "Keep your library local",
+        "es": "Tu biblioteca se queda contigo"
+      },
+      "text": {
+        "en": "Your articles live in a local database, with backups and OPML export to help you keep control.",
+        "es": "Tus artículos viven en una base de datos local, con copias de seguridad y exportación OPML para conservar el control."
       }
     }
   ],
