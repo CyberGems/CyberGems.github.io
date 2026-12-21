@@ -49,6 +49,9 @@ const esHref = lang === 'es' ? canonicalHref : new URL(normalizedPath === '/' ? 
 const isActive = (href: string) => { const target = href.replace(/\/$/, '') || '/'; const current = path.replace(/\/$/, '') || '/'; return current === target; };
 const navLinkClass = (href: string) =>
   'items-center gap-1.5 lg:gap-1 xl:gap-0.5 text-sm transition-colors ' + (isActive(href) ? 'nav-link-active' : 'text-[#9a9aa5] hover:text-white');
+const moreLinkClass = (href: string) =>
+  'flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm transition-colors ' + (isActive(href) ? 'bg-white/10 font-semibold text-white' : 'text-[#c9c9d1] hover:bg-white/7 hover:text-white');
+const moreActive = ['/about', '/translations', '/faq', '/contact'].some((p) => isActive(lang === 'en' ? p : `/es${p}`));
 const mobileLinkClass = (href: string) =>
   'inline-flex items-center gap-2 rounded-lg px-3 py-2.5 text-sm transition-colors ' + (isActive(href) ? 'bg-white/10 text-white font-semibold' : 'text-[#c9c9d1] hover:bg-white/5 hover:text-white');
 const donateHref = lang === 'en' ? '/donate' : '/es/donate';
@@ -167,9 +170,24 @@ const ogLocaleAlt = lang === 'es' ? 'en_US' : 'es_ES';
           </div>
           <a href={lang === 'en' ? '/changelog' : '/es/changelog'} class={`${navLinkClass(lang === 'en' ? '/changelog' : '/es/changelog')} hidden lg:inline-flex`} aria-current={isActive(lang === 'en' ? '/changelog' : '/es/changelog') ? 'page' : undefined}><NavIcon name="newspaper" /><span>{t.navChangelog}</span></a>
           <a href={lang === 'en' ? '/docs' : '/es/docs'} class={`hidden lg:inline-flex ${navLinkClass(lang === 'en' ? '/docs' : '/es/docs')}`} aria-current={isActive(lang === 'en' ? '/docs' : '/es/docs') ? 'page' : undefined}><NavIcon name="book" size={19} /><span>{t.navDocs}</span></a>
-          <a href={lang === 'en' ? '/about' : '/es/about'} class={`hidden lg:inline-flex items-center gap-1.5 lg:gap-1 xl:gap-0.5 text-sm transition-colors ${isActive(lang === 'en' ? '/about' : '/es/about') ? 'nav-link-active' : 'text-[#9a9aa5] hover:text-white'}`} aria-current={isActive(lang === 'en' ? '/about' : '/es/about') ? 'page' : undefined}><NavIcon name="info" /><span>{t.navAbout}</span></a>
-          <a href={lang === 'en' ? '/translations' : '/es/translations'} class={`hidden xl:inline-flex items-center gap-1.5 lg:gap-1 xl:gap-0.5 text-sm transition-colors ${isActive(lang === 'en' ? '/translations' : '/es/translations') ? 'nav-link-active' : 'text-[#9a9aa5] hover:text-white'}`} aria-current={isActive(lang === 'en' ? '/translations' : '/es/translations') ? 'page' : undefined}><NavIcon name="globe" /><span>{t.navTranslations}</span></a>
-          <a href={lang === 'en' ? '/contact' : '/es/contact'} class={`hidden xl:inline-flex items-center gap-1.5 lg:gap-1 xl:gap-0.5 text-sm transition-colors ${isActive(lang === 'en' ? '/contact' : '/es/contact') ? 'nav-link-active' : 'text-[#9a9aa5] hover:text-white'}`} aria-current={isActive(lang === 'en' ? '/contact' : '/es/contact') ? 'page' : undefined}><NavIcon name="mail" /><span>{t.navContact}</span></a>
+          <div class="relative hidden lg:inline-flex items-center" data-more-dropdown>
+            <button
+              type="button"
+              class:list={['inline-flex items-center gap-1 text-sm transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-[#00f2ff]', moreActive ? 'nav-link-active' : 'text-[#9a9aa5]']}
+              aria-controls="desktop-more-menu"
+              aria-expanded="false"
+              data-more-toggle
+            >
+              <span>{t.navMore}</span>
+              <svg class="h-3.5 w-3.5 transition-transform" data-more-chevron viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m3 6 5 5 5-5" /></svg>
+            </button>
+            <div id="desktop-more-menu" class="hidden absolute right-0 top-full z-50 mt-3 w-52 rounded-2xl border border-white/10 bg-[#151a24] p-2 shadow-[0_22px_60px_#0009]" data-more-panel>
+              <a href={lang === 'en' ? '/about' : '/es/about'} class={moreLinkClass(lang === 'en' ? '/about' : '/es/about')} aria-current={isActive(lang === 'en' ? '/about' : '/es/about') ? 'page' : undefined}><NavIcon name="info" /><span>{t.navAbout}</span></a>
+              <a href={lang === 'en' ? '/translations' : '/es/translations'} class={moreLinkClass(lang === 'en' ? '/translations' : '/es/translations')} aria-current={isActive(lang === 'en' ? '/translations' : '/es/translations') ? 'page' : undefined}><NavIcon name="globe" /><span>{t.navTranslations}</span></a>
+              <a href={lang === 'en' ? '/faq' : '/es/faq'} class={moreLinkClass(lang === 'en' ? '/faq' : '/es/faq')} aria-current={isActive(lang === 'en' ? '/faq' : '/es/faq') ? 'page' : undefined}><NavIcon name="info" /><span>{t.navFaq}</span></a>
+              <a href={lang === 'en' ? '/contact' : '/es/contact'} class={moreLinkClass(lang === 'en' ? '/contact' : '/es/contact')} aria-current={isActive(lang === 'en' ? '/contact' : '/es/contact') ? 'page' : undefined}><NavIcon name="mail" /><span>{t.navContact}</span></a>
+            </div>
+          </div>
           <a href={donateHref} class={`hidden lg:inline-flex items-center gap-1.5 lg:gap-1 xl:gap-0.5 text-sm font-semibold hover:opacity-80 transition-opacity ${donateActive ? 'nav-link-active' : ''}`} aria-current={donateActive ? 'page' : undefined}><NavIcon name="heart" class="shrink-0 text-[#00f2ff]" /><span class="text-gradient">{t.navDonate}</span></a>
           <a
             href={lang === 'en' ? '/download' : '/es/download'}
@@ -295,54 +313,58 @@ const ogLocaleAlt = lang === 'es' ? 'en_US' : 'es_ES';
     </footer>
     <script is:inline>
       (() => {
-        const dropdown = document.querySelector('[data-apps-dropdown]');
-        const toggle = dropdown?.querySelector('[data-apps-toggle]');
-        const panel = dropdown?.querySelector('[data-apps-panel]');
-        if (!dropdown || !toggle || !panel) return;
+        const dropdowns = document.querySelectorAll('[data-apps-dropdown], [data-more-dropdown]');
+        if (!dropdowns.length) return;
         const hoverEnabled = window.matchMedia('(hover: hover) and (pointer: fine)');
-        let openTimer;
-        let closeTimer;
-        const clearTimers = () => {
-          window.clearTimeout(openTimer);
-          window.clearTimeout(closeTimer);
-        };
-        const setOpen = (open) => {
-          panel.classList.toggle('hidden', !open);
-          toggle.setAttribute('aria-expanded', String(open));
-          toggle.querySelector('[data-apps-chevron]')?.classList.toggle('rotate-180', open);
-        };
-        dropdown.addEventListener('pointerenter', (event) => {
-          if (!hoverEnabled.matches || event.pointerType !== 'mouse') return;
-          window.clearTimeout(closeTimer);
-          openTimer = window.setTimeout(() => setOpen(true), 180);
-        });
-        dropdown.addEventListener('pointerleave', (event) => {
-          if (!hoverEnabled.matches || event.pointerType !== 'mouse') return;
-          window.clearTimeout(openTimer);
-          closeTimer = window.setTimeout(() => setOpen(false), 260);
-        });
-        toggle.addEventListener('click', (event) => {
-          clearTimers();
-          setOpen(hoverEnabled.matches && event.detail > 0 ? true : toggle.getAttribute('aria-expanded') !== 'true');
-        });
-        dropdown.addEventListener('keydown', (event) => {
-          if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        dropdowns.forEach((dropdown) => {
+          const toggle = dropdown.querySelector('[data-apps-toggle], [data-more-toggle]');
+          const panel = dropdown.querySelector('[data-apps-panel], [data-more-panel]');
+          const chevron = dropdown.querySelector('[data-apps-chevron], [data-more-chevron]');
+          if (!toggle || !panel) return;
+          let openTimer;
+          let closeTimer;
+          const clearTimers = () => {
+            window.clearTimeout(openTimer);
+            window.clearTimeout(closeTimer);
+          };
+          const setOpen = (open) => {
+            panel.classList.toggle('hidden', !open);
+            toggle.setAttribute('aria-expanded', String(open));
+            chevron?.classList.toggle('rotate-180', open);
+          };
+          dropdown.addEventListener('pointerenter', (event) => {
+            if (!hoverEnabled.matches || event.pointerType !== 'mouse') return;
+            window.clearTimeout(closeTimer);
+            openTimer = window.setTimeout(() => setOpen(true), 180);
+          });
+          dropdown.addEventListener('pointerleave', (event) => {
+            if (!hoverEnabled.matches || event.pointerType !== 'mouse') return;
+            window.clearTimeout(openTimer);
+            closeTimer = window.setTimeout(() => setOpen(false), 260);
+          });
+          toggle.addEventListener('click', (event) => {
             clearTimers();
-            setOpen(false);
-            toggle.focus();
-          }
-        });
-        dropdown.addEventListener('focusout', (event) => {
-          if (!dropdown.contains(event.relatedTarget)) {
-            clearTimers();
-            setOpen(false);
-          }
-        });
-        document.addEventListener('pointerdown', (event) => {
-          if (!dropdown.contains(event.target)) {
-            clearTimers();
-            setOpen(false);
-          }
+            setOpen(hoverEnabled.matches && event.detail > 0 ? true : toggle.getAttribute('aria-expanded') !== 'true');
+          });
+          dropdown.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+              clearTimers();
+              setOpen(false);
+              toggle.focus();
+            }
+          });
+          dropdown.addEventListener('focusout', (event) => {
+            if (!dropdown.contains(event.relatedTarget)) {
+              clearTimers();
+              setOpen(false);
+            }
+          });
+          document.addEventListener('pointerdown', (event) => {
+            if (!dropdown.contains(event.target)) {
+              clearTimers();
+              setOpen(false);
+            }
+          });
         });
       })();
     </script>
