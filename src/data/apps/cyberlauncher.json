@@ -21,8 +21,8 @@
     "es": "Encuentra y abre todo en tu PC"
   },
   "description": {
-    "en": "The Start menu was never built to find things: it searches a subset of your apps, ignores your files and buries everything three clicks deep. CyberLauncher opens full-screen on a hotkey and searches apps, Microsoft Store apps, shortcuts and files in the locations you configure as you type.\n\nCyber Terminal opens with Ctrl+J as a real PowerShell or CMD session that keeps its shell and working directory between openings. Schedule launches and commands with countdown alerts, keep RAM, CPU and disk in the top bar, and check every drive's free space in the Storage HUD.\n\nCyberBot narrates what is happening from the corner, while portable mode, per-app shortcuts and automatic configuration backups round it out. Floating CyberBot opens desktop shortcut search from the tray or with Alt+Shift+B by default, and power actions can be scheduled with a countdown.",
-    "es": "El Menú Inicio nunca se diseñó para encontrar cosas: busca solo algunas aplicaciones, ignora tus archivos y lo entierra todo a tres clics. CyberLauncher se abre a pantalla completa con un atajo y busca aplicaciones, aplicaciones de Microsoft Store, accesos directos y archivos en las ubicaciones que configuras mientras escribes.\n\nCyber Terminal se abre con Ctrl+J como una sesión real de PowerShell o CMD que conserva su intérprete y su directorio de trabajo entre aperturas. Programa aperturas y comandos con avisos de cuenta regresiva, mantén RAM, CPU y disco en la barra superior y consulta el espacio libre de cada unidad en el Storage HUD.\n\nCyberBot narra lo que ocurre desde una esquina, mientras el modo portable, los atajos por aplicación y las copias automáticas de configuración completan el conjunto. CyberBot flotante abre el buscador de accesos del escritorio desde la bandeja o con Alt+Shift+B de forma predeterminada, y las acciones de energía se programan con cuenta atrás."
+    "en": "The Start menu was never built to find things: it searches a subset of your apps, ignores your files and buries everything three clicks deep. CyberLauncher opens full-screen on a hotkey and searches apps, Microsoft Store apps, shortcuts and files across every drive as you type.\n\nCyber Terminal opens with Ctrl+J as a real PowerShell or CMD session that keeps its shell and working directory between openings. Schedule launches and commands with countdown alerts, keep RAM, CPU and disk in the top bar, and check every drive's free space in the Storage HUD.\n\nCyberBot narrates what is happening from the corner, while portable mode, per-app shortcuts and automatic configuration backups round it out. Floating CyberBot opens desktop shortcut search from the tray or with Alt+Shift+B by default, and power actions can be scheduled with a countdown.",
+    "es": "El Menú Inicio nunca se diseñó para encontrar cosas: busca solo algunas aplicaciones, ignora tus archivos y lo entierra todo a tres clics. CyberLauncher se abre a pantalla completa con un atajo y busca aplicaciones, aplicaciones de Microsoft Store, accesos directos y archivos en todas las unidades mientras escribes.\n\nCyber Terminal se abre con Ctrl+J como una sesión real de PowerShell o CMD que conserva su intérprete y su directorio de trabajo entre aperturas. Programa aperturas y comandos con avisos de cuenta regresiva, mantén RAM, CPU y disco en la barra superior y consulta el espacio libre de cada unidad en el Storage HUD.\n\nCyberBot narra lo que ocurre desde una esquina, mientras el modo portable, los atajos por aplicación y las copias automáticas de configuración completan el conjunto. CyberBot flotante abre el buscador de accesos del escritorio desde la bandeja o con Alt+Shift+B de forma predeterminada, y las acciones de energía se programan con cuenta atrás."
   },
   "highlightsTitle": {
     "en": "Less searching, more doing",
@@ -69,36 +69,40 @@
   },
   "features": [
     {
-      "en": "Search apps and indexed files in your configured locations",
-      "es": "Busca aplicaciones y archivos indexados en las ubicaciones configuradas"
+      "en": "Instant launch of apps, folders, files, documents, .lnk shortcuts, scripts and URLs with fuzzy search across All Items or the active category, plus a Ctrl+K command palette for launcher actions and navigation",
+      "es": "Lanzamiento instantáneo de apps, carpetas, archivos, documentos, accesos .lnk, scripts y URL con búsqueda difusa en Todo o la categoría activa, más una paleta de comandos Ctrl+K para acciones y navegación del lanzador"
     },
     {
-      "en": "Open Microsoft Store apps, shortcuts and web links",
-      "es": "Abre aplicaciones de Microsoft Store, accesos directos y enlaces web"
+      "en": "Hybrid indexing engine finds files, folders and programs across all drives and the drives or folders you choose, with Mixed, Programs, Folders and Files filters and an option to include hidden folders",
+      "es": "El motor de índice híbrido encuentra archivos, carpetas y programas en todas las unidades y en las unidades o carpetas que elijas, con filtros de mixto, programas, carpetas y archivos y opción de incluir carpetas ocultas"
     },
     {
-      "en": "Pin frequently used shortcuts, collapsible favorites and taskbar items, and organize them under All Items and color-coded categories with a collapsible sidebar",
-      "es": "Fija accesos frecuentes, favoritos plegables y anclajes en la barra de tareas, y organízalos en Todo y categorías por color con barra lateral colapsable"
+      "en": "Open Microsoft Store apps (UWP and MSIX via AUMID) after a scan and import with a remembered per-session category picker, plus shortcuts, folders, files and web links",
+      "es": "Abre apps de Microsoft Store (UWP y MSIX mediante AUMID) tras un escaneo e importación con selector de categoría recordado por sesión, además de accesos directos, carpetas, archivos y enlaces web"
     },
     {
-      "en": "Initial setup in English, Spanish, German, French, Italian or Brazilian Portuguese, with curated sample shortcuts and an optional CyberBot Assistant toggle",
-      "es": "Configuración inicial en inglés, español, alemán, francés, italiano o portugués de Brasil, con accesos de ejemplo listos para usar y activación opcional del Asistente CyberBot"
+      "en": "Pin frequently used shortcuts, collapsible favorites with live drag reordering, a custom taskbar bar, and organize everything under All Items and color-coded categories with a collapsible sidebar",
+      "es": "Fija accesos frecuentes, favoritos plegables con reordenación fluida al arrastrar, una barra de tareas propia y organiza todo en Todo y categorías por color con barra lateral colapsable"
     },
     {
-      "en": "Use the interface, installer and native menus in every shipped language, with settings search across all catalogs",
-      "es": "Usa la interfaz, el instalador y los menús nativos en todos los idiomas incluidos, con búsqueda de ajustes en todos los catálogos"
+      "en": "Initial setup in English, Spanish, German, French, Italian or Brazilian Portuguese with 5 starter categories, 5 favorites, 5 taskbar shortcuts and optional CyberBot Assistant",
+      "es": "Configuración inicial en inglés, español, alemán, francés, italiano o portugués de Brasil con 5 categorías base, 5 favoritos, 5 accesos en la barra de tareas y activación opcional del Asistente CyberBot"
     },
     {
-      "en": "Drop a folder onto the launcher to create a shortcut that opens it in Explorer",
-      "es": "Suelta una carpeta en el lanzador para crear un acceso que la abre en el Explorador"
+      "en": "Interface, installer and native menus in all six languages with instant switching and settings search across all catalogs",
+      "es": "Interfaz, instalador y menús nativos en los seis idiomas con cambio instantáneo y búsqueda de ajustes en todos los catálogos"
+    },
+    {
+      "en": "Drop a folder to create a shortcut that opens it in Explorer, or drag apps, files and folders from Explorer into the launcher",
+      "es": "Suelta una carpeta para crear un acceso que la abre en el Explorador, o arrastra apps, archivos y carpetas desde el Explorador al lanzador"
     },
     {
       "en": "Follow the animated tray tip to pin the launcher beside the taskbar after the first-run setup",
       "es": "Sigue el tip animado de la bandeja para fijar el lanzador junto a la barra de tareas tras la configuración inicial"
     },
     {
-      "en": "Access launcher actions and navigation instantly with Ctrl+K command palette",
-      "es": "Accede a acciones y navegación del lanzador al instante con la paleta Ctrl+K"
+      "en": "Show or hide with a customizable global hotkey (Alt+Shift+L), display-aware hot corners with configurable delay and per-monitor fullscreen suppression, monitor choice including Follow cursor, and smart auto-hide with optional hide-on-blur",
+      "es": "Muestra u oculta con un atajo global personalizable (Alt+Shift+L), esquinas activas por monitor con retardo configurable y supresión de pantalla completa por monitor, elección de monitor incluido Seguir al cursor, y autoocultado inteligente con opción de ocultar al perder foco"
     },
     {
       "en": "Assign or clear keyboard shortcuts for the launcher, floating CyberBot and individual apps",
@@ -109,48 +113,72 @@
       "es": "Recupera o elimina accesos cuyo destino ya no existe directamente cuando una ruta cambia"
     },
     {
-      "en": "Schedule app launches (with inline shortcut search) or commands with standalone desktop alerts",
-      "es": "Programa la apertura de aplicaciones (con buscador inline de accesos) o comandos con alertas flotantes en el escritorio"
+      "en": "Schedule app launches (with inline shortcut search) or commands with standalone desktop alert countdowns, and review or clear the execution history",
+      "es": "Programa la apertura de aplicaciones (con buscador inline de accesos) o comandos con alertas flotantes en el escritorio, y consulta o borra el historial de ejecución"
     },
     {
-      "en": "Manage system power actions with a safety confirmation, immediately or scheduled in minutes",
-      "es": "Gestiona las acciones de energía del sistema con confirmación de seguridad, de inmediato o programadas en minutos"
+      "en": "Manage system power actions (shut down, restart, sleep, sign out, lock) with a safety confirmation, immediately or scheduled in minutes",
+      "es": "Gestiona las acciones de energía del sistema (apagar, reiniciar, suspender, cerrar sesión, bloquear) con confirmación de seguridad, de inmediato o programadas en minutos"
     },
     {
-      "en": "Open Cyber Terminal with Ctrl+J for a persistent shell session",
-      "es": "Abre Cyber Terminal con Ctrl+J para una sesión de terminal persistente"
+      "en": "Cyber Terminal opens with Ctrl+J as a real PowerShell or CMD session that keeps its shell and working directory between openings, with native history, shell switching, interrupt, copy/paste, open folder, external terminal, clear and restart",
+      "es": "Cyber Terminal se abre con Ctrl+J como una sesión real de PowerShell o CMD que conserva su intérprete y directorio de trabajo entre aperturas, con historial nativo, cambio de shell, interrupción, copiar/pegar, abrir carpeta, terminal externa, limpiar y reiniciar"
     },
     {
-      "en": "Check CPU, memory and disk usage at a glance",
-      "es": "Consulta el uso de CPU, memoria y disco de un vistazo"
+      "en": "Live RAM and disk usage in the top bar, processor, core count and uptime in the System HUD, plus every drive's free space and status in the Storage HUD",
+      "es": "Uso de RAM y disco en vivo en la barra superior, procesador, núcleos y tiempo de actividad en el HUD del sistema, y espacio libre y estado de cada unidad en el HUD de almacenamiento"
     },
     {
-      "en": "Adjust background, glass effect, opacity and interface scale",
-      "es": "Ajusta fondo, efecto de cristal, opacidad y escala de la interfaz"
+      "en": "System health alerts for low disk space tiers (20, 10, 5 and 1 GB) and sustained high RAM or under 2 GB free, plus optional header clock and footer date, uptime and launch counter",
+      "es": "Alertas de salud del sistema para tramos de poco espacio en disco (20, 10, 5 y 1 GB) y RAM alta sostenida o menos de 2 GB libres, además de reloj opcional en la cabecera y fecha, tiempo activo y contador de lanzamientos en el pie"
     },
     {
-      "en": "Personalize CyberBot Assistant with inline naming, typed messages, quiet hours and focus/scan hover reactions",
-      "es": "Personaliza al Asistente CyberBot con entrada del nombre en el globo, mensajes progresivos, horario silencioso y reacciones de enfoque y escaneo"
+      "en": "Default, Gray and Light surface themes with 10 accent tints including Silver, preset or custom background images and gradients, glass intensity, opacity and card scale",
+      "es": "Temas de superficie Predeterminado, Gris y Claro con 10 tintes de acento incluido Plata, imágenes de fondo predeterminadas o propias y degradados, intensidad del cristal, opacidad y escala de tarjetas"
+    },
+    {
+      "en": "Searchable Settings with short descriptions for each section, Enter to jump to the first matching tab, and a searchable Keyboard Shortcuts sheet from Help, the tray or Ctrl+/",
+      "es": "Configuración con búsqueda, descripciones breves por sección, Intro para saltar a la primera pestaña coincidente y una hoja de Atajos de teclado con búsqueda desde Ayuda, la bandeja o Ctrl+/"
+    },
+    {
+      "en": "Custom themed right-click menus on every editable text field, with visible focus, accessible names, trapped focus in dialogs and reduced-motion support",
+      "es": "Menús contextuales temáticos en todos los campos de texto editables, con foco visible, nombres accesibles, foco atrapado en diálogos y soporte de movimiento reducido"
+    },
+    {
+      "en": "Custom themed tray menu with quick-launch flyout, recent shortcuts, hotkey visibility, settings, About and CyberGems suite recommendations",
+      "es": "Menú de bandeja temático con panel de lanzamiento rápido, accesos recientes, atajo visible, configuración, Acerca de y recomendaciones de la suite CyberGems"
+    },
+    {
+      "en": "Personalize CyberBot Assistant with inline naming, typed messages, starting corner, drag placement, interaction level, quiet hours and focus/scan hover reactions",
+      "es": "Personaliza al Asistente CyberBot con entrada del nombre en el globo, mensajes progresivos, esquina inicial, arrastre, nivel de interacción, horario silencioso y reacciones de enfoque y escaneo"
     },
     {
       "en": "Click the integrated CyberBot avatar to search launcher commands and actions",
       "es": "Haz clic en el avatar de CyberBot integrado para buscar comandos y acciones del lanzador"
     },
     {
-      "en": "CyberBot stays visible during routine idle, steps aside in dialogs and the terminal, and gives a brief farewell when disabled",
-      "es": "CyberBot permanece visible durante la inactividad rutinaria, se retira en diálogos y la terminal, y se despide brevemente al desactivarlo"
+      "en": "CyberBot stays visible during routine idle, remembers its visibility across restarts, steps aside in dialogs and the terminal, folds its bubble after a launch and gives a brief farewell when disabled",
+      "es": "CyberBot permanece visible durante la inactividad rutinaria, recuerda su visibilidad entre reinicios, se retira en diálogos y la terminal, pliega su burbuja tras un lanzamiento y se despide brevemente al desactivarlo"
     },
     {
       "en": "Enable floating CyberBot independently and switch between desktop shortcut search and the launcher",
       "es": "Activa CyberBot flotante de forma independiente y alterna entre el buscador de accesos del escritorio y el lanzador"
     },
     {
-      "en": "Review release notes, track the download and choose when to install from one update panel",
-      "es": "Consulta las novedades, sigue la descarga y elige cuándo instalar desde un solo panel de actualizaciones"
+      "en": "Review release notes, track the download, cancel it or choose when to restart and install from one update panel, with Ctrl+U to open a pending update",
+      "es": "Consulta las novedades, sigue la descarga, cancélala o elige cuándo reiniciar e instalar desde un solo panel de actualizaciones, con Ctrl+U para abrir una actualización pendiente"
     },
     {
-      "en": "Portable auto-backups (3 copies kept by default) that embed custom icons and wallpapers for cross-PC migration",
-      "es": "Copias de seguridad automáticas portables (3 copias por defecto) que incrustan iconos personalizados y fondos para migrar de PC"
+      "en": "Portable auto-backups (3 copies kept by default) that embed custom icons and wallpapers, with options 1, 3, 5 and 7 copies, frequencies from 6 hours to 7 days, a custom destination folder and JSON export/import",
+      "es": "Copias de seguridad portables automáticas (3 copias por defecto) que incrustan iconos y fondos personalizados, con opciones de 1, 3, 5 y 7 copias, frecuencias de 6 horas a 7 días, carpeta de destino propia y exportación e importación en JSON"
+    },
+    {
+      "en": "Portable mode: run without installation with configuration stored beside the executable; single instance; and optional Launch with Windows minimized or visible",
+      "es": "Modo portable: ejecuta sin instalación con la configuración junto al ejecutable; instancia única; e inicio opcional con Windows minimizado o visible"
+    },
+    {
+      "en": "Run as Administrator per shortcut to request elevated privileges on launch",
+      "es": "Ejecutar como administrador por acceso para solicitar privilegios elevados al iniciar"
     }
   ],
   "useCases": {
