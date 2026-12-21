@@ -38,8 +38,8 @@ const HOME_CAPTION = {
 };
 
 /**
- * Home showcase: one tile per published app. 10 published apps fill a 5x2
- * grid exactly; unpublished/pre-release apps and banner-only apps are not in
+ * Home showcase: one tile per published app, five columns per row;
+ * unpublished/pre-release apps and banner-only apps are not in
  * `apps`, so the card never advertises something without a page on the site.
  */
 const HOME_GRID_COLS = 5;
@@ -231,8 +231,8 @@ function homeCard(lang: Lang): string {
     ? 'Herramientas para el uso diario, creadas para Windows.'
     : 'Tools for everyday use, crafted for Windows.';
   const categories = lang === 'es'
-    ? 'Captura  ·  Portapapeles  ·  Notas  ·  Firewall  ·  Y más'
-    : 'Screen capture  ·  Clipboard  ·  Notes  ·  Firewall  ·  More';
+    ? 'Una herramienta centrada para cada tarea diaria'
+    : 'One focused tool for each everyday task';
   const caption = HOME_CAPTION[lang];
 
   const leftX = 72;
