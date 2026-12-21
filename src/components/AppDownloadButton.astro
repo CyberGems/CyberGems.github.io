@@ -31,6 +31,8 @@ const labelSuffix = sizeLabel || version ? ` · ${sizeLabel || version}` : '';
   data-download-version={version}
   data-download-size={sizeLabel}
   data-download-exe={exeName}
+  data-download-icon={app.icon || ''}
+  data-download-accent={app.accent || ''}
   data-umami-event="download_click" data-umami-event-app={app.slug}
   data-umami-event-format="installer" data-umami-event-source={source} data-download-start>
   <NavIcon name="download" />{ui[lang].downloadCta}{labelSuffix}
