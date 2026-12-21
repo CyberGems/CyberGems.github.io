@@ -69,60 +69,120 @@
   },
   "features": [
     {
-      "en": "Rich editing with headings, lists, links, images, code blocks and markdown shortcuts, plus five text case transformations with Shift+F3",
-      "es": "Edición enriquecida con títulos, listas, enlaces, imágenes, bloques de código y atajos markdown, más cinco transformaciones de mayúsculas y minúsculas con Mayús+F3"
+      "en": "TipTap rich editor with bold, italic, underline, strikethrough, H1–H3 headings, bullet and ordered lists, blockquotes, code blocks, horizontal rules, text highlighting and markdown shortcuts",
+      "es": "Editor enriquecido TipTap con negrita, cursiva, subrayado, tachado, encabezados H1–H3, listas con viñetas y numeradas, citas, bloques de código, reglas horizontales, resaltado de texto y atajos markdown"
     },
     {
-      "en": "Colorful folders, drag and drop, favorites, tabs and floating notes in 10 vibrant colors, with overflowing toolbar actions in a More menu",
-      "es": "Carpetas de colores, arrastrar y soltar, favoritos, pestañas y notas flotantes en 10 colores vibrantes, con las acciones desbordadas de la barra en un menú Más"
+      "en": "Word-style font sizes with a dropdown and floating bubble, one-tap cycling in floating notes, and five Shift+F3 text case transformations",
+      "es": "Tamaños de fuente al estilo Word con desplegable y burbuja flotante, ciclado con un toque en notas flotantes y cinco transformaciones de mayúsculas y minúsculas con Mayús+F3"
     },
     {
-      "en": "Full-text search across titles and content that ignores accents and case, plus recent-note history",
-      "es": "Búsqueda de texto completo en títulos y contenido que ignora acentos y mayúsculas, más historial de notas recientes"
+      "en": "Links with auto-detection, image insertion with size and alignment controls and local thumbnails, plus autosave, manual save with draft protection and confirm on close or navigation",
+      "es": "Enlaces con detección automática, inserción de imágenes con controles de tamaño y alineación y miniaturas locales, además de autoguardado, guardado manual con protección de borrador y confirmación al cerrar o navegar"
     },
     {
-      "en": "Autosave, session restore, timestamped save feedback in the editor and floating notes, plus export to Markdown, HTML or JSON backup",
-      "es": "Autoguardado, restauración de sesión, estados de guardado con hora en el editor y las notas flotantes, y exportación a Markdown, HTML o copia JSON"
+      "en": "Document tools: line and column counter, word and character count, reading time, minimap, line numbers with continuation markers, and a collapsible sidebar or line-number gutter",
+      "es": "Herramientas de documento: contador de líneas y columnas, recuento de palabras y caracteres, tiempo de lectura, minimapa, números de línea con indicadores de continuación y barra lateral o margen de números plegables"
     },
     {
-      "en": "Optional Caps Lock shutoff after keyboard inactivity, title-bar countdown, on-screen lock-key toast for Caps Lock, Num Lock, Scroll Lock and Insert, shared sound and keyboard status indicators",
-      "es": "Apagado opcional de Bloq Mayús por inactividad, cuenta regresiva en la barra de título, aviso en pantalla de teclas de bloqueo para Bloq Mayús, Bloq Num, Bloq Despl e Insert, sonido compartido e indicadores de estado del teclado"
+      "en": "Search Unicode symbols and Emoji 18.0 by category with collapsed skin-tone variants, insert one or queue several for batch insertion, and localized glyph names",
+      "es": "Busca símbolos Unicode y emojis 18.0 por categoría con variantes de tono de piel agrupadas, inserta uno o reúne varios para agregarlos juntos, con nombres de glifos localizados"
     },
     {
-      "en": "Optional password or PIN access lock, auto-lock and privacy shield (notes are not encrypted)",
-      "es": "Bloqueo opcional con contraseña o PIN, bloqueo automático y escudo de privacidad (notas sin cifrar)"
+      "en": "Folders with custom names, 20 icons and 20 unique colors, drag and drop, favorites, multi-tab editing and floating notes in 10 vibrant colors with overflowing toolbar actions in a More menu",
+      "es": "Carpetas con nombres propios, 20 iconos y 20 colores únicos, arrastrar y soltar, favoritos, edición en pestañas y notas flotantes en 10 colores vibrantes con las acciones desbordadas de la barra en un menú Más"
     },
     {
-      "en": "Local notes without an account or built-in cloud sync; configurable global shortcuts for main window (Alt+Shift+N) and floating notes (Alt+Shift+F)",
-      "es": "Notas locales sin cuenta ni sincronización en la nube integrada; atajos globales configurables para ventana principal (Alt+Shift+N) y notas flotantes (Alt+Shift+F)"
+      "en": "Instant full-text search across titles, previews and content ignoring accents and case, plus recent-note history with a keyboard-navigable popover",
+      "es": "Búsqueda instantánea de texto completo en títulos, vistas previas y contenido que ignora acentos y mayúsculas, más historial de notas recientes con panel navegable por teclado"
     },
     {
-      "en": "Searchable keyboard shortcuts sheet with Ctrl+/: filter by group, copy one or all shortcuts, reset customized global hotkeys and see conflict warnings",
-      "es": "Hoja de atajos de teclado con búsqueda mediante Ctrl+/: filtra por grupo, copia uno o todos los atajos, restablece los atajos globales personalizados y ve avisos de conflicto"
+      "en": "Session restore for open tabs, active note and floating notes; welcome space with time greeting, note stats and shortcuts; tab title scroll on hover and move-to-folder tab menu",
+      "es": "Restauración de sesión de pestañas abiertas, nota activa y notas flotantes; espacio de bienvenida con saludo según la hora, estadísticas y atajos; desplazamiento del título de pestaña al pasar el cursor y menú para mover la pestaña a otra carpeta"
     },
     {
-      "en": "Three themes, custom backgrounds, glass effects and interface scaling for menus and controls",
-      "es": "Tres temas, fondos personalizados, efectos de cristal y escala de interfaz para menús y controles"
+      "en": "Timestamped save feedback in the editor and floating notes, plus export to PDF, Markdown, plain text, styled HTML or full JSON backup",
+      "es": "Estados de guardado con hora en el editor y las notas flotantes, y exportación a PDF, Markdown, texto plano, HTML con estilo o copia JSON completa"
     },
     {
-      "en": "Search Unicode symbols and Emoji 18.0 by category; insert one or queue multiple characters for batch insertion",
-      "es": "Busca símbolos Unicode y emojis 18.0 por categoría; inserta uno o prepara varios para agregarlos juntos"
+      "en": "Version history (Alt+R) with automatic local snapshots while editing (at most one every 5 minutes, up to 50 per note), preview and restore",
+      "es": "Historial de versiones (Alt+R) con instantáneas locales automáticas al editar (como máximo una cada 5 minutos, hasta 50 por nota), vista previa y restauración"
     },
     {
-      "en": "Follow long notes with aligned line numbers and continuation markers",
-      "es": "Sigue notas largas con números de línea e indicadores de continuación alineados"
+      "en": "Optional Caps Lock shutoff after keyboard inactivity with title-bar countdown and dismissible notice, on-screen toast for Caps Lock, Num Lock, Scroll Lock and Insert with per-monitor anchor, timed or persistent duration, hover pause, click dismiss and shared synthesized sound",
+      "es": "Apagado opcional de Bloq Mayús por inactividad con cuenta regresiva en la barra y aviso cerrable, aviso en pantalla para Bloq Mayús, Bloq Num, Bloq Despl e Insert con ancla por monitor, duración temporal o persistente, pausa al pasar el ratón, cierre con clic y sonido sintetizado compartido"
     },
     {
-      "en": "Collapse the sidebar or line-number gutter; the More menu adapts to the screen and interface scale",
-      "es": "Contrae la barra lateral o la columna de números de línea; el menú Más se adapta a la pantalla y a la escala de interfaz"
+      "en": "Optional master password or PIN with bcrypt-hashed access lock, auto-lock from 1 minute to 24 hours, privacy shield and single-use offline recovery code with hint and rate-limited reset (notes are not encrypted)",
+      "es": "Contraseña maestra o PIN opcional con bloqueo de acceso con hash bcrypt, bloqueo automático de 1 minuto a 24 horas, escudo de privacidad y código de recuperación sin conexión de un solo uso con pista y restablecimiento limitado por tasa (las notas no están cifradas)"
     },
     {
-      "en": "Automatic backups on a 6-hour to weekly schedule in a folder of your choice, keeping 1 to 7 portable copies with the database and images that you can restore in-app",
-      "es": "Copias de seguridad automáticas cada 6 horas o cada semana en la carpeta que elijas, conservando de 1 a 7 copias portátiles con base de datos e imágenes restaurables desde la aplicación"
+      "en": "Throttle failed password and recovery attempts after five failures and revalidate the current password in the main process",
+      "es": "Limita los intentos fallidos de contraseña y recuperación tras cinco fallos y revalida la contraseña actual en el proceso principal"
     },
     {
-      "en": "Danger Zone to permanently delete all data on demand, with automatic backups preserved",
-      "es": "Zona de peligro para borrar permanentemente todos los datos al instante, conservando las copias de seguridad automáticas"
+      "en": "Local notes without an account or built-in cloud sync; configurable global shortcuts for the main window (Alt+Shift+N) and floating notes (Alt+Shift+F)",
+      "es": "Notas locales sin cuenta ni sincronización en la nube integrada; atajos globales configurables para la ventana principal (Alt+Shift+N) y las notas flotantes (Alt+Shift+F)"
+    },
+    {
+      "en": "Searchable keyboard shortcuts sheet with Ctrl+/, group filters, match highlighting, copy one or all shortcuts, reset customized global shortcuts and conflict warnings",
+      "es": "Hoja de atajos de teclado con búsqueda mediante Ctrl+/, filtros por grupo, resaltado de coincidencias, copia de uno o todos los atajos, restablecimiento de los atajos globales personalizados y avisos de conflicto"
+    },
+    {
+      "en": "Title-bar shortcuts: Alt+N for recent notes, Alt+B to lock, Alt+L for layout, Alt+I for the sidebar and Alt+O for More, active while the editor has focus",
+      "es": "Atajos de la barra de título: Alt+N para notas recientes, Alt+B para bloquear, Alt+L para el diseño, Alt+I para la barra lateral y Alt+O para Más, activos aunque el editor tenga el foco"
+    },
+    {
+      "en": "Three themes (CyberNotes dark, Gray and Light) with 11 accent colors (Original, Indigo, Pink, Green, Orange, Violet, Blue, Red, Mint, Amber, Silver), color intensity, custom background, glass blur from 0 to 40 px and overlay opacity from 0 to 95%",
+      "es": "Tres temas (CyberNotes oscuro, Gris y Claro) con 11 colores de acento (Original, Índigo, Rosa, Verde, Naranja, Violeta, Azul, Rojo, Menta, Ámbar, Plata), intensidad de color, fondo personalizado, desenfoque de cristal de 0 a 40 px y opacidad de superposición de 0 a 95 %"
+    },
+    {
+      "en": "Interface scaling, normal or wide tabs, minimap toggle, density controls, greeting name and responsive layouts for narrow windows",
+      "es": "Escalado de interfaz, pestañas normales o anchas, conmutador de minimapa, controles de densidad, nombre de saludo y diseños adaptables a ventanas angostas"
+    },
+    {
+      "en": "Custom right-click menus: Undo, Redo, Cut, Copy, Paste, Select all and Delete on every editable field, plus formatting, spell suggestions and link and image controls in the editor",
+      "es": "Menús contextuales propios: Deshacer, Rehacer, Cortar, Copiar, Pegar, Seleccionar todo y Eliminar en todos los campos editables, más formato, sugerencias del corrector y controles de enlace e imagen en el editor"
+    },
+    {
+      "en": "Spell checker with selectable dictionaries, right-click suggestions and a personal dictionary",
+      "es": "Corrector ortográfico con diccionarios seleccionables, sugerencias al hacer clic derecho y diccionario personal"
+    },
+    {
+      "en": "System tray with minimize or close to tray, custom DPI-aware menu, Keyboard shortcuts entry in Help, optional suite recommendations and a tray pinning guide",
+      "es": "Bandeja del sistema con minimizar o cerrar a la bandeja, menú propio consciente de DPI, entrada de Atajos de teclado en Ayuda, recomendaciones opcionales de la suite y guía de fijado en la bandeja"
+    },
+    {
+      "en": "Installer and portable build, auto-start minimized with Windows, single instance, and optional first-run setup for language, theme and name",
+      "es": "Instalador y versión portable, inicio automático minimizado con Windows, instancia única y configuración inicial opcional de idioma, tema y nombre"
+    },
+    {
+      "en": "Optional local usage statistics with streaks, reset and purge that never leave the app",
+      "es": "Estadísticas de uso locales opcionales con rachas, restablecimiento y purga que nunca salen de la app"
+    },
+    {
+      "en": "Auto-updates with background check on launch and every 6 hours, progress bar, automatic download and restart, configurable update notifications and every release highlight in the floating notice; manual checks only check until you confirm",
+      "es": "Actualizaciones automáticas con comprobación en segundo plano al iniciar y cada 6 horas, barra de progreso, descarga automática y reinicio, notificaciones de actualización configurables y todas las novedades de la versión en el aviso flotante; las comprobaciones manuales solo comprueban hasta que confirmas"
+    },
+    {
+      "en": "Automatic backups enabled by default: a single self-contained JSON file every 6, 12 or 24 hours or weekly with notes, folders, settings and images (including the custom background) embedded, keeping 1, 3, 5 or 7 copies (3 by default) in a folder you choose, plus manual backup and in-app restore",
+      "es": "Copias automáticas activadas por defecto: un único archivo JSON autocontenido cada 6, 12 o 24 horas o cada semana con notas, carpetas, ajustes e imágenes incrustadas (incluido el fondo personalizado), conservando 1, 3, 5 o 7 copias (3 por defecto) en la carpeta que elijas, con copia manual y restauración desde la app"
+    },
+    {
+      "en": "Import a JSON backup with an automatic safety backup and merge into current notes",
+      "es": "Importa una copia JSON con una copia de seguridad automática previa y fusión con las notas actuales"
+    },
+    {
+      "en": "Danger Zone to reset app preferences or permanently delete all data (notes, folders, floating notes, images, statistics and settings, including the access password) while keeping automatic backups",
+      "es": "Zona de peligro para restablecer preferencias o borrar permanentemente todos los datos (notas, carpetas, notas flotantes, imágenes, estadísticas y ajustes, incluida la contraseña de acceso) conservando las copias automáticas"
+    },
+    {
+      "en": "Six UI languages (English, Spanish, German, French, Italian and Brazilian Portuguese) with instant switching, localized seed notes and character names, and floating notes that follow runtime language changes",
+      "es": "Seis idiomas de interfaz (inglés, español, alemán, francés, italiano y portugués de Brasil) con cambio instantáneo, notas de ejemplo y nombres de caracteres localizados, y notas flotantes que siguen los cambios de idioma en tiempo de ejecución"
+    },
+    {
+      "en": "Searchable Settings with titles and short descriptions for every section, reduced-motion support, focus rings, focus traps in dialogs and accessible names",
+      "es": "Configuración con búsqueda, títulos y descripciones breves por sección, soporte de movimiento reducido, anillos de foco, foco atrapado en diálogos y nombres accesibles"
     }
   ],
   "useCases": {
