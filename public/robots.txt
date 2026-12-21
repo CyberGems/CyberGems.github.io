@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 Disallow: /admin/
-Sitemap: https://cybergems.org/sitemap-index.xml
+Sitemap: https://cybergems.org/sitemap.xml

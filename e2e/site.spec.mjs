@@ -663,3 +663,59 @@ test('download specs omit empty placeholders and footer headings use stronger co
     }
   }
 });
+
+test('robots.txt advertises the sitemap.xml alias and both sitemap paths resolve', async ({ request }) => {
+  const robots = await request.get('/robots.txt');
+  expect(robots.status()).toBe(200);
+  const robotsText = await robots.text();
+  expect(robotsText).toContain('Sitemap: https://cybergems.org/sitemap.xml');
+  expect(robotsText).not.toContain('sitemap-index.xml');
+
+  const index = await request.get('/sitemap-index.xml');
+  const alias = await request.get('/sitemap.xml');
+  expect(index.status(), '/sitemap-index.xml should resolve').toBe(200);
+  expect(alias.status(), '/sitemap.xml should resolve').toBe(200);
+  expect(await alias.text()).toBe(await index.text());
+});
+
+test('JSON-LD exposes features, screenshots and versions', async ({ page }) => {
+  const collect = async () => {
+    const scripts = await page.locator('script[type="application/ld+json"]').allTextContents();
+    return scripts.flatMap((text) => {
+      const parsed = JSON.parse(text);
+      return Array.isArray(parsed) ? parsed : [parsed];
+    });
+  };
+
+  await page.goto('/', { waitUntil: 'load' });
+  const homeLd = await collect();
+  const list = homeLd.find((item) => item['@type'] === 'ItemList');
+  expect(list).toBeTruthy();
+  expect(list.itemListElement.length).toBeGreaterThan(0);
+  for (const entry of list.itemListElement) {
+    expect(Array.isArray(entry.featureList)).toBe(true);
+    expect(entry.featureList.length).toBeGreaterThan(0);
+    expect(entry.screenshot).toMatch(/^https:\/\/cybergems\.org\//);
+    expect(entry.softwareVersion).toBeTruthy();
+  }
+
+  const app = publishedApps[0];
+  await page.goto(`/apps/${app.slug}/`, { waitUntil: 'load' });
+  const appLd = (await collect()).find((item) => item['@type'] === 'SoftwareApplication');
+  expect(appLd).toBeTruthy();
+  const version = await page.locator('[data-download-version]').first().getAttribute('data-download-version');
+  expect(version).toBeTruthy();
+  expect(appLd.softwareVersion).toBe(version);
+  expect(appLd.screenshot).toMatch(/^https:\/\/cybergems\.org\//);
+  expect(Array.isArray(appLd.featureList)).toBe(true);
+  expect(appLd.featureList.length).toBeGreaterThan(0);
+});
+
+test('featured card previews load lazily after the first row', async ({ page }) => {
+  await page.goto('/', { waitUntil: 'load' });
+  const previews = page.locator('#catalog-grid article img[src^="/featured/"]');
+  await expect(previews).toHaveCount(publishedApps.length);
+  for (let index = 0; index < publishedApps.length; index += 1) {
+    await expect(previews.nth(index)).toHaveAttribute('loading', index < 3 ? 'eager' : 'lazy');
+  }
+});
