@@ -2,6 +2,7 @@
 import type { CyberApp, Lang } from '../data/apps';
 import { ui } from '../data/ui';
 import AppName from './AppName.astro';
+import AppSpecChips from './AppSpecChips.astro';
 import WindowsIcon from './WindowsIcon.astro';
 
 interface Props {
@@ -11,10 +12,7 @@ interface Props {
 
 const { app, lang } = Astro.props;
 const t = ui[lang];
-const platformLabel = 'Windows 10/11 (64-bit)';
-const benefits = lang === 'en'
-  ? ['Free forever', 'No ads', 'No account', 'Open source']
-  : ['Gratis para siempre', 'Sin anuncios', 'Sin cuenta', 'Código abierto'];
+const eyebrowLabel = t.desktopApp;
 ---
 
 <header
@@ -42,17 +40,12 @@ const benefits = lang === 'en'
   <div class="app-hero-banner__copy">
     <p class="app-hero-banner__eyebrow">
       <WindowsIcon size={16} glow class="w-4 h-4 text-[#4fc3f7]" />
-      {platformLabel}
+      {eyebrowLabel}
     </p>
     <h1 id={`app-title-${app.slug}`} class="app-hero-banner__title"><AppName name={app.name} /></h1>
     <p class="app-hero-banner__tagline">{app.tagline[lang]}</p>
-    <div class="app-hero-banner__meta" aria-label={t.appDetails}>
-      {benefits.map((benefit, index) => (
-        <>
-          {index > 0 && <span aria-hidden="true">·</span>}
-          <span>{benefit}</span>
-        </>
-      ))}
+    <div class="app-hero-banner__specs" aria-label={t.appDetails}>
+      <AppSpecChips app={app} class="justify-center sm:justify-start" />
     </div>
   </div>
 </header>
@@ -223,14 +216,8 @@ const benefits = lang === 'en'
     text-wrap: balance;
   }
 
-  .app-hero-banner__meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.45rem 0.65rem;
+  .app-hero-banner__specs {
     margin-top: 1.2rem;
-    color: #a9abb8;
-    font-size: 0.8125rem;
-    font-weight: 650;
   }
 
   @keyframes banner-orbit {
@@ -261,8 +248,7 @@ const benefits = lang === 'en'
 
     .app-hero-banner__orbit--outer { width: 112px; }
     .app-hero-banner__orbit--inner { width: 96px; }
-    .app-hero-banner__eyebrow,
-    .app-hero-banner__meta { justify-content: center; }
+    .app-hero-banner__eyebrow { justify-content: center; }
     .app-hero-banner__title { font-size: clamp(1.875rem, 9.5vw, 3rem); }
     .app-hero-banner__tagline { margin-inline: auto; }
   }

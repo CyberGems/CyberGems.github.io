@@ -1,0 +1,19 @@
+---
+import type { CyberApp } from '../data/apps';
+import WindowsIcon from './WindowsIcon.astro';
+
+interface Props {
+  app: CyberApp;
+  class?: string;
+}
+
+const { app, class: className = '' } = Astro.props;
+---
+
+<div class:list={['flex flex-wrap items-center gap-2', className]}>
+  <span class="chip">🧩 {app.stack}</span>
+  <span class="chip">📄 {app.license}</span>
+  <span class="chip"><WindowsIcon size={14} class="text-[#4fc3f7]" />Windows 10</span>
+  <span class="chip"><WindowsIcon size={14} class="text-[#4fc3f7]" />Windows 11</span>
+  <span class="chip">⚙️ 64-bit</span>
+</div>
