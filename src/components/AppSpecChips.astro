@@ -15,10 +15,24 @@ const { app, lang, version = '', class: className = '' } = Astro.props;
 const t = ui[lang];
 ---
 
-<div class:list={['flex flex-wrap items-center gap-2', className]}>
+<div class:list={['app-spec-chips flex flex-wrap items-center gap-2', className]}>
   <span class="chip"><WindowsIcon size={14} class="text-[#4fc3f7]" />Windows 10</span>
   <span class="chip"><WindowsIcon size={14} class="text-[#4fc3f7]" />Windows 11</span>
   <span class="chip">⚙️ 64-bit</span>
   {version && <span class="chip">🏷️ {version}</span>}
   <span class="chip">🎁 {t.chipFree}</span>
 </div>
+
+<style>
+  @media (max-width: 420px) {
+    .app-spec-chips {
+      gap: 0.375rem;
+    }
+
+    .app-spec-chips :global(.chip) {
+      gap: 0.3rem;
+      padding: 0.25rem 0.625rem;
+      font-size: 0.75rem;
+    }
+  }
+</style>
