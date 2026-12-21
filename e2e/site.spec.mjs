@@ -397,6 +397,27 @@ test('every published app page renders cleanly in EN and ES', async ({ page, bas
   expect(pageErrors).toEqual([]);
 });
 
+test('related apps stay in the same catalog group', async ({ page }) => {
+  for (const app of publishedApps) {
+    await page.goto(`/apps/${app.slug}/`, { waitUntil: 'load' });
+    const section = page.locator('[data-related-section]');
+    const group = await section.getAttribute('data-related-group');
+    expect(group, `Missing related group for ${app.slug}`).toBeTruthy();
+
+    const cards = section.locator('[data-related-group]');
+    const count = await cards.count();
+    expect(count, `No related apps for ${app.slug}`).toBeGreaterThan(0);
+    expect(count).toBeLessThanOrEqual(3);
+
+    for (let index = 0; index < count; index += 1) {
+      const card = cards.nth(index);
+      await expect(card).toHaveAttribute('data-related-group', group);
+      const href = await card.getAttribute('href');
+      expect(href, `Related card points to current app on ${app.slug}`).not.toContain(`/apps/${app.slug}`);
+    }
+  }
+});
+
 test('gallery leads with dark views, closes with light and gray twins, and filters by theme', async ({ page, baseURL }) => {
   const { pageErrors, sameOriginFailures } = attachMonitors(page, baseURL);
 

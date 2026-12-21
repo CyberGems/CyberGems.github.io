@@ -10,6 +10,7 @@ import NavIcon from './NavIcon.astro';
 import WindowsIcon from './WindowsIcon.astro';
 import { ui, type Lang } from '../data/ui';
 import { apps, type CyberApp } from '../data/apps';
+import { appTask } from '../data/catalog';
 import { fetchLatestDownloads } from '../data/releases';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -121,7 +122,10 @@ const showThemeFilter = presentShotThemes.length > 1;
 const themeFilterLabels: Record<string, string> = lang === 'en'
   ? { all: 'All', dark: 'Dark', gray: 'Gray', light: 'Light' }
   : { all: 'Todos', dark: 'Oscuro', gray: 'Gris', light: 'Claro' };
-const related = apps.filter((a) => a.slug !== app.slug).slice(0, 3);
+const relatedGroup = appTask(app.slug).group;
+const related = apps
+  .filter((a) => a.slug !== app.slug && appTask(a.slug).group === relatedGroup)
+  .slice(0, 3);
 const downloadPath = lang === 'en' ? '/download' : '/es/download';
 const faqPath = lang === 'en' ? '/faq' : '/es/faq';
 const pageUrl = `https://cybergems.org${lang === 'es' ? '/es' : ''}/apps/${app.slug}/`;
@@ -771,11 +775,15 @@ const hasStarWebp = fs.existsSync(path.resolve('public', 'media', 'star', `${app
     </section>
 
     <!-- Related apps -->
-    <section class="mt-12">
+    <section class="mt-12" data-related-section data-related-group={relatedGroup}>
       <h2 class="text-xl font-bold">{t.exploreMoreApps}</h2>
       <div class="mt-4 grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-3">
         {related.map((r) => (
-          <a href={lang === 'en' ? `/apps/${r.slug}` : `/es/apps/${r.slug}`} class="card min-w-0 p-4 block">
+          <a
+            href={lang === 'en' ? `/apps/${r.slug}` : `/es/apps/${r.slug}`}
+            class="card min-w-0 p-4 block"
+            data-related-group={appTask(r.slug).group}
+          >
             {r.icon ? <img src={r.icon} alt="" width="48" height="48" class="h-12 w-12 object-contain" /> : <div class="text-3xl" aria-hidden="true">{r.emoji}</div>}
             <p class="mt-2 font-bold text-sm">{r.name}</p>
             <p class="text-xs text-[#9a9aa5] truncate">{r.tagline[lang]}</p>
