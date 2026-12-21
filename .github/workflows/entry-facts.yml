@@ -66,11 +66,11 @@ jobs:
           restore-keys: |
             entry-facts-apps-${{ runner.os }}-
 
-      - name: Clone or refresh published app repositories
+      - name: Clone or refresh app repositories
         run: |
           set -euo pipefail
           mkdir -p .apps
-          for app in CyberClock CyberWall CyberTray CyberLauncher CyberManager CyberNotes CyberPaste CyberPDF CyberGo CyberWords CyberViewer CyberSnap; do
+          for app in CyberClock CyberWall CyberTray CyberLauncher CyberManager CyberNotes CyberPaste CyberFiles CyberPDF CyberGo CyberWords CyberViewer CyberSnap; do
             if [ -d ".apps/$app/.git" ]; then
               echo "Refreshing $app"
               git -C ".apps/$app" fetch --depth 1 origin HEAD

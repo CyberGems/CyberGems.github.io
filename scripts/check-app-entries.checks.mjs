@@ -103,6 +103,32 @@ test('an unbacked accent tint count fails the appearance probe', (t) => {
   assert.match(result.output, /says 3, 9, the app has 3, 10/);
 });
 
+test('an unbacked draft-card accent tint count fails the appearance probe', (t) => {
+  const site = tempSite(t, (apps) => {
+    const file = path.join(apps, 'cyberfiles.json');
+    const entry = JSON.parse(fs.readFileSync(file, 'utf8'));
+    const feature = entry.features.find((item) => /accent tints/i.test(item.en));
+    feature.en = feature.en.replace('ten accent tints', 'nine accent tints');
+    fs.writeFileSync(file, JSON.stringify(entry, null, 2));
+  });
+  const result = run(['--apps-root', appRoot], site);
+  assert.equal(result.status, 1, result.output);
+  assert.match(result.output, /cyberfiles: .*says 3, 9, the app has 3, 10/);
+});
+
+test('an unbacked draft-card language count fails the appearance probe', (t) => {
+  const site = tempSite(t, (apps) => {
+    const file = path.join(apps, 'cyberfiles.json');
+    const entry = JSON.parse(fs.readFileSync(file, 'utf8'));
+    const feature = entry.features.find((item) => /interface languages/i.test(item.en));
+    feature.en = feature.en.replace('Six interface languages', 'Five interface languages');
+    fs.writeFileSync(file, JSON.stringify(entry, null, 2));
+  });
+  const result = run(['--apps-root', appRoot], site);
+  assert.equal(result.status, 1, result.output);
+  assert.match(result.output, /says 5, the app has 6/);
+});
+
 test('an unbacked language count fails the absence rule', (t) => {
   const site = tempSite(t, (apps) => {
     const file = path.join(apps, 'cyberpaste.json');
