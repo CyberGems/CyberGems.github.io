@@ -21,8 +21,8 @@
   },
   "bannerTitleAccent": "#2AA9B8",
   "description": {
-    "en": "CyberPDF opens documents in under half a second without carrying a browser runtime. Open multiple PDFs in tabs, jump to chapters from the outline panel, keep local highlights and bookmarks on disk, and search or print without leaving the window.\n\nPages render in horizontal bands straight into native bitmaps, so even tall engineering blueprints scroll smoothly on a steady memory budget. Everything stays private: no accounts, no cloud sync and no telemetry, and the only network request is an update check you can turn off.",
-    "es": "CyberPDF abre documentos en menos de medio segundo sin cargar un navegador completo. Abre varios PDF en pestañas, salta a capítulos desde el índice lateral, guarda resaltados y marcadores en disco y busca o imprime sin salir de la ventana.\n\nLas páginas se generan en franjas horizontales directamente sobre mapas de bits del sistema, para que incluso láminas enormes se desplacen con fluidez y un consumo estable. Todo permanece privado: sin cuentas, sin nube y sin telemetría, y la única petición de red es una comprobación de actualizaciones que puedes desactivar."
+    "en": "CyberPDF is a native Windows PDF reader built directly on Chromium's PDFium without carrying a browser runtime. Open several PDFs in tabs, jump through nested outlines and page thumbnails, highlight text in four colors, keep personal bookmarks, and search or print without leaving the window.\n\nPages render in horizontal bands straight into window bitmaps on one dedicated PDFium thread, with a configurable 64 MB default cache budget, so even tall engineering drawings scroll smoothly. Everything stays private: no accounts, no cloud sync and no telemetry, and the only automatic network request is an update check you can turn off.",
+    "es": "CyberPDF es un lector de PDF nativo para Windows construido directamente sobre PDFium de Chromium sin cargar un navegador completo. Abre varios PDF en pestañas, navega por índices anidados y miniaturas de página, resalta texto en cuatro colores, guarda marcadores personales y busca o imprime sin salir de la ventana.\n\nLas páginas se renderizan en franjas horizontales directamente sobre mapas de bits de la ventana en un único hilo dedicado de PDFium, con una caché de 64 MB por defecto, para que incluso planos técnicos enormes se desplacen con fluidez. Todo permanece privado: sin cuentas, sin nube y sin telemetría, y la única petición automática de red es una comprobación de actualizaciones que puedes desactivar."
   },
   "highlightsTitle": {
     "en": "Direct PDFium speed, everyday reading tools",
@@ -36,8 +36,8 @@
         "es": "Poca memoria, renderizado por franjas"
       },
       "text": {
-        "en": "Pages decode on one dedicated worker thread straight into window bitmaps, splitting tall pages into compact bands.",
-        "es": "Las páginas se procesan en un único hilo dedicado directamente sobre los mapas de bits, dividiendo páginas altas en franjas compactas."
+        "en": "Pages rasterize on one dedicated PDFium thread straight into window bitmaps in horizontal bands of up to 1280 px, with a 64 MB default cache budget that keeps memory steady.",
+        "es": "Las páginas se rasterizan en un único hilo dedicado de PDFium directamente sobre mapas de bits de la ventana en franjas horizontales de hasta 1280 px, con una caché de 64 MB por defecto para mantener un consumo estable."
       }
     },
     {
@@ -47,8 +47,8 @@
         "es": "Pensado para leer sin distracciones"
       },
       "text": {
-        "en": "Pan effortlessly with the default hand tool, switch to text selection to copy or highlight in four colors, and keep page bookmarks locally.",
-        "es": "Desplázate con la herramienta mano predeterminada, cambia a selección de texto para copiar o resaltar en cuatro colores y guarda marcadores locales."
+        "en": "Pan with the default hand tool, switch to Select text for multi-page selection with edge auto-scroll, copy or highlight in four colors, rename page bookmarks inline, and toggle a dark page filter over any layout.",
+        "es": "Desplázate con la herramienta Mano predeterminada, cambia a Selección de texto para seleccionar varias páginas con desplazamiento automático en los bordes, copia o resalta en cuatro colores, renombra marcadores en línea y activa un filtro de página oscuro sobre cualquier diseño."
       }
     },
     {
@@ -58,8 +58,8 @@
         "es": "Busca y organiza rápido"
       },
       "text": {
-        "en": "Floating search with match case and whole word keeps your reading position steady, alongside thumbnails, outline trees and saved copies.",
-        "es": "El buscador flotante con mayúsculas y palabra completa no mueve el diseño, junto con miniaturas, índice y copias guardadas."
+        "en": "Floating search with match case, whole word, a live match counter and F3 navigation keeps the page layout steady, alongside thumbnails, a nested outline, byte-exact Save as copies and a searchable tab switcher.",
+        "es": "El buscador flotante con mayúsculas, palabra completa, contador en vivo y navegación con F3 no mueve el diseño de la página, junto con miniaturas, índice anidado, copias Guardar como idénticas y un selector de pestañas buscable."
       }
     }
   ],
@@ -69,32 +69,144 @@
   },
   "features": [
     {
-      "en": "Open PDFs from tabs, drag and drop, the start view, or the command line",
-      "es": "Abre archivos PDF desde pestañas, arrastrando, la vista inicial o la línea de comandos"
+      "en": "Open PDFs from the Start tab, the Open dialog (Ctrl+O), drag and drop, the command line or Windows file association, with a themed password prompt for protected files",
+      "es": "Abre PDF desde la pestaña de inicio, el diálogo Abrir (Ctrl+O), arrastrando archivos, la línea de comandos o la asociación de archivos de Windows, con un aviso temático para documentos protegidos con contraseña"
     },
     {
-      "en": "Switch cleanly between the default Hand pan tool and Select text mode",
-      "es": "Alterna con claridad entre la herramienta Mano predeterminada y el modo Selección de texto"
+      "en": "Recent documents on the Start tab with open, remove and clear actions, plus a right-click menu for each entry",
+      "es": "Documentos recientes en la pestaña de inicio con acciones para abrir, quitar y limpiar la lista, además de un menú contextual en cada entrada"
     },
     {
-      "en": "Save a copy with Save as..., print documents and inspect PDF metadata",
-      "es": "Guarda una copia con Guardar como..., imprime documentos e inspecciona metadatos"
+      "en": "Multiple PDFs in tabs with a Start tab (Ctrl+T), Ctrl+Tab cycling, drag reorder with insertion preview, middle-click close and close others, right or all actions",
+      "es": "Varios PDF en pestañas con pestaña de inicio (Ctrl+T), cambio con Ctrl+Tab, reordenación arrastrando con vista previa de inserción, cierre con clic central y acciones para cerrar otras, las de la derecha o todas"
     },
     {
-      "en": "Continuous, single-page, two-page and dark page viewing modes",
-      "es": "Modos de vista continua, página única, dos páginas y filtro nocturno de página"
+      "en": "Searchable tab switcher with live open-tab search, hover close, Close duplicates, confirmed Close all and reopening up to ten closed tabs with Ctrl+Shift+T",
+      "es": "Selector de pestañas buscable con búsqueda en vivo de pestañas abiertas, cierre al pasar el cursor, Cerrar duplicadas, Cerrar todas con confirmación y reapertura de hasta diez pestañas cerradas con Ctrl+Shift+T"
     },
     {
-      "en": "Four-color text highlights and personal bookmarks stored per document in local JSON",
-      "es": "Resaltados de texto en cuatro colores y marcadores personales guardados por documento en JSON local"
+      "en": "One window per session: launching CyberPDF again or opening another PDF hands it to the running window and activates or opens the matching tab",
+      "es": "Una sola ventana por sesión: abrir CyberPDF de nuevo u otro PDF lo entrega a la ventana en ejecución y activa o abre la pestaña correspondiente"
     },
     {
-      "en": "Floating search bar with match case, whole word and match counter",
-      "es": "Buscador flotante con distinción de mayúsculas, palabra completa y contador de coincidencias"
+      "en": "Optional session restore for window size, position, open tabs and the active document, plus per-document page, zoom, rotation and side-panel state",
+      "es": "Restauración opcional de sesión con tamaño y posición de ventana, pestañas abiertas y documento activo, además de página, zoom, rotación y estado del panel lateral por documento"
     },
     {
-      "en": "Default, Gray and Light themes, live switching between six languages and system tray support",
-      "es": "Temas Predeterminado, Gris y Claro, cambio en vivo entre seis idiomas y bandeja del sistema"
+      "en": "Continuous, Single Page and Two Pages layouts, plus a dark page filter (Alt+N) that also darkens thumbnails",
+      "es": "Diseños Continuo, Página única y Dos páginas, más un filtro de página oscuro (Alt+N) que también oscurece las miniaturas"
+    },
+    {
+      "en": "Zoom from 10% to 800% with Ctrl+wheel, Ctrl++/Ctrl+-, Ctrl+0, Fit width (Alt+W), Fit page (Alt+P) and a status-bar zoom presets menu",
+      "es": "Zoom del 10 % al 800 % con Ctrl+rueda, Ctrl++/Ctrl+-, Ctrl+0, Ajustar al ancho (Alt+W), Ajustar a la página (Alt+P) y un menú de zoom predefinido en la barra de estado"
+    },
+    {
+      "en": "Rotate pages 90 degrees clockwise (Ctrl+R) or counterclockwise (Alt+R), remembered per document",
+      "es": "Rota páginas 90 grados a la derecha (Ctrl+R) o a la izquierda (Alt+R), recordado por documento"
+    },
+    {
+      "en": "Hand tool (Alt+H) for drag and middle-button panning, and Select text (Alt+S) for words, lines, current-page selection and multi-page drags with edge auto-scroll",
+      "es": "Herramienta Mano (Alt+H) para arrastrar y desplazar con el botón central, y Selección de texto (Alt+S) para palabras, líneas, selección de la página actual y arrastres multipágina con desplazamiento automático en los bordes"
+    },
+    {
+      "en": "Clickable internal and external links (http, https and mailto) with the destination previewed in the status bar on hover",
+      "es": "Enlaces internos y externos clicables (http, https y mailto) con el destino mostrado en la barra de estado al pasar el cursor"
+    },
+    {
+      "en": "Floating top-right search (Ctrl+F) with match case, whole word, live match counter, highlighted hits and F3/Shift+F3, Enter/Shift+Enter navigation without moving the page layout",
+      "es": "Buscador flotante en la esquina superior derecha (Ctrl+F) con mayúsculas, palabra completa, contador en vivo, coincidencias resaltadas y navegación con F3/Shift+F3 y Enter/Shift+Enter sin mover el diseño de la página"
+    },
+    {
+      "en": "Four-color text highlights (yellow, green, blue and pink) with a remembered default color via Alt+L or the page context menu, multi-page ranges and removal from the highlight menu",
+      "es": "Resaltados de texto en cuatro colores (amarillo, verde, azul y rosa) con color predeterminado recordado mediante Alt+L o el menú contextual de página, rangos multipágina y eliminación desde el menú del resaltado"
+    },
+    {
+      "en": "Personal page bookmarks (Ctrl+B) listed above the document outline, renameable inline, removable on hover and marked as ribbons on thumbnails",
+      "es": "Marcadores personales de página (Ctrl+B) listados sobre el índice del documento, renombrables en línea, eliminables al pasar el cursor y marcados como cintas en las miniaturas"
+    },
+    {
+      "en": "Side panel (F4) with Pages and Bookmarks tabs, lazy thumbnails around the visible page, nested PDF outline, resizable width and remembered per-document state",
+      "es": "Panel lateral (F4) con pestañas Páginas y Marcadores, miniaturas diferidas alrededor de la página visible, índice PDF anidado, ancho redimensionable y estado recordado por documento"
+    },
+    {
+      "en": "Highlights and bookmarks stored per document in local annotations.json (beside the executable in portable mode); the source PDF is never modified",
+      "es": "Resaltados y marcadores guardados por documento en annotations.json local (junto al ejecutable en modo portable); el PDF original nunca se modifica"
+    },
+    {
+      "en": "Byte-exact Save as... (Ctrl+S) that carries highlights and bookmarks to the copy in CyberPDF, printing (Ctrl+P) with page ranges and orientation honoring rotation, and Reload (F5)",
+      "es": "Guardar como... (Ctrl+S) crea una copia idéntica que conserva resaltados y marcadores en CyberPDF, Imprimir (Ctrl+P) admite rangos y orientación respetando la rotación, y Recargar (F5) relee el documento"
+    },
+    {
+      "en": "Document properties (Ctrl+D) with file path, size, page count, page size, Title, Author, Subject, Creator and Producer",
+      "es": "Propiedades del documento (Ctrl+D) con ruta, tamaño, número de páginas, tamaño de página, Título, Autor, Asunto, Creador y Productor"
+    },
+    {
+      "en": "Interactive status bar with previous/next page, click-to-jump page counter (Ctrl+G), zoom percentage and link target preview, plus Page Up/Down, Home/End, arrows and Space navigation",
+      "es": "Barra de estado interactiva con página anterior/siguiente, contador de páginas clicable (Ctrl+G), porcentaje de zoom y vista previa de enlaces, más navegación con Av Pág/Re Pág, Inicio/Fin, flechas y Espacio"
+    },
+    {
+      "en": "Three themes (Default, Gray and Light) with eight accent tints (Cyan, Blue, Violet, Emerald, Amber, Coral, Rose and Silver) kept across themes, applied instantly and cycled with Alt+T",
+      "es": "Tres temas (Predeterminado, Gris y Claro) con ocho tintes de acento (Cian, Azul, Violeta, Esmeralda, Ámbar, Coral, Rosa y Plata) compartidos entre temas, aplicados al instante y ciclados con Alt+T"
+    },
+    {
+      "en": "Full interface in English, Spanish, German, French, Italian and Brazilian Portuguese with live switching between six languages, Windows-language detection and a localized installer",
+      "es": "Interfaz completa en inglés, español, alemán, francés, italiano y portugués de Brasil con cambio en vivo entre seis idiomas, detección del idioma de Windows e instalador localizado"
+    },
+    {
+      "en": "Settings dialog with General, Appearance, Performance and System sections, instant apply and header search (Ctrl+F) matching sections, labels and options with grouped results and keyboard navigation",
+      "es": "Diálogo de Configuración con secciones General, Apariencia, Rendimiento y Sistema, aplicación inmediata y búsqueda en cabecera (Ctrl+F) por secciones, etiquetas y opciones con resultados agrupados y navegación por teclado"
+    },
+    {
+      "en": "Render cache budget options of 64, 128, 256 and 512 MB (64 MB default) to trade memory for more pages kept ready",
+      "es": "Opciones de caché de renderizado de 64, 128, 256 y 512 MB (64 MB por defecto) para intercambiar memoria por más páginas listas"
+    },
+    {
+      "en": "Searchable keyboard shortcuts sheet (Ctrl+/ or Help → Keyboard shortcuts) grouped by area and filtered by label or shortcut",
+      "es": "Hoja de atajos de teclado buscable (Ctrl+/ o Ayuda → Atajos de teclado) agrupada por área y filtrable por etiqueta o combinación"
+    },
+    {
+      "en": "Three-step welcome guide for language, theme, accent tint, default reader, session restore, page and zoom memory with tray tips, skippable and replayable from Settings",
+      "es": "Guía de bienvenida de tres pasos para idioma, tema, tinte de acento, lector predeterminado, restaurar sesión, recordar página y zoom y consejos de bandeja, omitible y repetible desde Configuración"
+    },
+    {
+      "en": "GitHub update flow with a once-per-session automatic check, version badges, localized release highlights, download progress and cancel, Skip this version, SHA-256 verification, silent installer launch and ZIP downloads for portable builds",
+      "es": "Flujo de actualización desde GitHub con comprobación automática una vez por sesión, insignias de versión, novedades localizadas, progreso y cancelación de descarga, Omitir esta versión, verificación SHA-256, lanzamiento silencioso del instalador y descarga ZIP para versiones portables"
+    },
+    {
+      "en": "About dialog (F1 or the titlebar brand) with version, update check, one-click diagnostics copy, GitHub star action, project links and suggested CyberGems apps",
+      "es": "Diálogo Acerca de (F1 o la marca de la barra de título) con versión, comprobación de actualizaciones, copia de diagnóstico con un clic, acción para dar una estrella en GitHub, enlaces del proyecto y aplicaciones recomendadas de CyberGems"
+    },
+    {
+      "en": "System tray icon with left-click show or hide and a themed menu for status, Open PDF, Settings, recent documents, Help, suite apps, Check for Update, About and Exit, with the current file name in its tooltip",
+      "es": "Icono en la bandeja del sistema con clic izquierdo para mostrar u ocultar y un menú temático con estado, Abrir PDF, Configuración, documentos recientes, Ayuda, apps de la suite, Buscar actualizaciones, Acerca de y Salir, con el archivo actual en la información emergente"
+    },
+    {
+      "en": "Close-to-tray flow offering Minimize to tray or Quit with Remember my choice, plus Settings options for Ask every time, Tray or Quit",
+      "es": "Flujo de cierre a la bandeja que ofrece Minimizar a la bandeja o Salir con Recordar mi elección, además de las opciones Preguntar siempre, Bandeja o Salir en Configuración"
+    },
+    {
+      "en": "Per-user default PDF reader registration from Settings and the installer, opening Windows Default Apps when another reader owns the .pdf association",
+      "es": "Registro de CyberPDF como lector PDF predeterminado por usuario desde Configuración y el instalador, abriendo Aplicaciones predeterminadas de Windows cuando otro lector posee la asociación .pdf"
+    },
+    {
+      "en": "Self-contained Windows 10/11 x64 installer needing no admin rights or .NET runtime, with six installer languages, optional desktop shortcut and optional .pdf association",
+      "es": "Instalador autocontenido para Windows 10/11 x64 que no requiere permisos de administrador ni runtime de .NET, con seis idiomas de instalación, acceso directo opcional en el escritorio y asociación .pdf opcional"
+    },
+    {
+      "en": "Portable ZIP keeps settings, annotations and logs beside CyberPDF.exe, while installed builds use %LOCALAPPDATA%\\CyberPDF",
+      "es": "El ZIP portable guarda configuración, anotaciones y registros junto a CyberPDF.exe; las versiones instaladas usan %LOCALAPPDATA%\\CyberPDF"
+    },
+    {
+      "en": "No accounts, cloud sync, telemetry or analytics; PDFium is built without V8 or XFA so PDFs cannot run scripts, and the only automatic network request is the update check",
+      "es": "Sin cuentas, nube, telemetría ni analítica; PDFium se compila sin V8 ni XFA para que los PDF no ejecuten scripts, y la única petición automática de red es la comprobación de actualizaciones"
+    },
+    {
+      "en": "Banded rendering on one dedicated PDFium thread straight into window bitmaps, with bands up to 1280 px and a configurable 64 MB default render cache",
+      "es": "Renderizado por franjas en un único hilo dedicado de PDFium directamente sobre mapas de bits de la ventana, con franjas de hasta 1280 px y una caché de renderizado configurable de 64 MB por defecto"
+    },
+    {
+      "en": "Frameless titlebar with centered document name, clickable brand, theme and More buttons, native Snap and drag, double-click or F11 maximize and per-monitor DPI",
+      "es": "Barra de título sin marco con nombre de documento centrado, marca clicable, botones de tema y Más, Snap y arrastre nativos, doble clic o F11 para maximizar y DPI por monitor"
     }
   ],
   "useCases": {
@@ -117,8 +229,8 @@
           "es": "Ingenieros y lectores técnicos"
         },
         "text": {
-          "en": "Scroll smoothly through large schematics and manuals without memory spikes.",
-          "es": "Desplázate con fluidez por planos y manuales extensos sin picos de memoria."
+          "en": "Scroll smoothly through large schematics and manuals with banded rendering, a configurable render cache and no browser runtime.",
+          "es": "Desplázate con fluidez por planos y manuales extensos con renderizado por franjas, caché de renderizado configurable y sin navegador integrado."
         }
       },
       {
@@ -141,8 +253,8 @@
           "es": "Buscar en especificaciones largas"
         },
         "text": {
-          "en": "Press Ctrl+F to find terms across the whole document without shifting your reading position.",
-          "es": "Pulsa Ctrl+F para localizar términos en todo el documento sin mover tu posición de lectura."
+          "en": "Press Ctrl+F to find terms across the whole document without shifting the page layout.",
+          "es": "Pulsa Ctrl+F para localizar términos en todo el documento sin mover el diseño de la página."
         }
       },
       {
@@ -163,8 +275,8 @@
           "es": "Guardar y archivar una copia"
         },
         "text": {
-          "en": "Save a separate copy with Ctrl+S and carry your highlights and bookmarks along in CyberPDF.",
-          "es": "Guarda una copia independiente con Ctrl+S conservando tus resaltados y marcadores en CyberPDF."
+          "en": "Save a separate byte-exact copy with Ctrl+S; highlights and bookmarks follow the copy inside CyberPDF while the PDF stays untouched.",
+          "es": "Guarda una copia independiente e idéntica con Ctrl+S; los resaltados y marcadores siguen a la copia dentro de CyberPDF mientras el PDF permanece intacto."
         }
       }
     ]
