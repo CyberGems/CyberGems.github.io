@@ -770,15 +770,20 @@ test('robots.txt advertises the sitemap.xml alias and both sitemap paths resolve
   expect(await alias.text()).toBe(await index.text());
 });
 
-test('app pages show stack, license and platform chips in the header', async ({ page }) => {
-  for (const route of ['/apps/cybersnap/', '/es/apps/cybersnap/']) {
+test('app pages show platform chips in the header and stack, license below', async ({ page }) => {
+  for (const [route, freeLabel] of [['/apps/cybersnap/', 'Free'], ['/es/apps/cybersnap/', 'Gratis']]) {
     await page.goto(route, { waitUntil: 'load' });
     const header = page.locator('article header');
-    await expect(header).toContainText('C# · WPF · .NET 10');
-    await expect(header).toContainText('GPL-3.0-only');
     await expect(header).toContainText('Windows 10');
     await expect(header).toContainText('Windows 11');
     await expect(header).toContainText('64-bit');
+    await expect(header).toContainText(freeLabel);
+    await expect(header).not.toContainText('C# · WPF');
+    await expect(header).not.toContainText('GPL-3.0-only');
+
+    const article = page.locator('article');
+    await expect(article).toContainText('C# · WPF · .NET 10');
+    await expect(article).toContainText('GPL-3.0-only');
   }
 });
 
