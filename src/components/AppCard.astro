@@ -13,9 +13,11 @@ interface Props {
   app: CyberApp;
   lang: Lang;
   download?: LatestDownload;
+  /** Keep the featured preview eager for cards in the first grid row. */
+  priority?: boolean;
 }
 
-const { app, lang, download } = Astro.props;
+const { app, lang, download, priority = false } = Astro.props;
 const t = ui[lang];
 const task = appTask(app.slug);
 const featuredRel = `/featured/${app.slug}-${lang}.webp`;
@@ -139,7 +141,7 @@ const formattedDate = download?.publishedAt
           width="480"
           height="288"
           class="h-full w-full max-w-full object-contain transition-transform duration-300 group-hover:scale-[1.03]"
-          loading="eager"
+          loading={priority ? 'eager' : 'lazy'}
           decoding="async"
         />
       </div>

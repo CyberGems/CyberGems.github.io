@@ -51,20 +51,6 @@ const breadcrumbLd = {
     { '@type': 'ListItem', position: 2, name: app.name, item: `https://cybergems.org${lang === 'es' ? '/es' : ''}/apps/${app.slug}/` },
   ],
 };
-const appLd = {
-  '@context': 'https://schema.org',
-  '@type': 'SoftwareApplication',
-  name: app.name,
-  description: app.description[lang].replace(/\s*\n+\s*/g, ' '),
-  applicationCategory: 'UtilitiesApplication',
-  operatingSystem: 'Windows 10, Windows 11',
-  url: `https://cybergems.org${lang === 'es' ? '/es' : ''}/apps/${app.slug}/`,
-  downloadUrl: releasesUrl,
-  softwareVersion: undefined,
-  author: { '@type': 'Organization', name: 'CyberGems', url: 'https://cybergems.org' },
-  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  license: `https://www.gnu.org/licenses/gpl-3.0.html`,
-};
 // CMS uploads write absolute public paths ("/screenshots/<slug>/..."); hand-made
 // entries may use a bare filename inside the app's own screenshots folder.
 // Each language carries its own image: a language without one keeps the
@@ -99,6 +85,27 @@ const galleryItems = (app.gallery ?? [])
   .sort((a, b) => Number(a.theme !== 'dark') - Number(b.theme !== 'dark'));
 const featuredRel = `/featured/${app.slug}-${lang}.webp`;
 const hasFeatured = fs.existsSync(path.resolve('public', 'featured', `${app.slug}-${lang}.webp`));
+const screenshotUrl = shotSrc
+  ? new URL(shotSrc, 'https://cybergems.org').href
+  : hasFeatured
+    ? new URL(featuredRel, 'https://cybergems.org').href
+    : undefined;
+const appLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: app.name,
+  description: app.description[lang].replace(/\s*\n+\s*/g, ' '),
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Windows 10, Windows 11',
+  url: `https://cybergems.org${lang === 'es' ? '/es' : ''}/apps/${app.slug}/`,
+  downloadUrl: releasesUrl,
+  softwareVersion: download?.tag || undefined,
+  screenshot: screenshotUrl,
+  featureList: app.features.slice(0, 4).map((feature) => feature[lang]),
+  author: { '@type': 'Organization', name: 'CyberGems', url: 'https://cybergems.org' },
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  license: `https://www.gnu.org/licenses/gpl-3.0.html`,
+};
 const featuredShot = hasFeatured
   ? [{
       id: 'featured',
