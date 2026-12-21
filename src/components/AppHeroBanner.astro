@@ -231,7 +231,7 @@ const eyebrowLabel = t.desktopApp;
     86% { transform: translateX(65%); }
   }
 
-  @media (max-width: 900px) {
+  @media (max-width: 700px) {
     .app-hero-banner {
       grid-template-columns: 1fr;
       gap: 0.75rem;
@@ -253,17 +253,6 @@ const eyebrowLabel = t.desktopApp;
     .app-hero-banner__eyebrow { justify-content: center; }
     .app-hero-banner__title { font-size: clamp(1.875rem, 9.5vw, 3rem); }
     .app-hero-banner__tagline { margin-inline: auto; }
-  }
-
-  /* Single-column tablet: keep the orbit visual compact instead of full width */
-  @media (min-width: 701px) and (max-width: 900px) {
-    .app-hero-banner__visual {
-      width: 240px;
-      margin-inline: auto;
-    }
-
-    .app-hero-banner__orbit--outer { width: 200px; }
-    .app-hero-banner__orbit--inner { width: 172px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
