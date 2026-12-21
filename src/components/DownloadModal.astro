@@ -11,12 +11,16 @@ const { lang } = Astro.props;
 const t = ui[lang];
 ---
 
-<dialog id="cg-download-modal" class="cg-dm" aria-labelledby="cg-dm-title">
+<dialog id="cg-download-modal" class="cg-dm" aria-labelledby="cg-dm-title" aria-describedby="cg-dm-meta">
   <div class="cg-dm-head">
-    <span class="cg-dm-platform">
-      <WindowsIcon size={16} class="text-[#4fc3f7]" />
-      <span>Windows</span>
-    </span>
+    <div class="cg-dm-identity">
+      <span class="cg-dm-name" data-cg-dm-app></span>
+      <span class="cg-dm-for">{t.downloadModalFor}</span>
+      <span class="cg-dm-platform">
+        <WindowsIcon size={16} class="text-[#4fc3f7]" />
+        <span>Windows</span>
+      </span>
+    </div>
     <button type="button" class="cg-dm-close" data-cg-dm-close aria-label={t.downloadModalClose}>
       <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
         <path d="M6 6l12 12M18 6L6 18" />
@@ -26,10 +30,12 @@ const t = ui[lang];
 
   <div class="cg-dm-body">
     <div class="cg-dm-icon">
-      <WindowsIcon size={34} class="text-[#4fc3f7]" />
+      <img data-cg-dm-icon alt="" width="34" height="34" class="cg-dm-app-icon" />
+      <span data-cg-dm-fallback hidden><WindowsIcon size={34} class="text-[#4fc3f7]" /></span>
     </div>
-    <h2 id="cg-dm-title" class="cg-dm-title">{t.downloadModalTitle}</h2>
-    <p class="cg-dm-meta" data-cg-dm-meta data-template={t.downloadModalMeta}></p>
+    <p class="cg-dm-eyebrow" data-cg-dm-eyebrow data-template={t.downloadModalEyebrow}></p>
+    <h2 id="cg-dm-title" class="cg-dm-title" data-cg-dm-title data-template={t.downloadModalTitle}></h2>
+    <p class="cg-dm-meta" id="cg-dm-meta" data-cg-dm-meta data-template={t.downloadModalMeta}></p>
 
     <div class="cg-dm-actions">
       <a
@@ -46,7 +52,7 @@ const t = ui[lang];
           <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
           <path d="m7 10 5 5 5-5M12 15V3" />
         </svg>
-        <span>{t.downloadModalAgain}</span>
+        <span data-cg-dm-again-label data-template={t.downloadModalAgain}>{t.downloadModalAgain}</span>
       </a>
     </div>
 
@@ -104,6 +110,26 @@ const t = ui[lang];
     font-weight: 600;
   }
 
+  .cg-dm-identity {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .cg-dm-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .cg-dm-for {
+    font-weight: 400;
+    color: var(--text-dim);
+  }
+
   .cg-dm-close {
     display: inline-flex;
     align-items: center;
@@ -137,12 +163,22 @@ const t = ui[lang];
     width: 72px;
     height: 72px;
     margin: 0 auto 1rem;
-    border: 1px solid var(--border-color);
+    border: 1px solid var(--dm-accent, var(--border-color));
     border-radius: 1rem;
     background: rgba(255, 255, 255, 0.03);
     display: flex;
     align-items: center;
     justify-content: center;
+  }
+
+  .cg-dm-app-icon {
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+  }
+
+  [hidden] {
+    display: none !important;
   }
 
   .cg-dm[open] .cg-dm-icon {
@@ -154,6 +190,12 @@ const t = ui[lang];
     .cg-dm[open] .cg-dm-icon {
       animation: none;
     }
+  }
+
+  .cg-dm-eyebrow {
+    margin: 0 0 6px;
+    font-size: 13px;
+    color: var(--text-dim);
   }
 
   .cg-dm-title {
@@ -237,11 +279,17 @@ const t = ui[lang];
     const dialog = document.getElementById('cg-download-modal') as HTMLDialogElement | null;
     if (!dialog) return;
 
+    const appLabel = dialog.querySelector<HTMLElement>('[data-cg-dm-app]');
+    const eyebrow = dialog.querySelector<HTMLElement>('[data-cg-dm-eyebrow]');
+    const title = dialog.querySelector<HTMLElement>('[data-cg-dm-title]');
     const meta = dialog.querySelector<HTMLElement>('[data-cg-dm-meta]');
     const step1 = dialog.querySelector<HTMLElement>('[data-cg-dm-step1]');
     const step3 = dialog.querySelector<HTMLElement>('[data-cg-dm-step3]');
+    const icon = dialog.querySelector<HTMLImageElement>('[data-cg-dm-icon]');
+    const fallback = dialog.querySelector<HTMLElement>('[data-cg-dm-fallback]');
     const again = dialog.querySelector<HTMLAnchorElement>('[data-cg-dm-again]');
-    if (!meta || !step1 || !step3 || !again) return;
+    const againLabel = dialog.querySelector<HTMLElement>('[data-cg-dm-again-label]');
+    if (!appLabel || !eyebrow || !title || !meta || !step1 || !step3 || !icon || !fallback || !again || !againLabel) return;
 
     let lastTrigger: HTMLElement | null = null;
 
@@ -267,13 +315,24 @@ const t = ui[lang];
         version: trigger.dataset.downloadVersion || '',
         size: trigger.dataset.downloadSize || '',
         exe: trigger.dataset.downloadExe || '',
+        icon: trigger.dataset.downloadIcon || '',
+        accent: trigger.dataset.downloadAccent || '',
       };
 
+      appLabel.textContent = values.app;
+      eyebrow.textContent = fill(eyebrow.dataset.template || '', values);
+      title.textContent = fill(title.dataset.template || '', values);
       meta.textContent = fill(meta.dataset.template || '', values);
       step1.textContent = fill(step1.dataset.template || '', values);
       step3.textContent = fill(step3.dataset.template || '', values);
+      againLabel.textContent = fill(againLabel.dataset.template || '', values);
       again.href = url;
       again.dataset.umamiEventApp = values.app;
+      icon.hidden = !values.icon;
+      if (values.icon) icon.src = values.icon;
+      fallback.hidden = Boolean(values.icon);
+      if (values.accent) dialog.style.setProperty('--dm-accent', values.accent);
+      else dialog.style.removeProperty('--dm-accent');
 
       lastTrigger = trigger;
       if (!dialog.open) dialog.showModal();

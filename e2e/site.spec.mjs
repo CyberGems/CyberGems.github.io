@@ -572,32 +572,51 @@ test('download cards split stack and license while home cards stay compact', asy
   await expect(esHomeCard).toContainText('Actualización');
 });
 
-test('primary download buttons on home and downloads open the internal modal', async ({ page }) => {
+test('primary download buttons on home and downloads open the identified modal', async ({ page }) => {
   const cases = [
-    { path: '/', selector: '[data-app-group] [data-download-modal-open]', title: 'Your download has started' },
-    { path: '/es/', selector: '[data-app-group] [data-download-modal-open]', title: 'Tu descarga ha comenzado' },
-    { path: '/download/', selector: '.dl-card [data-download-modal-open]', title: 'Your download has started' },
-    { path: '/es/download/', selector: '.dl-card [data-download-modal-open]', title: 'Tu descarga ha comenzado' },
+    { path: '/', selector: '[data-app-group] [data-download-modal-open]', eyebrow: 'Your download has started', forWord: 'for', again: 'again', step: "That's it." },
+    { path: '/es/', selector: '[data-app-group] [data-download-modal-open]', eyebrow: 'Tu descarga ha comenzado', forWord: 'para', again: 'de nuevo', step: 'Listo.' },
+    { path: '/download/', selector: '.dl-card [data-download-modal-open]', eyebrow: 'Your download has started', forWord: 'for', again: 'again', step: "That's it." },
+    { path: '/es/download/', selector: '.dl-card [data-download-modal-open]', eyebrow: 'Tu descarga ha comenzado', forWord: 'para', again: 'de nuevo', step: 'Listo.' },
   ];
 
   for (const item of cases) {
     await page.goto(item.path, { waitUntil: 'load' });
-    await expect(page.locator('#cg-download-modal')).toHaveCount(1);
+    const modal = page.locator('#cg-download-modal');
+    await expect(modal).toHaveCount(1);
+    await expect(modal).toHaveAttribute('aria-labelledby', 'cg-dm-title');
+    await expect(modal).toHaveAttribute('aria-describedby', 'cg-dm-meta');
 
     const buttons = page.locator(item.selector);
     await expect(buttons).toHaveCount(publishedApps.length);
     for (const button of await buttons.all()) {
       await expect(button).toHaveAttribute('target', '_self');
       await expect(button).toHaveAttribute('data-download-modal-open', '');
+      await expect(button).toHaveAttribute('data-download-icon', /./);
     }
 
     const button = page.locator(`${item.selector}[data-download-url]:not([data-download-url=""])`).first();
+    const appName = (await button.getAttribute('data-download-app')) || '';
+    expect(appName).toBeTruthy();
+    const version = (await button.getAttribute('data-download-version')) || '';
+    expect(version).toBeTruthy();
+    await button.evaluate((el) => el.addEventListener('click', (event) => event.preventDefault(), { once: true }));
     const before = page.url();
     await button.dispatchEvent('click');
-    await expect(page.locator('#cg-download-modal')).toBeVisible();
-    await expect(page.locator('#cg-download-modal')).toContainText(item.title);
+    await expect(modal).toBeVisible();
+    await expect(modal.locator('[data-cg-dm-app]')).toHaveText(appName);
+    await expect(modal.locator('#cg-dm-title')).toHaveText(`${appName} ${item.forWord} Windows`);
+    await expect(modal.locator('.cg-dm-eyebrow')).toHaveText(item.eyebrow);
+    await expect(modal.locator('[data-cg-dm-meta]')).toContainText(version);
+    await expect(modal.locator('[data-cg-dm-again-label]')).toContainText(appName);
+    await expect(modal.locator('[data-cg-dm-again-label]')).toContainText(item.again);
+    await expect(modal.locator('[data-cg-dm-step3]')).toContainText(item.step);
+    await expect(modal.locator('[data-cg-dm-icon]')).toBeVisible();
+    expect(await modal.locator('[data-cg-dm-icon]').getAttribute('src')).toBeTruthy();
+    await expect(modal.locator('[data-cg-dm-fallback]')).toBeHidden();
+    await expect(modal.locator('.cg-dm-head img')).toHaveCount(0);
     expect(page.url()).toBe(before);
     await page.locator('[data-cg-dm-close]').click();
-    await expect(page.locator('#cg-download-modal')).toBeHidden();
+    await expect(modal).toBeHidden();
   }
 });

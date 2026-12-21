@@ -376,7 +376,9 @@ collections:
               - { name: openSourceTitle, widget: string }
               - { name: openSourceText, widget: string }
               - { name: openSourceCta, widget: string }
+              - { name: downloadModalEyebrow, widget: string }
               - { name: downloadModalTitle, widget: string }
+              - { name: downloadModalFor, widget: string }
               - { name: downloadModalMeta, widget: string }
               - { name: downloadModalAgain, widget: string }
               - { name: downloadModalStep1, widget: string }
@@ -612,7 +614,9 @@ collections:
               - { name: openSourceTitle, widget: string }
               - { name: openSourceText, widget: string }
               - { name: openSourceCta, widget: string }
+              - { name: downloadModalEyebrow, widget: string }
               - { name: downloadModalTitle, widget: string }
+              - { name: downloadModalFor, widget: string }
               - { name: downloadModalMeta, widget: string }
               - { name: downloadModalAgain, widget: string }
               - { name: downloadModalStep1, widget: string }
