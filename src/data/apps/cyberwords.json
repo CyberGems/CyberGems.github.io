@@ -17,8 +17,8 @@
   },
   "bannerTitleAccent": "#33DEF0",
   "description": {
-    "en": "Point at a word in any Windows application, press a shortcut, and get its definition, translation, synonyms and antonyms in a compact panel next to the pointer. CyberWords is a lightweight desktop dictionary and translator built with Tauri 2 and React.\n\nFree public providers power every lookup behind a 30-day local SQLite cache and searchable history, so repeated lookups are instant and still readable if a service goes down. No accounts, no telemetry and every source can be switched off.",
-    "es": "Apunta a una palabra en cualquier aplicación de Windows, pulsa un atajo y obtén su definición, traducción, sinónimos y antónimos en un panel compacto junto al puntero. CyberWords es un diccionario y traductor de escritorio ligero creado con Tauri 2 y React.\n\nServicios públicos gratuitos respaldan cada consulta tras una caché SQLite local de 30 días y un historial buscable, así las búsquedas repetidas son instantáneas y siguen disponibles si un proveedor falla. Sin cuentas, sin telemetría y con cada fuente desactivable."
+    "en": "Point at a word in a Windows application, press a shortcut, and read its definition, translation, synonyms and antonyms in a compact panel beside the pointer. CyberWords is a lightweight desktop dictionary and translator built with Tauri 2 and React, with three capture routes (UI Automation, Win32 and MSAA), optional modifier+click lookup and a manual search fallback whenever an app exposes no text.\n\nFree keyless services power lookups in both directions across 21 languages, behind a 30-day local SQLite cache and a searchable history with saved words, so repeat lookups are instant and cached answers survive provider outages. Google Translate, MyMemory, Datamuse and Wiktionary can each be switched off in Settings while Free Dictionary API stays on for English definitions; there are no accounts, no telemetry and no cloud sync.",
+    "es": "Apunta a una palabra en una aplicación de Windows, pulsa un atajo y lee su definición, traducción, sinónimos y antónimos en un panel compacto junto al puntero. CyberWords es un diccionario y traductor de escritorio ligero creado con Tauri 2 y React, con tres rutas de captura (UI Automation, Win32 y MSAA), consulta opcional con modificador+clic y búsqueda manual de respaldo cuando una aplicación no expone texto.\n\nServicios públicos gratuitos sin clave realizan consultas en ambos sentidos en 21 idiomas, respaldados por una caché SQLite local de 30 días y un historial buscable con palabras guardadas, así las consultas repetidas son instantáneas y las respuestas en caché sobreviven a fallos de proveedores. Google Translate, MyMemory, Datamuse y Wiktionary se pueden desactivar por separado en Ajustes, mientras Free Dictionary API sigue activo para definiciones en inglés; sin cuentas, sin telemetría y sin nube."
   },
   "highlightsTitle": {
     "en": "Point, press a shortcut, read right beside the cursor",
@@ -32,8 +32,8 @@
         "es": "Captura inteligente multicapa"
       },
       "text": {
-        "en": "Captures the word under your pointer across browsers, Office, Electron and classic Win32 apps using UI Automation, Win32 and MSAA, plus optional modifier+click.",
-        "es": "Captura la palabra bajo el puntero en navegadores, Office, Electron y aplicaciones Win32 clásicas mediante UI Automation, Win32 y MSAA, además de modificador+clic opcional."
+        "en": "Reads the word under your pointer in browsers, Office, Electron, WinUI and classic Win32 apps through UI Automation, Win32 EM_CHARFROMPOS and a single-word MSAA fallback, with optional modifier+click and a manual search fallback when no text tree exists.",
+        "es": "Lee la palabra bajo el puntero en navegadores, Office, Electron, WinUI y aplicaciones Win32 clásicas mediante UI Automation, Win32 EM_CHARFROMPOS y un respaldo MSAA de una sola palabra, con modificador+clic opcional y búsqueda manual cuando no existe un árbol de texto."
       }
     },
     {
@@ -43,8 +43,8 @@
         "es": "Fichas completas de palabra"
       },
       "text": {
-        "en": "Read part of speech, definitions, translations and examples on one card, copy synonyms and antonyms with one click, and hear TTS pronunciation with Windows voice fallback.",
-        "es": "Consulta categoría gramatical, definiciones, traducciones y ejemplos en una sola ficha, copia sinónimos y antónimos con un clic y escucha la pronunciación TTS con respaldo de voces de Windows."
+        "en": "One compact card shows part of speech, candidate and reverse translations, definitions, examples, phonetics and clickable synonym/antonym chips that copy on click; pronounce results with Google TTS or Windows voices, with clear notices when a provider misses.",
+        "es": "Una ficha compacta muestra categoría gramatical, traducciones candidatas e inversas, definiciones, ejemplos, transcripción fonética y chips de sinónimos/antónimos que copian al hacer clic; pronuncia con TTS de Google o voces de Windows y muestra avisos claros cuando un proveedor falla."
       }
     },
     {
@@ -54,8 +54,8 @@
         "es": "Caché local e historial privados"
       },
       "text": {
-        "en": "Free keyless providers back a 30-day local SQLite cache and searchable history with saved words. No accounts, no cloud sync and no telemetry.",
-        "es": "Fuentes gratuitas sin clave respaldan una caché SQLite local de 30 días e historial buscable con palabras guardadas. Sin cuentas, sin nube y sin telemetría."
+        "en": "Free keyless services back a 30-day local SQLite cache and searchable history where saved words survive trims and clears. Turn four sources on or off individually; no accounts, no cloud sync and no telemetry.",
+        "es": "Servicios públicos gratuitos sin clave respaldan una caché SQLite local de 30 días y un historial buscable donde las palabras guardadas sobreviven a recortes y borrados. Activa o desactiva cuatro fuentes por separado; sin cuentas, sin nube y sin telemetría."
       }
     }
   ],
@@ -65,40 +65,136 @@
   },
   "features": [
     {
-      "en": "Global shortcut (Alt+Shift+D) to look up the word under the pointer without stealing focus",
-      "es": "Atajo global (Alt+Shift+D) para consultar la palabra bajo el puntero sin robar el foco"
+      "en": "Global shortcut (Alt+Shift+D) reads the word under the pointer and opens a borderless panel beside it; both global shortcuts are configurable in Settings",
+      "es": "El atajo global (Alt+Shift+D) lee la palabra bajo el puntero y abre un panel sin bordes a su lado; ambos atajos globales se configuran en Ajustes"
     },
     {
-      "en": "Dedicated search panel shortcut (Alt+Shift+F) and optional modifier+click lookup (Alt as the default modifier, gesture off until enabled)",
-      "es": "Atajo para abrir el panel de búsqueda (Alt+Shift+F) y consulta opcional con modificador+clic (Alt como modificador por defecto, gesto desactivado hasta que se active)"
+      "en": "Global shortcut (Alt+Shift+F) opens the quick-search panel with the field focused for typing or pasting a word or short phrase",
+      "es": "El atajo global (Alt+Shift+F) abre el panel de búsqueda rápida con el campo enfocado para escribir o pegar una palabra o frase corta"
     },
     {
-      "en": "Three-layer Windows text capture (UI Automation, Win32 EM_CHARFROMPOS and MSAA) with manual search fallback",
-      "es": "Captura de texto en tres capas (UI Automation, Win32 EM_CHARFROMPOS y MSAA) con búsqueda manual de respaldo"
+      "en": "Three-route Windows capture cascade: UI Automation TextPattern for browsers, Office, WinUI and Electron, Win32 EM_CHARFROMPOS for classic edit controls, and a single-word MSAA fallback",
+      "es": "Cascada de captura de Windows en tres rutas: UI Automation TextPattern para navegadores, Office, WinUI y Electron, Win32 EM_CHARFROMPOS para controles de edición clásicos y un respaldo MSAA de una sola palabra"
     },
     {
-      "en": "Rich dictionary cards with translations, definitions, examples, clickable synonym/antonym copy chips and audio pronunciation",
-      "es": "Fichas de diccionario completas con traducciones, definiciones, ejemplos, chips clicables para copiar sinónimos/antónimos y pronunciación en audio"
+      "en": "Manual search fallback opens the search field with an explanation when no text route can read the source, such as terminals, games, canvas text or elevated windows",
+      "es": "La búsqueda manual de respaldo abre el campo de búsqueda con una explicación cuando ninguna ruta puede leer el origen, como terminales, juegos, texto en canvas o ventanas elevadas"
     },
     {
-      "en": "Free, keyless sources (Google Translate, MyMemory, Free Dictionary API, Wiktionary REST and Datamuse), each toggleable in Settings",
-      "es": "Fuentes gratuitas sin clave (Google Translate, MyMemory, Free Dictionary API, Wiktionary REST y Datamuse), cada una activable desde Ajustes"
+      "en": "Optional modifier+click lookup, off by default, with Ctrl, Alt (default) or Shift and left or right mouse button; unmodified clicks stay untouched and drags beyond 4 px are ignored",
+      "es": "Consulta opcional con modificador+clic, desactivada por defecto, con Ctrl, Alt (predeterminado) o Mayús y botón izquierdo o derecho; los clics sin modificar no se tocan y los arrastres de más de 4 px se ignoran"
     },
     {
-      "en": "30-day local SQLite cache and filterable history with pinned saved words",
-      "es": "Caché SQLite local de 30 días e historial filtrable con palabras guardadas fijadas"
+      "en": "Captured word stays selected and highlighted in the source app while the panel is open when the app exposes a selectable range",
+      "es": "La palabra capturada permanece seleccionada y resaltada en la aplicación de origen mientras el panel está abierto cuando la app expone un rango seleccionable"
     },
     {
-      "en": "Interface in six languages (English, Spanish, German, French, Italian and Brazilian Portuguese), 3 themes (CyberWords, Gray and Light) plus System, system tray mode and portable ZIP edition",
-      "es": "Interfaz en seis idiomas (inglés, español, alemán, francés, italiano y portugués de Brasil), 3 temas (CyberWords, Gris y Claro) más Sistema, modo en bandeja del sistema y edición portable en ZIP"
+      "en": "Borderless, transparent, always-on-top panel placed beside the pointer on the cursor monitor, flipped and clamped inside the work area with per-monitor DPI support",
+      "es": "Panel sin bordes, transparente y siempre visible colocado junto al puntero en el monitor del cursor, volteado y ajustado al área de trabajo con DPI por monitor"
     },
     {
-      "en": "Seven accent tints for CyberWords and Light; Gray stays silver and System follows Windows",
-      "es": "Siete tintes de acento para CyberWords y Claro; Gris sigue plateado y Sistema sigue a Windows"
+      "en": "Persistent pin state, hide-when-loses-focus option (on by default) and an optional Keep the panel open until dismissed default",
+      "es": "Estado de fijado persistente, opción de ocultar al perder el foco (activada por defecto) y opción de mantener el panel abierto hasta cerrarlo como comportamiento predeterminado"
     },
     {
-      "en": "Three-step first-run guide for language, theme, tint, shortcuts and click capture, reopenable from About",
-      "es": "Guía de primer arranque en tres pasos para idioma, tema, tinte, atajos y captura con clic, reabrible desde Acerca de"
+      "en": "Inline language-pair bar in the search and lookup views for source (Auto plus 21 languages) and target (21 languages) without opening Settings",
+      "es": "Barra de par de idiomas en las vistas de búsqueda y consulta para origen (Auto más 21 idiomas) y destino (21 idiomas) sin abrir Ajustes"
+    },
+    {
+      "en": "Rich dictionary card with headword phonetics, part of speech, candidate and reverse translations, definitions (up to 6), examples, synonyms (up to 14) and antonyms (up to 10)",
+      "es": "Ficha de diccionario completa con transcripción fonética, categoría gramatical, traducciones candidatas e inversas, definiciones (hasta 6), ejemplos, sinónimos (hasta 14) y antónimos (hasta 10)"
+    },
+    {
+      "en": "Click any translation, candidate term, synonym or antonym chip to copy it to the clipboard, or switch clicks to run a new lookup instead",
+      "es": "Haz clic en cualquier traducción, término candidato, sinónimo o antónimo para copiarlo al portapapeles, o cambia los clics para lanzar una nueva consulta"
+    },
+    {
+      "en": "Pronunciation with Google Translate TTS when Google is enabled and installed Windows voices offline or with Google off; clicking the speaker again stops the clip",
+      "es": "Pronunciación con TTS de Google Translate cuando Google está activado y voces de Windows instaladas sin conexión o con Google desactivado; pulsar de nuevo el altavoz detiene la reproducción"
+    },
+    {
+      "en": "Honest results with Data from provider attribution, collapsible notices for services that did not answer, a missing-translation explanation and an explicit error when nothing answered",
+      "es": "Resultados transparentes con atribución de proveedor «Datos de», avisos plegables de servicios que no respondieron, explicación cuando falta la traducción y error explícito cuando nada respondió"
+    },
+    {
+      "en": "Five free keyless services: Google Translate (unofficial gtx endpoint, richest cards and TTS), MyMemory fallback (5,000 characters/day, 50,000 with optional email), Free Dictionary API, Wiktionary REST and Datamuse",
+      "es": "Cinco servicios gratuitos sin clave: Google Translate (endpoint gtx no oficial, fichas más ricas y TTS), respaldo MyMemory (5.000 caracteres al día, 50.000 con correo opcional), Free Dictionary API, Wiktionary REST y Datamuse"
+    },
+    {
+      "en": "Four source switches in Settings for Google Translate, MyMemory, Datamuse and Wiktionary; Free Dictionary API stays on for English definitions",
+      "es": "Cuatro interruptores de fuentes en Ajustes para Google Translate, MyMemory, Datamuse y Wiktionary; Free Dictionary API sigue activo para definiciones en inglés"
+    },
+    {
+      "en": "Interface in six languages (English, Spanish, German, French, Italian and Brazilian Portuguese) with system-language detection, instant switching and a six-language installer; German, French, Italian and Portuguese await native review",
+      "es": "Interfaz en seis idiomas (inglés, español, alemán, francés, italiano y portugués de Brasil) con detección del idioma del sistema, cambio instantáneo e instalador en seis idiomas; alemán, francés, italiano y portugués siguen pendientes de revisión nativa"
+    },
+    {
+      "en": "Three theme faces (CyberWords, Gray and Light) plus System, which follows Windows dark/light mode and shows its resolved face; Settings theme cards preview real tokens with the active tint",
+      "es": "Tres aspectos de tema (CyberWords, Gris y Claro) más Sistema, que sigue el modo claro u oscuro de Windows y muestra su aspecto resuelto; las tarjetas de tema de Ajustes previsualizan los tokens reales con el tinte activo"
+    },
+    {
+      "en": "Ten accent tints (Cyan, Blue, Violet, Pink, Rose, Red, Coral, Amber, Green and Silver) across all three themes including Gray; Silver gives a monochrome Gray, and System applies the tint to its resolved face",
+      "es": "Diez tintes de acento (Cian, Azul, Violeta, Fucsia, Rosa, Rojo, Coral, Ámbar, Verde y Plata) en los tres temas incluido Gris; Plata ofrece un Gris monocromo y Sistema aplica el tinte a su aspecto resuelto"
+    },
+    {
+      "en": "Searchable Settings filters all six sections (General, Shortcuts, Capture, Sources, Data, About) as you type across labels, hints, options and section titles, with accent-insensitive matching, result counts and Ctrl+F",
+      "es": "La búsqueda en Ajustes filtra las seis secciones (General, Atajos, Captura, Fuentes, Datos y Acerca de) mientras escribes por etiquetas, pistas, opciones y títulos de sección, sin distinguir mayúsculas ni acentos, con recuento de resultados y Ctrl+F"
+    },
+    {
+      "en": "Auto-saved Settings cover theme and tint previews, interface and translation languages, shortcut recorders, click-capture options, pin and hide-on-blur behavior, copy-on-click, source switches, history limit, cache cleanup, profile path and updates",
+      "es": "Ajustes con guardado automático para vistas previas de tema y tinte, idiomas de interfaz y traducción, grabadores de atajos, captura con clic, fijado y ocultar al perder el foco, copiar al hacer clic, fuentes, límite de historial, limpieza de caché, ruta del perfil y actualizaciones"
+    },
+    {
+      "en": "30-day local SQLite lookup cache serves repeat lookups instantly and keeps cached cards readable if a provider fails; entries are versioned and source-aware so disabling a source stops serving its cached cards",
+      "es": "Caché local SQLite de 30 días que sirve consultas repetidas al instante y mantiene legibles las fichas si falla un proveedor; las entradas tienen versión y fuentes, así desactivar una fuente deja de servir sus fichas"
+    },
+    {
+      "en": "Searchable local history lists newest first with saved words on top, moves repeat lookups to the top without duplicates, filters literally (including % and _), offers a saved-only filter and re-runs lookups on row click",
+      "es": "Historial local buscable ordenado del más reciente al más antiguo con palabras guardadas arriba, mueve consultas repetidas arriba sin duplicados, filtra literalmente (incluidos % y _), ofrece filtro de guardadas y relanza consultas al hacer clic"
+    },
+    {
+      "en": "Saved words (bookmarks) survive history trims, history clears and repeat lookups; history limit is configurable from 50 to 5,000 entries (default 500) and Clear history keeps every saved word",
+      "es": "Las palabras guardadas (marcadores) sobreviven a recortes, borrados del historial y consultas repetidas; el límite del historial se configura entre 50 y 5.000 entradas (500 por defecto) y Borrar historial conserva todas las guardadas"
+    },
+    {
+      "en": "Settings shows the active profile database path with a copy button: %APPDATA%\\CyberWords\\cyberwords.db for installed builds or a data folder beside CyberWords.exe for the portable build",
+      "es": "Ajustes muestra la ruta de la base de datos activa con botón de copiar: %APPDATA%\\CyberWords\\cyberwords.db en instalaciones o una carpeta data junto a CyberWords.exe en portable"
+    },
+    {
+      "en": "Single-instance tray app that starts without a main window: left-click opens search and right-click opens a themed in-panel menu with Search, History, Settings, Help, update, pin state and Quit",
+      "es": "Aplicación de bandeja de instancia única que inicia sin ventana principal: clic izquierdo abre la búsqueda y clic derecho abre un menú temático dentro del panel con Búsqueda, Historial, Ajustes, Ayuda, actualización, estado de fijado y Salir"
+    },
+    {
+      "en": "Animated first-run tray-pin reminder shows how to drag CyberWords out of the Windows overflow menu, with Don't show again, Got it and Open Windows Settings",
+      "es": "Aviso animado de primer inicio para fijar el icono en la bandeja que muestra cómo arrastrar CyberWords fuera del desbordamiento de Windows, con No volver a mostrar, Entendido y Abrir ajustes de Windows"
+    },
+    {
+      "en": "Searchable keyboard shortcuts sheet (Alt+K, panel Help menu or tray Help) groups global, panel, search, settings and dialog shortcuts with type-to-search and Escape layering",
+      "es": "Hoja de atajos de teclado buscable (Alt+K, menú Ayuda del panel o Ayuda de la bandeja) agrupada por atajos globales, panel, búsqueda, ajustes y diálogos, con búsqueda al escribir y Escape por capas"
+    },
+    {
+      "en": "Keyboard-first panel shortcuts: Alt+P pin, Alt+H history, Alt+S settings, Alt+B back to search, Alt+W close, Alt+K shortcuts, Enter to look up and typing to return to search",
+      "es": "Atajos del panel pensados para teclado: Alt+P fijar, Alt+H historial, Alt+S ajustes, Alt+B volver a búsqueda, Alt+W cerrar, Alt+K atajos, Enter para consultar y escribir para volver a la búsqueda"
+    },
+    {
+      "en": "Three-step first-run guide for interface language, theme and tint, translation languages, default shortcut review and modifier+click, with Skip, Esc and replay from Settings → About, panel Help or tray Help",
+      "es": "Guía inicial de tres pasos para idioma de interfaz, tema y tinte, idiomas de traducción, revisión de atajos predeterminados y modificador+clic, con Omitir, Esc y repetición desde Ajustes → Acerca de, Ayuda del panel o Ayuda de la bandeja"
+    },
+    {
+      "en": "Windows 10/11 x64 NSIS installer with a six-language selector and per-user or per-machine install, or portable ZIP with its own data folder, WebView2 handling and SHA-256 checksums in SHA256SUMS.txt",
+      "es": "Instalador NSIS para Windows 10/11 x64 con selector de seis idiomas e instalación por usuario o por equipo, o ZIP portable con su propia carpeta data, compatibilidad con WebView2 y sumas SHA-256 en SHA256SUMS.txt"
+    },
+    {
+      "en": "In-app updates check automatically three seconds after startup against a minisign-signed manifest; the notice shows version comparison, release highlights, progress, cancel, Install and restart, Later, Skip this version and retry; portable builds update manually",
+      "es": "Las actualizaciones integradas comprueban automáticamente tres segundos después del inicio contra un manifiesto firmado con minisign; el aviso muestra comparación de versiones, novedades, progreso, cancelar, Instalar y reiniciar, Más tarde, Omitir esta versión y reintento; la versión portable se actualiza a mano"
+    },
+    {
+      "en": "Local-first privacy with no accounts, telemetry, analytics, cloud sync or backup service; only looked-up text, language pair and User-Agent reach the chosen service, MyMemory email only when entered, and pronunciation only on click",
+      "es": "Privacidad local primero sin cuentas, telemetría, analítica, nube ni copias automáticas; solo el texto consultado, el par de idiomas y el User-Agent llegan al servicio elegido, el correo de MyMemory solo si se escribe y la pronunciación solo al pulsar"
+    },
+    {
+      "en": "Themed in-panel context menu on every text field with Undo, Redo, Cut, Copy, Paste, Select all and Delete, plus themed dialogs and keyboard-navigable Help and tray menus",
+      "es": "Menú contextual temático en todos los campos de texto con Deshacer, Rehacer, Cortar, Copiar, Pegar, Seleccionar todo y Eliminar, además de diálogos temáticos y menús de Ayuda y bandeja navegables por teclado"
     }
   ],
   "useCases": {
@@ -110,8 +206,8 @@
           "es": "Lectores e investigadores"
         },
         "text": {
-          "en": "Look up unfamiliar terms in papers, PDFs and web articles without losing your place or switching windows.",
-          "es": "Consulta términos desconocidos en artículos, PDF y páginas web sin perder el hilo ni cambiar de ventana."
+          "en": "Look up unfamiliar terms in papers, PDFs and web articles from a panel over the page, with the captured word highlighted in apps that support text ranges.",
+          "es": "Consulta términos desconocidos en artículos, PDF y páginas web desde un panel sobre la página, con la palabra capturada resaltada en las aplicaciones que permiten seleccionar rangos de texto."
         }
       },
       {
@@ -121,8 +217,8 @@
           "es": "Traductores y estudiantes de idiomas"
         },
         "text": {
-          "en": "Compare bilingual translations, reverse equivalents, definitions, phonetic transcription and audio side by side.",
-          "es": "Compara traducciones bilingües, equivalencias inversas, definiciones, transcripción fonética y audio en un mismo lugar."
+          "en": "Compare translations in both directions across 21 languages with reverse equivalents, definitions, phonetics and audio on one card.",
+          "es": "Compara traducciones en ambos sentidos en 21 idiomas con equivalencias inversas, definiciones, fonética y audio en una sola ficha."
         }
       },
       {
@@ -132,8 +228,8 @@
           "es": "Usuarios diarios de Windows"
         },
         "text": {
-          "en": "Keep a fast, quiet dictionary ready in the system tray whenever a word needs a quick check.",
-          "es": "Ten siempre listo un diccionario rápido y discreto en la bandeja del sistema para cualquier consulta puntual."
+          "en": "Keep a fast, quiet dictionary ready in the system tray, with a searchable history and saved words for terms you check often.",
+          "es": "Ten siempre listo un diccionario rápido y discreto en la bandeja del sistema, con historial buscable y palabras guardadas para los términos que consultas a menudo."
         }
       }
     ],
@@ -145,8 +241,8 @@
           "es": "Consultar un término sin salir de tu ventana"
         },
         "text": {
-          "en": "Point at any word and press Alt+Shift+D to open a borderless card right beside the cursor.",
-          "es": "Apunta a cualquier palabra y pulsa Alt+Shift+D para abrir una ficha sin bordes justo al lado del cursor."
+          "en": "Point at any word and press Alt+Shift+D to open a borderless card right beside the cursor; if capture is unavailable, the search field is ready.",
+          "es": "Apunta a cualquier palabra y pulsa Alt+Shift+D para abrir una ficha sin bordes justo al lado del cursor; si la captura no está disponible, el buscador queda listo."
         }
       },
       {
@@ -156,19 +252,19 @@
           "es": "Escuchar la pronunciación y copiar sinónimos"
         },
         "text": {
-          "en": "Play spoken pronunciation and click any synonym or antonym chip to copy it straight to the clipboard.",
-          "es": "Reproduce la pronunciación hablada y haz clic en cualquier chip de sinónimo o antónimo para copiarlo directo al portapapeles."
+          "en": "Play spoken pronunciation and click any synonym or antonym chip to copy it to the clipboard by default, or switch clicks to run a new lookup.",
+          "es": "Reproduce la pronunciación hablada y haz clic en cualquier chip de sinónimo o antónimo para copiarlo al portapapeles por defecto, o cambia los clics para lanzar una nueva consulta."
         }
       },
       {
         "icon": "💾",
         "title": {
-          "en": "Revisit saved lookups offline",
-          "es": "Revisar consultas guardadas sin conexión"
+          "en": "Revisit saved words",
+          "es": "Revisar palabras guardadas"
         },
         "text": {
-          "en": "Star important entries so they stay in your searchable local history even after routine history trims.",
-          "es": "Guarda entradas importantes para mantenerlas en tu historial local buscable incluso tras limpiar entradas antiguas."
+          "en": "Save important entries with the bookmark so they survive history trims and clears, then revisit them from searchable local history.",
+          "es": "Guarda entradas importantes con el marcador para que sobrevivan a recortes y borrados del historial y vuelve a ellas desde el historial local buscable."
         }
       }
     ]
