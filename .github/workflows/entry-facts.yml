@@ -91,3 +91,6 @@ jobs:
         env:
           APP_ROOT: .apps
         run: node --test scripts/check-app-entries.checks.mjs
+
+      - name: Test the docs verifier
+        run: npm run docs:test
