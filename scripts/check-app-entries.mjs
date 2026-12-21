@@ -46,6 +46,7 @@ const wikisDir = path.join('wikis');
 /** Repository directory for each slug, as checked out beside this project. */
 const REPO_DIRS = {
   cyberclock: 'CyberClock',
+  cyberwall: 'CyberWall',
   cybertray: 'CyberTray',
   cyberlauncher: 'CyberLauncher',
   cybermanager: 'CyberManager',
@@ -80,6 +81,30 @@ function matchNumber(text, pattern, group = 1) {
   // Reuse the claim normalizer so a source constant written as 25_000 reads the
   // same way as the page's "25,000".
   return match ? asNumber(match[group]) : null;
+}
+
+/** Count the values of a single-line theme enum, or null when the shape changes. */
+function countThemeFaces(source, enumName = 'AppTheme') {
+  if (!source) return null;
+  const match = source.match(new RegExp(`enum\\s+${enumName}\\s*\\{([^}]*)\\}`));
+  if (!match) return null;
+  const values = match[1].split(',').map((value) => value.trim()).filter(Boolean);
+  return values.length || null;
+}
+
+/** Count Entry("id", ...) rows in the AccentTints.All table. */
+function countAccentTints(source) {
+  if (!source) return null;
+  const block = source.match(/public static readonly Tint\[\]\s+All\s*=\s*\[([\s\S]*?)\];/);
+  return block ? count(block[1], /\bEntry\("/g) : null;
+}
+
+function themeFaceCount(appDir, appName) {
+  return countThemeFaces(readSibling(appDir, `src/${appName}.Common/Settings/AppSettings.cs`));
+}
+
+function accentTintCount(appDir, appName) {
+  return countAccentTints(readSibling(appDir, `src/${appName}.UI/Services/AccentTints.cs`));
 }
 
 function featureOf(entry, claim) {
@@ -154,6 +179,15 @@ const PROBES = [
     ],
   },
   {
+    slug: 'cyberwall',
+    claims: [
+      {
+        claim: /(\w+) themes \(CyberWall, Gray and Light\) with (\w+) accent tints/i,
+        derive: 'cyberwall-appearance',
+      },
+    ],
+  },
+  {
     slug: 'cybertray',
     claims: [
       {
@@ -206,6 +240,10 @@ const PROBES = [
           const collector = readSibling('CyberManager', 'src/CyberManager.Core/Engine/DiskMetricsCollector.cs');
           return collector ? matchNumber(collector, /SampleInterval\s*=\s*TimeSpan\.FromMilliseconds\((\d+)\)/) : null;
         },
+      },
+      {
+        claim: /(\w+) themes \(CyberManager, Gray and Light\) with (\w+) accent tints/i,
+        derive: 'cybermanager-appearance',
       },
     ],
   },
@@ -401,6 +439,23 @@ const README_PROBES = [
     ],
   },
   {
+    slug: 'cyberwall',
+    claims: [
+      {
+        file: 'README.md',
+        claim: new RegExp(`\\b(\\d+|${WORD_ALTERNATION})\\b Accent Tints`, 'gi'),
+        derive: 'cyberwall-accent-tints',
+      },
+    ],
+  },
+  {
+    slug: 'cybermanager',
+    claims: [
+      { file: 'README.md', claim: /(\d+) Themes\b/gi, derive: 'cybermanager-theme-faces' },
+      { file: 'README.md', claim: /(\d+) Accent Tints\b/gi, derive: 'cybermanager-accent-tints' },
+    ],
+  },
+  {
     slug: 'cybertray',
     claims: [{ file: 'README.md', claim: /(\d+) accent colors/g, derive: 'cybertray-accents' }],
   },
@@ -496,6 +551,20 @@ const DERIVATIONS = {
       .map(([opacity]) => opacity)
       .sort((a, b) => b - a);
     return [...everywhere, ...seconds, ...shortOnly, seconds[0]];
+  },
+  'cyberwall-theme-faces': () => themeFaceCount('CyberWall', 'CyberWall'),
+  'cyberwall-accent-tints': () => accentTintCount('CyberWall', 'CyberWall'),
+  'cyberwall-appearance': () => {
+    const themes = themeFaceCount('CyberWall', 'CyberWall');
+    const tints = accentTintCount('CyberWall', 'CyberWall');
+    return themes === null || tints === null ? null : [themes, tints];
+  },
+  'cybermanager-theme-faces': () => themeFaceCount('CyberManager', 'CyberManager'),
+  'cybermanager-accent-tints': () => accentTintCount('CyberManager', 'CyberManager'),
+  'cybermanager-appearance': () => {
+    const themes = themeFaceCount('CyberManager', 'CyberManager');
+    const tints = accentTintCount('CyberManager', 'CyberManager');
+    return themes === null || tints === null ? null : [themes, tints];
   },
   'cybertray-accents': () => {
     const panel = readSibling('CyberTray', 'src/components/SettingsAppearanceTab.tsx');
@@ -611,6 +680,17 @@ const WIKI_PROBES = [
     ],
   },
   {
+    slug: 'cyberwall',
+    dir: 'cyberwall',
+    claims: [
+      {
+        pages: ['Home'],
+        claim: /(\w+) theme cards and (\w+) accent tints/gi,
+        derive: 'cyberwall-appearance',
+      },
+    ],
+  },
+  {
     slug: 'cybertray',
     dir: 'cybertray',
     claims: [
@@ -674,6 +754,21 @@ const WIKI_PROBES = [
           const source = readSibling('CyberManager', 'src/CyberManager.Common/Settings/AppSettings.cs');
           return source ? matchNumber(source, /MaxRecentTasks\s*=\s*(\d+)/) : null;
         },
+      },
+      {
+        pages: ['Home'],
+        claim: /(\d+) themes and (\d+) accent tints/gi,
+        derive: 'cybermanager-appearance',
+      },
+      {
+        pages: ['Features'],
+        claim: /(\w+) theme previews and (\w+) accent tint swatches/gi,
+        derive: 'cybermanager-appearance',
+      },
+      {
+        pages: ['Settings'],
+        claim: /(\w+) accent tints/gi,
+        derive: 'cybermanager-accent-tints',
       },
     ],
   },
