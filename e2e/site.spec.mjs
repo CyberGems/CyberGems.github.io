@@ -164,6 +164,8 @@ test('404 pages omit canonical and use the locale of the missing URL', async ({ 
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   await expect(page.locator('[data-404-locale="en"] h1')).toBeVisible();
   await expect(page.locator('[data-404-locale="es"] h1')).toBeHidden();
+  await expect(page.locator('header a[lang="en"]')).toHaveAttribute('href', '/');
+  await expect(page.locator('header a[lang="es"]')).toHaveAttribute('href', '/es/');
 
   const html = fs.readFileSync(path.resolve(import.meta.dirname, '..', 'dist', '404.html'), 'utf8');
   await page.route('**/es/nope', (route) => route.fulfill({ status: 404, contentType: 'text/html', body: html }));
@@ -173,8 +175,61 @@ test('404 pages omit canonical and use the locale of the missing URL', async ({ 
   expect(await page.locator('meta[property="og:url"]').getAttribute('content')).toBe(`${baseURL}/es/nope`);
   await expect(page.locator('[data-404-locale="es"] h1')).toBeVisible();
   await expect(page.locator('[data-404-locale="en"] h1')).toBeHidden();
+  await expect(page.locator('header a[lang="en"]')).toHaveAttribute('href', '/');
+  await expect(page.locator('header a[lang="es"]')).toHaveAttribute('href', '/es/');
   await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
   await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(0);
+
+  await page.goto('/es/404/', { waitUntil: 'load' });
+  await expect(page.locator('html')).toHaveAttribute('lang', 'es');
+  await expect(page.locator('header a[lang="en"]')).toHaveAttribute('href', '/');
+  await expect(page.locator('header a[lang="es"]')).toHaveAttribute('href', '/es/');
+});
+
+test('desktop header keeps logo and navigation apart at 1280 and 1440', async ({ page, baseURL }, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop', 'Desktop header check runs on desktop');
+  const { pageErrors, sameOriginFailures } = attachMonitors(page, baseURL);
+
+  for (const width of [1280, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const route of ['/', '/es/']) {
+      await page.goto(route, { waitUntil: 'load' });
+      await expect(page.locator('[data-mobile-menu-toggle]')).toBeHidden();
+      await expect(page.locator('[data-apps-toggle]')).toBeVisible();
+      await expect(page.locator('header a[lang="en"]')).toBeVisible();
+      await expect(page.locator('header a[lang="es"]')).toBeVisible();
+
+      const metrics = await page.evaluate(() => {
+        const nav = document.querySelector('header nav');
+        const logo = nav?.querySelector('a[aria-label="CyberGems"]');
+        const right = logo?.nextElementSibling;
+        const corner = document.querySelector('.github-corner');
+        if (!nav || !logo || !right || !corner) return null;
+        const items = Array.from(right.children).filter((el) => {
+          const style = window.getComputedStyle(el);
+          return style.display !== 'none' && style.visibility !== 'hidden' && el.getClientRects().length > 0;
+        });
+        const first = items[0]?.getBoundingClientRect();
+        const last = items[items.length - 1]?.getBoundingClientRect();
+        return {
+          itemCount: items.length,
+          gap: first ? first.left - logo.getBoundingClientRect().right : null,
+          rightEdge: last ? last.right : null,
+          navRight: nav.getBoundingClientRect().right,
+          cornerLeft: corner.getBoundingClientRect().left,
+        };
+      });
+
+      expect(metrics, `Header metrics missing at ${width}px on ${route}`).not.toBeNull();
+      expect(metrics.itemCount, `Desktop navigation is not visible at ${width}px on ${route}`).toBeGreaterThan(3);
+      expect(metrics.gap, `Logo overlaps navigation at ${width}px on ${route}`).toBeGreaterThanOrEqual(8);
+      expect(metrics.rightEdge, `Header items leave the nav at ${width}px on ${route}`).toBeLessThanOrEqual(metrics.navRight);
+      expect(metrics.rightEdge, `Header items overlap the GitHub corner at ${width}px on ${route}`).toBeLessThanOrEqual(metrics.cornerLeft);
+    }
+  }
+
+  expect(sameOriginFailures).toEqual([]);
+  expect(pageErrors).toEqual([]);
 });
 
 test('navigation landmark labels are localized on Spanish pages', async ({ page, baseURL }) => {
