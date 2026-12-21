@@ -61,6 +61,17 @@
         "en": "Your articles live in a local database, with backups and OPML export to help you keep control.",
         "es": "Tus artículos viven en una base de datos local, con copias de seguridad y exportación OPML para conservar el control."
       }
+    },
+    {
+      "icon": "@shield-check",
+      "title": {
+        "en": "Notifications that respect your focus",
+        "es": "Avisos que respetan tu concentración"
+      },
+      "text": {
+        "en": "Filter alerts by keyword and feed, snooze them, browse a searchable history and stay quiet during fullscreen games or videos.",
+        "es": "Filtra los avisos por palabra clave y feed, posponlos, consulta un historial con búsqueda y silencia las notificaciones durante juegos o vídeos a pantalla completa."
+      }
     }
   ],
   "featuresHeading": {
@@ -69,40 +80,76 @@
   },
   "features": [
     {
-      "en": "Subscribe to RSS, Atom, YouTube and Reddit sources",
-      "es": "Suscríbete a fuentes RSS, Atom, YouTube y Reddit"
+      "en": "Subscribe to RSS, Atom, YouTube and Reddit with automatic feed discovery and preview before subscribing",
+      "es": "Suscríbete a fuentes RSS, Atom, YouTube y Reddit con descubrimiento automático y vista previa antes de suscribirte"
+    },
+    {
+      "en": "YouTube channels, handles (@name), video URLs and playlists with CDN thumbnails and in-app or external playback, plus Reddit subreddits and user feeds with RSS/API fallback, image previews and removed-post filtering",
+      "es": "Canales de YouTube, handles (@name), URL de vídeos y listas de reproducción con miniaturas del CDN y reproducción en la app o en el navegador externo, además de subreddits y feeds de usuario de Reddit con respaldo RSS/API, vistas previas de imágenes y filtrado automático de publicaciones eliminadas"
     },
     {
       "en": "Import and export OPML while keeping your folder structure",
       "es": "Importa y exporta OPML conservando la estructura de carpetas"
     },
     {
-      "en": "Find articles across your library or search within an open article",
-      "es": "Encuentra artículos en tu biblioteca o busca dentro de uno abierto"
+      "en": "Feed Doctor diagnostics, configurable background polling intervals, fetch-on-startup delays, polling only while unfocused and per-feed or per-folder pause and resume",
+      "es": "Diagnóstico con Doctor de feeds, intervalos de sondeo configurables, retraso de la actualización al iniciar, sondeo solo cuando la ventana no está enfocada y pausa o reanudación por feed y por carpeta"
     },
     {
-      "en": "Filter notifications by keyword and snooze them when you need focus",
-      "es": "Filtra los avisos por palabras clave y posponlos cuando necesites concentrarte"
+      "en": "Search feeds in the sidebar by title or URL, with matching folders expanding automatically and new feeds scrolled into view",
+      "es": "Busca feeds en la barra lateral por título o URL, con las carpetas coincidentes desplegándose automáticamente y el feed recién añadido a la vista"
     },
     {
-      "en": "Organize with folders, favorites, read states and trash",
-      "es": "Organiza con carpetas, favoritos, estados de lectura y papelera"
+      "en": "Extract full article content in worker threads, with a retry when extraction fails",
+      "es": "Extrae el contenido completo de los artículos en hilos worker, con reintento cuando la extracción falla"
     },
     {
-      "en": "Search feeds in the sidebar by title or URL, with matching folders expanding automatically",
-      "es": "Busca feeds en la barra lateral por título o URL, con las carpetas coincidentes desplegándose automáticamente"
+      "en": "In-article search with Ctrl+F, real-time highlighting, match counter and next/previous cycling, plus a sticky reader header with back-to-top",
+      "es": "Búsqueda dentro del artículo con Ctrl+F, resaltado en tiempo real, contador de coincidencias y recorrido a la siguiente o anterior, más encabezado fijo del lector con volver arriba"
     },
     {
-      "en": "Watch videos with visual card badges and instant indexed media filtering",
-      "es": "Mira videos con insignias visuales en tarjetas y filtrado multimedia indexado al instante"
+      "en": "Select text in titles or articles to search, copy or translate it without leaving the reader",
+      "es": "Selecciona texto en títulos o artículos para buscarlo, copiarlo o traducirlo sin salir del lector"
+    },
+    {
+      "en": "Find articles across your library instantly with accent- and case-insensitive search, highlight priority topics with a star badge and apply mute rules that hide matching articles or mark them read",
+      "es": "Encuentra artículos al instante con búsqueda que ignora tildes y mayúsculas, resalta temas prioritarios con una insignia de estrella y aplica reglas de silencio que ocultan los artículos coincidentes o los marcan como leídos"
+    },
+    {
+      "en": "Organize with folders, favorites, read states and trash, pin favorite articles to the top of Favorites and auto-purge trash after 30 days",
+      "es": "Organiza con carpetas, favoritos, estados de lectura y papelera, fija artículos favoritos en la parte superior de Favoritos y purga la papelera automáticamente a los 30 días"
     },
     {
       "en": "Open articles in tabs with session restore and quick switcher",
       "es": "Abre artículos en pestañas con restauración de sesión y selector rápido"
     },
     {
-      "en": "Rotating status ticker with contextual time greetings and unread counts",
-      "es": "Barra de estado rotativa con saludos contextuales según la hora y artículos sin leer"
+      "en": "Choose three-panel, two-panel, one-panel Focus Reader or horizontal-split layouts, with virtualized lists and progressive rendering for large libraries",
+      "es": "Elige disposiciones de tres paneles, dos paneles, lector enfocado de un solo panel o división horizontal, con listas virtualizadas y renderizado progresivo para bibliotecas grandes"
+    },
+    {
+      "en": "Export the open article to a PDF file with its source, author, date and page numbers",
+      "es": "Exporta el artículo abierto a PDF con su fuente, autor, fecha y números de página"
+    },
+    {
+      "en": "Watch videos with visual card badges and instant indexed media filtering",
+      "es": "Mira videos con insignias visuales en tarjetas y filtrado multimedia indexado al instante"
+    },
+    {
+      "en": "Rotating status ticker with contextual time greetings, unread counts, sync status, active feeds and localized date",
+      "es": "Barra de estado rotativa con saludos contextuales según la hora, contador de artículos sin leer, estado de sincronización, feeds activos y fecha localizada"
+    },
+    {
+      "en": "Custom notification window with batching, action buttons and scroll-aware pause protection",
+      "es": "Ventana de notificación personalizada con agrupación, botones de acción y protección de pausa al desplazarse"
+    },
+    {
+      "en": "Keyword and feed filters for alerts, snooze with configurable duration, custom sounds, fullscreen suppression and multi-monitor display choice",
+      "es": "Filtros por palabras clave y feed para los avisos, posposición con duración configurable, sonidos personalizados, supresión durante pantalla completa y elección de monitor"
+    },
+    {
+      "en": "Searchable notification history with configurable limit and tray access, plus popup scale (80% to 130%), width and duration controls",
+      "es": "Historial de notificaciones con búsqueda, límite configurable y acceso desde la bandeja, además de escala (80 % al 130 %), ancho y duración configurables"
     },
     {
       "en": "Unified scan batches that deliver incoming updates sorted by newest first",
@@ -113,12 +160,40 @@
       "es": "Consulta artículos nuevos sin perder tu lugar en la lista de lectura"
     },
     {
-      "en": "Back up and restore your local library automatically",
-      "es": "Crea y restaura copias automáticas de tu biblioteca local"
+      "en": "System tray menu with show/hide, refresh, pause or resume feeds, notification history, settings, Help submenu, update check and CyberGems suite link",
+      "es": "Menú de bandeja del sistema con mostrar u ocultar, actualizar, pausar o reanudar feeds, historial de notificaciones, configuración, submenú Ayuda, comprobación de actualizaciones y acceso a la suite CyberGems"
     },
     {
-      "en": "Get started in seconds with a first-run wizard: language, theme and suggested feeds",
-      "es": "Empieza en segundos con un asistente de primera ejecución: idioma, tema y fuentes sugeridas"
+      "en": "Multi-monitor window memory restores the window to its previous display",
+      "es": "La memoria de ventana multi-monitor restaura la ventana en su pantalla anterior"
+    },
+    {
+      "en": "Configurable global hotkeys (Alt+Shift+R by default) and keyboard shortcuts, full keyboard navigation across lists, tabs, menus and dialogs, and a searchable keyboard shortcuts sheet opened with Ctrl+/",
+      "es": "Atajos globales configurables (Alt+Shift+R por defecto) y atajos de teclado configurables, navegación completa por teclado en listas, pestañas, menús y diálogos, y una hoja de atajos de teclado con búsqueda abierta con Ctrl+/"
+    },
+    {
+      "en": "Start with Windows, interactive auto-updates with release notes preview and version skip, and automatic detection of installed browsers (Chrome, Edge, Firefox, Brave, Opera, Vivaldi) or a custom executable",
+      "es": "Inicio con Windows, actualizaciones interactivas con vista previa de notas de versión y opción de omitir versión, y detección automática de navegadores instalados (Chrome, Edge, Firefox, Brave, Opera, Vivaldi) o ejecutable propio"
+    },
+    {
+      "en": "Three harmonious themes (CyberFeeds dark, Gray and Light) with nine accent tints, including Silver for monochrome gray",
+      "es": "Tres temas armónicos (CyberFeeds oscuro, Gris y Claro) con nueve tintes de acento, incluido Plata para un gris monocromático"
+    },
+    {
+      "en": "Interface scale with independent sidebar, article list and reader font sizes, plus reader line height, reading max width and in-app YouTube playback toggle",
+      "es": "Escala de interfaz con tamaños independientes para barra lateral, lista de artículos y lector, además de interlineado, ancho máximo de lectura y reproducción de YouTube en la app"
+    },
+    {
+      "en": "Six UI languages (English, Spanish, German, French, Italian and Brazilian Portuguese) with automatic system detection and a localized installer",
+      "es": "Seis idiomas de interfaz (inglés, español, alemán, francés, italiano y portugués de Brasil) con detección automática del sistema e instalador localizado"
+    },
+    {
+      "en": "First-run welcome wizard to pick language, theme and accent tint, then add suggested feeds, a custom URL or an OPML file; personalized greeting name and concise descriptions on Settings cards",
+      "es": "Asistente de bienvenida en el primer arranque para elegir idioma, tema y tinte de acento, y añadir fuentes sugeridas, una URL propia o un archivo OPML; nombre personalizado para saludos y descripciones breves en las tarjetas de Configuración"
+    },
+    {
+      "en": "Back up and restore your local library automatically: scheduled backups on startup, daily, weekly or monthly with rotation and a custom folder or drive, manual JSON export/import, in-app restore and delete, automatic cleanup of old read articles and a local SQLite database in WAL mode",
+      "es": "Crea y restaura copias de tu biblioteca local automáticamente: copias programadas al iniciar, a diario, cada semana o cada mes con rotación y carpeta o unidad propia, exportación e importación manual en JSON, restauración y borrado desde la app, limpieza automática de artículos leídos antiguos y base de datos SQLite local en modo WAL"
     }
   ],
   "useCases": {
