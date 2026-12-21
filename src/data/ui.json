@@ -275,7 +275,7 @@
     "commonQuestions": "Preguntas frecuentes",
     "catalogFilter": "Filtrar aplicaciones por uso",
     "catalogSearch": "Busca una aplicación o una tarea",
-    "catalogCount": "{count} aplicaciones disponibles",
+    "catalogCount": "{count} aplicaciones mostradas",
     "catalogEmpty": "No hay resultados. Prueba otra búsqueda o elige Todas las aplicaciones.",
     "featuresTitle": "Lo mejor de",
     "desktopApp": "Aplicación de escritorio",
