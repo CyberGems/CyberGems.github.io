@@ -55,36 +55,100 @@
       "es": "Estantería de accesos con búsqueda, categorías, arrastre e importación revisable desde Windows"
     },
     {
-      "en": "Filter the grid by destination: programs, Microsoft Store apps, Steam games, links, scripts or files",
-      "es": "Filtra la cuadrícula por destino: programas, aplicaciones de Microsoft Store, juegos de Steam, enlaces, scripts o archivos"
+      "en": "Filter the grid by destination: programs, Microsoft Store apps, Steam games, links, scripts, files and folders, with live counts for the current folder and search",
+      "es": "Filtra la cuadrícula por destino: programas, apps de Microsoft Store, juegos de Steam, enlaces, scripts, archivos y carpetas, con cuentas en vivo de la carpeta y la búsqueda actuales"
     },
     {
-      "en": "Watches the desktop and Start menu and offers to add anything new that appears",
-      "es": "Vigila el escritorio y el Menú Inicio y ofrece añadir lo que aparezca"
+      "en": "Windows Import & Sync scans Desktop, Start Menu, custom folders and Microsoft Store apps; later syncs add new shortcuts and update changed targets without overwriting folders, names, icons, hotkeys, favorites or usage stats, never delete missing items automatically and can undo the last import",
+      "es": "La Importación y sincronización de Windows revisa Escritorio, Menú Inicio, carpetas propias y apps de Microsoft Store; las sincronizaciones posteriores añaden accesos nuevos y actualizan destinos cambiados sin sobrescribir carpetas, nombres, iconos, atajos, favoritos ni estadísticas, nunca elimina ausentes automáticamente y permite deshacer la última importación"
     },
     {
-      "en": "Tray icon, hot corners and global hotkey (Alt+Shift+T)",
-      "es": "Icono en la bandeja, esquinas activas y atajo global (Alt+Shift+T)"
+      "en": "Real icons up to 256 px, Steam shortcuts resolve to the actual game executable and Store desktop shortcuts resolve to their app id, with icon refresh from the context menu",
+      "es": "Iconos reales hasta 256 px, los accesos de Steam resuelven al ejecutable real del juego y los accesos de escritorio de la Store resuelven a su identificador, con refresco de icono desde el menú contextual"
     },
     {
-      "en": "Live RAM and disk status, plus CPU, VRAM and uptime details",
-      "es": "Estado de RAM y disco en vivo, más datos de CPU, VRAM y tiempo de actividad"
+      "en": "New-item watcher for Desktop, Start Menu and Microsoft Store apps with a focus-safe notice and a notification center for undecided items, off by default",
+      "es": "Vigilante de elementos nuevos para Escritorio, Menú Inicio y apps de Microsoft Store con un aviso que no roba el foco y un centro de notificaciones para lo no decidido, desactivado por defecto"
     },
     {
-      "en": "Process viewer with kill functionality",
-      "es": "Visor de procesos con capacidad de finalizarlos"
+      "en": "First-run assistant to pick language, import shortcuts and set the global hotkey, reopenable from Settings",
+      "es": "Asistente de primer inicio para elegir idioma, importar accesos y definir el atajo global, reabrible desde Ajustes"
     },
     {
-      "en": "6 accent colors, custom backgrounds and grid or list layout",
-      "es": "6 colores de acento, fondos personalizados y vista de cuadrícula o lista"
+      "en": "Tray icon, configurable hot corners with delay and UAC secure-desktop guard, global hotkey (Alt+Shift+T) and optional Start with Windows in the tray",
+      "es": "Icono en la bandeja, esquinas activas configurables con retardo y protección ante UAC, atajo global (Alt+Shift+T) e inicio opcional con Windows en la bandeja"
     },
     {
-      "en": "Portable edition: one executable that keeps its data in a folder beside it",
-      "es": "Edición portable: un solo ejecutable que guarda sus datos en una carpeta junto a él"
+      "en": "Custom themed tray menu with visibility status, shelf toggle, recent-launch flyout with number keys 1 to 0, Help flyout and a tooltip synced to the configured hotkey",
+      "es": "Menú de bandeja personalizado y temático con estado de visibilidad, interruptor del estante, panel de lanzamientos recientes con teclas numéricas 1 a 0, panel de Ayuda y tooltip sincronizado con el atajo configurado"
     },
     {
-      "en": "Scheduled automatic backups with a custom destination folder, retention limits and one-click restore",
-      "es": "Copias automáticas programadas con carpeta de destino personalizada, límites de retención y restauración en un clic"
+      "en": "Nested folders, favorites, group launch, multi-selection with Ctrl+A and Shift-click, sort by name, most used or recently added, and a recent-launches strip",
+      "es": "Carpetas anidadas, favoritos, lanzamiento por grupos, selección múltiple con Ctrl+A y Mayús+clic, orden por nombre, más usados o añadidos recientemente y tira de lanzamientos recientes"
+    },
+    {
+      "en": "Real-time search, full keyboard control with arrows and Enter, per-shortcut global hotkeys and a working directory per shortcut",
+      "es": "Búsqueda en tiempo real, control total por teclado con flechas e Intro, atajo global por acceso y directorio de trabajo por acceso"
+    },
+    {
+      "en": "Context menu to launch, run as administrator, open file location, open containing folder, open a terminal there, refresh the icon, copy the path, edit, move to folder, toggle favorite, delete or end its process",
+      "es": "Menú contextual para lanzar, ejecutar como administrador, abrir la ubicación del archivo, abrir la carpeta contenedora, abrir una terminal ahí, refrescar el icono, copiar la ruta, editar, mover a carpeta, alternar favorito, eliminar o finalizar su proceso"
+    },
+    {
+      "en": "Shelf toolbar to switch grid or list, toggle the watcher and open the import without leaving the bar, plus an always-on-top pin and a resizable shelf",
+      "es": "Barra del estante para cambiar entre cuadrícula y lista, activar el vigilante y abrir la importación sin salir de la barra, además de fijado siempre visible y estante redimensionable"
+    },
+    {
+      "en": "Neural Telemetry with live RAM usage bar, CPU model and cores, per-drive disk space, background VRAM detection and system uptime",
+      "es": "Telemetría Neural con barra de uso de RAM en vivo, modelo y núcleos de CPU, espacio por unidad, detección de VRAM en segundo plano y tiempo de actividad del sistema"
+    },
+    {
+      "en": "Process Matrix with PID, name, memory, search and sort, and confirmed process termination",
+      "es": "Matriz de procesos con PID, nombre, memoria, búsqueda y ordenación, y finalización de procesos con confirmación"
+    },
+    {
+      "en": "Default, Gray and Light surface themes with 6 accent colors including Silver, gradient presets, 4 built-in image backgrounds with Light variants, custom image, blur, opacity and icon size",
+      "es": "Temas de superficie Predeterminado, Gris y Claro con 6 colores de acento incluido Plata, preajustes de degradado, 4 fondos de imagen integrados con variantes Claro, imagen propia, desenfoque, opacidad y tamaño de icono"
+    },
+    {
+      "en": "Grid or list layout, adjustable sort order and procedural background artwork in dark and Light variants",
+      "es": "Disposición en cuadrícula o lista, orden ajustable y arte de fondo procedural en variantes oscura y clara"
+    },
+    {
+      "en": "Open sound with the default chime or a custom MP3 or WAV file, with preview and restore default, plus folder navigation sounds",
+      "es": "Sonido al abrir con la campanada predeterminada o un archivo MP3 o WAV propio, con vista previa y restablecer predeterminado, más sonidos al navegar por carpetas"
+    },
+    {
+      "en": "Searchable Settings with Ctrl+F, per-tab titles and descriptions, and a searchable Keyboard Shortcuts sheet from Help or Ctrl+/",
+      "es": "Ajustes con búsqueda con Ctrl+F, títulos y descripciones por pestaña, y una hoja de Atajos de teclado con búsqueda desde Ayuda o con Ctrl+/"
+    },
+    {
+      "en": "Scheduled automatic backups every 6, 12 or 24 hours or 7 days, keeping 1, 3, 5 or 7 copies (3 by default) in a custom destination folder, with one-click restore that saves the current state first",
+      "es": "Copias automáticas programadas cada 6, 12 o 24 horas o 7 días, conservando 1, 3, 5 o 7 copias (3 por defecto) en una carpeta de destino propia, con restauración en un clic que guarda antes el estado actual"
+    },
+    {
+      "en": "Export and import the full configuration as JSON with embedded icons",
+      "es": "Exporta e importa toda la configuración como JSON con iconos integrados"
+    },
+    {
+      "en": "In-app updates from GitHub Releases with automatic check notifications, manual check from About and confirmed installation",
+      "es": "Actualizaciones en la app desde GitHub Releases con avisos de comprobación automática, comprobación manual desde Acerca de e instalación confirmada"
+    },
+    {
+      "en": "Portable edition: one executable that keeps its data in a folder beside it, with Start with Windows support",
+      "es": "Edición portable: un solo ejecutable que guarda sus datos en una carpeta junto a él, con soporte de inicio con Windows"
+    },
+    {
+      "en": "Six UI languages (English, Spanish, German, French, Italian and Brazilian Portuguese) with a localized six-language installer",
+      "es": "Seis idiomas de interfaz (inglés, español, alemán, francés, italiano y portugués de Brasil) con instalador localizado en seis idiomas"
+    },
+    {
+      "en": "Accessible by design: visible focus, real dialogs, screen reader announcements and full keyboard control",
+      "es": "Accesible por diseño: foco visible, diálogos reales, avisos para lectores de pantalla y control total por teclado"
+    },
+    {
+      "en": "About window with update checks, links and an optional GitHub Star action using your own GitHub CLI session",
+      "es": "Ventana Acerca de con comprobación de actualizaciones, enlaces y una acción opcional de estrella en GitHub con tu propia sesión de GitHub CLI"
     }
   ],
   "useCases": {
