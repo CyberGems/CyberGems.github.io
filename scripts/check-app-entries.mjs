@@ -52,6 +52,7 @@ const REPO_DIRS = {
   cybermanager: 'CyberManager',
   cybernotes: 'CyberNotes',
   cyberpaste: 'CyberPaste',
+  cyberfiles: 'CyberFiles',
   cyberpdf: 'CyberPDF',
   cybergo: 'CyberGo',
   cyberwords: 'CyberWords',
@@ -83,12 +84,15 @@ function matchNumber(text, pattern, group = 1) {
   return match ? asNumber(match[group]) : null;
 }
 
-/** Count the values of a single-line theme enum, or null when the shape changes. */
+/** Count the values of a theme enum, ignoring comments, or null when the shape changes. */
 function countThemeFaces(source, enumName = 'AppTheme') {
   if (!source) return null;
-  const match = source.match(new RegExp(`enum\\s+${enumName}\\s*\\{([^}]*)\\}`));
+  const match = source.match(new RegExp(`enum\\s+${enumName}\\s*\\{([\\s\\S]*?)\\}`));
   if (!match) return null;
-  const values = match[1].split(',').map((value) => value.trim()).filter(Boolean);
+  const body = match[1]
+    .replace(/\/\/\/?.*$/gm, '')
+    .replace(/\/\*[\s\S]*?\*\//g, '');
+  const values = body.split(',').map((value) => value.trim()).filter(Boolean);
   return values.length || null;
 }
 
@@ -97,6 +101,36 @@ function countAccentTints(source) {
   if (!source) return null;
   const block = source.match(/public static readonly Tint\[\]\s+All\s*=\s*\[([\s\S]*?)\];/);
   return block ? count(block[1], /\bEntry\("/g) : null;
+}
+
+/** Count identifiers in a C# IReadOnlyList<string> All = [...] list. */
+function countStringListAll(source) {
+  if (!source) return null;
+  const block = source.match(/IReadOnlyList<string>\s+All\s*=\s*\[([\s\S]*?)\];/);
+  if (!block) return null;
+  const values = block[1].split(',').map((value) => value.trim()).filter(Boolean);
+  return values.length || null;
+}
+
+/** Count ids in a TypeScript TINT_IDS = [...] as const list. */
+function countTintIds(source) {
+  if (!source) return null;
+  const block = source.match(/TINT_IDS\s*=\s*\[([\s\S]*?)\]\s*as const;/);
+  return block ? count(block[1], /'[a-z]+'/g) : null;
+}
+
+/** Count theme ids in CyberGo's THEMES array. */
+function countGoThemes(source) {
+  if (!source) return null;
+  const block = source.match(/export const THEMES[\s\S]*?=\s*\[([\s\S]*?)\n\];/);
+  return block ? count(block[1], /\bid:\s*'[a-z]+'/g) : null;
+}
+
+/** Count faces in a TypeScript AppTheme string union. */
+function countThemeUnion(source) {
+  if (!source) return null;
+  const block = source.match(/export type AppTheme\s*=\s*([^;]+);/);
+  return block ? count(block[1], /'[a-z]+'/g) : null;
 }
 
 function themeFaceCount(appDir, appName) {
@@ -288,6 +322,10 @@ const PROBES = [
     slug: 'cybergo',
     claims: [
       {
+        claim: /(\w+) themes \(CyberGo, Gray and Light\) with (\w+) accent tints/i,
+        derive: 'cybergo-appearance',
+      },
+      {
         claim: /in any of the (\w+) languages/i,
         derive() {
           const registry = readSibling('CyberGo', 'shared/languages.json');
@@ -306,6 +344,30 @@ const PROBES = [
           return registry ? JSON.parse(registry).languages.length : null;
         },
       },
+      {
+        claim: /(\w+) theme faces \(CyberWords, Gray and Light\)/i,
+        derive: 'cyberwords-theme-faces',
+      },
+      {
+        claim: /(\w+) accent tints/i,
+        derive: 'cyberwords-accent-tints',
+      },
+    ],
+  },
+  {
+    slug: 'cyberfiles',
+    claims: [
+      {
+        claim: /(\w+) themes \(CyberFiles, Gray and Light\) with (\w+) accent tints/i,
+        derive: 'cyberfiles-appearance',
+      },
+      {
+        claim: /(\w+) interface languages/i,
+        derive() {
+          const registry = readSibling('CyberFiles', 'src/locales/languages.json');
+          return registry ? JSON.parse(registry).languages.length : null;
+        },
+      },
     ],
   },
   {
@@ -319,6 +381,10 @@ const PROBES = [
           const block = source.match(/public static IReadOnlyList<Lang> All \{ get; \} =\s*\[([^\]]+)\]/);
           return block ? block[1].split(',').filter((name) => name.trim()).length : null;
         },
+      },
+      {
+        claim: /(\w+) themes \(Default, Gray and Light\) with (\w+) accent tints/i,
+        derive: 'cyberpdf-appearance',
       },
     ],
   },
@@ -495,6 +561,11 @@ const README_PROBES = [
         claim: /(\d+) themes \(CyberWords, Gray and Light\) plus System/g,
         derive: 'cyberwords-theme-faces',
       },
+      {
+        file: 'README.md',
+        claim: new RegExp(`\\b(\\d+|${WORD_ALTERNATION})\\b accent tints`, 'gi'),
+        derive: 'cyberwords-accent-tints',
+      },
     ],
   },
 ];
@@ -604,6 +675,31 @@ const DERIVATIONS = {
     if (!source) return null;
     const block = source.match(/const THEME_CLASSES = \[([^\]]+)\]/);
     return block ? count(block[1], /'[a-z]+'/g) : null;
+  },
+  'cyberwords-accent-tints': () => {
+    const source = readSibling('CyberWords', 'frontend/src/lib/tints.ts');
+    return source ? countTintIds(source) : null;
+  },
+  'cybergo-theme-faces': () => countGoThemes(readSibling('CyberGo', 'src/themes.ts')),
+  'cybergo-accent-tints': () => countTintIds(readSibling('CyberGo', 'src/lib/tints.ts')),
+  'cybergo-appearance': () => {
+    const themes = countGoThemes(readSibling('CyberGo', 'src/themes.ts'));
+    const tints = countTintIds(readSibling('CyberGo', 'src/lib/tints.ts'));
+    return themes === null || tints === null ? null : [themes, tints];
+  },
+  'cyberpdf-theme-faces': () => themeFaceCount('CyberPDF', 'CyberPDF'),
+  'cyberpdf-accent-tints': () => countStringListAll(readSibling('CyberPDF', 'src/CyberPDF.Common/Settings/AppSettings.cs')),
+  'cyberpdf-appearance': () => {
+    const themes = themeFaceCount('CyberPDF', 'CyberPDF');
+    const tints = countStringListAll(readSibling('CyberPDF', 'src/CyberPDF.Common/Settings/AppSettings.cs'));
+    return themes === null || tints === null ? null : [themes, tints];
+  },
+  'cyberfiles-theme-faces': () => countThemeUnion(readSibling('CyberFiles', 'src/themes/ThemeContext.tsx')),
+  'cyberfiles-accent-tints': () => countTintIds(readSibling('CyberFiles', 'src/themes/tints.ts')),
+  'cyberfiles-appearance': () => {
+    const themes = countThemeUnion(readSibling('CyberFiles', 'src/themes/ThemeContext.tsx'));
+    const tints = countTintIds(readSibling('CyberFiles', 'src/themes/tints.ts'));
+    return themes === null || tints === null ? null : [themes, tints];
   },
   // The app ships three concrete faces (CyberSnap, Grayscale, Light) plus a
   // System mode that follows Windows. System is a behaviour, not a fourth face,
