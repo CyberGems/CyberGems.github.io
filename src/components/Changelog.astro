@@ -30,6 +30,14 @@ const releaseFeed = withReleases
 
 
 
+// Releases carry the Spanish translation in a collapsible GitHub section.
+function localizedNotes(body: string) {
+  const spanish = /<details[^>]*>\s*<summary[^>]*>(?:(?!<\/summary>)[\s\S])*?(?:Español|🇪🇸)(?:(?!<\/summary>)[\s\S])*?<\/summary>([^]*?)<\/details>/i.exec(body);
+  if (!spanish) return { text: body, language: 'en' };
+  const text = lang === 'es' ? spanish[1] : body.replace(spanish[0], '');
+  return { text: text.trim(), language: lang };
+}
+
 const renderNotes = (body: string) => {
   const raw = marked.parse(body) as string;
   // Downgrade stray h1 to h2 to preserve single h1 per page
@@ -157,7 +165,9 @@ const breadcrumbLd = {
       <div class="mt-6 space-y-4" data-release-list>
         {releaseFeed.map(({ app, release }, index) => {
           const headingId = releaseId(app.slug, release.tag, index);
-          const summary = summarizeNotes(release.body, app.name, release.tag);
+          const notes = localizedNotes(release.body);
+          const translated = notes.language === lang;
+          const summary = translated ? summarizeNotes(notes.text, app.name, release.tag) : '';
           return (
             <article
               class="card release-card p-5 sm:p-6"
@@ -191,13 +201,13 @@ const breadcrumbLd = {
               {release.body && (
                 <details class="release-details mt-4">
                   <summary>
-                    <span class="details-closed">{t.changelogExpand}</span>
+                    <span class="details-closed">{translated ? t.changelogExpand : 'Leer las notas originales en inglés'}</span>
                     <span class="details-open">{t.changelogCollapse}</span>
                     <svg class="details-chevron" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                       <path d="m4 6 4 4 4-4"></path>
                     </svg>
                   </summary>
-                  <div class="release-notes mt-4 border-t border-white/[0.08] pt-4 text-sm text-[#c9c9d1] leading-relaxed" set:html={sanitize(wrapTables(renderNotes(release.body)))} />
+                  <div lang={notes.language} class="release-notes mt-4 border-t border-white/[0.08] pt-4 text-sm text-[#c9c9d1] leading-relaxed" set:html={sanitize(wrapTables(renderNotes(notes.text)))} />
                 </details>
               )}
 

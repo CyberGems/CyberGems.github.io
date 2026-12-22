@@ -8,7 +8,7 @@ interface Props { lang: Lang; }
 const { lang } = Astro.props;
 const t = ui[lang];
 const en = lang === 'en';
-const title = en ? 'FAQ & Support — CyberGems' : 'FAQ y Soporte — CyberGems';
+const title = en ? 'FAQ & Support — CyberGems' : 'Preguntas frecuentes y soporte — CyberGems';
 const description = t.faqMetaDescription;
 const path = en ? '/faq' : '/es/faq';
 
@@ -18,8 +18,8 @@ const faqs: { q: string; a: string; linkLabel?: string; linkHref?: string }[] = 
 <BaseLayout title={title} description={description} lang={lang} path={path}>
   <div class="max-w-3xl mx-auto px-5 pt-16 pb-4">
     <header class="text-center">
-      <h1 class="text-4xl font-extrabold tracking-tight"><span class="text-gradient brand-glow">FAQ</span></h1>
-      <p class="mt-3 text-[#9a9aa5]">{en ? 'Quick answers. Still stuck? Open an issue — links below.' : 'Respuestas rápidas. ¿Sigues atascado? Abre un issue — enlaces abajo.'}</p>
+      <h1 class="text-4xl font-extrabold tracking-tight"><span class="text-gradient brand-glow">{en ? 'FAQ' : 'Preguntas frecuentes'}</span></h1>
+      <p class="mt-3 text-[#9a9aa5]">{en ? 'Installation, privacy, updates and support.' : 'Instalación, privacidad, actualizaciones y ayuda.'}</p>
     </header>
     <div class="mt-8 space-y-3">
       {faqs.map((f) => (
@@ -38,9 +38,9 @@ const faqs: { q: string; a: string; linkLabel?: string; linkHref?: string }[] = 
     </div>
     <section class="mt-8 card p-6 text-center">
       <h2 class="font-bold">{en ? 'Need human help?' : '¿Necesitas ayuda humana?'}</h2>
-      <p class="mt-2 text-sm text-[#9a9aa5]">{en ? 'Bugs and ideas live per-app so they get fixed faster.' : 'Bugs e ideas viven por aplicación para arreglarse más rápido.'}</p>
+      <p class="mt-2 text-sm text-[#9a9aa5]">{en ? 'Choose the app you need help with or ask the community.' : 'Elige la aplicación con la que necesitas ayuda o pregunta a la comunidad.'}</p>
       <div class="mt-4 flex flex-wrap justify-center gap-3">
-        <a href={site.githubOrg} target="_blank" rel="noopener noreferrer" class="btn-ghost">GitHub ↗</a>
+        <a href={en ? '/contact/#issues' : '/es/contact/#issues'} class="btn-ghost">{en ? 'Report an issue' : 'Informar de un error'}</a>
         <a href={site.discussions} target="_blank" rel="noopener noreferrer" class="btn-ghost">Discussions ↗</a>
         <a href={en ? '/docs' : '/es/docs'} class="btn-primary">{en ? 'Browse docs' : 'Ver docs'}</a>
       </div>

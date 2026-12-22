@@ -616,7 +616,7 @@ const hasStarWebp = fs.existsSync(path.resolve('public', 'media', 'star', `${app
             </code>
           )}
         </li>
-        <li>· 🔏 {lang === 'en' ? '“Unknown publisher” SmartScreen warning is expected (no paid certificate yet). Verify via release SHA / VirusTotal or build from source.' : 'Aviso SmartScreen de “editor desconocido” esperado (aún sin certificado de pago). Verifica con el SHA / VirusTotal o compilando.'}</li>
+        <li>· 🔏 {lang === 'en' ? 'Windows may show “Unknown publisher”. Check the official GitHub release and compare the SHA-256 before running the file.' : 'Windows puede mostrar «Editor desconocido». Comprueba la publicación oficial en GitHub y compara la suma SHA-256 antes de ejecutar el archivo.'}</li>
         {app.codeSigning && (
           <li>· ✍️ {app.codeSigning[lang]}
             {app.codeSigningPolicy && (

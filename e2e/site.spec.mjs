@@ -111,14 +111,14 @@ test('language switcher preserves EN <-> ES round-trip on home and app pages', a
   expect(pageErrors).toEqual([]);
 });
 
-test('FAQ stack, About privacy note and privacy date are accurate', async ({ page }) => {
+test('FAQ permissions, About privacy note and privacy date are accurate', async ({ page }) => {
   const text = async () => (await page.locator('body').textContent()) || '';
 
   await page.goto('/faq', { waitUntil: 'load' });
-  expect(await text()).toContain('Each app uses the stack shown on its page');
+  expect(await text()).toContain('CyberWall needs administrator rights');
   expect(await text()).not.toContain('Most apps run on .NET');
   await page.goto('/es/faq', { waitUntil: 'load' });
-  expect(await text()).toContain('Cada aplicación usa el stack que se muestra en su página');
+  expect(await text()).toContain('CyberWall necesita permisos de administrador');
 
   await page.goto('/about', { waitUntil: 'load' });
   expect(await text()).toContain('Everything that can be verified (source, releases, issues) is public on GitHub');
@@ -147,7 +147,7 @@ test('signing guidance matches the current unsigned state in both locales', asyn
   }
 
   const esRoutes = [
-    ['/es/faq', 'ninguna cumple todavía'],
+    ['/es/faq', 'aún no están firmadas'],
     ['/es/download', 'aún no están firmados'],
     ['/es/privacy', 'Ninguna aplicación de CyberGems cumple todavía'],
     ['/es/apps/cyberwall/', 'no están firmados'],
@@ -826,5 +826,75 @@ test('featured card previews load lazily after the first row', async ({ page }) 
   await expect(previews).toHaveCount(publishedApps.length);
   for (let index = 0; index < publishedApps.length; index += 1) {
     await expect(previews.nth(index)).toHaveAttribute('loading', index < 3 ? 'eager' : 'lazy');
+  }
+});
+
+test('catalog and downloads agree on task searches and portable formats', async ({ page }) => {
+  for (const path of ['/', '/download/', '/es/', '/es/download/']) {
+    await page.goto(path);
+    const cards = page.locator('[data-search]:visible');
+    const input = page.locator('input[type=search]');
+    const formats = await page.locator('a[data-umami-event-format="portable"]').evaluateAll(links =>
+      links.map(link => [link.innerText, new URL(link.href).pathname.split('.').pop()]));
+    expect(formats.length).toBeGreaterThan(0);
+    for (const [label, extension] of formats) expect(label).toContain('.' + extension);
+    const cases = path.startsWith('/es/')
+      ? [['grabar pantalla', 'CyberSnap'], ['captura de pantalla', 'CyberSnap'], ['fotos', 'CyberViewer'], ['bloquear internet', 'CyberWall'], ['copiar', 'CyberPaste']]
+      : [['record screen', 'CyberSnap'], ['photos', 'CyberViewer'], ['block internet', 'CyberWall'], ['copy', 'CyberPaste']];
+    for (const [query, name] of cases) {
+      await input.fill(query);
+      await expect(cards).toHaveCount(1);
+      await expect(cards).toHaveAttribute('data-search', new RegExp('^' + name));
+    }
+    await input.fill('OCR');
+    await expect(cards).toHaveCount(2);
+    await input.fill('');
+    await expect(cards).toHaveCount(publishedApps.length);
+  }
+});
+
+test('search edit menu preserves selection and updates filtered results', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  for (const path of ['/es/', '/download/']) {
+    await page.goto(path);
+    const input = page.locator('input[type=search]');
+    const menu = page.locator('#edit-menu');
+    const open = () => input.click({ button: 'right', position: { x: 10, y: 15 } });
+    const command = name => menu.locator('[data-command="' + name + '"]');
+    await input.pressSequentially('CyberWall');
+    await open();
+    await expect(menu).toBeVisible();
+    await expect(command('selectAll')).toHaveText(path === '/es/' ? /Seleccionar todo/ : /Select all/);
+    await command('selectAll').click();
+    await open();
+    await command('cut').click();
+    await expect(input).toHaveValue('');
+    await open();
+    await command('paste').click();
+    await expect(input).toHaveValue('CyberWall');
+    await expect(page.locator('[data-search]:visible')).toHaveCount(1);
+    await open();
+    await command('undo').click();
+    await expect(input).toHaveValue('');
+    await open();
+    await command('redo').click();
+    await expect(input).toHaveValue('CyberWall');
+  }
+});
+
+test('support routes to app repositories and release notes use the page language', async ({ page }) => {
+  for (const prefix of ['', '/es']) {
+    await page.goto(prefix + '/contact/');
+    await page.locator('#issues summary').click();
+    const links = page.locator('#issues li a');
+    await expect(links).toHaveCount(publishedApps.length);
+    for (const link of await links.all()) {
+      const app = (await link.innerText()).trim().split(' ')[0];
+      await expect(link).toHaveAttribute('href', 'https://github.com/CyberGems/' + app + '/issues/new/choose');
+    }
+    await page.goto(prefix + '/changelog/');
+    const lang = prefix ? 'es' : 'en';
+    await expect(page.locator('.release-notes[lang="' + lang + '"]').first()).toBeAttached();
+    await expect(page.locator('[data-release-card] > p').first()).not.toBeEmpty();
   }
 });
