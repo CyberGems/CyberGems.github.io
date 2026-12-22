@@ -787,6 +787,36 @@ test('app pages show platform chips in the header and stack, license below', asy
   }
 });
 
+test('development features are separate from the current download in both locales', async ({ page }) => {
+  const appsWithDevelopment = [
+    ['cybermanager', 'eight accent tints', 'ocho tintes de acento', 'ten accent tints', 'diez tintes de acento'],
+    ['cyberpaste', 'seven accent tints', 'siete tintes de acento', 'ten accent tints', 'diez tintes de acento'],
+    ['cybersnap', null, null, 'Searchable Keyboard Shortcuts window', 'Ventana de Atajos de teclado con búsqueda'],
+    ['cyberwall', 'Teal', 'Verde azulado', 'Coral replaces Teal', 'Coral sustituye al verde azulado'],
+  ];
+  for (const [locale, prefix] of [['en', ''], ['es', '/es']]) {
+    for (const [slug, stableEn, stableEs, devEn, devEs] of appsWithDevelopment) {
+      await page.goto(`${prefix}/apps/${slug}/`);
+      const spanish = locale === 'es';
+      const released = page.locator('[data-released-features]');
+      const development = page.getByRole('region', { name: spanish ? 'En desarrollo' : 'In development' });
+      const stable = spanish ? stableEs : stableEn;
+      const upcoming = spanish ? devEs : devEn;
+      if (stable) await expect(released).toContainText(stable);
+      await expect(released).not.toContainText(upcoming);
+      await expect(development).toBeVisible();
+      await expect(development).toContainText(upcoming);
+      await expect(development).toContainText(spanish ? 'No incluidas en la descarga actual.' : 'Not included in the current download.');
+
+      const download = page.locator('[data-download-modal-open]').first();
+      await expect(download).toHaveAttribute('data-download-version', /^v?\d+\.\d+\.\d+$/);
+      const version = await download.getAttribute('data-download-version');
+      const href = await download.getAttribute('href');
+      expect(new URL(href).pathname.split('/').some(segment => segment.replace(/^v/, '') === version.replace(/^v/, ''))).toBe(true);
+    }
+  }
+});
+
 test('JSON-LD exposes features, screenshots and versions', async ({ page }) => {
   const collect = async () => {
     const scripts = await page.locator('script[type="application/ld+json"]').allTextContents();
