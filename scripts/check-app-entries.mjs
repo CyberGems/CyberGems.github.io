@@ -782,7 +782,7 @@ const WIKI_PROBES = [
     claims: [
       {
         pages: ['Home'],
-        claim: /(\w+) theme cards and (\w+) accent tints/gi,
+        claim: /(\w+) theme cards[^\n]*?and (\w+) accent tints/gi,
         derive: 'cyberwall-appearance',
       },
     ],

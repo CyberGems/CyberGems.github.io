@@ -145,8 +145,8 @@
       "es": "Barra de estado interactiva con página anterior/siguiente, contador de páginas clicable (Ctrl+G), porcentaje de zoom y vista previa de enlaces, más navegación con Av Pág/Re Pág, Inicio/Fin, flechas y Espacio"
     },
     {
-      "en": "Three themes (Default, Gray and Light) with eight accent tints (Cyan, Blue, Violet, Emerald, Amber, Coral, Rose and Silver) kept across themes, applied instantly and cycled with Alt+T",
-      "es": "Tres temas (Predeterminado, Gris y Claro) con ocho tintes de acento (Cian, Azul, Violeta, Esmeralda, Ámbar, Coral, Rosa y Plata) compartidos entre temas, aplicados al instante y ciclados con Alt+T"
+      "en": "Three themes (Default, Gray and Light) with ten accent tints (Cyan, Blue, Violet, Pink, Rose, Red, Coral, Amber, Green and Silver) kept across themes, applied instantly and cycled with Alt+T",
+      "es": "Tres temas (Predeterminado, Gris y Claro) con diez tintes de acento (Cian, Azul, Violeta, Fucsia, Rosa, Rojo, Coral, Ámbar, Verde y Plata) compartidos entre temas, aplicados al instante y ciclados con Alt+T"
     },
     {
       "en": "Full interface in English, Spanish, German, French, Italian and Brazilian Portuguese with live switching between six languages, Windows-language detection and a localized installer",
