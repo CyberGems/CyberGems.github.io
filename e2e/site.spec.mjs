@@ -792,7 +792,7 @@ test('development features are separate from the current download in both locale
     ['cybermanager', 'eight accent tints', 'ocho tintes de acento', 'ten accent tints', 'diez tintes de acento'],
     ['cyberpaste', 'seven accent tints', 'siete tintes de acento', 'ten accent tints', 'diez tintes de acento'],
     ['cybersnap', null, null, 'Searchable Keyboard Shortcuts window', 'Ventana de Atajos de teclado con búsqueda'],
-    ['cyberwall', 'Teal', 'Verde azulado', 'Coral replaces Teal', 'Coral sustituye al verde azulado'],
+    ['cyberwall', 'Teal', 'Verde azulado', 'ten accent tints', 'diez tintes de acento'],
   ];
   for (const [locale, prefix] of [['en', ''], ['es', '/es']]) {
     for (const [slug, stableEn, stableEs, devEn, devEs] of appsWithDevelopment) {
@@ -806,6 +806,11 @@ test('development features are separate from the current download in both locale
       await expect(released).not.toContainText(upcoming);
       await expect(development).toBeVisible();
       await expect(development).toContainText(upcoming);
+      if (slug === 'cyberwall') {
+        await expect(released).toContainText(spanish ? 'ocho tintes de acento' : 'eight accent tints');
+        await expect(development).toContainText(spanish ? 'Fucsia, Rosa, Rojo, Coral' : 'Pink, Rose, Red, Coral');
+        await expect(development).not.toContainText(stable);
+      }
       await expect(development).toContainText(spanish ? 'No incluidas en la descarga actual.' : 'Not included in the current download.');
 
       const download = page.locator('[data-download-modal-open]').first();

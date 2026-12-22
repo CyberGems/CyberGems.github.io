@@ -225,15 +225,8 @@ const PROBES = [
     slug: 'cybertray',
     claims: [
       {
-        claim: /(\d+) accent colors/i,
-        derive() {
-          const panel = readSibling('CyberTray', 'src/components/SettingsAppearanceTab.tsx');
-          if (!panel) return null;
-          const start = panel.indexOf('Presets de Color');
-          const end = panel.indexOf('].map((preset)', start);
-          if (start === -1 || end === -1) return null;
-          return count(panel.slice(start, end), /\{ id: '[a-z]+', name: translate\('preset_/g);
-        },
+        claim: /(\w+) themes \(CyberTray, Gray and Light\) with (\w+) accent tints/i,
+        derive: 'cybertray-appearance',
       },
     ],
   },
@@ -523,7 +516,7 @@ const README_PROBES = [
   },
   {
     slug: 'cybertray',
-    claims: [{ file: 'README.md', claim: /(\d+) accent colors/g, derive: 'cybertray-accents' }],
+    claims: [{ file: 'README.md', claim: /(\d+) accent tints/gi, derive: 'cybertray-accents' }],
   },
   {
     slug: 'cybernotes',
@@ -637,13 +630,21 @@ const DERIVATIONS = {
     const tints = accentTintCount('CyberManager', 'CyberManager');
     return themes === null || tints === null ? null : [themes, tints];
   },
-  'cybertray-accents': () => {
+  'cybertray-appearance': () => {
     const panel = readSibling('CyberTray', 'src/components/SettingsAppearanceTab.tsx');
-    if (!panel) return null;
-    const start = panel.indexOf('Presets de Color');
-    const end = panel.indexOf('].map((preset)', start);
-    if (start === -1 || end === -1) return null;
-    return count(panel.slice(start, end), /\{ id: '[a-z]+', name: translate\('preset_/g);
+    const tintsSource = readSibling('CyberTray', 'src/lib/accentTints.ts');
+    if (!panel || !tintsSource) return null;
+    const themeBlock = panel.match(/const SURFACE_THEMES = \[([\s\S]*?)\] as const;/);
+    const tintBlock = tintsSource.match(/export const CANONICAL_TINT_IDS = \[([\s\S]*?)\] as const;/);
+    const themes = themeBlock ? count(themeBlock[1], /\['[a-z]+',/g) : null;
+    const tints = tintBlock ? count(tintBlock[1], /'[a-z]+'/g) : null;
+    return themes === null || tints === null ? null : [themes, tints];
+  },
+  'cybertray-accents': () => {
+    const source = readSibling('CyberTray', 'src/lib/accentTints.ts');
+    if (!source) return null;
+    const block = source.match(/export const CANONICAL_TINT_IDS = \[([\s\S]*?)\] as const;/);
+    return block ? count(block[1], /'[a-z]+'/g) : null;
   },
   'cybernotes-themes-accents': () => {
     const themes = readSibling('CyberNotes', 'src/themes.ts');
@@ -781,7 +782,7 @@ const WIKI_PROBES = [
     claims: [
       {
         pages: ['Home'],
-        claim: /(\w+) theme cards and (\w+) accent tints/gi,
+        claim: /(\w+) theme cards[^\n]*?and (\w+) accent tints/gi,
         derive: 'cyberwall-appearance',
       },
     ],
@@ -792,15 +793,8 @@ const WIKI_PROBES = [
     claims: [
       {
         pages: ['FAQ'],
-        claim: /one of the (five|six|seven|four|three) accent colors/gi,
-        derive() {
-          const panel = readSibling('CyberTray', 'src/components/SettingsAppearanceTab.tsx');
-          if (!panel) return null;
-          const start = panel.indexOf('Presets de Color');
-          const end = panel.indexOf('].map((preset)', start);
-          if (start === -1 || end === -1) return null;
-          return count(panel.slice(start, end), /\{ id: '[a-z]+', name: translate\('preset_/g);
-        },
+        claim: /one of the (\w+) accent tints/gi,
+        derive: 'cybertray-accents',
       },
     ],
   },

@@ -50,7 +50,7 @@
     "es": "Más formas en que CyberWall te ayuda"
   },
   "developmentFeatures": [
-    { "en": "Coral replaces Teal in the accent palette.", "es": "Coral sustituye al verde azulado en la paleta de acentos." }
+    { "en": "Three themes (CyberWall, Gray and Light) with ten accent tints (Cyan, Blue, Violet, Pink, Rose, Red, Coral, Amber, Green and Silver) that recolor every theme; Silver gives a pure monochrome gray, and theme cards offer live previews with instant switching", "es": "Tres temas (CyberWall, Gris y Claro) con diez tintes de acento (Cian, Azul, Violeta, Fucsia, Rosa, Rojo, Coral, Ámbar, Verde y Plata) que recolorean todos los temas; Plata ofrece un gris puro monocromo y las tarjetas de tema tienen vista previa en vivo y cambio instantáneo" }
   ],
   "features": [
     { "en": "Default-deny firewall for Windows using the built-in Windows Filtering Platform and Advanced Firewall, applying decisions as per-app Windows Firewall rules with no third-party kernel driver; real filtering requires Administrator privileges", "es": "Cortafuegos de denegación por defecto para Windows con Windows Filtering Platform y el Firewall avanzado integrados, que aplica las decisiones como reglas por aplicación de Windows Firewall sin controladores de kernel de terceros; el filtrado real requiere privilegios de administrador" },
