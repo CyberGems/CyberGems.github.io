@@ -792,7 +792,6 @@ test('development features are separate from the current download in both locale
     ['cybermanager', 'eight accent tints', 'ocho tintes de acento', 'ten accent tints', 'diez tintes de acento'],
     ['cyberpaste', 'seven accent tints', 'siete tintes de acento', 'ten accent tints', 'diez tintes de acento'],
     ['cybersnap', null, null, 'Searchable Keyboard Shortcuts window', 'Ventana de Atajos de teclado con búsqueda'],
-    ['cyberwall', 'Teal', 'Verde azulado', 'ten accent tints', 'diez tintes de acento'],
   ];
   for (const [locale, prefix] of [['en', ''], ['es', '/es']]) {
     for (const [slug, stableEn, stableEs, devEn, devEs] of appsWithDevelopment) {
@@ -806,11 +805,6 @@ test('development features are separate from the current download in both locale
       await expect(released).not.toContainText(upcoming);
       await expect(development).toBeVisible();
       await expect(development).toContainText(upcoming);
-      if (slug === 'cyberwall') {
-        await expect(released).toContainText(spanish ? 'ocho tintes de acento' : 'eight accent tints');
-        await expect(development).toContainText(spanish ? 'Fucsia, Rosa, Rojo, Coral' : 'Pink, Rose, Red, Coral');
-        await expect(development).not.toContainText(stable);
-      }
       await expect(development).toContainText(spanish ? 'No incluidas en la descarga actual.' : 'Not included in the current download.');
 
       const download = page.locator('[data-download-modal-open]').first();
@@ -819,6 +813,25 @@ test('development features are separate from the current download in both locale
       const href = await download.getAttribute('href');
       expect(new URL(href).pathname.split('/').some(segment => segment.replace(/^v/, '') === version.replace(/^v/, ''))).toBe(true);
     }
+  }
+});
+
+test('CyberWall released palette matches the unified picker from v2.8.0 onward', async ({ page }) => {
+  for (const [prefix, spanish] of [['', false], ['/es', true]]) {
+    await page.goto(`${prefix}/apps/cyberwall/`);
+    const released = page.locator('[data-released-features]');
+    const palette = released.getByText(spanish ? /diez tintes de acento/ : /ten accent tints/);
+    await expect(palette).toContainText(spanish ? 'Fucsia, Rosa, Rojo, Coral' : 'Pink, Rose, Red, Coral');
+    await expect(palette).not.toContainText(spanish ? 'Verde azulado' : 'Teal');
+    await expect(page.getByRole('region', { name: spanish ? 'En desarrollo' : 'In development' })).toHaveCount(0);
+
+    const download = page.locator('[data-download-modal-open]').first();
+    await expect(download).toHaveAttribute('data-download-version', /^v?\d+\.\d+\.\d+$/);
+    const version = await download.getAttribute('data-download-version');
+    const [major, minor] = version.replace(/^v/, '').split('.').map(Number);
+    expect(major > 2 || (major === 2 && minor >= 8), 'unified palette requires CyberWall 2.8.0 or later').toBe(true);
+    const href = await download.getAttribute('href');
+    expect(new URL(href).pathname.split('/').some(segment => segment.replace(/^v/, '') === version.replace(/^v/, ''))).toBe(true);
   }
 });
 
