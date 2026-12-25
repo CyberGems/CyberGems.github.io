@@ -165,8 +165,8 @@
       "es": "Aplicación de bandeja de instancia única que inicia sin ventana principal: clic izquierdo abre la búsqueda y clic derecho abre un menú temático dentro del panel con Búsqueda, Historial, Ajustes, Ayuda, actualización, estado de fijado y Salir"
     },
     {
-      "en": "Animated first-run tray-pin reminder shows how to drag CyberWords out of the Windows overflow menu, with Don't show again, Got it and Open Windows Settings",
-      "es": "Aviso animado de primer inicio para fijar el icono en la bandeja que muestra cómo arrastrar CyberWords fuera del desbordamiento de Windows, con No volver a mostrar, Entendido y Abrir ajustes de Windows"
+      "en": "First-run tray-pin reminder opens in its own passive window without stealing focus, showing how to drag CyberWords out of the Windows overflow menu with Don't show again, Got it and Open Windows Settings; the tray tooltip shows the current lookup shortcut",
+      "es": "El aviso de primer inicio para fijar el icono en la bandeja se abre en su propia ventana pasiva sin quitar el foco y muestra cómo arrastrar CyberWords fuera del desbordamiento de Windows, con No volver a mostrar, Entendido y Abrir ajustes de Windows; el tooltip de la bandeja muestra el atajo de consulta actual"
     },
     {
       "en": "Searchable keyboard shortcuts sheet (Alt+K, panel Help menu or tray Help) groups global, panel, search, settings and dialog shortcuts with type-to-search and Escape layering",
@@ -195,6 +195,14 @@
     {
       "en": "Themed in-panel context menu on every text field with Undo, Redo, Cut, Copy, Paste, Select all and Delete, plus themed dialogs and keyboard-navigable Help and tray menus",
       "es": "Menú contextual temático en todos los campos de texto con Deshacer, Rehacer, Cortar, Copiar, Pegar, Seleccionar todo y Eliminar, además de diálogos temáticos y menús de Ayuda y bandeja navegables por teclado"
+    },
+    {
+      "en": "In-app brand mark adapts its palette to the selected theme and tint, and the app icon matches the official CyberGems PNG across the installer and frontend",
+      "es": "La marca dentro de la app adapta su paleta al tema y al tinte seleccionados, y el icono de la app coincide con el PNG oficial de CyberGems en el instalador y el frontend"
+    },
+    {
+      "en": "Content Security Policy limits what the interface can load, external links can open only the release page, and release URLs validate the version before opening",
+      "es": "La Política de Seguridad de Contenidos limita lo que puede cargar la interfaz, los enlaces externos solo pueden abrir la página de versiones y las URL de versión validan el número antes de abrirse"
     }
   ],
   "useCases": {

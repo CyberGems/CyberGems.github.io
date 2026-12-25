@@ -242,8 +242,8 @@
       "es": "Seis idiomas de interfaz (inglés, español, alemán, francés, italiano y portugués de Brasil) con cambio en vivo e instalador localizado"
     },
     {
-      "en": "First-run welcome guide to pick language, accent tint, time format and opening view, replayable from Settings",
-      "es": "Guía de bienvenida en el primer arranque para elegir idioma, tinte de acento, formato de hora y vista de apertura, repetible desde Configuración"
+      "en": "First-run quick setup to pick language, accent tint, time format and opening view, replayable from Settings",
+      "es": "Configuración rápida en el primer arranque para elegir idioma, tinte de acento, formato de hora y vista de apertura, repetible desde Configuración"
     },
     {
       "en": "Backup & Data tab: export/import settings, notes, alarms and custom alarm sounds as a single zip (older JSON files still import), automatic rotating backups with one-click restore, open the data folder, or factory reset",

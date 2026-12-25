@@ -71,8 +71,8 @@
       "es": "Vigilante de elementos nuevos para Escritorio, Menú Inicio y apps de Microsoft Store con un aviso que no roba el foco y un centro de notificaciones para lo no decidido, desactivado por defecto"
     },
     {
-      "en": "First-run assistant to pick language, import shortcuts and set the global hotkey, reopenable from Settings",
-      "es": "Asistente de primer inicio para elegir idioma, importar accesos y definir el atajo global, reabrible desde Ajustes"
+      "en": "First-run quick setup to pick language, import shortcuts and set the global hotkey, reopenable from Settings",
+      "es": "Configuración rápida en el primer arranque para elegir idioma, importar accesos y definir el atajo global, reabrible desde Ajustes"
     },
     {
       "en": "Tray icon, configurable hot corners with delay and UAC secure-desktop guard, global hotkey (Alt+Shift+T) and optional Start with Windows in the tray",

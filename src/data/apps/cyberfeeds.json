@@ -210,8 +210,8 @@
       "es": "Seis idiomas de interfaz (inglés, español, alemán, francés, italiano y portugués de Brasil) con detección automática del sistema e instalador localizado"
     },
     {
-      "en": "First-run welcome wizard to pick language, theme and accent tint, then add suggested feeds, a custom URL or an OPML file; personalized greeting name and concise descriptions on Settings cards",
-      "es": "Asistente de bienvenida en el primer arranque para elegir idioma, tema y tinte de acento, y añadir fuentes sugeridas, una URL propia o un archivo OPML; nombre personalizado para saludos y descripciones breves en las tarjetas de Configuración"
+      "en": "First-run quick setup to pick language, theme and accent tint, then add suggested feeds, a custom URL or an OPML file; personalized greeting name and concise descriptions on Settings cards",
+      "es": "Configuración rápida en el primer arranque para elegir idioma, tema y tinte de acento, y añadir fuentes sugeridas, una URL propia o un archivo OPML; nombre personalizado para saludos y descripciones breves en las tarjetas de Configuración"
     },
     {
       "en": "Back up and restore your local library automatically: scheduled backups on startup, daily, weekly or monthly with rotation and a custom folder or drive, manual JSON export/import, in-app restore and delete, automatic cleanup of old read articles and a local SQLite database in WAL mode",
