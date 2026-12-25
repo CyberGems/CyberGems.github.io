@@ -197,8 +197,8 @@
       "es": "Tres temas (CyberFiles, Gris y Claro) con diez tintes de acento (Cian, Azul, Violeta, Fucsia, Rosa, Rojo, Coral, Ámbar, Verde y Plata), cuatro tamaños de texto de lista, tres formatos de fecha, estilos de recientes/ocultos, posición de etiquetas de barra, duración de notificaciones y miniaturas"
     },
     {
-      "en": "Five-tab Settings (General, Appearance, Navigation, Folders, Shortcuts) with Ctrl+F search across every tab, per-tab descriptions, factory reset that leaves files untouched and a replayable three-step welcome guide for language, theme, accent tint, folder style, startup and Explorer context menu",
-      "es": "Configuración de cinco pestañas (General, Apariencia, Navegación, Carpetas y Atajos) con búsqueda Ctrl+F en todas, descripciones por pestaña, restablecimiento de fábrica que no toca los archivos y guía de bienvenida de tres pasos repetible para idioma, tema, tinte, estilo de carpetas, inicio y menú contextual del Explorador"
+      "en": "Five-tab Settings (General, Appearance, Navigation, Folders, Shortcuts) with Ctrl+F search across every tab, per-tab descriptions, factory reset that leaves files untouched and a replayable three-step quick setup for language, theme, accent tint, folder style, startup and Explorer context menu",
+      "es": "Configuración de cinco pestañas (General, Apariencia, Navegación, Carpetas y Atajos) con búsqueda Ctrl+F en todas, descripciones por pestaña, restablecimiento de fábrica que no toca los archivos y configuración rápida de tres pasos repetible para idioma, tema, tinte, estilo de carpetas, inicio y menú contextual del Explorador"
     },
     {
       "en": "Six interface languages (English, Spanish, German, French, Italian and Brazilian Portuguese) that follow Windows on first run, with a localized installer and searchable settings and shortcuts in each language",

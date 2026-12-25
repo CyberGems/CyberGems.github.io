@@ -165,8 +165,8 @@
       "es": "Hoja de atajos de teclado buscable (Ctrl+/ o Ayuda → Atajos de teclado) agrupada por área y filtrable por etiqueta o combinación"
     },
     {
-      "en": "Three-step welcome guide for language, theme, accent tint, default reader, session restore, page and zoom memory with tray tips, skippable and replayable from Settings",
-      "es": "Guía de bienvenida de tres pasos para idioma, tema, tinte de acento, lector predeterminado, restaurar sesión, recordar página y zoom y consejos de bandeja, omitible y repetible desde Configuración"
+      "en": "Three-step quick setup for language, theme, accent tint, default reader, session restore, page and zoom memory with tray tips, skippable and replayable from Settings",
+      "es": "Configuración rápida de tres pasos para idioma, tema, tinte de acento, lector predeterminado, restaurar sesión, recordar página y zoom y consejos de bandeja, omitible y repetible desde Configuración"
     },
     {
       "en": "GitHub update flow with a once-per-session automatic check, version badges, localized release highlights, download progress and cancel, Skip this version, SHA-256 verification, silent installer launch and ZIP downloads for portable builds",

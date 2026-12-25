@@ -85,8 +85,8 @@
       "es": "Fija accesos frecuentes, favoritos plegables con reordenación fluida al arrastrar, una barra de tareas propia y organiza todo en Todo y categorías por color con barra lateral colapsable"
     },
     {
-      "en": "Initial setup in English, Spanish, German, French, Italian or Brazilian Portuguese with 5 starter categories, 5 favorites, 5 taskbar shortcuts and optional CyberBot Assistant",
-      "es": "Configuración inicial en inglés, español, alemán, francés, italiano o portugués de Brasil con 5 categorías base, 5 favoritos, 5 accesos en la barra de tareas y activación opcional del Asistente CyberBot"
+      "en": "Quick setup in English, Spanish, German, French, Italian or Brazilian Portuguese with 5 starter categories, 5 favorites, 5 taskbar shortcuts and optional CyberBot Assistant",
+      "es": "Configuración rápida en inglés, español, alemán, francés, italiano o portugués de Brasil con 5 categorías base, 5 favoritos, 5 accesos en la barra de tareas y activación opcional del Asistente CyberBot"
     },
     {
       "en": "Interface, installer and native menus in all six languages with instant switching and settings search across all catalogs",
@@ -97,8 +97,8 @@
       "es": "Suelta una carpeta para crear un acceso que la abre en el Explorador, o arrastra apps, archivos y carpetas desde el Explorador al lanzador"
     },
     {
-      "en": "Follow the animated tray tip to pin the launcher beside the taskbar after the first-run setup",
-      "es": "Sigue el tip animado de la bandeja para fijar el lanzador junto a la barra de tareas tras la configuración inicial"
+      "en": "Follow the animated tray tip to pin the launcher beside the taskbar after the quick setup",
+      "es": "Sigue el tip animado de la bandeja para fijar el lanzador junto a la barra de tareas tras la configuración rápida"
     },
     {
       "en": "Show or hide with a customizable global hotkey (Alt+Shift+L), display-aware hot corners with configurable delay and per-monitor fullscreen suppression, monitor choice including Follow cursor, and smart auto-hide with optional hide-on-blur",
