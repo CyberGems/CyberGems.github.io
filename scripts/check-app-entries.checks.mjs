@@ -94,8 +94,13 @@ test('an unbacked accent tint count fails the appearance probe', (t) => {
   const site = tempSite(t, (apps) => {
     const file = path.join(apps, 'cybermanager.json');
     const entry = JSON.parse(fs.readFileSync(file, 'utf8'));
-    const feature = entry.features.find((item) => /accent tints/i.test(item.en));
-    feature.en = feature.en.replace('ten accent tints', 'nine accent tints');
+    // The HEAD probe intentionally prefers the development claim when present.
+    const feature = (entry.developmentFeatures ?? []).find((item) => /accent tints/i.test(item.en))
+      ?? entry.features.find((item) => /accent tints/i.test(item.en));
+    assert.ok(feature, 'appearance claim must exist');
+    const changed = feature.en.replace('ten accent tints', 'nine accent tints');
+    assert.notEqual(changed, feature.en, 'fixture must introduce an incorrect count');
+    feature.en = changed;
     fs.writeFileSync(file, JSON.stringify(entry, null, 2));
   });
   const result = run(['--apps-root', appRoot], site);

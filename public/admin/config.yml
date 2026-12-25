@@ -112,6 +112,17 @@ collections:
           - name: es
             label: Español
             widget: string
+      - name: developmentFeatures
+        label: In development (not in the current download)
+        widget: list
+        required: false
+        fields:
+          - name: en
+            label: English
+            widget: string
+          - name: es
+            label: Español
+            widget: string
       - name: repo
         label: Repo URL
         widget: string

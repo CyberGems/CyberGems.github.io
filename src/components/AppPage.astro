@@ -496,7 +496,7 @@ const hasStarWebp = fs.existsSync(path.resolve('public', 'media', 'star', `${app
     {(app.highlights?.length ?? 0) > 6 && <div class="mb-6 grid grid-cols-1 gap-5 sm:grid-cols-2">
       {app.highlights!.slice(6).map((highlight) => <div><h3 class="font-bold text-white">{highlight.title[lang]}</h3><p class="mt-2 text-sm leading-relaxed">{highlight.text[lang]}</p></div>)}
     </div>}
-    <ul class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+    <ul data-released-features class="grid grid-cols-1 gap-4 sm:grid-cols-2">
       {app.features.map((feature) => (
         <li class="card flex items-start gap-3 p-4">
           <span
@@ -510,6 +510,20 @@ const hasStarWebp = fs.existsSync(path.resolve('public', 'media', 'star', `${app
     </ul>
     </div>
     </details>
+
+    {Boolean(app.developmentFeatures?.length) && (
+      <section aria-labelledby="development-features-title" class="mt-5 rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+        <h2 id="development-features-title" class="text-lg font-bold text-white">
+          {lang === 'en' ? 'In development' : 'En desarrollo'}
+        </h2>
+        <p class="mt-2 text-sm text-[var(--text-dim)]">
+          {lang === 'en' ? 'Not included in the current download.' : 'No incluidas en la descarga actual.'}
+        </p>
+        <ul class="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed">
+          {app.developmentFeatures?.map((feature) => <li>{feature[lang]}</li>)}
+        </ul>
+      </section>
+    )}
 
     <!-- Use cases (optional per app: "By Role" / "By Task") -->
     {app.useCases && (
