@@ -3,7 +3,7 @@
     "en": {
       "metaTitle": "About — CyberGems",
       "metaDesc": "CyberGems is an independent one-person project: a set of free, open-source Windows apps built for daily use and shared with the world. No ads, no tracking, no account, GPL-3.0-only.",
-      "badge": "One-person independent project",
+      "badge": "One person, no company behind it",
       "title": "Built for daily use. Shared for free.",
       "introLead": "CyberGems began as a personal toolkit born from frustration with everyday Windows applications.",
       "introBody": [
@@ -18,6 +18,7 @@
       "cardDownload": "Download",
       "appsAllLink": "See every download, including portable builds →",
       "verifyCta": "Verify a download",
+      "useCasesTitle": "What the suite is for",
       "journeyTitle": "From frustration to shared toolkit",
       "journeySteps": [
         {
@@ -131,7 +132,7 @@
     "es": {
       "metaTitle": "Acerca de — CyberGems",
       "metaDesc": "CyberGems es un proyecto independiente de una sola persona: aplicaciones gratuitas y de código abierto para Windows, creadas para el uso diario y compartidas con el mundo. Sin anuncios, sin rastreo, GPL-3.0-only.",
-      "badge": "Proyecto independiente de una persona",
+      "badge": "Hecho por una persona, sin empresa detrás",
       "title": "Hechas para usarlas. Compartidas gratis.",
       "introLead": "CyberGems nació como un kit de herramientas personal, motivado por mi frustración con las aplicaciones cotidianas de Windows.",
       "introBody": [
@@ -146,6 +147,7 @@
       "cardDownload": "Descargar",
       "appsAllLink": "Ver todas las descargas, incluidas las versiones portables →",
       "verifyCta": "Verificar una descarga",
+      "useCasesTitle": "Para qué sirve la suite",
       "journeyTitle": "De la frustración al kit compartido",
       "journeySteps": [
         {
@@ -170,7 +172,7 @@
         }
       ],
       "quickFacts": [],
-      "brandBadge": "Open source",
+      "brandBadge": "Código abierto",
       "brandTitle": "Transparencia total",
       "brandText": "Todo el proyecto vive en GitHub: código fuente completo, changelog, builds oficiales y el seguimiento de issues. Cada release se publica con su suma SHA-256, y los instaladores sin firmar se pueden verificar en VirusTotal o compilar desde el código fuente.",
       "brandCta": "Ver GitHub",
