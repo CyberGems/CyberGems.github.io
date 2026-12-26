@@ -111,7 +111,7 @@ test('language switcher preserves EN <-> ES round-trip on home and app pages', a
   expect(pageErrors).toEqual([]);
 });
 
-test('FAQ permissions, About privacy note and privacy date are accurate', async ({ page }) => {
+test('FAQ permissions, About identity note and privacy date are accurate', async ({ page }) => {
   const text = async () => (await page.locator('body').textContent()) || '';
 
   await page.goto('/faq', { waitUntil: 'load' });
@@ -121,10 +121,13 @@ test('FAQ permissions, About privacy note and privacy date are accurate', async 
   expect(await text()).toContain('CyberWall necesita permisos de administrador');
 
   await page.goto('/about', { waitUntil: 'load' });
-  expect(await text()).toContain('Everything that can be verified (source, releases, issues) is public on GitHub');
+  expect(await text()).toContain('Personal identity stays private by choice. The software is the credential');
   expect(await text()).not.toContain('Everything verifiable');
+  expect(await text()).toContain('10 free Windows apps in the suite');
+  expect(await text()).not.toContain('A growing suite of Windows apps');
   await page.goto('/es/about', { waitUntil: 'load' });
-  expect(await text()).toContain('Todo lo que se puede verificar (código, releases, issues) es público en GitHub');
+  expect(await text()).toContain('La identidad personal se mantiene en privado por decisión. Mi software es la credencial');
+  expect(await text()).toContain('10 aplicaciones gratuitas para Windows en la suite');
 
   await page.goto('/privacy', { waitUntil: 'load' });
   expect(await text()).toContain('Last updated: December 2026');

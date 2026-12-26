@@ -145,8 +145,8 @@
       "es": "Barra de estado interactiva con página anterior/siguiente, contador de páginas clicable (Ctrl+G), porcentaje de zoom y vista previa de enlaces, más navegación con Av Pág/Re Pág, Inicio/Fin, flechas y Espacio"
     },
     {
-      "en": "Three themes (Default, Gray and Light) with eight accent tints (Cyan, Blue, Violet, Emerald, Amber, Coral, Rose and Silver) kept across themes, applied instantly and cycled with Alt+T",
-      "es": "Tres temas (Predeterminado, Gris y Claro) con ocho tintes de acento (Cian, Azul, Violeta, Esmeralda, Ámbar, Coral, Rosa y Plata) compartidos entre temas, aplicados al instante y ciclados con Alt+T"
+      "en": "Three themes (Default, Gray and Light) with ten accent tints (Cyan, Blue, Violet, Pink, Rose, Red, Coral, Amber, Green and Silver) kept across themes, applied instantly and cycled with Alt+T",
+      "es": "Tres temas (Predeterminado, Gris y Claro) con diez tintes de acento (Cian, Azul, Violeta, Fucsia, Rosa, Rojo, Coral, Ámbar, Verde y Plata) compartidos entre temas, aplicados al instante y ciclados con Alt+T"
     },
     {
       "en": "Full interface in English, Spanish, German, French, Italian and Brazilian Portuguese with live switching between six languages, Windows-language detection and a localized installer",
@@ -165,8 +165,8 @@
       "es": "Hoja de atajos de teclado buscable (Ctrl+/ o Ayuda → Atajos de teclado) agrupada por área y filtrable por etiqueta o combinación"
     },
     {
-      "en": "Three-step welcome guide for language, theme, accent tint, default reader, session restore, page and zoom memory with tray tips, skippable and replayable from Settings",
-      "es": "Guía de bienvenida de tres pasos para idioma, tema, tinte de acento, lector predeterminado, restaurar sesión, recordar página y zoom y consejos de bandeja, omitible y repetible desde Configuración"
+      "en": "Three-step quick setup for language, theme, accent tint, default reader, session restore, page and zoom memory with tray tips, skippable and replayable from Settings",
+      "es": "Configuración rápida de tres pasos para idioma, tema, tinte de acento, lector predeterminado, restaurar sesión, recordar página y zoom y consejos de bandeja, omitible y repetible desde Configuración"
     },
     {
       "en": "GitHub update flow with a once-per-session automatic check, version badges, localized release highlights, download progress and cancel, Skip this version, SHA-256 verification, silent installer launch and ZIP downloads for portable builds",

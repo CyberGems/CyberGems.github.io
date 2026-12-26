@@ -153,8 +153,8 @@
       "es": "Bandeja del sistema con minimizar o cerrar a la bandeja, menú propio consciente de DPI, entrada de Atajos de teclado en Ayuda, recomendaciones opcionales de la suite y guía de fijado en la bandeja"
     },
     {
-      "en": "Installer and portable build, auto-start minimized with Windows, single instance, and optional first-run setup for language, theme and name",
-      "es": "Instalador y versión portable, inicio automático minimizado con Windows, instancia única y configuración inicial opcional de idioma, tema y nombre"
+      "en": "Installer and portable build, auto-start minimized with Windows, single instance, and optional first-run quick setup for language, theme and name",
+      "es": "Instalador y versión portable, inicio automático minimizado con Windows, instancia única y configuración rápida opcional de primer arranque para idioma, tema y nombre"
     },
     {
       "en": "Optional local usage statistics with streaks, reset and purge that never leave the app",

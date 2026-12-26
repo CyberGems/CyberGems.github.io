@@ -827,7 +827,7 @@ collections:
                     label: Journey steps
                     widget: list
                     fields:
-                      - { name: icon, label: Icon, widget: string }
+                      - { name: icon, label: 'Icon name (FeatureSymbol: angry, wrench, refresh, gift, shield-check, database, book-open, activity, sliders)', widget: string }
                       - { name: t, label: Title, widget: string }
                       - { name: d, label: Text, widget: text }
                   - { name: quickFacts, label: Quick facts, widget: list }
@@ -873,7 +873,7 @@ collections:
                     label: Pasos del recorrido
                     widget: list
                     fields:
-                      - { name: icon, label: Icono, widget: string }
+                      - { name: icon, label: 'Nombre de icono (FeatureSymbol: angry, wrench, refresh, gift, shield-check, database, book-open, activity, sliders)', widget: string }
                       - { name: t, label: Titulo, widget: string }
                       - { name: d, label: Texto, widget: text }
                   - { name: quickFacts, label: Datos rapidos, widget: list }

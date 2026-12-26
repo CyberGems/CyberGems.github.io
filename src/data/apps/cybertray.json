@@ -71,8 +71,8 @@
       "es": "Vigilante de elementos nuevos para Escritorio, Menú Inicio y apps de Microsoft Store con un aviso que no roba el foco y un centro de notificaciones para lo no decidido, desactivado por defecto"
     },
     {
-      "en": "First-run assistant to pick language, import shortcuts and set the global hotkey, reopenable from Settings",
-      "es": "Asistente de primer inicio para elegir idioma, importar accesos y definir el atajo global, reabrible desde Ajustes"
+      "en": "First-run quick setup to pick language, import shortcuts and set the global hotkey, reopenable from Settings",
+      "es": "Configuración rápida en el primer arranque para elegir idioma, importar accesos y definir el atajo global, reabrible desde Ajustes"
     },
     {
       "en": "Tray icon, configurable hot corners with delay and UAC secure-desktop guard, global hotkey (Alt+Shift+T) and optional Start with Windows in the tray",
@@ -107,8 +107,8 @@
       "es": "Matriz de procesos con PID, nombre, memoria, búsqueda y ordenación, y finalización de procesos con confirmación"
     },
     {
-      "en": "Default, Gray and Light surface themes with 6 accent colors including Silver, gradient presets, 4 built-in image backgrounds with Light variants, custom image, blur, opacity and icon size",
-      "es": "Temas de superficie Predeterminado, Gris y Claro con 6 colores de acento incluido Plata, preajustes de degradado, 4 fondos de imagen integrados con variantes Claro, imagen propia, desenfoque, opacidad y tamaño de icono"
+      "en": "Three themes (CyberTray, Gray and Light) with ten accent tints (Cyan, Blue, Violet, Pink, Rose, Red, Coral, Amber, Green and Silver) and mini-window previews in one Appearance card, gradient presets, 4 built-in image backgrounds with Light variants, custom image, blur, opacity and icon size",
+      "es": "Tres temas (CyberTray, Gris y Claro) con diez tintes de acento (Cian, Azul, Violeta, Fucsia, Rosa, Rojo, Coral, Ámbar, Verde y Plata) y vistas previas en miniatura en una sola tarjeta de Apariencia, preajustes de degradado, 4 fondos de imagen integrados con variantes Claro, imagen propia, desenfoque, opacidad y tamaño de icono"
     },
     {
       "en": "Grid or list layout, adjustable sort order and procedural background artwork in dark and Light variants",
@@ -240,6 +240,20 @@
       "caption": {
         "en": "The same shelf on the Gray surface: sober gray panels, the preset backdrop softened behind them and the cyan accent kept only on the branding.",
         "es": "La misma estantería en la superficie gris: paneles grises sobrios, el fondo preestablecido suavizado tras ellos y el acento cian conservado solo en la marca."
+      }
+    },
+    {
+      "file": {
+        "en": "/screenshots/cybertray/appearance-en.webp",
+        "es": "/screenshots/cybertray/appearance-es.webp"
+      },
+      "alt": {
+        "en": "CyberTray Appearance settings showing the unified Interface Theme card with three theme previews and ten colour-only accent swatches",
+        "es": "Ajustes de Apariencia de CyberTray con la tarjeta unificada de Tema de la interfaz, tres vistas previas de tema y diez muestras de acento solo de color"
+      },
+      "caption": {
+        "en": "One shared Appearance card on the Default surface: CyberTray, Gray and Light theme previews above the ten accent swatches, each with a tooltip and accessible name.",
+        "es": "Una sola tarjeta de Apariencia en la superficie Predeterminada: vistas previas de CyberTray, Gris y Claro sobre las diez muestras de acento, cada una con tooltip y nombre accesible."
       }
     },
     {
