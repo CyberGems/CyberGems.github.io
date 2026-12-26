@@ -943,6 +943,40 @@ test('About links to every app and changelog filters keep matching releases', as
   }
 });
 
+test('release links preserve filters across sharing, history and language changes', async ({ page, baseURL }) => {
+  await page.goto('/es/changelog/?ref=test');
+  const filter = page.locator('[data-release-filter]').nth(1);
+  const slug = await filter.getAttribute('data-release-filter');
+  await filter.click();
+  const shared = new URL('/es/changelog/#' + slug, baseURL).href;
+  const copy = page.locator('[data-copy-releases]');
+  await page.evaluate(() => {
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: { writeText: async url => { window.copiedLink = url; } },
+    });
+  });
+  await copy.click();
+  await expect(copy).toHaveText('Enlace copiado');
+  expect(await page.evaluate(() => window.copiedLink)).toBe(shared);
+  await page.locator('[data-release-filter="all"]').click();
+  expect(new URL(page.url()).hash).toBe('');
+  await page.goBack();
+  await expect(filter).toHaveAttribute('aria-pressed', 'true');
+  await page.goForward();
+  await expect(page.locator('[data-release-filter="all"]')).toHaveAttribute('aria-pressed', 'true');
+  await page.goto(shared);
+  await expect(filter).toHaveAttribute('aria-pressed', 'true');
+  await page.locator('a[lang="en"]').click();
+  await expect(filter).toHaveAttribute('aria-pressed', 'true');
+  expect(new URL(page.url()).hash).toBe('#' + slug);
+  await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', { value: undefined }));
+  await copy.click();
+  await expect(page.locator('[data-copy-fallback] code')).toHaveText(new URL('/changelog/#' + slug, baseURL).href);
+  await page.goto('/changelog/#%zz');
+  await expect(page.locator('[data-release-filter="all"]')).toHaveAttribute('aria-pressed', 'true');
+});
+
 test('all orbit links fit and localized screenshots open and return focus', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   for (const lang of ['en', 'es']) {
