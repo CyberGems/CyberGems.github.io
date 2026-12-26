@@ -1,0 +1,36 @@
+---
+import type { Lang } from '../data/ui';
+import NavIcon from './NavIcon.astro';
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const en = lang === 'en';
+const home = en ? '/' : '/es/';
+---
+
+<div class="text-center py-6 sm:py-12" lang={lang}>
+  <div class="error-code flex items-center justify-center gap-3 font-extrabold leading-none" aria-hidden="true">
+    <span class="text-gradient">4</span>
+    <img src="/favicon.svg" alt="" width="128" height="128" class="w-[0.86em]" />
+    <span class="text-gradient">4</span>
+  </div>
+  <h1 class="mt-6 font-extrabold">{en ? 'Page not found' : 'Página no encontrada'}</h1>
+  <p class="mt-4 text-neutral-content text-balance sm:text-lg">
+    {en ? 'The page you are looking for does not exist or was moved.' : 'La página que buscas no existe o fue movida.'}
+  </p>
+  <div class="mt-8 flex flex-wrap justify-center gap-3">
+    <a href={home} class="btn-primary">{en ? 'Go home' : 'Ir al inicio'}</a>
+    <a href={home + 'docs/'} class="btn-ghost"><NavIcon name="book" />{en ? 'Documentation' : 'Documentación'}</a>
+  </div>
+  <div class="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-accent">
+    <a href={en ? '/es/' : '/'} class="hover:underline">{en ? 'Ir al inicio' : 'Go home'}</a>
+    <a href="https://github.com/CyberGems" target="_blank" rel="noopener noreferrer" class="hover:underline">GitHub ↗</a>
+  </div>
+</div>
+
+<style>
+.error-code {
+  font-size: clamp(5rem, 16vw, 9rem);
+  filter: drop-shadow(0 0 1.5rem color-mix(in srgb, var(--color-primary) 20%, transparent));
+}
+</style>

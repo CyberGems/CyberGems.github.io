@@ -1,5 +1,8 @@
 ---
+import SuiteHeader from './SuiteHeader.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import FeatureSymbol from './FeatureSymbol.astro';
+import NavIcon from './NavIcon.astro';
 import type { Lang } from '../data/ui';
 import pagesData from '../data/pages.json';
 
@@ -11,50 +14,59 @@ const path = en ? '/privacy' : '/es/privacy';
 ---
 
 <BaseLayout title={c.metaTitle} description={c.metaDesc} lang={lang} path={path}>
-  <div class="max-w-3xl mx-auto px-5 pt-16 pb-4">
-    <header class="text-center">
-      <h1 class="text-4xl font-extrabold tracking-tight"><span class="text-gradient brand-glow">Privacy</span></h1>
-      <p class="mt-3 text-[#9a9aa5]">{c.subtitle}</p>
-    </header>
-    <div class="mt-8 space-y-4 text-sm leading-relaxed">
-      <section class="card p-6">
-        <h2 class="font-bold text-base">🖥️ {c.appsTitle}</h2>
-        <ul class="mt-2 text-[#c9c9d1] space-y-1.5">
-          {c.appsItems.map((item: string) => <li>· {item}</li>)}
+  <SuiteHeader>
+    <div class="mx-auto max-w-3xl text-center">
+      <h1 class="font-extrabold"><span class="text-gradient brand-glow">{en ? 'Privacy' : 'Privacidad'}</span></h1>
+      <p class="mt-4 text-neutral-content sm:text-lg text-balance">{c.subtitle}</p>
+    </div>
+  </SuiteHeader>
+  <div class="max-w-5xl mx-auto px-5 pb-10">
+    <div class="mt-8 mx-auto max-w-3xl space-y-4 leading-relaxed">
+      <section class="card scroll-mt-24 p-5 sm:p-7">
+        <h2 class="flex items-center gap-3 text-xl font-bold tracking-tight"><span class="grid size-10 place-items-center shrink-0 rounded-xl bg-accent/10 text-accent"><FeatureSymbol name="grid" /></span>{c.appsTitle}</h2>
+        <ul class="mt-4 list-disc space-y-2 pl-5 text-neutral-content marker:text-accent">
+          {c.appsItems.map((item: string) => <li>{item}</li>)}
         </ul>
       </section>
-      <section class="card p-6">
-        <h2 class="font-bold text-base">🌐 {c.siteTitle}</h2>
-        <ul class="mt-2 text-[#c9c9d1] space-y-1.5">
-          {c.siteItems.map((item: string) => <li>· {item}</li>)}
+      <section class="card scroll-mt-24 p-5 sm:p-7">
+        <h2 class="flex items-center gap-3 text-xl font-bold tracking-tight"><span class="grid size-10 place-items-center shrink-0 rounded-xl bg-accent/10 text-accent"><NavIcon size={23} name="globe" /></span>{c.siteTitle}</h2>
+        <ul class="mt-4 list-disc space-y-2 pl-5 text-neutral-content marker:text-accent">
+          {c.siteItems.map((item: string) => <li>{item}</li>)}
         </ul>
       </section>
-      <section class="card p-6">
-        <h2 class="font-bold text-base">📊 {c.analyticsTitle}</h2>
-        <ul class="mt-2 text-[#c9c9d1] space-y-1.5">
-          {c.analyticsItems.map((item: string) => <li>· {item}</li>)}
+      <section class="card scroll-mt-24 p-5 sm:p-7">
+        <h2 class="flex items-center gap-3 text-xl font-bold tracking-tight"><span class="grid size-10 place-items-center shrink-0 rounded-xl bg-accent/10 text-accent"><FeatureSymbol name="activity" /></span>{c.analyticsTitle}</h2>
+        <ul class="mt-4 list-disc space-y-2 pl-5 text-neutral-content marker:text-accent">
+          {c.analyticsItems.map((item: string) => <li>{item}</li>)}
         </ul>
-        <p class="mt-3 text-xs text-[#9a9aa5]">
+        <p class="mt-3 text-sm text-base-content/75">
           {c.analyticsPolicyText}{' '}
-          <a href="https://docs.umami.is/docs/faq" target="_blank" rel="noopener noreferrer" class="text-[#00f2ff] hover:text-white transition-colors">{c.analyticsPolicyLink}</a>
+          <a href="https://docs.umami.is/docs/faq" target="_blank" rel="noopener noreferrer" class="text-accent hover:underline transition-colors">{c.analyticsPolicyLink}</a>
         </p>
       </section>
-      <section class="card p-6" id="smartscreen">
-        <h2 class="font-bold text-base">🔏 {c.signTitle}</h2>
-        <p class="mt-2 text-[#c9c9d1]">{c.signText}</p>
+      <section class="card scroll-mt-24 p-5 sm:p-7" id="smartscreen">
+        <h2 class="flex items-center gap-3 text-xl font-bold tracking-tight"><span class="grid size-10 place-items-center shrink-0 rounded-xl bg-accent/10 text-accent"><FeatureSymbol name="shield-check" /></span>{c.signTitle}</h2>
+        <p class="mt-4 text-neutral-content">{c.signText}</p>
       </section>
-      <section class="card p-6">
-        <h2 class="font-bold text-base">🏪 {c.storeTitle}</h2>
-        <p class="mt-2 text-[#c9c9d1]">{c.storeText}</p>
+      <section class="card scroll-mt-24 p-5 sm:p-7">
+        <h2 class="flex items-center gap-3 text-xl font-bold tracking-tight"><span class="grid size-10 place-items-center shrink-0 rounded-xl bg-accent/10 text-accent"><FeatureSymbol name="database" /></span>{c.storeTitle}</h2>
+        <p class="mt-4 text-neutral-content">{c.storeText}</p>
       </section>
-      <section class="card p-6">
-        <h2 class="font-bold text-base">✉️ {c.contactTitle}</h2>
-        <p class="mt-2 text-[#c9c9d1]">
+      <section class="card scroll-mt-24 p-5 sm:p-7">
+        <h2 class="flex items-center gap-3 text-xl font-bold tracking-tight"><span class="grid size-10 place-items-center shrink-0 rounded-xl bg-accent/10 text-accent"><NavIcon size={23} name="mail" /></span>{c.contactTitle}</h2>
+        <p class="mt-4 text-neutral-content">
           {c.contactText}{' '}
-          <a href={en ? '/contact' : '/es/contact'} class="text-[#00f2ff] hover:text-white transition-colors">{c.contactLink}</a>
+          <a href={en ? '/contact' : '/es/contact'} class="text-accent hover:underline transition-colors">{c.contactLink}</a>
         </p>
       </section>
-      <p class="mt-6 text-xs text-[#6b6b76]">{c.lastUpdated}</p>
+      <p class="mt-6 text-sm text-base-content/75">{c.lastUpdated}</p>
     </div>
   </div>
 </BaseLayout>
+
+<style>
+  section {
+    background: linear-gradient(135deg, color-mix(in srgb, var(--color-secondary) 6%, var(--color-base-200)), var(--color-base-200) 60%);
+  }
+  section:target { border-color: var(--color-accent); }
+</style>

@@ -1,4 +1,6 @@
 ---
+import SuiteHeader from '../components/SuiteHeader.astro';
+import NotFound from '../components/NotFound.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 // GitHub Pages only serves dist/404.html, so this single document carries both
@@ -8,40 +10,23 @@ const locales = [
     lang: 'en',
     title: '404 — Page not found — CyberGems',
     description: 'The page you are looking for does not exist.',
-    heading: 'Page not found',
-    text: 'The page you are looking for does not exist or was moved.',
-    homeHref: '/',
-    homeLabel: 'Go home',
-    altHref: '/es/',
-    altLabel: 'Ir al inicio',
   },
   {
     lang: 'es',
     title: '404 — Página no encontrada — CyberGems',
     description: 'La página que buscas no existe o fue movida.',
-    heading: 'Página no encontrada',
-    text: 'La página que buscas no existe o fue movida.',
-    homeHref: '/es/',
-    homeLabel: 'Ir al inicio',
-    altHref: '/',
-    altLabel: 'Go home',
   },
-];
+] as const;
 ---
 
 <BaseLayout title={locales[0].title} description={locales[0].description} lang="en" path="/404" ogImage="/og.png" noIndex noCanonical langSwitchHome>
-  {locales.map((c) => (
-    <div class:list={['max-w-2xl mx-auto px-5 py-24 text-center', c.lang === 'en' ? '' : 'hidden']} data-404-locale={c.lang}>
-      <div class="text-7xl mb-6" aria-hidden="true">💎</div>
-      <h1 class="text-4xl font-extrabold tracking-tight">{c.heading}</h1>
-      <p class="mt-4 text-[#9a9aa5]">{c.text}</p>
-      <div class="mt-8 flex flex-wrap justify-center gap-3">
-        <a href={c.homeHref} class="btn-primary">{c.homeLabel}</a>
-        <a href={c.altHref} class="btn-ghost">{c.altLabel}</a>
-        <a href="https://github.com/CyberGems" target="_blank" rel="noopener noreferrer" class="btn-ghost">GitHub ↗</a>
+  <SuiteHeader>
+    {locales.map((c) => (
+      <div class:list={{ hidden: c.lang !== 'en' }} data-404-locale={c.lang}>
+        <NotFound lang={c.lang} />
       </div>
-    </div>
-  ))}
+    ))}
+  </SuiteHeader>
   <script is:inline define:vars={{ locales }}>
     (function () {
       const es = location.pathname.startsWith('/es/');
