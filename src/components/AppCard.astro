@@ -4,7 +4,7 @@ import path from 'node:path';
 import type { CyberApp } from '../data/apps';
 import { ui, type Lang } from '../data/ui';
 import type { LatestDownload } from '../data/releases';
-import { appTask } from '../data/catalog';
+import { appTask, portableLabel, searchFields } from '../data/catalog';
 import AppName from './AppName.astro';
 import NavIcon from './NavIcon.astro';
 import WindowsIcon from './WindowsIcon.astro';
@@ -52,7 +52,7 @@ const formattedDate = download?.publishedAt
 <article
   class="card app-card group relative min-w-0 flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#12151f] hover:border-white/20 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-cyan-950/20"
   data-app-group={task.group}
-  data-app-search={`${app.name} ${task.label[lang]} ${app.tagline[lang]} ${app.features.map((feature) => feature[lang]).join(' ')} ${app.stack} ${app.license}`}
+  {...searchFields(app, lang)}
   style={`--app-accent: ${app.accent || '#00f2ff'};`}
 >
   {/* Top subtle accent glow */}
@@ -213,7 +213,7 @@ const formattedDate = download?.publishedAt
           data-umami-event-source="app-card"
           data-download-start
         >
-          <span>Portable (.zip)</span>
+          <span>{portableLabel(download.portable.name)}</span>
         </a>
       ) : (
         <a

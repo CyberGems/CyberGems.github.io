@@ -1,0 +1,103 @@
+---
+import type { Lang } from '../data/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const actions = [
+  ['undo', '↶', 'Undo', 'Deshacer'],
+  ['redo', '↷', 'Redo', 'Rehacer'],
+  ['cut', '✂︎', 'Cut', 'Cortar'],
+  ['copy', '⧉', 'Copy', 'Copiar'],
+  ['paste', '▣', 'Paste', 'Pegar'],
+  ['selectAll', '⛶', 'Select all', 'Seleccionar todo'],
+  ['delete', '⌫', 'Delete', 'Eliminar'],
+];
+---
+<div id="edit-menu" popover="auto" role="menu" aria-label={lang === 'es' ? 'Edición' : 'Edit'}>
+  {actions.map(([command, icon, en, es]) => (
+    <button type="button" role="menuitem" tabindex="-1" data-command={command}>
+      <span aria-hidden="true">{icon}</span>{lang === 'es' ? es : en}
+    </button>
+  ))}
+</div>
+<style>
+  #edit-menu {
+    position: fixed;
+    inset: auto;
+    margin: 0;
+    padding: .35rem;
+    max-height: 100dvh;
+    background: var(--color-base-200);
+    color: var(--color-base-content);
+    border: 1px solid var(--color-base-300);
+    border-radius: .75rem;
+  }
+  button { display: flex; gap: .6rem; align-items: center; width: 100%; padding: .45rem .8rem; font-size: .875rem; border-radius: .45rem; }
+  span { width: 1.2rem; color: var(--color-accent); }
+  button:disabled { opacity: .45; }
+  button:enabled:is(:hover, :focus-visible) { background: var(--color-base-300); }
+</style>
+<script>
+  const menu = document.querySelector<HTMLElement>('#edit-menu')!;
+  const buttons = Array.from(menu.querySelectorAll('button'));
+  let field: HTMLInputElement;
+  let session = 0;
+  let clipboard = '';
+
+  document.addEventListener('contextmenu', async event => {
+    const input = event.target;
+    if (!(input instanceof HTMLInputElement) || input.type !== 'search') return;
+    event.preventDefault();
+    menu.hidePopover();
+    field = input;
+    field.focus({ preventScroll: true });
+    const id = ++session;
+    const selected = field.selectionStart !== field.selectionEnd;
+    clipboard = '';
+    for (const button of buttons) {
+      const action = button.dataset.command!;
+      if (action === 'undo' || action === 'redo') button.disabled = !document.queryCommandEnabled(action);
+      else if (action === 'selectAll') button.disabled = !field.value || field.selectionEnd! - field.selectionStart! === field.value.length;
+      else button.disabled = action === 'paste' || !selected;
+    }
+    menu.showPopover();
+    const rect = input.getBoundingClientRect();
+    const x = event.clientX || rect.left;
+    const y = event.clientY || rect.bottom;
+    menu.style.left = Math.max(0, Math.min(x, innerWidth - menu.offsetWidth)) + 'px';
+    menu.style.top = Math.max(0, Math.min(y, innerHeight - menu.offsetHeight)) + 'px';
+    try {
+      const text = await navigator.clipboard.readText();
+      if (id !== session || !menu.matches(':popover-open')) return;
+      clipboard = text;
+      menu.querySelector<HTMLButtonElement>('[data-command="paste"]')!.disabled = !text;
+    } catch { /* Clipboard access is optional. */ }
+  });
+
+  menu.addEventListener('toggle', () => {
+    if (!menu.matches(':popover-open')) clipboard = '';
+  });
+  menu.addEventListener('mousedown', event => event.preventDefault());
+  menu.addEventListener('click', event => {
+    const command = (event.target as Element).closest('button')?.dataset.command;
+    if (!command) return;
+    menu.hidePopover();
+    field.focus({ preventScroll: true });
+    // Use the browser's edit history so keyboard undo also covers menu actions.
+    if (command === 'selectAll') field.select();
+    else if (command === 'paste') document.execCommand('insertText', false, clipboard);
+    else document.execCommand(command);
+  });
+  document.addEventListener('keydown', event => {
+    if (!menu.matches(':popover-open')) return;
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault();
+      const enabled = buttons.filter(button => !button.disabled);
+      const current = enabled.findIndex(button => button === document.activeElement);
+      const next = event.key === 'ArrowDown' ? current + 1 : (current < 0 ? -1 : current - 1);
+      if (enabled.length) enabled.at(next % enabled.length)?.focus();
+    } else if (event.key !== 'Enter' && event.key !== ' ') {
+      menu.hidePopover();
+      field.focus({ preventScroll: true });
+    }
+  });
+</script>

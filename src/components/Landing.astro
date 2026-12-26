@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AppCard from './AppCard.astro';
+import EditMenu from './EditMenu.astro';
 import DownloadModal from './DownloadModal.astro';
 import FeatureSymbol from './FeatureSymbol.astro';
 import NavIcon from './NavIcon.astro';
@@ -147,25 +148,21 @@ const jsonLd = [
       <a href={lang === 'en' ? '/faq' : '/es/faq'} class="btn-ghost">{t.commonQuestions}</a>
     </div>
   </section>
+  <EditMenu lang={lang} />
   <DownloadModal lang={lang} />
 </BaseLayout>
 <script>
+  import { catalogSearch } from './catalogSearch';
   const controls = document.querySelector<HTMLElement>('[data-catalog-controls]');
   const search = document.querySelector<HTMLInputElement>('[data-catalog-search]');
   const buttons = document.querySelectorAll<HTMLButtonElement>('[data-catalog-filter]');
   const cards = document.querySelectorAll<HTMLElement>('[data-app-group]');
   const count = document.querySelector<HTMLElement>('[data-catalog-count]');
   const empty = document.querySelector<HTMLElement>('[data-catalog-empty]');
-  const normalize = (value: string) => value.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
+  const searchCards = catalogSearch(cards);
   let group = 'all';
   const filter = () => {
-    const query = normalize(search?.value.trim() ?? '');
-    let visible = 0;
-    cards.forEach((card) => {
-      const matches = (group === 'all' || card.dataset.appGroup === group) && normalize(card.dataset.appSearch ?? '').includes(query);
-      card.hidden = !matches;
-      if (matches) visible++;
-    });
+    const visible = searchCards(search?.value ?? '', group);
     if (count) count.textContent = (count.dataset.label ?? '{count}').replace('{count}', String(visible));
     if (empty) empty.hidden = visible > 0;
   };

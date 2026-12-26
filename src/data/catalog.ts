@@ -1,4 +1,4 @@
-import type { LocalizedText } from './apps';
+import type { CyberApp, Lang, LocalizedText } from './apps';
 
 export const catalogGroups = [
   { id: 'all', label: { en: 'All apps', es: 'Todas las aplicaciones' } },
@@ -22,4 +22,28 @@ const tasks: Record<string, { group: string; label: LocalizedText }> = {
 
 export function appTask(slug: string) {
   return tasks[slug] ?? { group: 'other', label: { en: 'Windows tool', es: 'Herramienta para Windows' } };
+}
+
+const keywords: Record<string, LocalizedText> = {
+  cybersnap: { en: 'record screen screenshot capture video screen recorder', es: 'grabar pantalla captura de pantalla grabación vídeo pantallazo' },
+  cyberpaste: { en: 'copy paste clipboard history OCR', es: 'copiar pegar portapapeles historial OCR' },
+  cyberviewer: { en: 'photos pictures image viewer', es: 'fotos fotografías visor de imágenes' },
+  cyberwall: { en: 'block internet network connections firewall', es: 'bloquear internet red conexiones cortafuegos' },
+  cyberclock: { en: 'alarm timer stopwatch', es: 'alarma temporizador cronómetro' },
+  cybernotes: { en: 'write sticky notes', es: 'escribir notas adhesivas apuntes' },
+  cybermanager: { en: 'slow PC task manager', es: 'PC lento administrador de tareas' },
+  cyberlauncher: { en: 'launch programs commands', es: 'ejecutar programas comandos' },
+  cyberfeeds: { en: 'read news feeds', es: 'leer noticias fuentes' },
+  cybertray: { en: 'tray shortcuts favorites', es: 'bandeja accesos directos favoritos' },
+};
+
+export function searchFields(app: CyberApp, lang: Lang) {
+  return {
+    'data-search': [app.name, appTask(app.slug).label[lang], keywords[app.slug]?.[lang], app.tagline[lang]].join(' '),
+    'data-features': [app.stack, app.license, app.winget, ...app.features.map(feature => feature[lang])].join('\n'),
+  };
+}
+
+export function portableLabel(name: string) {
+  return 'Portable (.' + name.split('.').pop()?.toLowerCase() + ')';
 }

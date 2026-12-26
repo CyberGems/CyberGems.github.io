@@ -4,8 +4,9 @@ import AppName from './AppName.astro';
 import NavIcon from './NavIcon.astro';
 import FeatureSymbol from './FeatureSymbol.astro';
 import WindowsIcon from './WindowsIcon.astro';
+import EditMenu from './EditMenu.astro';
 import DownloadModal from './DownloadModal.astro';
-import { appTask } from '../data/catalog';
+import { appTask, portableLabel, searchFields } from '../data/catalog';
 import { apps } from '../data/apps';
 import { ui, type Lang } from '../data/ui';
 import { fetchLatestDownloads } from '../data/releases';
@@ -95,7 +96,7 @@ const breadcrumbLd = {
             <div
               class="dl-card card group relative min-w-0 flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#12151f] hover:border-white/20 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-cyan-950/20 scroll-mt-24"
               id={app.slug}
-              data-search={`${app.name} ${app.tagline[lang]} ${task.label[lang]} ${app.features.map((feature) => feature[lang]).join(' ')} ${app.stack} ${app.license} ${app.winget || ''}`}
+              {...searchFields(app, lang)}
               style={`--app-accent: ${app.accent || '#00f2ff'};`}
             >
               {/* Top subtle accent glow */}
@@ -306,7 +307,7 @@ const breadcrumbLd = {
                         data-umami-event-source="download-page"
                         data-download-start
                       >
-                        {dl.portable.name.toLowerCase().endsWith('.exe') ? 'Portable (.exe)' : 'Portable (.zip)'}
+                        {portableLabel(dl.portable.name)}
                       </a>
                     )}
                     {hasData && dl && (
@@ -498,6 +499,7 @@ const breadcrumbLd = {
       </div>
     </details>
   </div>
+  <EditMenu lang={lang} />
   <DownloadModal lang={lang} />
 </BaseLayout>
 
@@ -591,11 +593,19 @@ const breadcrumbLd = {
   .ss-why strong { color: #c9c9d1; }
 </style>
 
+<script>
+  import { catalogSearch } from './catalogSearch';
+  const input = document.querySelector<HTMLInputElement>('#dl-search');
+  const searchCards = catalogSearch(document.querySelectorAll<HTMLElement>('.dl-card'));
+  input?.addEventListener('input', () => {
+    const visible = searchCards(input.value);
+    document.getElementById('dl-empty')?.classList.toggle('hidden', visible !== 0);
+    const count = document.getElementById('dl-count');
+    if (count) count.textContent = (count.dataset.label ?? '{count}').replace('{count}', String(visible));
+  });
+</script>
 <script is:inline>
   (function () {
-    // Download page: live card filter
-    var input = document.getElementById('dl-search');
-    var empty = document.getElementById('dl-empty');
     const revealHelp = () => {
       const target = document.getElementById(window.location.hash.slice(1));
       if (!target || !['install-help', 'smartscreen'].includes(target.id)) return;
@@ -608,21 +618,6 @@ const breadcrumbLd = {
     };
     revealHelp();
     window.addEventListener('hashchange', revealHelp);
-    if (input) {
-      input.addEventListener('input', function () {
-        var normalize = (value) => value.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
-        var q = normalize(input.value.trim());
-        var visible = 0;
-        document.querySelectorAll('.dl-card').forEach(function (card) {
-          var show = !q || normalize(card.getAttribute('data-search') || '').indexOf(q) !== -1;
-          card.style.display = show ? '' : 'none';
-          if (show) visible++;
-        });
-        if (empty) empty.classList.toggle('hidden', visible !== 0);
-        var count = document.getElementById('dl-count');
-        if (count) count.textContent = count.dataset.label.replace('{count}', String(visible));
-      });
-    }
 
     // winget one-liner copy button
     var btn = document.getElementById('winget-copy');
