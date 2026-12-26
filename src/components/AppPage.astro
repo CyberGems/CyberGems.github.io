@@ -2,6 +2,7 @@
 import AppName from './AppName.astro';
 import LauncherComparison from './LauncherComparison.astro';
 import Starfield from './Starfield.astro';
+import InstallFaqLinks from './InstallFaqLinks.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AppHeroBanner from './AppHeroBanner.astro';
 import FeatureSymbol from './FeatureSymbol.astro';
@@ -135,7 +136,6 @@ const related = apps
   .filter((a) => a.slug !== app.slug && appTask(a.slug).group === relatedGroup)
   .slice(0, 3);
 const downloadPath = lang === 'en' ? '/download' : '/es/download';
-const faqPath = lang === 'en' ? '/faq' : '/es/faq';
 const pageUrl = `https://cybergems.org${lang === 'es' ? '/es' : ''}/apps/${app.slug}/`;
 const shareText = lang === 'en'
   ? `${app.name} — free & open-source desktop tool for Windows`
@@ -644,8 +644,8 @@ const hasStarWebp = fs.existsSync(path.resolve('public', 'media', 'star', `${app
       </ul>
       <div class="mt-4 flex flex-wrap gap-3">
         <a href={downloadPath} class="font-semibold text-sm" style={`color: ${app.accent};`}>{lang === 'en' ? 'All install options →' : 'Todas las opciones →'}</a>
-        <a href={faqPath} class="text-sm text-[#9a9aa5] hover:text-white transition-colors">FAQ →</a>
       </div>
+      <InstallFaqLinks lang={lang} />
     </section>
 
     <!-- Share -->

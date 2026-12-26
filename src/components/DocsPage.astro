@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import DocsNav from './DocsNav.astro';
 import NavIcon from './NavIcon.astro';
 import { getApp } from '../data/apps';
-import { listDocs, docTitle, docBaseSlug, localizedDoc, addHeadingIds, wikiHeadings, localizedAnchor, wrapTables, sanitize, WIKIS_DIR, type DocPage } from '../data/docs';
+import { listDocs, guideTitle, headingText, docBaseSlug, localizedDoc, addHeadingIds, wikiHeadings, localizedAnchor, wrapTables, sanitize, WIKIS_DIR, type DocPage } from '../data/docs';
 import { ui, type Lang } from '../data/ui';
 import { getAppFavicon } from '../utils/appFavicon';
 import fs from 'node:fs';
@@ -11,7 +11,10 @@ import path from 'node:path';
 import { marked } from 'marked';
 
 interface Props { doc: DocPage; lang: Lang; }
-const { doc, lang } = Astro.props;
+const { doc } = Astro.props;
+// Legacy wiki URLs under /docs/.../*-es/ explicitly request Spanish.
+const lang = doc.slug.endsWith('-es') ? 'es' : Astro.props.lang;
+const baseSlug = docBaseSlug(doc.slug);
 const en = lang === 'en';
 const t = ui[lang];
 const appSlug = doc.appDir.toLowerCase();
@@ -29,6 +32,10 @@ const contentLang = sourceDoc.slug.endsWith('-es') ? 'es' : 'en';
 const home = en ? '/' : '/es/';
 const docsHome = `${home}docs/`;
 const wikiBase = `${home}docs/${appSlug}`;
+const articlePath = '/docs/' + appSlug + '/' + (baseSlug ? baseSlug + '/' : '');
+const english = siblings.find(page => page.slug === baseSlug);
+const spanish = siblings.find(page => page.slug === (baseSlug || 'Home') + '-es');
+const position = bases.indexOf(baseSlug);
 const assetBase = `/wikis/${doc.appDir}`;
 const raw = fs.readFileSync(path.join(WIKIS_DIR, sourceDoc.appDir, sourceDoc.file), 'utf-8');
 /** Translate an English #anchor when this route renders a localized page instead. */
@@ -44,7 +51,12 @@ function remapAnchor(targetSlug: string, anchor: string): string {
     anchor,
   );
 }
-let md = raw.replace(/\[\[([^\]|]+)(?:\|([^\]]*))?\]\]/g, (_m: string, target: string, label?: string) => `[${(label ?? target).trim()}](${target.trim()})`);
+// The wiki's relative language links bypass the website locale.
+let md = raw.replace(/^\s*(?:\*\*(?:English|Español)\*\*|\[(?:English|Español)\]\([^)]+\)) · (?:\*\*(?:English|Español)\*\*|\[(?:English|Español)\]\([^)]+\))\s*/, '');
+if (!baseSlug && app?.icon) {
+  md = md.replace(/^<p align="center">\s*<img [^>]*width="12[08]"[^>]*>\s*<\/p>\s*/i, '');
+}
+md = md.replace(/\[\[([^\]|]+)(?:\|([^\]]*))?\]\]/g, (_m: string, target: string, label?: string) => `[${(label ?? target).trim()}](${target.trim()})`);
 md = md.replace(/\]\(([^)]+)\)/g, (match: string, href: string) => {
   const trimmed = href.trim();
   if (/^(https?:|mailto:|\/\/)/i.test(trimmed) || trimmed.startsWith('/')) return match;
@@ -56,16 +68,22 @@ md = md.replace(/\]\(([^)]+)\)/g, (match: string, href: string) => {
   if (/\.(png|jpe?g|gif|webp|svg|bmp|ico)$/i.test(relative)) return `](${assetBase}/${relative}${anchor ? `#${anchor}` : ''})`;
   const clean = relative.replace(/\.md$/i, '');
   if (!clean) return match;
-  const targetSlug = clean === 'Home' ? '' : clean;
-  const suffix = anchor ? `#${remapAnchor(targetSlug, anchor)}` : '';
+  const targetSlug = docBaseSlug(clean);
+  const suffix = anchor ? `#${remapAnchor(clean.endsWith('-es') ? clean : targetSlug, anchor)}` : '';
   return `](${wikiBase}/${targetSlug ? `${targetSlug}/` : ''}${suffix})`;
 });
 const html = addHeadingIds((marked.parse(md) as string).replace(/<h1(\s|>)/g, '<h2$1').replace(/<\/h1>/g, '</h2>'));
-const baseSlug = docBaseSlug(doc.slug);
-const prettyTitle = baseSlug ? docTitle(baseSlug) : (en ? 'Overview' : 'Inicio');
+// Promote the wiki title without losing its incoming fragment identifier.
+const rendered = sanitize(wrapTables(html));
+const first = /^<h2 id="([^"]+)">([\s\S]*?)<\/h2>/.exec(rendered);
+const prettyTitle = first ? headingText(first[2]) : guideTitle(baseSlug, lang);
+const body = first ? rendered.slice(first[0].length) : rendered;
+const sections = Array.from(body.matchAll(/<h2 id="([^"]+)">([\s\S]*?)<\/h2>/g),
+  match => ({ id: match[1], title: headingText(match[2]) })).filter(section => section.title);
+const adjacent = [bases[position - 1], bases[position + 1]];
 const title = `${app?.name ?? appSlug}: ${prettyTitle} | CyberGems`;
 const description = `${app?.name ?? appSlug}: ${prettyTitle}. ${en ? 'Official CyberGems documentation.' : 'Documentación oficial de CyberGems.'}`.slice(0, 155);
-const pagePath = `${wikiBase}/${doc.slug}`;
+const pagePath = `${wikiBase}/${baseSlug}`;
 const sourceHref = `${app?.wiki || `https://github.com/CyberGems/${appSlug}/wiki`}${sourceDoc.slug ? `/${sourceDoc.slug}` : ''}`;
 const breadcrumbLd = {
   '@context': 'https://schema.org', '@type': 'BreadcrumbList',
@@ -73,7 +91,7 @@ const breadcrumbLd = {
     { '@type': 'ListItem', position: 1, name: en ? 'Home' : 'Inicio', item: `https://cybergems.org${home}` },
     { '@type': 'ListItem', position: 2, name: en ? 'Documentation' : 'Documentación', item: `https://cybergems.org${docsHome}` },
     { '@type': 'ListItem', position: 3, name: app?.name ?? appSlug, item: `https://cybergems.org${wikiBase}/` },
-    ...(doc.slug ? [{ '@type': 'ListItem', position: 4, name: prettyTitle, item: `https://cybergems.org${pagePath}/` }] : []),
+    ...(baseSlug ? [{ '@type': 'ListItem', position: 4, name: prettyTitle, item: `https://cybergems.org${pagePath}/` }] : []),
   ],
 };
 ---
@@ -86,9 +104,9 @@ const breadcrumbLd = {
     </ol>
   </nav>
   <div class="max-w-6xl mx-auto px-5 pt-6 pb-4">
-    <div class="grid grid-cols-1 gap-5 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-8">
+    <div class="grid grid-cols-1 gap-5 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-8">
       <aside class="hidden lg:block lg:sticky lg:top-20 self-start min-w-0">
-        <div class="card p-4">
+        <div class="card guide-menu p-4">
           <a href={`${wikiBase}/`} class="flex items-center gap-2 font-bold mb-4">
             {app?.icon && <img src={app.icon} alt="" width="28" height="28" class="h-7 w-7 object-contain" />}{app?.name ?? appSlug}
           </a>
@@ -100,17 +118,83 @@ const breadcrumbLd = {
           <summary class="cg-collapse-title flex items-center gap-2"><NavIcon name="book" />{en ? 'Guide contents' : 'Contenido de la guía'}</summary>
           <div class="cg-collapse-content"><DocsNav pages={navPages} current={doc.slug} base={wikiBase} lang={lang} /></div>
         </details>
-        <article class="card min-w-0 p-5 sm:p-8" data-docs-article>
-          <div class="mb-4 flex flex-wrap items-center justify-between gap-3 text-sm">
-            <span class="cg-badge cg-badge-ghost">{contentLang === 'es' ? 'Español' : 'English'}</span>
-            <a href={sourceHref} target="_blank" rel="noopener noreferrer" class="text-[var(--text-dim)] hover:text-white">{en ? 'View source' : 'Ver fuente'} <span aria-hidden="true">↗</span></a>
+        <article class="card min-w-0 overflow-hidden" data-docs-article>
+          <header class="guide-header p-5 sm:p-8">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <a href={home + 'apps/' + appSlug + '/'} class="flex items-center gap-3 font-bold hover:text-accent">
+                {app?.icon && <img src={app.icon} width="42" height="42" alt="" />}
+                {app?.name ?? appSlug}
+              </a>
+              <nav aria-label={en ? 'Guide language' : 'Idioma de la guía'} class="flex rounded-full border border-base-300 bg-base-100 p-1 text-sm font-semibold" data-guide-language>
+                {english && <a href={articlePath} lang="en" aria-current={en ? 'page' : undefined}>English</a>}
+                {spanish && <a href={'/es' + articlePath} lang="es" aria-current={!en ? 'page' : undefined}>Español</a>}
+              </nav>
+            </div>
+            <h1 id={first?.[1]} class="mt-5 text-balance text-3xl font-extrabold tracking-tight sm:text-4xl">{prettyTitle}</h1>
+            {contentLang !== lang && <p class="mt-3 text-sm text-neutral-content">{en ? 'This guide is only available in Spanish.' : 'Esta guía solo está disponible en inglés.'}</p>}
+            <a href={sourceHref} target="_blank" rel="noopener noreferrer" class="mt-3 inline-block text-sm text-accent hover:underline">{en ? 'View source' : 'Ver fuente'} ↗</a>
+          </header>
+          <div class="p-5 sm:p-8">
+            {sections.length > 1 && (
+              <details class="mb-6 rounded-xl border border-base-300 bg-base-100 px-4" data-contents>
+                <summary class="cursor-pointer py-3 font-semibold text-accent">{en ? 'On this page' : 'En esta página'}</summary>
+                <ul class="grid gap-x-5 pb-3 text-sm sm:grid-cols-2">
+                  {sections.map(section => <li><a class="block py-2 text-neutral-content hover:text-accent" href={'#' + section.id}>{section.title}</a></li>)}
+                </ul>
+              </details>
+            )}
+            <div class="docs-article release-notes break-words" lang={contentLang} set:html={body} />
           </div>
-          {contentLang !== lang && <p class="mb-5 rounded-lg border border-base-300 bg-base-200 px-4 py-3 text-sm leading-relaxed text-[var(--text-dim)]">{en ? 'This guide is available in Spanish.' : 'Esta guía está disponible en inglés. La navegación del sitio sigue en español.'}</p>}
-          <h1 class="text-4xl font-extrabold tracking-tight mb-6">{prettyTitle}</h1>
-          <div class="docs-article release-notes leading-relaxed break-words" lang={contentLang} set:html={sanitize(wrapTables(html))} />
         </article>
+        <nav class="mt-5 grid gap-3 sm:grid-cols-2" aria-label={en ? 'Adjacent articles' : 'Artículos relacionados'}>
+          {adjacent.map((slug, i) => slug !== undefined && (
+            <a href={wikiBase + '/' + (slug ? slug + '/' : '')} rel={i ? 'next' : 'prev'} class:list={['card p-4', i && 'text-right sm:col-start-2']}>
+              <span class="block text-sm text-accent">{i ? (en ? 'Next →' : 'Siguiente →') : (en ? '← Previous' : '← Anterior')}</span>
+              <span class="font-semibold">{guideTitle(slug, lang)}</span>
+            </a>
+          ))}
+        </nav>
         <a href={docsHome} class="mt-6 inline-flex min-h-11 items-center text-sm text-[var(--text-dim)] hover:text-white">← {en ? 'All documentation' : 'Toda la documentación'}</a>
       </div>
     </div>
   </div>
 </BaseLayout>
+
+<script>
+  const menu = document.querySelector<HTMLElement>('.guide-menu');
+  const current = menu?.querySelector<HTMLElement>('a[aria-current="page"]');
+  if (menu && current) menu.scrollTop = current.offsetTop - menu.clientHeight / 2;
+</script>
+
+<style>
+  .guide-menu { max-height: calc(100dvh - 6rem); overflow-y: auto; position: relative; }
+  .guide-header {
+    background: linear-gradient(125deg, color-mix(in srgb, var(--color-primary) 9%, var(--color-base-200)), var(--color-base-200) 55%, color-mix(in srgb, var(--color-secondary) 15%, var(--color-base-200)));
+    border-bottom: 1px solid var(--border-strong);
+    overflow-wrap: anywhere;
+  }
+  [data-guide-language] a {
+    padding: .6rem .85rem;
+    border-radius: 999px;
+    color: var(--color-neutral-content);
+  }
+  [data-guide-language] a:hover { background: var(--color-base-300); }
+  [data-guide-language] a[aria-current] {
+    background: var(--color-primary);
+    color: var(--color-primary-content);
+  }
+  .docs-article { line-height: 1.75; color: var(--color-neutral-content); overflow-wrap: anywhere; }
+  h1, .docs-article :global([id]) { scroll-margin-top: 6rem; }
+  .docs-article :global(:is(h2,h3,h4)) {
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -.02em;
+    color: var(--color-base-content);
+    margin: 1.6em 0 .65em;
+  }
+  .docs-article :global(h2) { font-size: clamp(1.3rem, 3vw, 1.6rem); }
+  .docs-article :global(h3) { font-size: 1.15rem; }
+  .docs-article :global(a:hover) { text-decoration: underline; }
+  .docs-article :global(:target) { color: var(--color-accent); }
+  .docs-article :global(hr:first-child) { display: none; }
+</style>

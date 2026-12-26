@@ -167,6 +167,51 @@ test('signing guidance matches the current unsigned state in both locales', asyn
   }
 });
 
+test('wiki and site language controls switch the same guide including legacy Spanish URLs', async ({ page }) => {
+  await page.goto('/docs/cybersnap/Home-es/');
+  const article = page.locator('[data-docs-article]');
+  const languages = article.locator('[data-guide-language]');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'es');
+  await expect(article.locator('h1')).toContainText('Bienvenido');
+  await expect(article).not.toContainText('This guide is available in Spanish');
+  await expect(languages.locator('[aria-current="page"]')).toHaveText('Español');
+  await languages.getByText('English').click();
+  await expect(page).toHaveURL(/\/docs\/cybersnap\/$/);
+  await expect(article.locator('.docs-article')).toHaveAttribute('lang', 'en');
+  await languages.getByText('Español').click();
+  await expect(page).toHaveURL(/\/es\/docs\/cybersnap\/$/);
+  await expect(article.locator('.docs-article')).toHaveAttribute('lang', 'es');
+
+  await page.goto('/es/docs/cybersnap/Capture/');
+  await expect(article.locator('h1')).toHaveText('Captura');
+  await article.locator('[data-contents] summary').click();
+  const section = article.locator('[data-contents] a').first();
+  const hash = await section.getAttribute('href');
+  await section.click();
+  await expect(page.locator(hash)).toBeInViewport();
+  await page.locator('header:not(.guide-header) a[lang="en"]').click();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(languages.locator('[aria-current="page"]')).toHaveText('English');
+  await expect(article.locator('h1')).toHaveText('Capture');
+  await page.locator('main a[rel="next"]').click();
+  await page.locator('main a[rel="prev"]').click();
+  await expect(article.locator('h1')).toHaveText('Capture');
+});
+
+test('installation FAQ shortcuts open their answers from downloads and app pages', async ({ page }) => {
+  for (const prefix of ['', '/es']) {
+    for (const path of ['/download/', '/apps/cybersnap/']) {
+      await page.goto(prefix + path);
+      const links = page.locator('main nav a[href*="/faq/#faq-"]');
+      await expect(links).toHaveCount(3);
+      const id = path === '/download/' ? 'installer-or-portable' : 'unknown-publisher';
+      await links.and(page.locator('[href$="#faq-' + id + '"]')).click();
+      await expect(page.locator('#faq-' + id + ' p').first()).toBeVisible();
+      await expect(page.locator('html')).toHaveAttribute('lang', prefix ? 'es' : 'en');
+    }
+  }
+});
+
 test('FAQ links open the right answer and preserve the question across languages', async ({ page, baseURL }) => {
   await page.goto('/es/faq/?ref=test');
   const question = page.locator('#faq-installer-or-portable');
