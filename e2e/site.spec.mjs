@@ -167,6 +167,43 @@ test('signing guidance matches the current unsigned state in both locales', asyn
   }
 });
 
+test('guide search finds translated sections and shares their equivalent anchors', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto('/es/docs/');
+  const input = page.locator('[data-docs-search] input');
+  const links = page.locator('#guide-results a');
+  await input.fill('no-existe-xyzzy');
+  await expect(page.locator('[data-docs-search] [role=status]')).toContainText('Sin resultados');
+  await input.fill('cybersnap captura de area');
+  await expect(links.first()).toContainText('Captura de área');
+  await links.first().click();
+  const es = '/es/docs/cybersnap/Capture/#captura-de-%C3%A1rea';
+  await expect(page).toHaveURL(es);
+  const action = page.locator('#captura-de-área [data-copy-section]');
+  await expect(action).toBeInViewport();
+  await action.click();
+  await expect(page.locator('#section-feedback')).toHaveText('Enlace copiado');
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(page.url());
+  await page.locator('[data-guide-language] a[lang=en]').click();
+  await expect(page.locator('#area-capture')).toBeInViewport();
+  await expect(page).toHaveURL(/\/docs\/cybersnap\/Capture\/#area-capture$/);
+  await input.fill('Active Window Capture');
+  await links.first().click();
+  await expect(page.locator('#active-window-capture')).toBeInViewport();
+  await expect(input).toHaveValue('');
+  await input.fill('Area Capture');
+  await links.first().click();
+  await expect(page.locator('#area-capture')).toBeInViewport();
+  await page.locator('header:not(.guide-header) a[lang=es]').click();
+  await expect(page).toHaveURL(es);
+  await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', { value: undefined }));
+  await action.click();
+  await expect(page.locator('#section-feedback code')).toHaveText(page.url());
+  await page.locator('#section-feedback button').click();
+  await input.fill('cyberwall');
+  await expect(links.first()).toContainText('CyberWall');
+});
+
 test('wiki and site language controls switch the same guide including legacy Spanish URLs', async ({ page }) => {
   await page.goto('/docs/cybersnap/Home-es/');
   const article = page.locator('[data-docs-article]');
@@ -949,7 +986,7 @@ test('catalog and downloads agree on task searches and portable formats', async 
 
 test('search edit menu preserves selection and updates filtered results', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
-  for (const path of ['/es/', '/download/']) {
+  for (const path of ['/es/', '/download/', '/es/docs/', '/docs/cybersnap/']) {
     await page.goto(path);
     const input = page.locator('input[type=search]');
     const menu = page.locator('#edit-menu');
@@ -958,7 +995,7 @@ test('search edit menu preserves selection and updates filtered results', async 
     await input.pressSequentially('CyberWall');
     await open();
     await expect(menu).toBeVisible();
-    await expect(command('selectAll')).toHaveText(path === '/es/' ? /Seleccionar todo/ : /Select all/);
+    await expect(command('selectAll')).toHaveText(path.startsWith('/es/') ? /Seleccionar todo/ : /Select all/);
     await command('selectAll').click();
     await open();
     await command('cut').click();
@@ -966,7 +1003,8 @@ test('search edit menu preserves selection and updates filtered results', async 
     await open();
     await command('paste').click();
     await expect(input).toHaveValue('CyberWall');
-    await expect(page.locator('[data-search]:visible')).toHaveCount(1);
+    if (path.includes('/docs/')) await expect(page.locator('#guide-results a').first()).toContainText('CyberWall');
+    else await expect(page.locator('[data-search]:visible')).toHaveCount(1);
     await open();
     await command('undo').click();
     await expect(input).toHaveValue('');

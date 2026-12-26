@@ -1,5 +1,6 @@
 ---
 import SuiteHeader from './SuiteHeader.astro';
+import DocsSearch from './DocsSearch.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { appTask } from '../data/catalog';
 import AppName from './AppName.astro';
@@ -41,6 +42,7 @@ const breadcrumbLd = {
     </div>
   </SuiteHeader>
   <div class="max-w-5xl mx-auto px-5 pb-10">
+    {available.length > 0 && <DocsSearch lang={lang} />}
 
     {available.length === 0 && (
       <div class="mt-10 rounded-xl border border-[#FFB74D]/40 bg-[#FFB74D]/10 text-[#FFD8A8] text-sm p-4 text-center">

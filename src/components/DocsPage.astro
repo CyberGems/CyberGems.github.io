@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import DocsNav from './DocsNav.astro';
+import DocsSearch from './DocsSearch.astro';
 import NavIcon from './NavIcon.astro';
 import { getApp } from '../data/apps';
 import { listDocs, guideTitle, headingText, docBaseSlug, localizedDoc, addHeadingIds, wikiHeadings, localizedAnchor, wrapTables, sanitize, WIKIS_DIR, type DocPage } from '../data/docs';
@@ -35,6 +36,10 @@ const wikiBase = `${home}docs/${appSlug}`;
 const articlePath = '/docs/' + appSlug + '/' + (baseSlug ? baseSlug + '/' : '');
 const english = siblings.find(page => page.slug === baseSlug);
 const spanish = siblings.find(page => page.slug === (baseSlug || 'Home') + '-es');
+const other = en ? spanish : english;
+const originalHeadings = wikiHeadings(doc.appDir, sourceDoc.file);
+const translatedHeadings = other ? wikiHeadings(doc.appDir, other.file) : [];
+const anchors = originalHeadings.map(({ slug }) => [slug, localizedAnchor(originalHeadings, translatedHeadings, slug)]);
 const position = bases.indexOf(baseSlug);
 const assetBase = `/wikis/${doc.appDir}`;
 const raw = fs.readFileSync(path.join(WIKIS_DIR, sourceDoc.appDir, sourceDoc.file), 'utf-8');
@@ -104,6 +109,7 @@ const breadcrumbLd = {
     </ol>
   </nav>
   <div class="max-w-6xl mx-auto px-5 pt-6 pb-4">
+    <div class="mb-5"><DocsSearch lang={lang} /></div>
     <div class="grid grid-cols-1 gap-5 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-8">
       <aside class="hidden lg:block lg:sticky lg:top-20 self-start min-w-0">
         <div class="card guide-menu p-4">
@@ -118,7 +124,7 @@ const breadcrumbLd = {
           <summary class="cg-collapse-title flex items-center gap-2"><NavIcon name="book" />{en ? 'Guide contents' : 'Contenido de la guía'}</summary>
           <div class="cg-collapse-content"><DocsNav pages={navPages} current={doc.slug} base={wikiBase} lang={lang} /></div>
         </details>
-        <article class="card min-w-0 overflow-hidden" data-docs-article>
+        <article class="card min-w-0 overflow-hidden" data-docs-article data-anchors={JSON.stringify(anchors)}>
           <header class="guide-header p-5 sm:p-8">
             <div class="flex flex-wrap items-center justify-between gap-3">
               <a href={home + 'apps/' + appSlug + '/'} class="flex items-center gap-3 font-bold hover:text-accent">
@@ -146,6 +152,14 @@ const breadcrumbLd = {
             <div class="docs-article release-notes break-words" lang={contentLang} set:html={body} />
           </div>
         </article>
+        <template id="section-action">
+          <button type="button" class="cg-btn cg-btn-ghost cg-btn-square cg-btn-sm text-accent" data-copy-section>
+            <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>
+            </svg>
+          </button>
+        </template>
+        <div role="status" id="section-feedback" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 w-max max-w-[90vw] rounded-xl border border-base-300 bg-base-200 p-4 text-accent shadow-xl empty:hidden break-all"></div>
         <nav class="mt-5 grid gap-3 sm:grid-cols-2" aria-label={en ? 'Adjacent articles' : 'Artículos relacionados'}>
           {adjacent.map((slug, i) => slug !== undefined && (
             <a href={wikiBase + '/' + (slug ? slug + '/' : '')} rel={i ? 'next' : 'prev'} class:list={['card p-4', i && 'text-right sm:col-start-2']}>
@@ -164,6 +178,55 @@ const breadcrumbLd = {
   const menu = document.querySelector<HTMLElement>('.guide-menu');
   const current = menu?.querySelector<HTMLElement>('a[aria-current="page"]');
   if (menu && current) menu.scrollTop = current.offsetTop - menu.clientHeight / 2;
+
+  const article = document.querySelector<HTMLElement>('[data-docs-article]')!;
+  const anchors = new Map<string, string>(JSON.parse(article.dataset.anchors!));
+  const languages = document.querySelectorAll<HTMLAnchorElement>('header a[lang]');
+  const lang = document.documentElement.lang;
+  const canonical = article.querySelector<HTMLAnchorElement>('[data-guide-language] [aria-current]')!;
+  function syncSection() {
+    let id = '';
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch { /* Invalid incoming fragment. */ }
+    const translated = anchors.get(id);
+    for (const link of languages) {
+      link.pathname = link.pathname.replace(/\/?$/, '/');
+      link.hash = translated ? (link.lang === lang ? id : translated) : '';
+    }
+  }
+  window.addEventListener('hashchange', syncSection);
+  syncSection();
+
+  const template = document.querySelector<HTMLTemplateElement>('#section-action')!;
+  const feedback = document.getElementById('section-feedback')!;
+  const label = lang === 'es' ? 'Copiar enlace al apartado' : 'Copy section link';
+  let timeout: number;
+  for (const heading of article.querySelectorAll<HTMLElement>('.docs-article :is(h2,h3,h4,h5,h6)[id]')) {
+    const button = template.content.firstElementChild!.cloneNode(true) as HTMLButtonElement;
+    button.title = label;
+    button.setAttribute('aria-label', label + ' · ' + heading.textContent);
+    button.addEventListener('click', async () => {
+      const url = new URL(canonical.href);
+      url.hash = heading.id;
+      history.replaceState(history.state, '', url);
+      syncSection();
+      clearTimeout(timeout);
+      try {
+        await navigator.clipboard.writeText(url.href);
+        feedback.textContent = lang === 'es' ? 'Enlace copiado' : 'Link copied';
+        timeout = window.setTimeout(() => feedback.replaceChildren(), 2000);
+      } catch {
+        const code = document.createElement('code');
+        code.className = 'select-all';
+        code.textContent = url.href;
+        const close = document.createElement('button');
+        close.className = 'cg-btn cg-btn-sm ml-2';
+        close.textContent = lang === 'es' ? 'Cerrar' : 'Close';
+        close.onclick = () => feedback.replaceChildren();
+        feedback.replaceChildren(code, close);
+      }
+    });
+    heading.append(button);
+  }
 </script>
 
 <style>
@@ -194,6 +257,9 @@ const breadcrumbLd = {
   }
   .docs-article :global(h2) { font-size: clamp(1.3rem, 3vw, 1.6rem); }
   .docs-article :global(h3) { font-size: 1.15rem; }
+  .docs-article :global(:is(h2,h3,h4,h5,h6)[id]) { position: relative; padding-right: 2.5rem; }
+  .docs-article :global([data-copy-section]) { position: absolute; right: 0; top: 0; opacity: .7; }
+  .docs-article :global([data-copy-section]:is(:hover,:focus-visible)) { opacity: 1; }
   .docs-article :global(a:hover) { text-decoration: underline; }
   .docs-article :global(:target) { color: var(--color-accent); }
   .docs-article :global(hr:first-child) { display: none; }
