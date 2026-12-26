@@ -121,11 +121,13 @@ test('FAQ permissions, About identity note and privacy date are accurate', async
   expect(await text()).toContain('CyberWall necesita permisos de administrador');
 
   await page.goto('/about', { waitUntil: 'load' });
+  expect(await text()).toContain('From my desktop to yours');
   expect(await text()).toContain('Personal identity stays private by choice. The software is the credential');
   expect(await text()).not.toContain('Everything verifiable');
   expect(await text()).toContain('10 free Windows apps in the suite');
   expect(await text()).not.toContain('A growing suite of Windows apps');
   await page.goto('/es/about', { waitUntil: 'load' });
+  expect(await text()).toContain('De mi escritorio al tuyo');
   expect(await text()).toContain('La identidad personal se mantiene en privado por decisión. Mi software es la credencial');
   expect(await text()).toContain('10 aplicaciones gratuitas para Windows en la suite');
 
@@ -355,7 +357,7 @@ test('planet orbit pauses on node hover and keyboard focus without changing mous
   const body = page.locator('.hero-node-body').first();
   await body.dispatchEvent('mouseenter');
   await expect(track).toHaveCSS('animation-play-state', 'paused');
-  await expect(status).toHaveText('Orbit paused');
+  await expect(status).toBeHidden();
   await body.dispatchEvent('mouseleave');
   await expect(track).toHaveCSS('animation-play-state', 'running');
   await expect(status).toBeHidden();
@@ -463,6 +465,23 @@ test('every published app page renders cleanly in EN and ES', async ({ page, bas
       expect(response?.status(), `Unexpected status for ${route}`).toBe(200);
       await expect(page.locator('main h1').first()).toBeVisible();
       await assertCleanPage(page, lang);
+      const overview = page.locator('.app-overview');
+      await expect(overview.locator('header [data-download-modal-open]')).toBeVisible();
+      const entry = JSON.parse(fs.readFileSync(path.resolve(import.meta.dirname, '../src/data/apps', app.slug + '.json'), 'utf8'));
+      const capture = entry.screenshot?.[lang];
+      if (capture) {
+        const src = capture.startsWith('/') ? capture : '/screenshots/' + app.slug + '/' + capture;
+        await expect(overview.locator('[data-shot-open] img').first()).toHaveAttribute('src', src);
+      }
+      const comparison = page.locator('[data-launcher-comparison]');
+      if (['cyberlauncher', 'cybertray'].includes(app.slug)) {
+        const other = app.slug === 'cyberlauncher' ? 'cybertray' : 'cyberlauncher';
+        await expect(comparison.locator('a')).toHaveAttribute('href', (lang === 'es' ? '/es' : '') + '/apps/' + other + '/');
+        await expect(comparison).toContainText(lang === 'es' ? 'bandeja del sistema' : 'tray icon');
+        await expect(comparison).toContainText('PowerShell');
+      } else {
+        await expect(comparison).toHaveCount(0);
+      }
       await expect(page.locator('link[rel="alternate"][hreflang="x-default"]'))
         .toHaveAttribute('href', `https://cybergems.org/apps/${app.slug}/`);
     }
@@ -777,9 +796,8 @@ test('app pages show platform chips in the header and stack, license below', asy
   for (const [route, freeLabel] of [['/apps/cybersnap/', 'Free'], ['/es/apps/cybersnap/', 'Gratis']]) {
     await page.goto(route, { waitUntil: 'load' });
     const header = page.locator('article header');
-    await expect(header).toContainText('Windows 10');
-    await expect(header).toContainText('Windows 11');
-    await expect(header).toContainText('64-bit');
+    await expect(header).toContainText('Windows 10 / 11');
+    await expect(header).toContainText(route.startsWith('/es/') ? '64 bits' : '64-bit');
     await expect(header).toContainText(freeLabel);
     await expect(header).not.toContainText('C# · WPF');
     await expect(header).not.toContainText('GPL-3.0-only');

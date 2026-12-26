@@ -1,275 +1,52 @@
 ---
 import type { CyberApp, Lang } from '../data/apps';
-import { ui } from '../data/ui';
+import { appTask } from '../data/catalog';
 import AppName from './AppName.astro';
 import AppSpecChips from './AppSpecChips.astro';
-import WindowsIcon from './WindowsIcon.astro';
 
 interface Props {
   app: CyberApp;
   lang: Lang;
-  /** Latest release tag, for example "v1.4.0" */
   version?: string;
 }
 
-const { app, lang, version = '' } = Astro.props;
-const t = ui[lang];
-const eyebrowLabel = t.desktopApp;
+const { app, lang, version } = Astro.props;
 ---
 
-<header
-  class="app-hero-banner"
-  aria-labelledby={`app-title-${app.slug}`}
->
-  <div class="app-hero-banner__atmosphere" aria-hidden="true"></div>
-
-  <div class="app-hero-banner__visual" aria-hidden="true">
-    <div class="app-hero-banner__orbit app-hero-banner__orbit--outer"></div>
-    <div class="app-hero-banner__orbit app-hero-banner__orbit--inner"></div>
-    {app.icon ? (
-      <img
-        src={app.icon}
-        alt=""
-        width="196"
-        height="196"
-        class="app-hero-banner__icon"
-      />
-    ) : (
-      <span class="app-hero-banner__emoji">{app.emoji}</span>
-    )}
-  </div>
-
-  <div class="app-hero-banner__copy">
-    <p class="app-hero-banner__eyebrow">
-      <WindowsIcon size={16} glow class="w-4 h-4 text-[#4fc3f7]" />
-      {eyebrowLabel}
-    </p>
-    <h1 id={`app-title-${app.slug}`} class="app-hero-banner__title"><AppName name={app.name} /></h1>
-    <p class="app-hero-banner__tagline">{app.tagline[lang]}</p>
-    <div class="app-hero-banner__specs" aria-label={t.appDetails}>
-      <AppSpecChips app={app} lang={lang} version={version} class="justify-center sm:justify-start" />
+<header class="app-intro" aria-labelledby={`app-title-${app.slug}`}>
+  <div class="flex items-center gap-4">
+    <div class="app-emblem" aria-hidden="true">
+      {app.icon ? <img src={app.icon} alt="" width="56" height="56" /> : app.emoji}
+    </div>
+    <div class="min-w-0 flex-1">
+      <p class="text-sm font-semibold text-accent">{appTask(app.slug).label[lang]}</p>
+      <h1 id={`app-title-${app.slug}`}><AppName name={app.name} /></h1>
     </div>
   </div>
+  <p class="mt-5 text-base sm:text-lg leading-relaxed text-neutral-content">{app.tagline[lang]}</p>
+  <AppSpecChips lang={lang} version={version} />
+  <slot />
 </header>
 
 <style>
-  .app-hero-banner {
-    --banner-accent: #00f2ff;
-    isolation: isolate;
-    position: relative;
-    display: grid;
-    grid-template-columns: minmax(220px, 0.78fr) minmax(0, 1.6fr);
-    align-items: center;
-    gap: clamp(1.5rem, 4vw, 4.75rem);
-    min-height: 316px;
-    margin-top: 2rem;
-    padding: clamp(2rem, 4vw, 3.25rem) clamp(1.5rem, 5vw, 4.5rem);
-    overflow: hidden;
-    border: 1px solid color-mix(in srgb, var(--banner-accent) 24%, white 8%);
-    border-radius: 1.75rem;
-    background:
-      radial-gradient(circle at 19% 50%, color-mix(in srgb, var(--banner-accent) 4%, transparent) 0%, transparent 29%),
-      radial-gradient(circle at 88% 110%, rgba(122, 92, 255, 0.19) 0%, transparent 39%),
-      linear-gradient(112deg, #0c1119 0%, #0b0d14 53%, #11101c 100%);
-    box-shadow:
-      0 28px 80px -45px rgba(0, 0, 0, 0.95),
-      inset 0 1px 0 rgba(255, 255, 255, 0.035);
-  }
-
-  .app-hero-banner::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -2;
-    opacity: 0.17;
-    background-image:
-      linear-gradient(color-mix(in srgb, var(--banner-accent) 28%, transparent) 1px, transparent 1px),
-      linear-gradient(90deg, color-mix(in srgb, var(--banner-accent) 28%, transparent) 1px, transparent 1px);
-    background-size: 44px 44px;
-    mask-image: linear-gradient(90deg, black, transparent 67%);
-  }
-
-  .app-hero-banner::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background:
-      radial-gradient(circle at 5% 14%, rgba(255,255,255,.75) 0 1px, transparent 1.5px),
-      radial-gradient(circle at 47% 11%, color-mix(in srgb, var(--banner-accent) 78%, white) 0 1px, transparent 1.6px),
-      radial-gradient(circle at 92% 20%, rgba(255,255,255,.7) 0 1px, transparent 1.5px),
-      radial-gradient(circle at 82% 77%, rgba(255,255,255,.5) 0 1px, transparent 1.5px),
-      radial-gradient(circle at 39% 86%, color-mix(in srgb, var(--banner-accent) 70%, white) 0 1px, transparent 1.6px);
-    opacity: 0.72;
-  }
-
-  .app-hero-banner__atmosphere {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: linear-gradient(105deg, transparent 34%, rgba(255, 255, 255, 0.025) 50%, transparent 66%);
-    transform: translateX(-65%);
-    animation: banner-sheen 8s ease-in-out infinite;
-  }
-
-  .app-hero-banner__visual {
-    position: relative;
-    display: grid;
-    place-items: center;
-    min-height: 220px;
-  }
-
-  .app-hero-banner__visual::before {
-    content: '';
-    position: absolute;
-    width: 76%;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: var(--banner-accent);
-    opacity: 0.11;
-    filter: blur(34px);
-  }
-
-  .app-hero-banner__orbit {
-    position: absolute;
-    aspect-ratio: 1;
-    border: 1px solid color-mix(in srgb, var(--banner-accent) 36%, transparent);
-    border-radius: 50%;
-  }
-
-  .app-hero-banner__orbit--outer {
-    width: min(220px, 92%);
-    border-style: dashed;
-    opacity: 0.65;
-    animation: banner-orbit 36s linear infinite;
-  }
-
-  .app-hero-banner__orbit--outer::after {
-    content: '';
-    position: absolute;
-    top: -3px;
-    left: 50%;
-    width: 6px;
-    height: 6px;
-    transform: translateX(-50%);
-    border-radius: 50%;
-    background: var(--banner-accent);
-    box-shadow: 0 0 12px var(--banner-accent);
-  }
-
-  .app-hero-banner__orbit--inner {
-    width: min(182px, 76%);
-    opacity: 0.28;
-  }
-
-  .app-hero-banner__visual {
-    position: relative;
-    z-index: 1;
-    display: grid;
-    place-items: center;
-    min-height: 200px;
-  }
-
-  .app-hero-banner__icon {
-    width: 76%;
-    height: 76%;
-    object-fit: contain;
-    filter: drop-shadow(0 14px 16px rgba(0, 0, 0, 0.34));
-  }
-
-  .app-hero-banner__emoji {
-    font-size: 5.5rem;
-    line-height: 1;
-  }
-
-  .app-hero-banner__copy {
-    position: relative;
-    z-index: 1;
-    min-width: 0;
-  }
-
-  .app-hero-banner__eyebrow {
-    display: flex;
-    align-items: center;
-    gap: 0.65rem;
-    color: #c9dff4;
-    font-size: 0.73rem;
+  .app-intro { min-width: 0; container-type: inline-size; }
+  h1 {
+    margin-top: .2rem;
+    font-size: clamp(1.5rem, 9.6cqw, 3.25rem);
     font-weight: 800;
-    letter-spacing: 0.18em;
+    letter-spacing: -.04em;
+    line-height: 1.12;
   }
-
-  .app-hero-banner__title {
-    margin-top: 0.8rem;
-    color: #fff;
-    font-size: clamp(2.9rem, 6vw, 5.25rem);
-    font-weight: 850;
-    letter-spacing: -0.055em;
-    line-height: 0.98;
-    text-wrap: balance;
+  .app-emblem {
+    display: grid;
+    place-items: center;
+    width: clamp(3.25rem, 16cqw, 5rem);
+    aspect-ratio: 1;
+    flex-shrink: 0;
+    border-radius: 30%;
+    background: linear-gradient(145deg, var(--color-base-300), var(--color-base-100) 80%);
+    border: 1px solid var(--border-strong);
+    box-shadow: 0 0 2rem color-mix(in srgb, var(--color-primary) 12%, transparent);
   }
-
-  .app-hero-banner__tagline {
-    max-width: 43rem;
-    margin-top: 1.2rem;
-    color: #c9c9d1;
-    font-size: clamp(1.02rem, 2vw, 1.24rem);
-    line-height: 1.55;
-    text-wrap: balance;
-  }
-
-  .app-hero-banner__specs {
-    margin-top: 1.2rem;
-  }
-
-  @keyframes banner-orbit {
-    to { transform: rotate(360deg); }
-  }
-
-  @keyframes banner-sheen {
-    0%, 72%, 100% { transform: translateX(-65%); }
-    86% { transform: translateX(65%); }
-  }
-
-  @media (max-width: 900px) {
-    .app-hero-banner {
-      grid-template-columns: 1fr;
-      gap: 0.75rem;
-      min-height: auto;
-      padding: 1.5rem 1.25rem;
-      text-align: center;
-    }
-
-    .app-hero-banner::before {
-      mask-image: linear-gradient(black, transparent 70%);
-    }
-
-    .app-hero-banner__visual {
-      min-height: 112px;
-    }
-
-    .app-hero-banner__orbit--outer { width: 112px; }
-    .app-hero-banner__orbit--inner { width: 96px; }
-    .app-hero-banner__eyebrow { justify-content: center; }
-    .app-hero-banner__title { font-size: clamp(1.875rem, 9.5vw, 3rem); }
-    .app-hero-banner__tagline { margin-inline: auto; }
-  }
-
-  /* Single-column tablet: keep the orbit visual compact instead of full width */
-  @media (min-width: 701px) and (max-width: 900px) {
-    .app-hero-banner__visual {
-      width: 240px;
-      margin-inline: auto;
-    }
-
-    .app-hero-banner__orbit--outer { width: 200px; }
-    .app-hero-banner__orbit--inner { width: 172px; }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .app-hero-banner__orbit--outer,
-    .app-hero-banner__atmosphere {
-      animation: none;
-    }
-  }
+  .app-emblem img { width: 74%; }
 </style>

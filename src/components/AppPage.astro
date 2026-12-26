@@ -1,4 +1,7 @@
 ---
+import AppName from './AppName.astro';
+import LauncherComparison from './LauncherComparison.astro';
+import Starfield from './Starfield.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AppHeroBanner from './AppHeroBanner.astro';
 import FeatureSymbol from './FeatureSymbol.astro';
@@ -104,7 +107,7 @@ const appLd = {
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
   license: `https://www.gnu.org/licenses/gpl-3.0.html`,
 };
-const featuredShot = hasFeatured
+const featuredShot = !shotSrc && hasFeatured
   ? [{
       id: 'featured',
       src: featuredRel,
@@ -150,47 +153,49 @@ const hasStarWebp = fs.existsSync(path.resolve('public', 'media', 'star', `${app
 ---
 
 <BaseLayout title={title} description={description} lang={lang} path={lang === 'en' ? `/apps/${app.slug}` : `/es/apps/${app.slug}`} ogImage={ogImage} favicon={favicon?.href} faviconSizes={favicon?.sizes} jsonLd={[breadcrumbLd, appLd]}>
-  <nav aria-label={t.breadcrumb} class="max-w-5xl mx-auto px-5 pt-6">
+  <article>
+  <nav aria-label={t.breadcrumb} class="mx-auto max-w-6xl px-5 pt-6">
     <ol class="flex flex-wrap items-center gap-1.5 text-sm text-[#9a9aa5]">
       <li><a href={homePath} class="hover:text-white transition-colors">{lang === 'en' ? 'Home' : 'Inicio'}</a></li>
       <li aria-hidden="true">/</li>
-      <li><a href={`${homePath}#apps`} class="hover:text-white transition-colors">Apps</a></li>
+      <li><a href={`${homePath}#apps`} class="hover:text-white transition-colors">{t.navApps}</a></li>
       <li aria-hidden="true">/</li>
       <li aria-current="page" class="text-white font-medium">{app.name}</li>
     </ol>
   </nav>
-  <article class="max-w-5xl mx-auto px-5 pt-6 pb-4">
+  <div class="relative isolate border-b border-base-300" data-space-hero>
+    <Starfield />
+    <div class="app-overview relative mx-auto max-w-6xl px-5">
+    <AppHeroBanner app={app} lang={lang} version={download?.tag}>
+      <!-- CTAs -->
+      <div class="app-actions mt-6 flex flex-wrap items-center gap-3">
+        <AppDownloadButton app={app} lang={lang} download={download} />
+        {docsAvailable ? (
+          <a href={`${homePath}docs/${app.slug}/`} class="btn-ghost"><NavIcon name="book" />{t.wikiCta}</a>
+        ) : (
+          app.wiki && (
+            <a href={app.wiki} target="_blank" rel="noopener noreferrer" class="btn-ghost"><NavIcon name="book" />{t.wikiCta} ↗</a>
+          )
+        )}
+      </div>
+      <div class="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-[var(--text-dim)]">
+        <a href={`${app.repo}/releases`} target="_blank" rel="noopener noreferrer" class="py-2 hover:text-white">{t.releasesCta} ↗</a>
+        <a href={app.repo} target="_blank" rel="noopener noreferrer" class="py-2 hover:text-white">{t.repoCta} ↗</a>
+      </div>
 
-    <AppHeroBanner app={app} lang={lang} version={download?.tag} />
-
-    <!-- CTAs -->
-    <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
-      <AppDownloadButton app={app} lang={lang} download={download} />
-      {docsAvailable ? (
-        <a href={`${homePath}docs/${app.slug}/`} class="btn-ghost"><NavIcon name="book" />{t.wikiCta}</a>
-      ) : (
-        app.wiki && (
-          <a href={app.wiki} target="_blank" rel="noopener noreferrer" class="btn-ghost"><NavIcon name="book" />{t.wikiCta} ↗</a>
-        )
+      {app.winget && (
+        <p class="mt-3 text-sm text-neutral-content">
+          {t.wingetHint}
+          <code class="mt-2 block w-fit break-all px-3 py-2 rounded-lg bg-base-200 border border-base-300 text-accent text-xs">winget install {app.winget}</code>
+        </p>
       )}
-    </div>
-    <div class="mt-3 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-[var(--text-dim)]">
-      <a href={`${app.repo}/releases`} target="_blank" rel="noopener noreferrer" class="py-2 hover:text-white">{t.releasesCta} ↗</a>
-      <a href={app.repo} target="_blank" rel="noopener noreferrer" class="py-2 hover:text-white">{t.repoCta} ↗</a>
-    </div>
-
-    {app.winget && (
-      <p class="mt-4 text-sm text-[#9a9aa5]">
-        {t.wingetHint}
-        <code class="ml-2 px-2 py-1 rounded-md bg-white/5 border border-white/10 text-[#00f2ff] text-xs">winget install {app.winget}</code>
-      </p>
-    )}
+    </AppHeroBanner>
 
     <!-- Screenshot / navigable gallery / conceptual explainer / placeholder -->
     {allShots.length === 0 ? (
       <div
         id={lang === 'en' ? 'screenshots' : 'capturas'}
-        class:list={['mt-10 rounded-2xl border border-white/10 overflow-hidden flex items-center justify-center relative', { 'aspect-video': !app.explainer }]}
+        class:list={['rounded-2xl border border-base-300 overflow-hidden flex items-center justify-center relative', { 'aspect-video': !app.explainer }]}
         style={`background: radial-gradient(100% 100% at 50% 0%, ${app.accent}1f 0%, transparent 60%), #10131c;`}
       >
         {app.explainer ? (
@@ -203,14 +208,14 @@ const hasStarWebp = fs.existsSync(path.resolve('public', 'media', 'star', `${app
         )}
       </div>
     ) : allShots.length === 1 ? (
-      <figure class="mt-10" id={lang === 'en' ? 'screenshots' : 'capturas'}>
+      <figure id={lang === 'en' ? 'screenshots' : 'capturas'}>
         <button
           type="button"
           data-shot-open="0"
           class="block w-full cursor-zoom-in overflow-hidden rounded-2xl border border-white/10 transition-colors hover:border-white/25"
           aria-label={lang === 'en' ? `Enlarge the ${app.name} screenshot` : `Ampliar la captura de ${app.name}`}
         >
-          <img src={allShots[0].src} alt={allShots[0].alt} class="block h-auto w-full" loading="lazy" decoding="async" />
+          <img src={allShots[0].src} alt={allShots[0].alt} class="block h-auto w-full" loading="eager" decoding="async" />
         </button>
         {allShots[0].caption && <figcaption class="mt-3 text-center text-sm text-[#9a9aa5]">{allShots[0].caption}</figcaption>}
       </figure>
@@ -219,7 +224,7 @@ const hasStarWebp = fs.existsSync(path.resolve('public', 'media', 'star', `${app
         id={lang === 'en' ? 'screenshots' : 'capturas'}
         data-shot-gallery
         style={`--gallery-accent: ${app.accent};`}
-        class="mt-10"
+        class="min-w-0 scroll-mt-20"
         tabindex="-1"
         aria-roledescription="carousel"
         aria-label={lang === 'en' ? `${app.name} screenshots` : `Capturas de ${app.name}`}
@@ -229,13 +234,13 @@ const hasStarWebp = fs.existsSync(path.resolve('public', 'media', 'star', `${app
             data-shot-filters
             role="group"
             aria-label={lang === 'en' ? 'Filter screenshots by theme' : 'Filtrar capturas por tema'}
-            class="mb-3 flex flex-wrap items-center gap-2"
+            class="mb-3 flex flex-wrap items-center justify-center gap-2"
           >
             <button
               type="button"
               data-shot-filter="all"
               aria-pressed="true"
-              class="cg-shot-filter inline-flex cursor-pointer items-center rounded-full border px-3 py-1 text-[11px] font-medium transition-colors"
+              class="cg-shot-filter inline-flex cursor-pointer items-center rounded-full border px-3 py-1.5 text-[13px] font-medium transition-colors"
             >
               {themeFilterLabels.all}
             </button>
@@ -244,7 +249,7 @@ const hasStarWebp = fs.existsSync(path.resolve('public', 'media', 'star', `${app
                 type="button"
                 data-shot-filter={theme}
                 aria-pressed="false"
-                class="cg-shot-filter inline-flex cursor-pointer items-center rounded-full border px-3 py-1 text-[11px] font-medium transition-colors"
+                class="cg-shot-filter inline-flex cursor-pointer items-center rounded-full border px-3 py-1.5 text-[13px] font-medium transition-colors"
               >
                 {themeFilterLabels[theme]}
               </button>
@@ -252,8 +257,7 @@ const hasStarWebp = fs.existsSync(path.resolve('public', 'media', 'star', `${app
           </div>
         )}
         <div
-          class="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-white/10 bg-[#0b0e17]"
-          style={`background: radial-gradient(110% 90% at 50% 0%, ${app.accent}12 0%, transparent 65%), #0b0e17;`}
+          class="gallery-frame relative aspect-video w-full overflow-hidden rounded-xl border border-base-300 bg-base-100"
         >
           {allShots.map((shot, idx) => (
             <button
@@ -266,9 +270,9 @@ const hasStarWebp = fs.existsSync(path.resolve('public', 'media', 'star', `${app
               data-caption={shot.caption ?? ''}
               aria-hidden={idx === 0 ? 'false' : 'true'}
               class:list={[
-                'h-full w-full cursor-zoom-in items-center justify-center focus:outline-none',
+                'h-full w-full cursor-zoom-in items-center justify-center focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent',
                 idx === 0 ? 'flex' : 'hidden',
-                shot.compact ? 'p-4 sm:p-8' : shot.featured ? 'p-3 sm:p-6' : '',
+                shot.compact ? 'p-4 sm:p-8' : '',
               ]}
               aria-label={lang === 'en' ? `Enlarge screenshot ${idx + 1} of ${allShots.length}` : `Ampliar captura ${idx + 1} de ${allShots.length}`}
             >
@@ -286,13 +290,18 @@ const hasStarWebp = fs.existsSync(path.resolve('public', 'media', 'star', `${app
               />
             </button>
           ))}
+          <span class="pointer-events-none absolute bottom-2 right-2 rounded-lg border border-base-300 bg-base-100/90 p-2 text-accent" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round">
+              <path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/>
+            </svg>
+          </span>
         </div>
 
-        <p data-shot-caption class="mt-3 flex min-h-[2.75rem] items-center justify-center px-2 text-center text-sm text-[#9a9aa5]">
+        <p data-shot-caption class="mt-3 flex min-h-[4rem] items-center justify-center text-center text-sm text-neutral-content">
           {allShots[0]?.caption ?? ''}
         </p>
 
-        <div class="mt-3 flex items-center justify-center gap-2 sm:gap-3">
+        <div class="mt-1 flex items-center justify-center gap-2">
           <button
             type="button"
             data-shot-prev
@@ -315,7 +324,7 @@ const hasStarWebp = fs.existsSync(path.resolve('public', 'media', 'star', `${app
                 data-shot-theme={shot.theme}
                 aria-pressed={idx === 0 ? 'true' : 'false'}
                 aria-label={shot.caption ? shot.caption : (lang === 'en' ? `Screenshot ${idx + 1}` : `Captura ${idx + 1}`)}
-                class="cg-shot-thumb relative aspect-[16/10] w-24 sm:w-28 shrink-0 overflow-hidden rounded-lg border bg-[#0b0e17] transition-all cursor-pointer"
+                class="cg-shot-thumb relative aspect-[16/10] w-16 sm:w-20 shrink-0 overflow-hidden rounded-lg border bg-base-100 transition-all cursor-pointer"
               >
                 <img
                   src={shot.src}
@@ -352,7 +361,7 @@ const hasStarWebp = fs.existsSync(path.resolve('public', 'media', 'star', `${app
             data-text-auto={lang === 'en' ? 'Auto' : 'Automático'}
             data-text-paused={lang === 'en' ? 'Paused' : 'Pausado'}
             aria-label={lang === 'en' ? 'Pause automatic slideshow' : 'Pausar avance automático'}
-            class="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] font-medium text-white/85 transition-colors hover:border-white/30 hover:bg-white/10 hover:text-white cursor-pointer"
+            class="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-[13px] font-medium text-neutral-content transition-colors hover:border-white/30 hover:bg-white/10 hover:text-white cursor-pointer"
           >
             <svg data-autoplay-icon="pause" viewBox="0 0 24 24" class="h-3 w-3" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1" /><rect x="14" y="5" width="4" height="14" rx="1" /></svg>
             <svg data-autoplay-icon="play" viewBox="0 0 24 24" class="hidden h-3 w-3" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4" /></svg>
@@ -361,6 +370,11 @@ const hasStarWebp = fs.existsSync(path.resolve('public', 'media', 'star', `${app
         </div>
       </section>
     )}
+
+    </div>
+  </div>
+  <div class="max-w-5xl mx-auto px-5 pb-4">
+    <LauncherComparison slug={app.slug} lang={lang} />
 
     <!-- No real screenshot is published yet: say so, instead of letting the
          conceptual illustration pass for a screenshot of the app. -->
@@ -426,7 +440,7 @@ const hasStarWebp = fs.existsSync(path.resolve('public', 'media', 'star', `${app
     {app.description[lang]
       .split(/\n{2,}/)
       .map((paragraph, index) => (
-        <p class:list={['text-lg leading-relaxed text-[#c9c9d1]', index === 0 ? 'mt-10' : 'mt-4']}>{paragraph}</p>
+        <p class:list={['max-w-prose mx-auto text-base sm:text-lg leading-relaxed text-neutral-content', index === 0 ? 'mt-10' : 'mt-4']}>{paragraph}</p>
       ))}
 
     <!-- Once a real screenshot is available, keep the conceptual explanation below it. -->
@@ -458,7 +472,7 @@ const hasStarWebp = fs.existsSync(path.resolve('public', 'media', 'star', `${app
               </div>
               <div class="mt-5 text-2xl" aria-hidden="true">{step.icon}</div>
               <p class="mt-3 font-bold text-lg">{step.title[lang]}</p>
-              <p class="mt-2 text-[15px] leading-relaxed text-[#9a9aa5] max-w-xs">{step.text[lang]}</p>
+              <p class="mt-2 text-[15px] leading-relaxed text-neutral-content max-w-xs">{step.text[lang]}</p>
             </div>
           ))}
         </div>
@@ -761,19 +775,44 @@ const hasStarWebp = fs.existsSync(path.resolve('public', 'media', 'star', `${app
         {related.map((r) => (
           <a
             href={lang === 'en' ? `/apps/${r.slug}` : `/es/apps/${r.slug}`}
-            class="card min-w-0 p-4 block"
+            class="card min-w-0 p-5 block"
             data-related-group={appTask(r.slug).group}
           >
             {r.icon ? <img src={r.icon} alt="" width="48" height="48" class="h-12 w-12 object-contain" /> : <div class="text-3xl" aria-hidden="true">{r.emoji}</div>}
-            <p class="mt-2 font-bold text-sm">{r.name}</p>
-            <p class="text-xs text-[#9a9aa5] truncate">{r.tagline[lang]}</p>
+            <p class="mt-3 font-bold text-lg"><AppName name={r.name} /></p>
+            <p class="mt-1 text-sm text-accent">{appTask(r.slug).label[lang]}</p>
+            <p class="mt-3 text-sm leading-relaxed text-neutral-content">{r.tagline[lang]}</p>
           </a>
         ))}
       </div>
     </section>
+  </div>
   </article>
   <DownloadModal lang={lang} />
 </BaseLayout>
+
+<style>
+  .app-overview {
+    display: grid;
+    align-items: center;
+    grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+    gap: clamp(2rem, 4vw, 4rem);
+    padding-block: 2rem 2.5rem;
+  }
+  .gallery-frame {
+    box-shadow: 0 -12px 50px -18px color-mix(in srgb, var(--color-primary) 28%, transparent),
+                0 16px 56px -16px color-mix(in srgb, var(--color-secondary) 34%, transparent);
+  }
+  .app-actions :global(.btn-primary) { justify-content: center; padding-inline: 1rem; }
+  @media (max-width: 58rem) {
+    .app-overview { grid-template-columns: minmax(0, 1fr); max-width: 43rem; margin-inline: auto; gap: 1.25rem; }
+  }
+  @media (max-width: 34rem) {
+    .app-overview { padding-block: 1.5rem; }
+    .app-actions :global(.btn-primary) { width: 100%; font-size: .875rem; }
+    .app-actions .btn-ghost { padding-block: .375rem; }
+  }
+</style>
 
 <style is:global>
   dialog[data-shot-lightbox]::backdrop {

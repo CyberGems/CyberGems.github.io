@@ -38,8 +38,18 @@ function localizedNotes(body: string) {
   return { text: text.trim(), language: lang };
 }
 
-const renderNotes = (body: string) => {
-  const raw = marked.parse(body) as string;
+const renderNotes = (body: string, app: { name: string; icon?: string | null }) => {
+  let raw = marked.parse(body) as string;
+  // Serve release header logos locally. Keep screenshots and other repositories intact.
+  if (app.icon) {
+    const name = app.name.toLowerCase();
+    const logos = ['icon.png', 'logo.png', name + '.png'];
+    raw = raw.replace(
+      /(<img\b[^>]*?\ssrc=["'])https:\/\/raw\.githubusercontent\.com\/CyberGems\/([^/]+)\/[^"']*\/([^/"']+\.png)(?=["'])/gi,
+      (match, prefix, repo, file) =>
+        repo.toLowerCase() === name && logos.includes(file.toLowerCase()) ? prefix + app.icon : match,
+    );
+  }
   // Downgrade stray h1 to h2 to preserve single h1 per page
   return raw.replace(/<h1(\s|>)/g, '<h2$1').replace(/<\/h1>/g, '</h2>');
 };
@@ -207,7 +217,7 @@ const breadcrumbLd = {
                       <path d="m4 6 4 4 4-4"></path>
                     </svg>
                   </summary>
-                  <div lang={notes.language} class="release-notes mt-4 border-t border-white/[0.08] pt-4 text-sm text-[#c9c9d1] leading-relaxed" set:html={sanitize(wrapTables(renderNotes(notes.text)))} />
+                  <div lang={notes.language} class="release-notes mt-4 border-t border-white/[0.08] pt-4 text-sm text-[#c9c9d1] leading-relaxed" set:html={sanitize(wrapTables(renderNotes(notes.text, app)))} />
                 </details>
               )}
 
