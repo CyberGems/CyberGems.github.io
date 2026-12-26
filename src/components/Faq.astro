@@ -14,8 +14,22 @@ const title = en ? 'FAQ & Support — CyberGems' : 'Preguntas frecuentes y sopor
 const description = t.faqMetaDescription;
 const path = en ? '/faq' : '/es/faq';
 
-const icons = ['gift', 'user', 'list-checks', 'folder', 'shield-check', 'wrench', 'refresh'];
-const faqs: { q: string; a: string; linkLabel?: string; linkHref?: string }[] = (faqsData as Record<string, { q: string; a: string; linkLabel?: string; linkHref?: string }[]>)[lang] ?? [];
+const icons: Record<string, string> = {
+  business: 'gift',
+  privacy: 'user',
+  requirements: 'list-checks',
+  'installer-or-portable': 'folder',
+  'unknown-publisher': 'shield-check',
+  feedback: 'wrench',
+  updates: 'refresh',
+};
+interface Question { id: string; q: string; a: string; linkLabel?: string; linkHref?: string }
+const faqs: Question[] = faqsData[lang];
+const ids = new Set(faqs.map(f => f.id));
+if (ids.size !== faqs.length || faqs.some(f => !f.id || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(f.id)) ||
+    faqsData[en ? 'es' : 'en'].some(f => !ids.has(f.id))) {
+  throw new Error('FAQ IDs must be unique, URL-safe and shared across locales.');
+}
 ---
 
 <BaseLayout title={title} description={description} lang={lang} path={path}>
@@ -27,21 +41,34 @@ const faqs: { q: string; a: string; linkLabel?: string; linkHref?: string }[] = 
   </SuiteHeader>
   <div class="max-w-4xl mx-auto px-5 pb-4">
     <div class="mt-8 space-y-3">
-      {faqs.map((f, index) => (
-        <details class="card group">
+      {faqs.map((f) => (
+        <details id={`faq-${f.id}`} class="card group scroll-mt-24" data-question>
           <summary class="flex cursor-pointer list-none items-center gap-3 rounded-2xl p-4 font-semibold sm:gap-4 sm:p-5 sm:text-lg">
             <span class="grid size-10 shrink-0 place-items-center rounded-xl border border-accent/20 bg-accent/5 text-accent">
-              <FeatureSymbol name={icons[index] ?? 'book-open'} />
+              <FeatureSymbol name={icons[f.id] ?? 'book-open'} />
             </span>
             <span class="flex-1">{f.q}</span>
             <span aria-hidden="true" class="text-2xl font-normal text-accent motion-safe:transition-transform group-open:rotate-45">+</span>
           </summary>
-          <p class="px-4 pb-5 text-neutral-content leading-relaxed sm:pl-[4.75rem] sm:pr-12">
+          <p class="px-4 text-neutral-content leading-relaxed sm:pl-[4.75rem] sm:pr-12">
             {f.a}
             {f.linkLabel && f.linkHref && (
               <> <a href={f.linkHref} class="font-semibold text-[#00f2ff] hover:underline">{f.linkLabel}</a></>
             )}
           </p>
+          <div class="px-4 pb-3 pt-1 sm:pl-[4.75rem] sm:pr-12">
+            <button type="button" class="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-accent hover:underline"
+              data-copy-question data-copied={en ? 'Link copied' : 'Enlace copiado'}>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <path d="M10 13a5 5 0 0 0 7 .5l4-4a5 5 0 0 0-7-7L12 5M14 11a5 5 0 0 0-7-.5l-4 4a5 5 0 0 0 7 7l2-2" />
+              </svg>
+              <span aria-live="polite">{en ? 'Copy link to this question' : 'Copiar enlace a esta pregunta'}</span>
+            </button>
+            <p hidden role="status" class="text-sm text-neutral-content">
+              {en ? 'Copy this link manually.' : 'Copia este enlace manualmente.'}
+              <code class="block select-all break-all text-accent"></code>
+            </p>
+          </div>
         </details>
       ))}
     </div>
@@ -56,6 +83,54 @@ const faqs: { q: string; a: string; linkLabel?: string; linkHref?: string }[] = 
     </section>
   </div>
 </BaseLayout>
+
+<script>
+  const questions = document.querySelectorAll<HTMLDetailsElement>('[data-question]');
+  const languages = document.querySelectorAll<HTMLAnchorElement>('header a[lang]');
+  const updateLanguageLinks = (id: string) => {
+    languages.forEach(link => { link.hash = id; });
+  };
+
+  function openLinkedQuestion() {
+    const target = document.getElementById(location.hash.slice(1));
+    if (!(target instanceof HTMLDetailsElement && target.hasAttribute('data-question'))) {
+      updateLanguageLinks('');
+      return;
+    }
+    target.open = true;
+    updateLanguageLinks(target.id);
+    target.scrollIntoView({ block: 'start' });
+  }
+
+  questions.forEach(question => {
+    const button = question.querySelector<HTMLButtonElement>('[data-copy-question]')!;
+    const label = button.querySelector('span')!;
+    const initial = label.textContent;
+    const fallback = button.nextElementSibling as HTMLElement;
+    let timer: number;
+    question.addEventListener('toggle', () => {
+      if (question.open) updateLanguageLinks(question.id);
+      else if (languages[0]?.hash === '#' + question.id) updateLanguageLinks('');
+    });
+    button.addEventListener('click', async () => {
+      const url = new URL(location.pathname.replace(/\/?$/, '/'), location.origin);
+      url.hash = question.id;
+      fallback.hidden = true;
+      window.clearTimeout(timer);
+      try {
+        await navigator.clipboard.writeText(url.href);
+        label.textContent = button.dataset.copied!;
+        timer = window.setTimeout(() => { label.textContent = initial; }, 2000);
+      } catch {
+        label.textContent = initial;
+        fallback.querySelector('code')!.textContent = url.href;
+        fallback.hidden = false;
+      }
+    });
+  });
+  window.addEventListener('hashchange', openLinkedQuestion);
+  openLinkedQuestion();
+</script>
 
 <style>
   summary::-webkit-details-marker { display: none; }

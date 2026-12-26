@@ -278,6 +278,7 @@ collections:
             label: English
             widget: list
             fields:
+              - { name: id, label: Permanent link ID, widget: string, hint: "Use the same ID in both languages. Keep published IDs unchanged.", pattern: ["^[a-z0-9]+(-[a-z0-9]+)*$", "Use lowercase letters, digits and hyphens."] }
               - { name: q, label: Question, widget: string }
               - { name: a, label: Answer, widget: text }
               - { name: linkLabel, label: Internal link label, widget: string, required: false }
@@ -286,6 +287,7 @@ collections:
             label: Español
             widget: list
             fields:
+              - { name: id, label: ID del enlace permanente, widget: string, hint: "Usa el mismo ID en ambos idiomas. Conserva los ID publicados.", pattern: ["^[a-z0-9]+(-[a-z0-9]+)*$", "Usa minúsculas sin tildes, cifras y guiones."] }
               - { name: q, label: Pregunta, widget: string }
               - { name: a, label: Respuesta, widget: text }
               - { name: linkLabel, label: Texto del enlace interno, widget: string, required: false }
