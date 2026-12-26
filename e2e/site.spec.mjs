@@ -920,6 +920,29 @@ test('support routes to app repositories and release notes use the page language
   }
 });
 
+test('About links to every app and changelog filters keep matching releases', async ({ page }) => {
+  for (const prefix of ['', '/es']) {
+    await page.goto(prefix + '/about/');
+    const links = page.locator('.suite-ring a');
+    await expect(links).toHaveCount(publishedApps.length);
+    for (const link of await links.all()) {
+      const name = await link.getAttribute('aria-label');
+      await expect(link).toHaveAttribute('href', prefix + '/apps/' + name.toLowerCase() + '/');
+    }
+
+    await page.goto(prefix + '/changelog/');
+    const filter = page.locator('[data-release-filter]').nth(1);
+    await filter.click();
+    await expect(filter).toHaveAttribute('aria-pressed', 'true');
+    const slug = await filter.getAttribute('data-release-filter');
+    const visible = page.locator('[data-release-card]:visible');
+    await expect(visible.first()).toBeVisible();
+    for (const card of await visible.all()) await expect(card).toHaveAttribute('data-app', slug);
+    await page.locator('[data-release-filter="all"]').click();
+    await expect(page.locator('[data-release-filter="all"]')).toHaveAttribute('aria-pressed', 'true');
+  }
+});
+
 test('all orbit links fit and localized screenshots open and return focus', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   for (const lang of ['en', 'es']) {

@@ -1,4 +1,5 @@
 ---
+import SuiteHeader from './SuiteHeader.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AppName from './AppName.astro';
 import { apps } from '../data/apps';
@@ -123,18 +124,20 @@ const breadcrumbLd = {
 ---
 
 <BaseLayout title={title} description={description} lang={lang} path={path} ogImage={lang === 'es' ? '/og/es.png' : '/og.png'} jsonLd={breadcrumbLd}>
+  <SuiteHeader>
+    <div class="text-center">
+      <h1 class="font-extrabold">
+        <span class="text-gradient brand-glow">{t.changelogTitle}</span>
+      </h1>
+      <p class="mt-4 max-w-xl mx-auto text-neutral-content sm:text-lg text-balance leading-relaxed">{t.changelogSubtitle}</p>
+    </div>
+  </SuiteHeader>
   <div
-    class="max-w-4xl mx-auto px-5 pt-16 pb-24"
+    class="max-w-5xl mx-auto px-5 pb-24"
     data-release-browser
     data-page-size={String(pageSize)}
     data-showing-template={t.changelogShowing}
   >
-    <header class="text-center">
-      <h1 class="text-4xl font-extrabold tracking-tight">
-        <span class="text-gradient brand-glow">{t.changelogTitle}</span>
-      </h1>
-      <p class="mt-4 max-w-2xl mx-auto text-[#9a9aa5] leading-relaxed">{t.changelogSubtitle}</p>
-    </header>
 
     {failed && (
       <div class="mt-8 rounded-xl border border-[#FFB74D]/40 bg-[#FFB74D]/10 text-[#FFD8A8] text-sm p-4 text-center">
@@ -142,20 +145,18 @@ const breadcrumbLd = {
       </div>
     )}
 
-    <section class="mt-12" aria-labelledby="latest-releases-title">
-      <div class="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h2 id="latest-releases-title" class="text-2xl font-bold tracking-tight">{t.changelogLatest}</h2>
-          <p class="mt-1 text-xs text-[#9a9aa5]" data-release-count aria-live="polite">
-            {t.changelogShowing
-              .replace('{visible}', String(Math.min(pageSize, releaseFeed.length)))
-              .replace('{total}', String(releaseFeed.length))}
-          </p>
-        </div>
+    <section class="mt-8" aria-labelledby="latest-releases-title">
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <h2 id="latest-releases-title" class="text-2xl font-bold tracking-tight">{t.changelogLatest}</h2>
+        <p class="text-sm text-neutral-content" data-release-count aria-live="polite">
+          {t.changelogShowing
+            .replace('{visible}', String(Math.min(pageSize, releaseFeed.length)))
+            .replace('{total}', String(releaseFeed.length))}
+        </p>
       </div>
 
-      <div class="release-filter-shell mt-5 -mx-2 px-2 py-3">
-        <p class="mb-2 px-1 text-center text-[11px] font-bold uppercase tracking-[0.14em] text-white/50">{t.changelogFilter}</p>
+      <div class="release-filter-shell mt-5 rounded-2xl p-4">
+        <p class="mb-2 px-1 text-center text-[11px] font-bold uppercase tracking-[0.14em] text-accent">{t.changelogFilter}</p>
         <nav aria-label={t.changelogFilter} class="release-filter-list flex flex-wrap justify-center gap-2 pb-1">
           <button type="button" class="release-filter" data-release-filter="all" aria-pressed="true">
             <span class="filter-all-icon" aria-hidden="true">✦</span>
@@ -183,6 +184,7 @@ const breadcrumbLd = {
               class="card release-card p-5 sm:p-6"
               data-release-card
               data-app={app.slug}
+              style={`--app-accent: ${app.accent};`}
               hidden={index >= pageSize}
               aria-labelledby={headingId}
             >
@@ -195,7 +197,7 @@ const breadcrumbLd = {
                   </div>
                   <div class="min-w-0">
                     <p class="text-xs font-semibold text-[#00f2ff]"><AppName name={app.name} /></p>
-                    <h3 id={headingId} class="mt-1 font-semibold text-white leading-snug">{release.name}</h3>
+                    <h3 id={headingId} class="mt-1 text-lg font-bold tracking-tight leading-snug">{release.name}</h3>
                   </div>
                 </div>
                 <div class="flex shrink-0 flex-wrap items-center gap-2 sm:flex-col sm:items-end">
@@ -206,7 +208,7 @@ const breadcrumbLd = {
                 </div>
               </div>
 
-              {summary && <p class="mt-4 text-sm leading-relaxed text-[#b4b4bf]">{summary}</p>}
+              {summary && <p class="mt-4 leading-relaxed text-neutral-content">{summary}</p>}
 
               {release.body && (
                 <details class="release-details mt-4">
@@ -317,8 +319,8 @@ const breadcrumbLd = {
 
 <style>
   .release-filter-shell {
-    background: linear-gradient(180deg, rgba(13, 15, 23, 0.98), rgba(13, 15, 23, 0.9));
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    background: color-mix(in srgb, var(--color-base-200) 96%, transparent);
+    border: 1px solid var(--border-strong);
     backdrop-filter: blur(14px);
   }
 
@@ -335,12 +337,13 @@ const breadcrumbLd = {
     flex: 0 0 auto;
     align-items: center;
     gap: 0.4rem;
-    min-height: 2.2rem;
+    min-height: 2.75rem;
+    cursor: pointer;
     padding: 0.4rem 0.72rem;
     border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 9999px;
     background: rgba(255, 255, 255, 0.025);
-    color: #9a9aa5;
+    color: var(--color-neutral-content);
     font-size: 0.75rem;
     font-weight: 600;
     white-space: nowrap;
@@ -363,6 +366,12 @@ const breadcrumbLd = {
     color: #00f2ff;
   }
 
+  .release-card {
+    scroll-margin-top: 18rem;
+    overflow-wrap: anywhere;
+    border-left: 3px solid color-mix(in srgb, var(--app-accent) 75%, transparent);
+    background: linear-gradient(120deg, color-mix(in srgb, var(--app-accent) 6%, var(--color-base-200)), var(--color-base-200) 55%);
+  }
   .release-app-icon {
     display: flex;
     width: 2.75rem;
@@ -370,14 +379,15 @@ const breadcrumbLd = {
     flex: 0 0 auto;
     align-items: center;
     justify-content: center;
-    border: 1px solid rgba(0, 242, 255, 0.18);
+    border: 1px solid color-mix(in srgb, var(--app-accent) 35%, transparent);
     border-radius: 0.75rem;
-    background: rgba(0, 242, 255, 0.045);
+    background: var(--color-base-100);
   }
 
   .release-details summary {
     display: inline-flex;
     cursor: pointer;
+    min-height: 2.75rem;
     list-style: none;
     align-items: center;
     gap: 0.35rem;
