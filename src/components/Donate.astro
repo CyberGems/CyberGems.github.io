@@ -1,4 +1,7 @@
 ---
+import SuiteHeader from './SuiteHeader.astro';
+import NavIcon from './NavIcon.astro';
+import FeatureSymbol from './FeatureSymbol.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { ui, type Lang } from '../data/ui';
 import { site } from '../data/site';
@@ -17,60 +20,63 @@ const hasFiduciary = site.paypal || site.kofi || site.bmc;
 ---
 
 <BaseLayout title={title} description={description} lang={lang} path={path}>
-  <div class="max-w-3xl mx-auto px-5 pt-16 pb-4 text-center">
-    <span class="chip mb-4">♥ {en ? 'Free forever — supported by users' : 'Gratis para siempre — sostenido por usuarios'}</span>
-    <h1 class="text-4xl font-extrabold tracking-tight">
-      <span class="text-gradient brand-glow">{en ? 'If it saves you time daily, fuel it.' : 'Si te ahorra tiempo a diario, impúlsalo.'}</span>
-    </h1>
-    <p class="mt-4 text-[#9a9aa5] text-lg leading-relaxed">
-      {en
-        ? 'A suite of free desktop apps for Windows, hundreds of hours of work behind each one: no ads, no telemetry, no paywalls. Donations keep the project independent and the releases coming.'
-        : 'Una suite de aplicaciones de escritorio gratis para Windows, con cientos de horas de trabajo detrás de cada una: sin anuncios, sin telemetría, sin muros de pago. Las donaciones mantienen el proyecto independiente y los lanzamientos en marcha.'}
-    </p>
-
-    <div class="mt-8 grid gap-4 sm:grid-cols-2 text-left" aria-label={en ? 'Why donate?' : '¿Por qué donar?'}>
-      <div class="card p-5 flex items-start gap-3">
-        <div class="text-2xl" aria-hidden="true">☕</div>
-        <p class="text-sm leading-relaxed">{en ? 'Keep development going' : 'Mantener el desarrollo en marcha'}</p>
+  <SuiteHeader>
+    <div class="mx-auto max-w-4xl text-center">
+      <span class="chip mb-4"><NavIcon name="heart" /> {en ? 'Free forever — supported by users' : 'Gratis para siempre — sostenido por usuarios'}</span>
+      <h1 class="font-extrabold">
+        <span class="text-gradient brand-glow">{en ? 'If it saves you time daily, fuel it.' : 'Si te ahorra tiempo a diario, impúlsalo.'}</span>
+      </h1>
+      <p class="mt-4 text-neutral-content mx-auto max-w-3xl sm:text-lg text-pretty leading-relaxed">
+        {en
+          ? 'A suite of free desktop apps for Windows, hundreds of hours of work behind each one: no ads, no telemetry, no paywalls. Donations keep the project independent and the releases coming.'
+          : 'Una suite de aplicaciones de escritorio gratis para Windows, con cientos de horas de trabajo detrás de cada una: sin anuncios, sin telemetría, sin muros de pago. Las donaciones mantienen el proyecto independiente y los lanzamientos en marcha.'}
+      </p>
+    </div>
+  </SuiteHeader>
+  <div class="mx-auto max-w-5xl px-5 pb-12 text-center">
+    <div class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4 text-left" aria-label={en ? 'Why donate?' : '¿Por qué donar?'}>
+      <div class="card flex items-center gap-3 p-4 lg:flex-col lg:items-start lg:p-5">
+        <span class="grid size-10 shrink-0 place-items-center rounded-xl border border-accent/20 bg-accent/5 text-accent"><FeatureSymbol name="activity" /></span>
+        <p class="text-sm font-semibold leading-relaxed">{en ? 'Keep development going' : 'Mantener el desarrollo en marcha'}</p>
       </div>
-      <div class="card p-5 flex items-start gap-3">
-        <div class="text-2xl" aria-hidden="true">🚀</div>
-        <p class="text-sm leading-relaxed">{en ? 'Roll out new features' : 'Lanzar nuevas funciones'}</p>
+      <div class="card flex items-center gap-3 p-4 lg:flex-col lg:items-start lg:p-5">
+        <span class="grid size-10 shrink-0 place-items-center rounded-xl border border-accent/20 bg-accent/5 text-accent"><FeatureSymbol name="grid" /></span>
+        <p class="text-sm font-semibold leading-relaxed">{en ? 'Roll out new features' : 'Lanzar nuevas funciones'}</p>
       </div>
-      <div class="card p-5 flex items-start gap-3">
-        <div class="text-2xl" aria-hidden="true">⚡</div>
-        <p class="text-sm leading-relaxed">{en ? 'Speed up updates and bug resolution' : 'Acelerar actualizaciones y resolución de errores'}</p>
+      <div class="card flex items-center gap-3 p-4 lg:flex-col lg:items-start lg:p-5">
+        <span class="grid size-10 shrink-0 place-items-center rounded-xl border border-accent/20 bg-accent/5 text-accent"><FeatureSymbol name="refresh" /></span>
+        <p class="text-sm font-semibold leading-relaxed">{en ? 'Speed up updates and bug resolution' : 'Acelerar actualizaciones y resolución de errores'}</p>
       </div>
-      <div class="card p-5 flex items-start gap-3">
-        <div class="text-2xl" aria-hidden="true">📚</div>
-        <p class="text-sm leading-relaxed">{en ? 'Enhance documentation quality' : 'Mejorar la calidad de la documentación'}</p>
+      <div class="card flex items-center gap-3 p-4 lg:flex-col lg:items-start lg:p-5">
+        <span class="grid size-10 shrink-0 place-items-center rounded-xl border border-accent/20 bg-accent/5 text-accent"><FeatureSymbol name="book-open" /></span>
+        <p class="text-sm font-semibold leading-relaxed">{en ? 'Enhance documentation quality' : 'Mejorar la calidad de la documentación'}</p>
       </div>
     </div>
 
     {site.sponsors && (
       <section class="mt-8 card sponsor-card p-6 sm:p-8 text-left" aria-labelledby="sponsors-title">
-        <div class="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
+        <div class="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
           <div class="max-w-xl">
-            <p class="text-[0.7rem] font-extrabold tracking-[0.2em] text-[#72dff5]">{en ? 'RECURRING OR ONE-TIME' : 'RECURRENTE O PUNTUAL'}</p>
+            <p class="text-[0.7rem] font-extrabold tracking-[0.2em] text-accent">{en ? 'RECURRING OR ONE-TIME' : 'RECURRENTE O PUNTUAL'}</p>
             <h2 id="sponsors-title" class="mt-2 text-xl font-bold flex items-center gap-2">
-              <span aria-hidden="true">💜</span> GitHub Sponsors
+              <NavIcon name="github" size={24} /> GitHub Sponsors
             </h2>
-            <p class="mt-2 text-sm text-[#9a9aa5] leading-relaxed">
+            <p class="mt-2 text-sm text-neutral-content leading-relaxed">
               {en
                 ? 'Processed entirely by GitHub, right next to the repos you already use. Personal sponsorships carry no platform fee, so the full amount reaches the project. Change the amount or cancel whenever you want.'
                 : 'Gestionado por completo en GitHub, junto a los repos que ya usas. Las suscripciones personales no llevan comisión de plataforma, así que el importe íntegro llega al proyecto. Cambia el importe o cancela cuando quieras.'}
             </p>
           </div>
           <a href={site.sponsors} target="_blank" rel="noopener noreferrer"
-             class="btn-primary shrink-0 self-start" aria-label={en ? 'Sponsor CyberGems on GitHub' : 'Patrocina CyberGems en GitHub'}>
+             class="btn-primary shrink-0 self-start md:self-center justify-center text-sm sm:text-base" aria-label={en ? 'Sponsor CyberGems on GitHub' : 'Patrocina CyberGems en GitHub'}>
             <span aria-hidden="true">♥</span>{en ? 'Sponsor on GitHub' : 'Patrocinar en GitHub'}
           </a>
         </div>
-        <p class="mt-4 text-xs text-[#9a9aa5] leading-relaxed border-t border-white/10 pt-4">
+        <p class="mt-4 text-xs text-neutral-content leading-relaxed border-t border-white/10 pt-4">
           {en
             ? 'Teams and companies: a sponsorship is welcome too, write to '
             : 'Equipos y empresas: un patrocinio también es bienvenido, escribe a '}
-          <a href={`mailto:${site.contactEmail}`} class="font-semibold text-[#00f2ff] hover:text-white transition-colors">{site.contactEmail}</a>
+          <a href={`mailto:${site.contactEmail}`} class="font-semibold text-accent hover:text-white transition-colors">{site.contactEmail}</a>
           {en
             ? ' and I am glad to talk it through. GitHub applies a 6% fee to organization accounts; personal sponsorships have none.'
             : ' y lo vemos con calma. GitHub aplica un 6% a las cuentas de organización; las personales no llevan comisión.'}
@@ -79,9 +85,9 @@ const hasFiduciary = site.paypal || site.kofi || site.bmc;
     )}
 
     {hasFiduciary && (
-      <section class="mt-6 card p-6 text-left">
-        <h2 class="font-bold">{en ? 'One-time tips — official buttons' : 'Propinas puntuales — botones oficiales'}</h2>
-        <p class="mt-1.5 text-sm text-[#9a9aa5] leading-relaxed">
+      <section class="mt-6 card p-6 sm:p-8 text-left">
+        <h2 class="text-lg font-bold tracking-tight">{en ? 'One-time tips — official buttons' : 'Propinas puntuales — botones oficiales'}</h2>
+        <p class="mt-1.5 text-sm text-neutral-content leading-relaxed">
           {en
             ? 'Brand buttons that link straight to each platform. No payment widgets are embedded; site analytics is described in Privacy.'
             : 'Botones de marca que enlazan directo a cada plataforma. No incrustamos widgets de pago; la analítica del sitio se explica en Privacidad.'}
@@ -112,8 +118,8 @@ const hasFiduciary = site.paypal || site.kofi || site.bmc;
 
     {site.crypto.length > 0 && (
       <section class="mt-6 card p-6 text-left">
-        <h2 class="font-bold">🪙 Crypto</h2>
-        <p class="mt-1.5 text-sm text-[#9a9aa5] leading-relaxed">
+        <h2 class="text-lg font-bold tracking-tight">🪙 Crypto</h2>
+        <p class="mt-1.5 text-sm text-neutral-content leading-relaxed">
           {en ? 'No fees, no account. Scan or copy — QR images are served locally, nothing leaks to third parties.' : 'Sin comisiones, sin cuenta. Escanea o copia — los QR se sirven en local, nada se filtra a terceros.'}
         </p>
         <p class="mt-2 text-xs text-[#FFB74D]">
@@ -124,11 +130,11 @@ const hasFiduciary = site.paypal || site.kofi || site.bmc;
             <div class="rounded-xl border border-white/10 p-4 bg-white/[0.02] text-center">
               <p class="font-bold text-sm flex items-center justify-center gap-2">
                 {c.icon && <img src={c.icon} alt="" width="20" height="20" loading="lazy" decoding="async" class="w-5 h-5" aria-hidden="true" />}
-                <span>{c.label} {c.network && <span class="ml-1 text-xs font-semibold text-[#9a9aa5]">{c.network}</span>}</span>
+                <span>{c.label} {c.network && <span class="ml-1 text-xs font-semibold text-neutral-content">{c.network}</span>}</span>
               </p>
               {c.qr && <img src={c.qr} alt={`${c.label} QR`} width="160" height="160" loading="lazy" decoding="async" class="mt-3 mx-auto w-40 h-40 rounded-lg border border-white/10 bg-white" />}
-              <p class="mt-3 text-xs text-[#9a9aa5] break-all font-mono">{c.address}</p>
-              <button type="button" data-copy={c.address} class="mt-2.5 text-xs font-semibold px-3 py-2 rounded-lg border border-white/10 hover:border-[#00f2ff] hover:text-white text-[#9a9aa5] transition-colors">
+              <p class="mt-3 text-xs text-neutral-content break-all font-mono">{c.address}</p>
+              <button type="button" data-copy={c.address} class="mt-2.5 min-h-11 text-sm font-semibold px-3 py-2 rounded-lg border border-white/10 hover:border-[#00f2ff] hover:text-white text-neutral-content transition-colors">
                 {en ? 'Copy address' : 'Copiar dirección'}
               </button>
             </div>
@@ -139,13 +145,13 @@ const hasFiduciary = site.paypal || site.kofi || site.bmc;
 
     <div class="mt-6 grid gap-4 sm:grid-cols-2 text-left">
       <div class="card p-6">
-        <h2 class="font-bold">{en ? 'Where does the money go?' : '¿A dónde va el dinero?'}</h2>
-        <ul class="mt-3 text-sm text-[#9a9aa5] leading-relaxed space-y-1.5">
+        <h2 class="text-lg font-bold tracking-tight">{en ? 'Where does the money go?' : '¿A dónde va el dinero?'}</h2>
+        <ul class="mt-3 text-sm text-neutral-content leading-relaxed space-y-1.5">
           <li>{en ? '· 1. Development time — the scarcest resource in a one-man show.' : '· 1. Tiempo de desarrollo — el recurso más escaso en un one-man show.'}</li>
           <li>{en ? '· 2. Code-signing certificate — removes SmartScreen warnings.' : '· 2. Certificado de firma de código — elimina avisos de SmartScreen.'}</li>
           <li>{en ? '· 3. Test machines, the domain, and hosting for this site and the update feeds.' : '· 3. Máquinas de prueba, el dominio y el alojamiento de este sitio y de los canales de actualización.'}</li>
         </ul>
-        <p class="mt-3 text-xs text-[#9a9aa5]">
+        <p class="mt-3 text-xs text-neutral-content">
           {en ? 'Note: donations never unlock features. Everything stays free and GPL-3.0-only for everyone.' : 'Nota: donar nunca desbloquea funciones. Todo sigue gratis y GPL-3.0-only para todos.'}
         </p>
         {!hasFiduciary && site.crypto.length === 0 && (
@@ -158,27 +164,27 @@ const hasFiduciary = site.paypal || site.kofi || site.bmc;
       </div>
 
       <div class="card p-6">
-        <h2 class="font-bold">{en ? 'Free ways to help' : 'Formas gratis de ayudar'}</h2>
-        <ul class="mt-3 text-sm text-[#9a9aa5] leading-relaxed space-y-1.5">
+        <h2 class="text-lg font-bold tracking-tight">{en ? 'Free ways to help' : 'Formas gratis de ayudar'}</h2>
+        <ul class="mt-3 text-sm text-neutral-content leading-relaxed space-y-1.5">
           <li>{en ? '· Star the repos you use on GitHub' : '· Dale estrella en GitHub a los repos que uses'}</li>
           <li>{en ? '· Report bugs, suggest features, improve docs' : '· Reporta bugs, sugiere funciones, mejora la documentación'}</li>
           <li>{en ? '· Tell a friend / share your setup' : '· Cuéntaselo a un amigo / comparte tu setup'}</li>
         </ul>
-        <a href={site.githubOrg} target="_blank" rel="noopener noreferrer" class="mt-3 inline-block text-sm font-semibold text-[#00f2ff]">GitHub →</a>
+        <a href={site.githubOrg} target="_blank" rel="noopener noreferrer" class="mt-3 inline-block text-sm font-semibold text-accent">GitHub →</a>
       </div>
     </div>
 
     <section class="mt-6 card p-6 text-left" aria-labelledby="payments-title">
       <h2 id="payments-title" class="font-bold">{en ? 'Payments and refunds' : 'Pagos y reembolsos'}</h2>
-      <p class="mt-1.5 text-sm text-[#9a9aa5] leading-relaxed">
+      <p class="mt-1.5 text-sm text-neutral-content leading-relaxed">
         {en
           ? 'Each platform handles its own payment, so this site never sees your card details. If a payment goes wrong, a donation was a mistake, or you want to stop a recurring one, write to '
           : 'Cada plataforma gestiona su propio pago, así que este sitio nunca ve los datos de tu tarjeta. Si algo falla, donaste por error o quieres parar una suscripción, escribe a '}
-        <a href={`mailto:${site.contactEmail}`} class="font-semibold text-[#00f2ff] hover:text-white transition-colors">{site.contactEmail}</a>
+        <a href={`mailto:${site.contactEmail}`} class="font-semibold text-accent hover:text-white transition-colors">{site.contactEmail}</a>
         {en
           ? ' and it gets sorted out. A GitHub sponsorship can also be changed or cancelled whenever you want; '
           : ' y se resuelve. Un patrocinio de GitHub también se puede cambiar o cancelar cuando quieras; '}
-        <a href={sponsorSettings} target="_blank" rel="noopener noreferrer" class="font-semibold text-[#00f2ff] hover:text-white transition-colors">
+        <a href={sponsorSettings} target="_blank" rel="noopener noreferrer" class="font-semibold text-accent hover:text-white transition-colors">
           {en ? 'GitHub explains how →' : 'GitHub explica cómo →'}
         </a>
       </p>
@@ -188,10 +194,8 @@ const hasFiduciary = site.paypal || site.kofi || site.bmc;
 
 <style>
   .sponsor-card {
-    border-color: rgba(0, 242, 255, 0.28);
-    background:
-      radial-gradient(ellipse 70% 120% at 0% 0%, rgba(0, 242, 255, 0.08), transparent 70%),
-      var(--card);
+    border-color: color-mix(in srgb, var(--color-primary) 28%, transparent);
+    background: linear-gradient(120deg, color-mix(in srgb, var(--color-primary) 9%, var(--color-base-200)), var(--color-base-200) 60%, color-mix(in srgb, var(--color-secondary) 14%, var(--color-base-200)));
   }
 </style>
 

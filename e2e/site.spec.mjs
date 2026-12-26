@@ -19,6 +19,8 @@ const CORE_ROUTES = [
   ['/es/about/', 'es'],
   ['/faq/', 'en'],
   ['/es/faq/', 'es'],
+  ['/translations/', 'en'],
+  ['/es/translations/', 'es'],
   ['/contact/', 'en'],
   ['/es/contact/', 'es'],
   ['/donate/', 'en'],
@@ -466,6 +468,8 @@ test('every published app page renders cleanly in EN and ES', async ({ page, bas
       await expect(page.locator('main h1').first()).toBeVisible();
       await assertCleanPage(page, lang);
       const overview = page.locator('.app-overview');
+      const updates = overview.getByRole('link', { name: lang === 'en' ? 'View updates' : 'Ver novedades', exact: true });
+      await expect(updates).toHaveAttribute('href', (lang === 'en' ? '/' : '/es/') + 'changelog/#' + app.slug);
       await expect(overview.locator('header [data-download-modal-open]')).toBeVisible();
       const entry = JSON.parse(fs.readFileSync(path.resolve(import.meta.dirname, '../src/data/apps', app.slug + '.json'), 'utf8'));
       const capture = entry.screenshot?.[lang];
