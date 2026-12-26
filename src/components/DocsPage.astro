@@ -124,7 +124,7 @@ const breadcrumbLd = {
           <summary class="cg-collapse-title flex items-center gap-2"><NavIcon name="book" />{en ? 'Guide contents' : 'Contenido de la guía'}</summary>
           <div class="cg-collapse-content"><DocsNav pages={navPages} current={doc.slug} base={wikiBase} lang={lang} /></div>
         </details>
-        <article class="card min-w-0 overflow-hidden" data-docs-article data-anchors={JSON.stringify(anchors)}>
+        <article class="card min-w-0 overflow-clip" data-docs-article data-anchors={JSON.stringify(anchors)}>
           <header class="guide-header p-5 sm:p-8">
             <div class="flex flex-wrap items-center justify-between gap-3">
               <a href={home + 'apps/' + appSlug + '/'} class="flex items-center gap-3 font-bold hover:text-accent">
@@ -141,14 +141,24 @@ const breadcrumbLd = {
             <a href={sourceHref} target="_blank" rel="noopener noreferrer" class="mt-3 inline-block text-sm text-accent hover:underline">{en ? 'View source' : 'Ver fuente'} ↗</a>
           </header>
           <div class="p-5 sm:p-8">
-            {sections.length > 1 && (
-              <details class="mb-6 rounded-xl border border-base-300 bg-base-100 px-4" data-contents>
-                <summary class="cursor-pointer py-3 font-semibold text-accent">{en ? 'On this page' : 'En esta página'}</summary>
-                <ul class="grid gap-x-5 pb-3 text-sm sm:grid-cols-2">
-                  {sections.map(section => <li><a class="block py-2 text-neutral-content hover:text-accent" href={'#' + section.id}>{section.title}</a></li>)}
-                </ul>
-              </details>
-            )}
+            <div class="reading sticky top-[4.25rem] z-10 mb-6 rounded-xl border border-base-300 bg-base-100 shadow-sm">
+              <div class="flex items-center gap-2 px-3 py-3 text-sm">
+                {sections.length > 0 ? (
+                  <details class="min-w-0 flex-1" data-contents>
+                    <summary class="flex cursor-pointer items-center gap-2 font-semibold text-accent">
+                      <span class="shrink-0" aria-hidden="true">⌄</span>
+                      <span class="truncate">{en ? 'On this page' : 'En esta página'}</span>
+                      <span class="min-w-0 truncate text-base-content" data-current-section></span>
+                    </summary>
+                    <ul class="absolute inset-x-0 top-full mt-1 grid max-h-[50dvh] overflow-y-auto rounded-xl border border-base-300 bg-base-100 p-2 shadow-lg sm:grid-cols-2">
+                      {sections.map(section => <li><a class="block rounded-lg px-3 py-2 text-neutral-content hover:text-accent" href={'#' + section.id}>{section.title}</a></li>)}
+                    </ul>
+                  </details>
+                ) : <span class="truncate flex-1">{prettyTitle}</span>}
+                <span class="font-semibold tabular-nums text-accent" aria-hidden="true" data-percent>0%</span>
+              </div>
+              <progress class="cg-progress cg-progress-accent block h-1 w-full" aria-label={en ? 'Reading progress' : 'Progreso de lectura'} value="0" max="100"></progress>
+            </div>
             <div class="docs-article release-notes break-words" lang={contentLang} set:html={body} />
           </div>
         </article>
@@ -180,6 +190,61 @@ const breadcrumbLd = {
   if (menu && current) menu.scrollTop = current.offsetTop - menu.clientHeight / 2;
 
   const article = document.querySelector<HTMLElement>('[data-docs-article]')!;
+  const reading = article.querySelector<HTMLElement>('.reading')!;
+  const contents = reading.querySelector('details');
+  const progress = reading.querySelector('progress')!;
+  const percent = reading.querySelector<HTMLElement>('[data-percent]')!;
+  const sectionName = reading.querySelector<HTMLElement>('[data-current-section]');
+  const body = article.querySelector<HTMLElement>('.docs-article')!;
+  const entries = Array.from(reading.querySelectorAll('a'), link => ({
+    link, heading: document.getElementById(link.getAttribute('href')!.slice(1))!,
+  }));
+  let active: HTMLAnchorElement | undefined;
+  let frame = 0;
+  function trackReading() {
+    frame = 0;
+    const rect = body.getBoundingClientRect();
+    const start = 68 + reading.offsetHeight + 16;
+    const range = rect.height - (window.innerHeight - start);
+    const value = range > 0 ? Math.min(100, Math.max(0, Math.round(100 * (start - rect.top) / range)))
+      : rect.bottom <= window.innerHeight ? 100 : 0;
+    if (progress.value !== value) {
+      progress.value = value;
+      percent.textContent = value + '%';
+    }
+    let next: HTMLAnchorElement | undefined;
+    const atEnd = rect.bottom <= window.innerHeight + 1 && rect.top < start;
+    for (const { link, heading } of entries) {
+      if (heading.getBoundingClientRect().top > start + 8 && !atEnd) break;
+      next = link;
+    }
+    if (next === active || !sectionName) return;
+    active?.removeAttribute('aria-current');
+    active = next;
+    active?.setAttribute('aria-current', 'location');
+    sectionName.textContent = active?.textContent ?? '';
+  }
+  function scheduleReading() {
+    if (!frame) frame = requestAnimationFrame(trackReading);
+  }
+  window.addEventListener('scroll', scheduleReading, { passive: true });
+  window.addEventListener('resize', scheduleReading);
+  new ResizeObserver(scheduleReading).observe(article);
+  contents?.addEventListener('toggle', () => {
+    if (contents.open && active) {
+      const list = contents.querySelector('ul')!;
+      list.scrollTop = active.offsetTop - list.clientHeight / 2;
+    }
+  });
+  document.addEventListener('click', event => {
+    if (contents?.open && !(event.target as Element).closest('[data-contents] summary')) contents.open = false;
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && contents?.open) {
+      contents.open = false;
+      contents.querySelector('summary')?.focus();
+    }
+  });
   const anchors = new Map<string, string>(JSON.parse(article.dataset.anchors!));
   const languages = document.querySelectorAll<HTMLAnchorElement>('header a[lang]');
   const lang = document.documentElement.lang;
@@ -247,7 +312,12 @@ const breadcrumbLd = {
     color: var(--color-primary-content);
   }
   .docs-article { line-height: 1.75; color: var(--color-neutral-content); overflow-wrap: anywhere; }
-  h1, .docs-article :global([id]) { scroll-margin-top: 6rem; }
+  h1, .docs-article :global([id]) { scroll-margin-top: 8.25rem; }
+  .reading a[aria-current] { background: color-mix(in srgb, var(--color-accent) 12%, transparent); color: var(--color-accent); font-weight: 700; }
+  .reading details[open] summary > :first-child { transform: rotate(180deg); }
+  @media (max-width: 639px) {
+    .reading summary:has([data-current-section]:not(:empty)) > :nth-child(2) { position: absolute; clip-path: inset(50%); }
+  }
   .docs-article :global(:is(h2,h3,h4)) {
     font-weight: 700;
     line-height: 1.3;

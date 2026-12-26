@@ -1,18 +1,28 @@
 ---
 import EditMenu from './EditMenu.astro';
+import { apps } from '../data/apps';
+import { listDocs } from '../data/docs';
 import type { Lang } from '../data/ui';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const en = lang === 'en';
 const label = en ? 'Search all guides' : 'Buscar en todas las guías';
+const available = new Set(listDocs().map(page => page.appDir));
+const options = apps.filter(app => available.has(app.slug)).sort((a, b) => a.name.localeCompare(b.name));
 ---
 <search class="block mx-auto max-w-3xl" data-docs-search>
-  <label class="cg-input w-full h-12 rounded-2xl bg-base-200">
-    <svg viewBox="0 0 24 24" width="20" height="20" class="text-accent shrink-0" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-      <circle cx="10" cy="10" r="7" /><path d="m15 15 6 6" />
-    </svg>
-    <input type="search" class="min-w-0 grow" placeholder={label} aria-label={label} aria-controls="guide-results" autocomplete="off" />
-  </label>
+  <div class="grid gap-2 sm:grid-cols-[1fr_14rem]">
+    <label class="cg-input min-w-0 w-full h-12 rounded-2xl bg-base-200">
+      <svg viewBox="0 0 24 24" width="20" height="20" class="text-accent shrink-0" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <circle cx="10" cy="10" r="7" /><path d="m15 15 6 6" />
+      </svg>
+      <input type="search" class="min-w-0 grow" placeholder={label} aria-label={label} aria-controls="guide-results" autocomplete="off" />
+    </label>
+    <select class="cg-select w-full h-12 rounded-2xl bg-base-200" aria-label={en ? 'Filter by app' : 'Filtrar por aplicación'} aria-controls="guide-results">
+      <option value="">{en ? 'All apps' : 'Todas las aplicaciones'}</option>
+      {options.map(app => <option value={app.name}>{app.name}</option>)}
+    </select>
+  </div>
   <div role="status" class="text-sm text-neutral-content empty:hidden mt-3"></div>
   <ul id="guide-results" class="divide-y divide-base-300"></ul>
   <button type="button" class="cg-btn cg-btn-sm mt-3" hidden>{en ? 'Show more results' : 'Mostrar más resultados'}</button>
@@ -23,6 +33,8 @@ const label = en ? 'Search all guides' : 'Buscar en todas las guías';
   type Section = { app: string; guide: string; title: string; text: string; href: string };
   const search = document.querySelector('[data-docs-search]')!;
   const input = search.querySelector('input')!;
+  const filter = search.querySelector('select')!;
+  const defaultLabel = input.placeholder;
   const status = search.querySelector('[role=status]')!;
   const results = search.querySelector('ul')!;
   const more = search.querySelector('button')!;
@@ -42,6 +54,41 @@ const label = en ? 'Search all guides' : 'Buscar en todas las guías';
   }
   let index: ReturnType<typeof load> | undefined;
   let version = 0;
+  let terms: string[] = [];
+  // Match normalized text, but render the original spelling without parsing HTML.
+  function highlight(target: HTMLElement, text: string) {
+    if (!terms.length) {
+      target.textContent = text;
+      return;
+    }
+    const folded = normalize(text);
+    const hits = new Uint8Array(folded.length);
+    for (const term of terms) {
+      for (let at = folded.indexOf(term); at >= 0; at = folded.indexOf(term, at + term.length)) {
+        hits.fill(1, at, at + term.length);
+      }
+    }
+    let offset = 0;
+    let run = '';
+    let marked = false;
+    function flush() {
+      if (!marked) target.append(run);
+      else {
+        const mark = document.createElement('mark');
+        mark.className = 'rounded-sm bg-accent/20 text-base-content font-semibold';
+        mark.textContent = run;
+        target.append(mark);
+      }
+      run = '';
+    }
+    for (const [part] of text.matchAll(/\P{M}\p{M}*|\p{M}+/gu)) {
+      if (Boolean(hits[offset]) !== marked) flush();
+      marked = Boolean(hits[offset]);
+      run += part;
+      offset += normalize(part).length;
+    }
+    flush();
+  }
   let matches: { row: Section; score: number; offset: number }[] = [];
   function showMore() {
     const start = results.childElementCount;
@@ -51,13 +98,13 @@ const label = en ? 'Search all guides' : 'Buscar en todas las guías';
       link.className = 'block rounded-xl p-3 hover:bg-base-200 focus-visible:bg-base-200 [overflow-wrap:anywhere]';
       const meta = document.createElement('span');
       meta.className = 'block text-sm text-accent';
-      meta.textContent = row.app + ' · ' + row.guide;
+      highlight(meta, row.app + ' · ' + row.guide);
       const title = document.createElement('strong');
-      title.textContent = row.title;
+      highlight(title, row.title);
       const excerpt = document.createElement('span');
       excerpt.className = 'block text-sm text-neutral-content';
       const from = Math.max(0, offset - 45);
-      excerpt.textContent = (from ? '…' : '') + row.text.slice(from, from + 150) + (row.text.length > from + 150 ? '…' : '');
+      highlight(excerpt, (from ? '…' : '') + row.text.slice(from, from + 150) + (row.text.length > from + 150 ? '…' : ''));
       link.append(meta, title, excerpt);
       const item = document.createElement('li');
       item.append(link);
@@ -69,17 +116,28 @@ const label = en ? 'Search all guides' : 'Buscar en todas las guías';
   async function update() {
     const current = ++version;
     const query = normalize(input.value.trim());
+    const app = filter.value;
+    input.placeholder = app ? (en ? 'Search in ' : 'Buscar en ') + app : defaultLabel;
+    input.setAttribute('aria-label', input.placeholder);
     results.replaceChildren();
     more.hidden = true;
     status.textContent = '';
-    if (!query) return;
-    const terms = query.split(/\s+/);
+    if (!query && !app) return;
+    terms = [...new Set(query.split(/\s+/).filter(Boolean))];
     if (!index) status.textContent = en ? 'Searching…' : 'Buscando…';
     try {
       const rows = await (index ??= load());
       if (version !== current) return;
       matches = [];
+      const articles = new Set<string>();
       for (const { row, title, meta, body } of rows) {
+        if (app && row.app !== app) continue;
+        if (!query) {
+          const path = row.href.split('#')[0];
+          if (!articles.has(path)) matches.push({ row, score: 0, offset: -1 });
+          articles.add(path);
+          continue;
+        }
         let score = title === query ? 20 : title.includes(query) ? 10 : 0;
         let offset = -1;
         for (const term of terms) {
@@ -93,8 +151,9 @@ const label = en ? 'Search all guides' : 'Buscar en todas las guías';
         if (score) matches.push({ row, score, offset });
       }
       matches.sort((a, b) => b.score - a.score);
+      const label = query ? (en ? 'Matching sections' : 'Apartados encontrados') : (en ? 'Articles' : 'Artículos');
       status.textContent = matches.length
-        ? (en ? 'Matching sections' : 'Apartados encontrados') + ' · ' + matches.length
+        ? label + ' · ' + matches.length
         : (en ? 'No results. Try another term.' : 'Sin resultados. Prueba con otra palabra.');
       showMore();
     } catch {
@@ -103,6 +162,7 @@ const label = en ? 'Search all guides' : 'Buscar en todas las guías';
     }
   }
   input.addEventListener('input', update);
+  filter.addEventListener('change', update);
   input.addEventListener('keydown', event => {
     if (event.key === 'Enter' && !event.isComposing) results.querySelector('a')?.click();
   });
@@ -112,10 +172,11 @@ const label = en ? 'Search all guides' : 'Buscar en todas las guías';
     if (link?.pathname === location.pathname && !event.ctrlKey && !event.metaKey && !event.shiftKey) {
       event.preventDefault();
       input.value = '';
+      filter.value = '';
       void update();
       location.hash = link.hash;
       document.getElementById(decodeURIComponent(link.hash.slice(1)))?.scrollIntoView();
     }
   });
-  if (input.value) void update();
+  if (input.value || filter.value) void update();
 </script>
