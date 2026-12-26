@@ -11,7 +11,7 @@ import Starfield from './Starfield.astro';
 import UseCases from './UseCases.astro';
 import WindowsIcon from './WindowsIcon.astro';
 import { apps, type CyberApp } from '../data/apps';
-import { catalogGroups } from '../data/catalog';
+import { appTask, catalogGroups } from '../data/catalog';
 import { ui, type Lang } from '../data/ui';
 import { fetchLatestDownloads } from '../data/releases';
 import pagesData from '../data/pages.json';
@@ -63,39 +63,39 @@ const jsonLd = [
 <BaseLayout title={title} description={description} lang={lang} path={homePath} ogImage={lang === 'es' ? '/og/es.png' : '/og.png'} jsonLd={jsonLd}>
   <section class="landing-hero relative overflow-hidden" data-space-hero>
     <Starfield />
-    <div class="max-w-6xl mx-auto px-5 pt-10 sm:pt-14 text-center relative z-10">
-      <span class="chip mb-5"><WindowsIcon size={14} class="text-[#4fc3f7]" />{t.heroBadge}</span>
-      <h1 class="hero-title mx-auto max-w-5xl text-4xl sm:text-6xl font-extrabold tracking-tight leading-tight">
-        {t.heroTitle1}<br /><span class="text-gradient">{t.heroTitle2}</span>
-      </h1>
-      <p class="mt-5 max-w-2xl mx-auto text-[var(--text-dim)] text-base sm:text-lg leading-relaxed">{t.heroText}</p>
-      <div class="mt-7 flex flex-col sm:flex-row items-center justify-center gap-4">
-        <a href="#apps" class="btn-primary">{t.heroCta}<span aria-hidden="true">↓</span></a>
-        <a href="https://github.com/CyberGems" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-[var(--text-dim)] hover:text-white py-2">{t.heroCta2}<span aria-hidden="true"> ↗</span></a>
+    <div class="hero-layout max-w-6xl mx-auto px-5 relative z-10">
+      <div class="hero-copy">
+        <span class="chip"><WindowsIcon size={15} class="text-accent" />{t.heroBadge}</span>
+        <h1 class="hero-title font-extrabold tracking-tight">
+          {t.heroTitle1}<br /><span class="text-gradient">{t.heroTitle2}</span>
+        </h1>
+        <p class="hero-description">{t.heroText}</p>
+        <div class="hero-actions">
+          <a href="#apps" class="btn-primary">{t.heroCta}<span aria-hidden="true">↓</span></a>
+          <a href="https://github.com/CyberGems" target="_blank" rel="noopener noreferrer" class="inline-flex gap-2 items-center text-sm font-semibold text-neutral-content hover:text-accent py-2">
+            <NavIcon name="github" size={17} />{t.heroCta2}<span aria-hidden="true">↗</span>
+          </a>
+        </div>
       </div>
-      <div class="hero-stage-container mt-12 sm:mt-16">
+      <div class="hero-stage-container">
         <h2 class="sr-only">{t.heroPlanetApps}</h2>
         <p data-orbit-status class="hero-orbit-status" aria-live="polite" hidden>{t.heroOrbitPaused}</p>
         <div class="hero-stage">
-          <div class="hero-horizon">
+          <div class="hero-horizon" aria-hidden="true">
             <div class="horizon-crest-glow" aria-hidden="true"></div>
             <div class="horizon-inner-aurora" aria-hidden="true"></div>
             <div class="horizon-rim-sweep" aria-hidden="true"></div>
             <div class="horizon-rim-sweep horizon-rim-sweep--violet" aria-hidden="true"></div>
-            <div class="horizon-center-core">
-              <div class="horizon-core-badge">
-                <img src="/branding/cybergems-footer.svg" alt="" width="48" height="48" class="horizon-core-logo" />
-              </div>
-            </div>
+            <img src="/branding/cybergems-footer.svg" alt="" width="88" height="88" class="horizon-core-logo" />
+            <div class="orbit-detail" hidden><strong></strong><span></span></div>
           </div>
           <div class="hero-orbit">
             <div class="hero-orbit-track">
               {apps.map((app, index) => (
                 <div class="hero-node" style={`--node-angle: ${index * 360 / apps.length}deg;`}>
                   <div class="hero-node-body">
-                    <a href={lang === 'es' ? `/es/apps/${app.slug}/` : `/apps/${app.slug}/`} class="hero-node-link">
+                    <a href={lang === 'es' ? `/es/apps/${app.slug}/` : `/apps/${app.slug}/`} class="hero-node-link" data-name={app.name} data-task={appTask(app.slug).label[lang]} aria-label={app.name + " · " + appTask(app.slug).label[lang]}>
                       <span class="hero-node-icon">{app.icon ? <img src={app.icon} alt="" width="44" height="44" loading="eager" decoding="async" /> : app.emoji}</span>
-                      <span class="hero-node-label">{app.name}</span>
                     </a>
                   </div>
                 </div>
@@ -107,22 +107,22 @@ const jsonLd = [
     </div>
   </section>
   <section class="border-y border-white/5 bg-base-200" aria-label={t.commitmentsLabel}>
-    <ul class="max-w-6xl mx-auto px-5 py-4 grid grid-cols-2 sm:grid-cols-5 gap-3 list-none m-0">
+    <ul class="commitments max-w-6xl mx-auto px-5 list-none">
       {strip.map((item, index) => (
-        <li class:list={['flex items-center justify-center gap-2 text-sm text-[var(--text-dim)]', index === strip.length - 1 && 'col-span-2 sm:col-span-1']}>
+        <li class:list={['flex items-center justify-center gap-2 text-sm text-neutral-content', index === strip.length - 1 && 'col-span-2 sm:col-span-1']}>
           <span class="trust-icon"><FeatureSymbol name={item.icon} /></span><span>{item.label}</span>
         </li>
       ))}
     </ul>
   </section>
-  <section id="apps" class="max-w-6xl mx-auto px-5 py-12 sm:py-16 scroll-mt-20">
-    <div class="text-center mb-7">
+  <section id="apps" class="max-w-6xl mx-auto px-5 py-9 sm:py-12 scroll-mt-20">
+    <div class="catalog-heading mb-6">
       <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">{t.appsTitle}</h2>
       <p class="mt-3 text-[var(--text-dim)]">{t.appsSubtitle}</p>
     </div>
-    <div data-catalog-controls hidden class="mb-7">
+    <div data-catalog-controls hidden class="mb-4">
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        <div class="flex flex-wrap gap-2" role="group" aria-label={t.catalogFilter}>
+        <div class="filters flex flex-wrap gap-2" role="group" aria-label={t.catalogFilter}>
           {catalogGroups.map((group) => (
             <button type="button" class="cg-btn cg-btn-sm min-h-11 font-medium" data-catalog-filter={group.id} aria-pressed={group.id === 'all'} aria-controls="catalog-grid">{group.label[lang]}</button>
           ))}
@@ -148,11 +148,33 @@ const jsonLd = [
       <a href={lang === 'en' ? '/faq' : '/es/faq'} class="btn-ghost">{t.commonQuestions}</a>
     </div>
   </section>
+  <dialog id="catalog-preview" aria-labelledby="preview-name" class="m-auto w-fit max-w-[96vw] rounded-2xl border border-base-300 bg-base-200 text-base-content backdrop:bg-base-100/90">
+    <form method="dialog" class="flex items-center justify-between gap-4 px-4 py-1">
+      <strong id="preview-name"></strong>
+      <button class="size-11 grid place-items-center hover:text-accent" aria-label={lang === 'es' ? 'Cerrar captura' : 'Close screenshot'}><NavIcon name="close" size={22} /></button>
+    </form>
+    <img alt="" class="max-h-[78dvh] max-w-full object-contain" />
+  </dialog>
   <EditMenu lang={lang} />
   <DownloadModal lang={lang} />
 </BaseLayout>
 <script>
   import { catalogSearch } from './catalogSearch';
+  const preview = document.querySelector<HTMLDialogElement>('#catalog-preview')!;
+  const image = preview.querySelector('img')!;
+  document.querySelectorAll<HTMLAnchorElement>('[data-preview]').forEach(link => {
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      preview.querySelector('strong')!.textContent = link.dataset.preview ?? '';
+      image.src = link.href;
+      preview.showModal();
+    });
+  });
+  preview.addEventListener('click', event => {
+    if (event.target === preview) preview.close();
+  });
+
   const controls = document.querySelector<HTMLElement>('[data-catalog-controls]');
   const search = document.querySelector<HTMLInputElement>('[data-catalog-search]');
   const buttons = document.querySelectorAll<HTMLButtonElement>('[data-catalog-filter]');
@@ -178,12 +200,23 @@ const jsonLd = [
   import { pauseOnInteraction } from '../utils/interactionPause';
 
   (function () {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const stage = document.querySelector<HTMLElement>('.hero-stage-container');
     const track = document.querySelector<HTMLElement>('.hero-orbit-track');
     const bodies = Array.from(document.querySelectorAll<HTMLElement>('.hero-node-body'));
     const status = document.querySelector<HTMLElement>('[data-orbit-status]');
     if (!stage || !track || bodies.length === 0) return;
+
+    const detail = stage.querySelector<HTMLElement>('.orbit-detail')!;
+    const updateDetail = () => {
+      const link = stage.querySelector<HTMLElement>('.hero-node-link:focus, .hero-node-link:hover');
+      detail.hidden = !link;
+      detail.querySelector('strong')!.textContent = link?.dataset.name ?? '';
+      detail.querySelector('span')!.textContent = link?.dataset.task ?? '';
+    };
+    for (const event of ['focusin', 'focusout', 'pointerover', 'pointerout']) {
+      stage.addEventListener(event, () => requestAnimationFrame(updateDetail));
+    }
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     pauseOnInteraction({
       stage,
@@ -197,212 +230,122 @@ const jsonLd = [
   })();
 </script>
 <style>
+  :global(body:has(#catalog-preview[open])) { overflow: hidden; }
   .landing-hero { isolation: isolate; background: var(--color-base-100); }
   [data-catalog-filter][aria-pressed="true"] { border-color: var(--color-accent); background: color-mix(in srgb, var(--color-accent) 9%, var(--color-base-100)); color: var(--color-accent); }
   .trust-icon { display: inline-flex; flex-shrink: 0; color: var(--color-accent); }
   .trust-icon :global(svg) { width: 1rem; height: 1rem; }
+  .hero-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 2rem;
+    padding-block: 1.5rem;
+  }
+  .hero-copy { padding-block: 1.5rem; }
+  .hero-title { margin-block: 1.25rem; font-size: clamp(3rem, 5.6vw, 4.7rem); line-height: 1.04; letter-spacing: -.045em; }
+  .hero-description { color: var(--color-neutral-content); max-width: 30rem; font-size: 1.125rem; line-height: 1.6; text-wrap: pretty; }
+  .hero-actions { margin-top: 1.6rem; display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
+  .commitments { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem 1.25rem; padding-block: 1.1rem; }
   .hero-stage-container {
-    --stage-height: 300px;
-    --stage-headroom: 34px;
-    --planet-radius: 500px;
-    --planet-center-y: calc(600px + var(--stage-headroom));
-    --orbit-gap: 40px;
-    --node-size: 64px;
     position: relative;
-    width: 100%;
-    max-width: 1080px;
+    width: min(100%, 29rem);
+    aspect-ratio: 1;
     margin-inline: auto;
+    container-type: inline-size;
     isolation: isolate;
   }
-  .hero-orbit-status {
-    position: absolute;
-    top: 0.5rem;
-    left: 50%;
-    z-index: 6;
-    transform: translateX(-50%);
-    display: inline-flex;
-    align-items: center;
-    padding: 0.2rem 0.6rem;
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    border-radius: 9999px;
-    background: rgba(13, 15, 23, 0.85);
-    color: #fff;
-    font-size: 0.7rem;
-    font-weight: 700;
-    pointer-events: none;
-  }
-  .hero-orbit-status[hidden] { display: none; }
   .hero-stage {
-    position: relative;
-    width: 100%;
-    height: calc(var(--stage-height) + var(--stage-headroom));
-    margin-top: calc(-1 * var(--stage-headroom));
-    overflow: hidden;
-    mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
+    --orbit-radius: 39cqw;
+    --node-size: max(44px, 12cqw);
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
   }
+  .hero-stage::before, .hero-stage::after {
+    content: '';
+    position: absolute;
+    width: 78%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 1px solid color-mix(in srgb, var(--color-accent) 35%, transparent);
+    background: radial-gradient(closest-side, transparent 45%, color-mix(in srgb, var(--color-secondary) 9%, transparent), transparent);
+  }
+  .hero-stage::after { width: 61%; border-style: dashed; opacity: .55; }
   .hero-horizon {
-    position: absolute;
-    top: calc(var(--planet-center-y) - var(--planet-radius));
-    left: 50%;
-    width: calc(var(--planet-radius) * 2);
-    height: calc(var(--planet-radius) * 2);
-    transform: translateX(-50%);
+    position: relative;
+    width: 48%;
+    aspect-ratio: 1;
     border-radius: 50%;
-    pointer-events: none;
-    z-index: 2;
-    background: radial-gradient(circle at 50% 0%, #171f38 0%, #101426 32%, #0d0f17 72%);
-    border: 2px solid #00f2ffd9;
-    border-bottom: 1px solid transparent;
-    box-shadow: 0 0 40px -8px #00f2ff66, 0 -16px 50px -4px #00f2ff73, 0 -45px 110px -15px #7a5cff66, inset 0 35px 70px -10px #00f2ff38, inset 0 1px 3px #ffffffb3;
-    mask-image: linear-gradient(to bottom, black 0%, black 75%, transparent 95%);
+    display: grid;
+    place-items: center;
+    background: radial-gradient(ellipse at 48% 10%, var(--color-base-300), var(--color-base-100) 68%);
+    box-shadow: 0 0 12cqw color-mix(in srgb, var(--color-secondary) 30%, transparent),
+                inset 0 3px 6cqw color-mix(in srgb, var(--color-primary) 18%, transparent);
   }
-  .horizon-crest-glow {
-    position: absolute;
-    top: -4px;
-    left: 20%;
-    width: 60%;
-    height: 35px;
-    border-radius: 50%;
-    background: radial-gradient(ellipse at 50% 0%, #00f2ff8c, transparent 75%);
-    filter: blur(8px);
-  }
-  .horizon-inner-aurora {
-    position: absolute;
-    top: 0;
-    left: 15%;
-    width: 70%;
-    height: 40%;
-    border-radius: 50%;
-    background: radial-gradient(ellipse at 50% 0%, #7a5cff38, transparent 70%);
-    filter: blur(20px);
-  }
-  .horizon-rim-sweep, .horizon-rim-sweep::before {
+  .horizon-crest-glow, .horizon-inner-aurora, .horizon-rim-sweep {
     position: absolute;
     inset: 0;
     border-radius: 50%;
+    background: conic-gradient(from -90deg, transparent, var(--color-primary) 22%, transparent 45%);
+    mask-image: radial-gradient(closest-side, transparent calc(100% - 2px), black calc(100% - 1px));
   }
-  .horizon-rim-sweep::before {
-    content: '';
-    background: conic-gradient(from 0deg, transparent 0deg, transparent 297deg, #00f2ff4d 338deg, #00f2ffd9 354deg, #00f2ff00 359deg);
-    mask-image: radial-gradient(circle closest-side, transparent calc(100% - 5px), black calc(100% - 4px));
+  .horizon-crest-glow, .horizon-inner-aurora {
+    mask-image: none;
+    background: radial-gradient(ellipse 50% 22% at 50% 0%, color-mix(in srgb, var(--color-primary) 36%, transparent), transparent);
   }
-  .horizon-rim-sweep::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 50%;
-    width: 6px;
-    height: 3px;
-    transform: translate(-50%, -50%);
-    border-radius: 50%;
-    background: radial-gradient(ellipse, #ffffffe6 0%, #00f2ff99 45%, #00f2ff00 80%);
-  }
-  .horizon-rim-sweep--violet::before {
-    background: conic-gradient(from 0deg, transparent 0deg, transparent 320deg, #7a5cff66 348deg, #7a5cffcc 355deg, #7a5cff00 359deg);
-  }
-  .horizon-rim-sweep--violet::after {
-    width: 10px;
-    height: 4px;
-    background: radial-gradient(ellipse, #ebe4ff 0%, #9678ffe6 45%, #7a5cff00 80%);
-  }
-  .horizon-center-core {
-    position: absolute;
-    top: 70px;
-    left: 50%;
-    transform: translateX(-50%);
-  }
-  .horizon-core-badge {
-    display: grid;
-    place-items: center;
-    width: 68px;
-    height: 68px;
-    border-radius: 1.4rem;
-    background: radial-gradient(circle at 50% 32%, #1e2739f5, #0d0f17eb 72%);
-    border: 1px solid #00f2ff4d;
-    box-shadow: 0 10px 26px #0005, 0 0 22px #00f2ff1f, inset 0 1px 0 #ffffff14;
-  }
-  .horizon-core-logo {
-    width: 48px;
-    height: 48px;
-    object-fit: contain;
-    transform: translateY(1px);
-    filter: drop-shadow(0 0 8px #00f2ff33);
-  }
-  .hero-orbit {
-    position: absolute;
-    top: var(--planet-center-y);
-    left: 50%;
-    width: 0;
-    height: 0;
-    z-index: 4;
-  }
-  .hero-orbit-track, .hero-node {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 0;
-    height: 0;
-  }
+  .horizon-inner-aurora { background: radial-gradient(ellipse 55% 38% at 50% 100%, color-mix(in srgb, var(--color-secondary) 50%, transparent), transparent); }
+  .horizon-rim-sweep--violet { background: conic-gradient(from 80deg, transparent, var(--color-secondary) 28%, transparent 54%); }
+  .horizon-core-logo { position: absolute; width: 46%; filter: drop-shadow(0 0 3cqw color-mix(in srgb, var(--color-primary) 35%, transparent)); }
+  .hero-horizon:has(.orbit-detail:not([hidden])) img { width: 22%; top: 14%; }
+  .orbit-detail { position: absolute; top: 40%; width: 90%; text-align: center; line-height: 1.2; }
+  .orbit-detail strong { font-size: 4.5cqw; }
+  .orbit-detail span { display: block; margin-top: .3rem; font-size: max(11px, 3.2cqw); color: var(--color-accent); }
+  .hero-orbit-status { position: absolute; bottom: 1%; right: 0; color: var(--text-dim); font-size: .75rem; }
+  .hero-orbit { position: absolute; top: 50%; left: 50%; z-index: 2; }
+  .hero-orbit-track, .hero-node { position: absolute; inset: 0; width: 0; height: 0; }
   .hero-node {
-    /* Use the original transform orbit with a shared planet radius.
-       The angle is computed from the published app count, never a fixed slot size. */
-    transform: rotate(var(--node-angle)) translateY(calc(-1 * (var(--planet-radius) + var(--orbit-gap)))) rotate(calc(-1 * var(--node-angle)));
+    transform: rotate(var(--node-angle)) translateY(calc(-1 * var(--orbit-radius))) rotate(calc(-1 * var(--node-angle)));
   }
   .hero-node-body {
-    position: relative;
     width: var(--node-size);
     height: var(--node-size);
     transform: translate(-50%, -50%);
   }
+  .hero-node-link, .hero-node-icon { display: grid; width: 100%; height: 100%; place-items: center; border-radius: 30%; }
   .hero-node-icon {
-    display: grid;
-    place-items: center;
-    width: var(--node-size);
-    height: var(--node-size);
-    border: 1.5px solid #ffffff24;
-    border-radius: 50%;
-    background: #101420e6;
-    backdrop-filter: blur(10px);
-    box-shadow: 0 8px 24px #0009, 0 0 12px #00f2ff1f;
-    transition: transform 220ms ease, border-color 220ms, box-shadow 220ms;
+    background: linear-gradient(145deg, var(--color-base-300), var(--color-base-100) 80%);
+    border: 1px solid var(--border-strong);
+    box-shadow: 0 5px 16px var(--color-base-100), inset 0 1px var(--border-color);
+    transition: border-color .2s, box-shadow .2s;
   }
-  .hero-node-icon img { width: 44px; height: 44px; object-fit: contain; filter: drop-shadow(0 0 8px #00f2ff40); }
-  .hero-node-label {
-    position: absolute;
-    top: calc(100% + 0.35rem);
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: 0.72rem;
-    font-weight: 700;
-    color: #fff;
-    background: #0d0f17f0;
-    border: 1px solid #ffffff24;
-    padding: 2px 8px;
-    border-radius: 9999px;
-    white-space: nowrap;
-    box-shadow: 0 4px 14px #000b;
-    opacity: 0.88;
+  .hero-node-link:is(:hover,:focus-visible) .hero-node-icon {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 24px color-mix(in srgb, var(--color-primary) 35%, transparent);
   }
-  .hero-node-link {
-    display: block;
-    width: 100%;
-    height: 100%;
-    text-decoration: none;
-    color: inherit;
-    cursor: pointer;
+  .hero-node-icon img { width: 73%; }
+  @media (max-width: 60rem) {
+    .commitments { justify-content: center; }
+    .hero-actions { gap: .75rem; }
+    .hero-actions .btn-primary { padding-inline: 1rem; }
   }
-  .hero-node:hover .hero-node-icon { transform: scale(1.12); border-color: #00f2ff; box-shadow: 0 10px 28px #000a, 0 0 17px #00f2ff85; }
-  .hero-node:hover .hero-node-label { opacity: 1; color: #00f2ff; border-color: #00f2ff; }
-  @media (max-width: 900px) {
-    .hero-stage-container { --stage-height: 280px; --planet-radius: 410px; --planet-center-y: calc(520px + var(--stage-headroom)); --orbit-gap: 50px; }
+  @media (max-width: 50rem) {
+    .hero-layout { grid-template-columns: 1fr; text-align: center; gap: .75rem; padding-block: 2rem .75rem; }
+    .hero-copy { padding: 0; }
+    .hero-title { margin-block: 1rem; font-size: clamp(2.55rem, 10vw, 3.5rem); }
+    .hero-description { margin-inline: auto; font-size: 1rem; }
+    .hero-actions { justify-content: center; margin-top: 1.25rem; }
+    .hero-stage-container { width: min(100%, 18rem); }
+    .hero-orbit-status { bottom: -2%; font-size: .65rem; }
+    .catalog-heading { text-align: center; }
   }
-  @media (max-width: 600px) {
-    .hero-stage-container { --stage-height: 230px; --planet-radius: 340px; --planet-center-y: calc(440px + var(--stage-headroom)); --orbit-gap: 50px; --node-size: 52px; }
-    .hero-node-icon img { width: 34px; height: 34px; }
-    .hero-node-label { font-size: 0.65rem; padding: 1px 6px; }
-    .horizon-center-core { top: 54px; }
-    .horizon-core-badge { width: 56px; height: 56px; }
-    .horizon-core-logo { width: 38px; height: 38px; }
+  @media (max-width: 38rem) {
+    .commitments { gap: .5rem 1rem; }
+    .commitments li { font-size: .8125rem; }
+    .filters { display: grid; grid-template-columns: 1fr 1fr; }
+    .filters button { padding-inline: .25rem; white-space: normal; height: auto; }
+    .hero-actions a { font-size: .875rem; }
   }
   @media (prefers-reduced-motion: no-preference) {
     .hero-orbit-track { animation: orbit-spin 48s linear infinite; }

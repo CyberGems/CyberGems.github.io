@@ -626,7 +626,7 @@ test('home keeps the five commitments in one strip and uses real use cases below
   const en = async () => (await page.locator('body').innerText()) || '';
   await page.goto('/', { waitUntil: 'load' });
   const enBody = await en();
-  expect(enBody).toContain('Built for real tasks.');
+  expect(enBody).toContain('your way.');
   expect(enBody).toContain('Capture and explain');
   expect(enBody).toContain('Find what you copied');
   expect(enBody).not.toContain('Privacy-first');
@@ -643,7 +643,7 @@ test('home keeps the five commitments in one strip and uses real use cases below
   const es = async () => (await page.locator('body').innerText()) || '';
   await page.goto('/es/', { waitUntil: 'load' });
   const esBody = await es();
-  expect(esBody).toContain('Hechas para tareas reales.');
+  expect(esBody).toContain('a tu manera.');
   expect(esBody).toContain('Captura y explica');
   expect(esBody).toContain('Recupera lo que copiaste');
   expect(esBody).not.toContain('Privacidad primero');
@@ -677,14 +677,14 @@ test('download cards split stack and license while home cards stay compact', asy
   const homeCard = page.locator('[data-app-group]').first();
   await expect(homeCard).not.toContainText('Stack');
   await expect(homeCard).not.toContainText('License');
-  await expect(homeCard).toContainText('Target');
+  await expect(homeCard).not.toContainText('Desktop App');
   await expect(homeCard).toContainText('Updated');
 
   await page.goto('/es/', { waitUntil: 'load' });
   const esHomeCard = page.locator('[data-app-group]').first();
   await expect(esHomeCard).not.toContainText('Tecnología');
   await expect(esHomeCard).not.toContainText('Licencia');
-  await expect(esHomeCard).toContainText('Plataforma');
+  await expect(esHomeCard).not.toContainText('Aplicación de escritorio');
   await expect(esHomeCard).toContainText('Actualización');
 });
 
@@ -823,9 +823,9 @@ test('JSON-LD exposes features, screenshots and versions', async ({ page }) => {
   expect(appLd.featureList.length).toBeGreaterThan(0);
 });
 
-test('featured card previews load lazily after the first row', async ({ page }) => {
+test('catalog screenshots load lazily after the first row', async ({ page }) => {
   await page.goto('/', { waitUntil: 'load' });
-  const previews = page.locator('#catalog-grid article img[src^="/featured/"]');
+  const previews = page.locator('#catalog-grid article [data-preview] img');
   await expect(previews).toHaveCount(publishedApps.length);
   for (let index = 0; index < publishedApps.length; index += 1) {
     await expect(previews.nth(index)).toHaveAttribute('loading', index < 3 ? 'eager' : 'lazy');
@@ -899,5 +899,35 @@ test('support routes to app repositories and release notes use the page language
     const lang = prefix ? 'es' : 'en';
     await expect(page.locator('.release-notes[lang="' + lang + '"]').first()).toBeAttached();
     await expect(page.locator('[data-release-card] > p').first()).not.toBeEmpty();
+  }
+});
+
+test('all orbit links fit and localized screenshots open and return focus', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const lang of ['en', 'es']) {
+    await page.goto(lang === 'es' ? '/es/' : '/');
+    const stage = page.locator('.hero-stage-container');
+    const bounds = await stage.boundingBox();
+    for (const link of await stage.locator('a').all()) {
+      const box = await link.boundingBox();
+      expect(box.x).toBeGreaterThanOrEqual(bounds.x);
+      expect(box.y).toBeGreaterThanOrEqual(bounds.y);
+      expect(box.x + box.width).toBeLessThanOrEqual(bounds.x + bounds.width);
+      expect(box.y + box.height).toBeLessThanOrEqual(bounds.y + bounds.height);
+    }
+    const first = stage.locator('a').first();
+    await first.focus();
+    await expect(stage.locator('.orbit-detail')).toContainText(await first.getAttribute('data-name'));
+    const preview = page.locator('[data-preview]').first();
+    const dialog = page.locator('#catalog-preview');
+    await preview.click();
+    await expect(dialog).toBeVisible();
+    await expect(dialog.locator('img')).toHaveAttribute('src', new RegExp('-' + lang + '[.]webp$'));
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
+    await expect(preview).toBeFocused();
+    await preview.click();
+    await dialog.getByRole('button').click();
+    await expect(dialog).toBeHidden();
   }
 });

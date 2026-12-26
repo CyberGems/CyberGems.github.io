@@ -7,7 +7,6 @@ import type { LatestDownload } from '../data/releases';
 import { appTask, portableLabel, searchFields } from '../data/catalog';
 import AppName from './AppName.astro';
 import NavIcon from './NavIcon.astro';
-import WindowsIcon from './WindowsIcon.astro';
 
 interface Props {
   app: CyberApp;
@@ -21,7 +20,10 @@ const { app, lang, download, priority = false } = Astro.props;
 const t = ui[lang];
 const task = appTask(app.slug);
 const featuredRel = `/featured/${app.slug}-${lang}.webp`;
-const hasFeatured = fs.existsSync(path.resolve('public', 'featured', `${app.slug}-${lang}.webp`));
+const screenshot = app.screenshot?.[lang];
+const preview = screenshot
+  ? (screenshot.startsWith('/') ? screenshot : '/screenshots/' + app.slug + '/' + screenshot)
+  : fs.existsSync(path.resolve('public', featuredRel.slice(1))) ? featuredRel : null;
 const href = `${lang === 'es' ? '/es' : ''}/apps/${app.slug}/`;
 const downloadHref = download?.installer?.url || download?.releaseUrl || `${app.repo}/releases/latest`;
 const isInstaller = Boolean(download?.installer?.url);
@@ -50,7 +52,7 @@ const formattedDate = download?.publishedAt
 ---
 
 <article
-  class="card app-card group relative min-w-0 flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#12151f] hover:border-white/20 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-cyan-950/20"
+  class="card app-card group relative min-w-0 flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-base-200 hover:border-white/20 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-cyan-950/20"
   data-app-group={task.group}
   {...searchFields(app, lang)}
   style={`--app-accent: ${app.accent || '#00f2ff'};`}
@@ -62,115 +64,36 @@ const formattedDate = download?.publishedAt
     aria-hidden="true"
   />
 
-  {/* Ambient background watermark icon */}
-  {app.icon && (
-    <div
-      class="pointer-events-none absolute -right-6 -top-6 h-36 w-36 select-none opacity-[0.04] transition-all duration-500 group-hover:scale-105 group-hover:opacity-[0.08]"
-      aria-hidden="true"
-    >
-      <img
-        src={app.icon}
-        alt=""
-        width="144"
-        height="144"
-        class="h-full w-full object-contain filter grayscale"
-        loading="lazy"
-        decoding="async"
-      />
-    </div>
-  )}
-
-  {/* Card body linking to app details */}
-  <a href={href} class="flex flex-col flex-1 min-w-0 p-5 focus:outline-none focus-visible:ring-1 focus-visible:ring-accent rounded-t-2xl">
-    {/* Micro-header */}
-    <div class="flex items-center justify-between gap-2 text-xs font-mono tracking-wider">
-      <div class="flex items-center gap-1.5 min-w-0">
-        <span
-          class="inline-block h-1.5 w-1.5 shrink-0 rounded-full"
-          style="background-color: var(--app-accent); box-shadow: 0 0 8px var(--app-accent);"
-          aria-hidden="true"
-        />
-        <span class="font-semibold uppercase tracking-wider text-[11px] text-accent/90 truncate">
-          {task.label[lang]}
-        </span>
-      </div>
-      {download?.tag && (
-        <span class="shrink-0 rounded border border-white/10 bg-white/5 px-2 py-0.5 text-[11px] font-mono text-[var(--text-dim)]">
-          {download.tag}
-        </span>
-      )}
-    </div>
-
-    {/* Identity header: icon + name */}
-    <div class="mt-4 flex items-center gap-3.5">
-      {app.icon && (
-        <div class="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-base-100/90 p-2 shadow-sm transition-colors group-hover:border-accent/40">
-          <img
-            src={app.icon}
-            alt=""
-            width="48"
-            height="48"
-            class="h-10 w-10 object-contain drop-shadow"
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
-      )}
+  <a href={href} class="flex flex-1 flex-col gap-3 p-5 pb-4">
+    <div class="app-identity flex items-center gap-3">
+      {app.icon && <img src={app.icon} alt="" width="48" height="48" class="size-12 shrink-0 object-contain" loading={priority ? 'eager' : 'lazy'} />}
       <div class="min-w-0 flex-1">
-        <h3 class="text-xl font-bold tracking-tight text-white transition-colors group-hover:text-accent">
-          <AppName name={app.name} />
-        </h3>
-        <p class="text-xs text-[var(--text-dim)]">{t.desktopApp}</p>
+        <h3 class="text-xl font-bold tracking-tight"><AppName name={app.name} /></h3>
+        <p class="text-sm text-accent">{task.label[lang]}</p>
       </div>
+      {download?.tag && <span class="version rounded-md bg-base-300 px-2 py-1 text-xs text-neutral-content">{download.tag}</span>}
     </div>
-
-    {/* Description / tagline */}
-    <p class="mt-3.5 text-[13.5px] leading-relaxed text-[var(--text-dim)] line-clamp-3 min-h-[3.75rem]">
-      {app.tagline[lang]}
-    </p>
-
-    {/* Featured desktop preview */}
-    {hasFeatured && (
-      <div
-        class="mt-4 aspect-[16/10] w-full min-w-0 overflow-hidden rounded-xl border border-white/10 bg-[#0b0e17] p-2.5 flex items-center justify-center"
-        style="background: radial-gradient(110% 90% at 50% 0%, color-mix(in srgb, var(--app-accent) 12%, transparent) 0%, transparent 65%), #0b0e17;"
-      >
-        <img
-          src={featuredRel}
-          alt={`${app.name}: ${app.tagline[lang]}`}
-          width="480"
-          height="288"
-          class="h-full w-full max-w-full object-contain transition-transform duration-300 group-hover:scale-[1.03]"
-          loading={priority ? 'eager' : 'lazy'}
-          decoding="async"
-        />
-      </div>
-    )}
-
-    {/* Technical Specs Key-Value List */}
-    <div class="mt-4 pt-3.5 border-t border-white/5 flex flex-col gap-2 text-xs">
-      <div class="flex items-center justify-between gap-3">
-        <span class="text-[11px] font-mono uppercase tracking-wider text-[var(--text-dim)] opacity-75">
-          {lang === 'en' ? 'Target' : 'Plataforma'}
-        </span>
-        <span class="inline-flex items-center gap-1.5 font-medium text-white/90 text-right">
-          <WindowsIcon size={13} class="text-[#4fc3f7]" />
-          Windows 10 / 11 · x64
-        </span>
-      </div>
-      <div class="flex items-center justify-between gap-3">
-        <span class="text-[11px] font-mono uppercase tracking-wider text-[var(--text-dim)] opacity-75">
-          {lang === 'en' ? 'Updated' : 'Actualización'}
-        </span>
-        <span class="font-medium text-white/90 text-right font-mono text-[11px]">
-          {formattedDate || download?.tag || (lang === 'en' ? 'Active' : 'Activo')}
-        </span>
-      </div>
-    </div>
+    <p class="text-[0.9375rem] leading-relaxed text-neutral-content">{app.tagline[lang]}</p>
   </a>
+  {preview && (
+    <a href={preview} data-preview={app.name} aria-haspopup="dialog"
+       aria-label={(lang === 'es' ? 'Ampliar captura de ' : 'Enlarge screenshot of ') + app.name}
+       class="relative mx-4 flex aspect-video items-center justify-center rounded-lg bg-base-100 overflow-hidden cursor-zoom-in">
+      <img src={preview} alt={app.name} class="size-full object-contain" loading={priority ? 'eager' : 'lazy'} decoding="async" />
+      <span class="absolute bottom-2 right-2 rounded-lg border border-base-300 bg-base-100/90 p-2 text-accent">
+        <svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/>
+        </svg>
+      </span>
+    </a>
+  )}
+  <div class="flex flex-wrap justify-between gap-1 px-5 py-3 text-[13px] text-[var(--text-dim)]">
+    {formattedDate && <span>{lang === 'en' ? 'Updated' : 'Actualización'} <time datetime={download?.publishedAt}>{formattedDate}</time></span>}
+    {modalData.size && <span>{modalData.size}</span>}
+  </div>
 
   {/* Actions footer */}
-  <div class="p-5 pt-3 border-t border-white/5 bg-white/[0.015] flex flex-col gap-2.5">
+  <div class="px-4 pb-2 flex flex-col gap-1">
     <a
       href={downloadHref}
       target="_self"
@@ -194,7 +117,7 @@ const formattedDate = download?.publishedAt
       <span>{downloadLabel}</span>
     </a>
 
-    <div class="flex items-center justify-between text-xs px-0.5 pt-0.5 text-[var(--text-dim)]">
+    <div class="flex flex-wrap items-center justify-between text-sm px-1 text-neutral-content [&>a]:inline-flex [&>a]:items-center [&>a]:min-h-11">
       <a
         href={href}
         class="font-medium text-accent hover:underline flex items-center gap-1 group/link"
@@ -206,7 +129,7 @@ const formattedDate = download?.publishedAt
       {download?.portable?.url ? (
         <a
           href={download.portable.url}
-          class="hover:text-white transition flex items-center gap-1 font-mono text-[11px]"
+          class="hover:text-white transition flex items-center gap-1 text-[13px]"
           data-umami-event="download_click"
           data-umami-event-app={app.slug}
           data-umami-event-format="portable"
@@ -220,7 +143,7 @@ const formattedDate = download?.publishedAt
           href={`${app.repo}/releases`}
           target="_blank"
           rel="noopener noreferrer"
-          class="hover:text-white transition font-mono text-[11px]"
+          class="hover:text-white transition text-[13px]"
         >
           {lang === 'en' ? 'Releases' : 'Versiones'}
         </a>
@@ -228,3 +151,16 @@ const formattedDate = download?.publishedAt
     </div>
   </div>
 </article>
+
+<style>
+  .app-card { container-type: inline-size; }
+  @container (max-width: 20rem) {
+    .app-identity { gap: .5rem; }
+    .app-identity img { width: 2.25rem; height: 2.25rem; }
+    .app-identity h3 { font-size: 1.125rem; }
+    .version { padding-inline: .25rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .app-card:hover { transform: none; }
+  }
+</style>
