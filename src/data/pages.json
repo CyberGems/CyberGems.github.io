@@ -10,6 +10,14 @@
         "I found existing tools either lacked essential features, came with hefty price tags, or felt unnecessarily bloated. This prompted me to develop my own solutions.",
         "After countless hours of hobby development and refinement, I successfully replaced nearly all my previous applications with my custom-built alternatives. Recently, I decided to share the entire suite as free open-source software, while continuing to enhance and expand its capabilities."
       ],
+      "downloadCta": "Download for Windows",
+      "earlyNote": "Windows 10 / 11, 64-bit. Free, open source, no account.",
+      "appsTitle": "The apps, in daily use",
+      "countLine": "{count} free Windows apps in the suite",
+      "lastReleaseLine": "Latest release published on {date}",
+      "cardDownload": "Download",
+      "appsAllLink": "See every download, including portable builds →",
+      "verifyCta": "Verify a download",
       "journeyTitle": "From frustration to shared toolkit",
       "journeySteps": [
         {
@@ -33,12 +41,7 @@
           "d": "Released the whole suite as free open-source software."
         }
       ],
-      "quickFacts": [
-        "A growing suite of Windows apps",
-        "GPL-3.0-only open source",
-        "Offline-first",
-        "No account needed"
-      ],
+      "quickFacts": [],
       "brandBadge": "Open source",
       "brandTitle": "Crystal-clear transparency",
       "brandText": "The entire project lives on GitHub: full source code, changelog, official builds and issue tracking. Every release ships with its SHA-256 checksum, and unsigned installers can be verified on VirusTotal or built from source.",
@@ -49,15 +52,14 @@
       "yesItems": [
         "An independent developer building tools I use every day",
         "Desktop apps for Windows, GPL-3.0-only, public source and builds",
-        "A long-term project: I maintain what I depend on"
+        "A long-term project: I maintain what I depend on",
+        "Personal identity stays private by choice. The software is the credential"
       ],
       "noLabel": "It is not",
       "noItems": [
         "Not a company, not a team, not funded.",
-        "No personal data collected, no accounts, no upsells",
-        "No personal identity here by choice. My software is the credential"
+        "No personal data collected, no accounts, no upsells"
       ],
-      "privacyNote": "Privacy note: I keep my personal identity private. Everything that can be verified (source, releases, issues) is public on GitHub.",
       "principlesTitle": "Principles",
       "principles": [
         {
@@ -136,6 +138,14 @@
         "Descubrí que las herramientas existentes carecían de funciones esenciales, tenían precios elevados o se sentían innecesariamente pesadas. Esto me impulsó a desarrollar mis propias soluciones.",
         "Después de innumerables horas de desarrollo como hobby y perfeccionamiento, logré reemplazar casi todas mis aplicaciones anteriores con mis alternativas personalizadas. Recientemente, decidí compartir toda la suite como software libre de código abierto, mientras continúo mejorando y expandiendo sus capacidades."
       ],
+      "downloadCta": "Descargar para Windows",
+      "earlyNote": "Windows 10 / 11, 64 bits. Gratis, código abierto y sin cuenta.",
+      "appsTitle": "Las aplicaciones, en uso diario",
+      "countLine": "{count} aplicaciones gratuitas para Windows en la suite",
+      "lastReleaseLine": "Última versión publicada el {date}",
+      "cardDownload": "Descargar",
+      "appsAllLink": "Ver todas las descargas, incluidas las versiones portables →",
+      "verifyCta": "Verificar una descarga",
       "journeyTitle": "De la frustración al kit compartido",
       "journeySteps": [
         {
@@ -159,12 +169,7 @@
           "d": "Publiqué toda la suite como código abierto gratuito."
         }
       ],
-      "quickFacts": [
-        "Una suite creciente de aplicaciones para Windows",
-        "GPL-3.0-only open source",
-        "Offline primero",
-        "Sin cuenta"
-      ],
+      "quickFacts": [],
       "brandBadge": "Open source",
       "brandTitle": "Transparencia total",
       "brandText": "Todo el proyecto vive en GitHub: código fuente completo, changelog, builds oficiales y el seguimiento de issues. Cada release se publica con su suma SHA-256, y los instaladores sin firmar se pueden verificar en VirusTotal o compilar desde el código fuente.",
@@ -175,15 +180,14 @@
       "yesItems": [
         "Un desarrollador independiente que crea las herramientas que usa cada día",
         "Aplicaciones de escritorio para Windows, GPL-3.0-only, código y versiones públicas",
-        "Un proyecto a largo plazo: mantengo lo que yo mismo dependo"
+        "Un proyecto a largo plazo: mantengo lo que yo mismo dependo",
+        "La identidad personal se mantiene en privado por decisión. Mi software es la credencial"
       ],
       "noLabel": "No es",
       "noItems": [
         "No es una empresa, ni un equipo, ni tiene financiación.",
-        "Sin recogida de datos, sin cuentas, sin ventas adicionales",
-        "Sin identidad personal por decisión — mi software es la credencial"
+        "Sin recogida de datos, sin cuentas, sin ventas adicionales"
       ],
-      "privacyNote": "Nota de privacidad: mantengo mi identidad personal en privado. Todo lo que se puede verificar (código, releases, issues) es público en GitHub.",
       "principlesTitle": "Principios",
       "principles": [
         {
