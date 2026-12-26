@@ -1,5 +1,6 @@
 ---
 import SuiteHeader from './SuiteHeader.astro';
+import InstallFaqLinks from './InstallFaqLinks.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AppName from './AppName.astro';
 import NavIcon from './NavIcon.astro';
@@ -57,7 +58,10 @@ const breadcrumbLd = {
         <span class="chip">{t.downloadLicenseChip}</span>
         <span class="chip">{t.downloadFreeChip}</span>
       </div>
-      <a href="#install-help" class="mt-4 inline-flex min-h-11 items-center gap-2 text-sm text-accent hover:text-white"><NavIcon name="info" />{t.downloadHelp}</a>
+      <div class="mt-4 flex flex-wrap justify-center gap-x-6 text-sm text-accent">
+        <a href="#install-help" class="inline-flex min-h-11 items-center gap-2 hover:underline"><NavIcon name="info" />{t.downloadHelp}</a>
+        <a href={homePath + 'faq/#faq-installer-or-portable'} class="inline-flex min-h-11 items-center hover:underline">{en ? 'Installer or portable?' : '¿Instalador o portable?'}</a>
+      </div>
     </div>
   </SuiteHeader>
   <div class="max-w-6xl mx-auto px-5 pb-4">
@@ -336,7 +340,8 @@ const breadcrumbLd = {
       </a>
     </section>
 
-    <details class="cg-collapse cg-collapse-arrow mt-10 scroll-mt-20" id="install-help">
+    <InstallFaqLinks lang={lang} />
+    <details class="cg-collapse cg-collapse-arrow mt-6 scroll-mt-20" id="install-help">
       <summary class="cg-collapse-title">{en ? "Installation help and requirements" : "Ayuda de instalación y requisitos"}</summary>
       <div class="cg-collapse-content">
     <div class:list={["mt-8 grid gap-4 text-left", hasWinget ? "sm:grid-cols-3" : "sm:grid-cols-2"]}>
