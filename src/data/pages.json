@@ -17,27 +17,26 @@
       "lastReleaseLine": "Latest release published on {date}",
       "cardDownload": "Download",
       "appsAllLink": "See every download, including portable builds →",
-      "verifyCta": "Verify a download",
       "useCasesTitle": "What the suite is for",
       "journeyTitle": "From frustration to shared toolkit",
       "journeySteps": [
         {
-          "icon": "😤",
+          "icon": "angry",
           "t": "Frustration",
           "d": "Everyday Windows tools missing features, too expensive, or bloated."
         },
         {
-          "icon": "🛠",
+          "icon": "wrench",
           "t": "Building",
           "d": "Countless hobby hours crafting my own solutions."
         },
         {
-          "icon": "🔄",
+          "icon": "refresh",
           "t": "Switching",
           "d": "Replaced nearly all my previous apps with custom alternatives."
         },
         {
-          "icon": "🎁",
+          "icon": "gift",
           "t": "Sharing",
           "d": "Released the whole suite as free open-source software."
         }
@@ -146,27 +145,26 @@
       "lastReleaseLine": "Última versión publicada el {date}",
       "cardDownload": "Descargar",
       "appsAllLink": "Ver todas las descargas, incluidas las versiones portables →",
-      "verifyCta": "Verificar una descarga",
       "useCasesTitle": "Para qué sirve la suite",
       "journeyTitle": "De la frustración al kit compartido",
       "journeySteps": [
         {
-          "icon": "😤",
+          "icon": "angry",
           "t": "Frustración",
           "d": "Herramientas de Windows sin funciones, caras o pesadas."
         },
         {
-          "icon": "🛠",
+          "icon": "wrench",
           "t": "Construcción",
           "d": "Incontables horas creando mis propias soluciones."
         },
         {
-          "icon": "🔄",
+          "icon": "refresh",
           "t": "Reemplazo",
           "d": "Sustituí casi todas mis aplicaciones por alternativas propias."
         },
         {
-          "icon": "🎁",
+          "icon": "gift",
           "t": "Compartir",
           "d": "Publiqué toda la suite como código abierto gratuito."
         }
