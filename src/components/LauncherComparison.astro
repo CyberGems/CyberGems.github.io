@@ -1,0 +1,54 @@
+---
+import { apps, type Lang } from '../data/apps';
+import AppName from './AppName.astro';
+
+interface Props { slug: string; lang: Lang }
+const { slug, lang } = Astro.props;
+const options = [
+  {
+    slug: 'cyberlauncher',
+    title: { en: 'Search across your PC', es: 'Buscar en todo el PC' },
+    text: {
+      en: 'Type a name to find an app or file across your drives. Open PowerShell or CMD in the built-in terminal to run commands.',
+      es: 'Escribe un nombre para buscar aplicaciones o archivos en todas tus unidades. Abre PowerShell o CMD en la terminal integrada para ejecutar comandos.',
+    },
+  },
+  {
+    slug: 'cybertray',
+    title: { en: 'Keep favorites in the system tray', es: 'Tener favoritos en la bandeja' },
+    text: {
+      en: 'Drag apps, folders and links into categories. Click the tray icon to open your collection and pick a shortcut by its icon.',
+      es: 'Arrastra aplicaciones, carpetas y enlaces para organizarlos por categorías. Abre tu colección desde la bandeja del sistema y elige un acceso por su icono.',
+    },
+  },
+];
+const choices = options.flatMap(option => {
+  const app = apps.find(item => item.slug === option.slug);
+  return app ? [{ ...option, app }] : [];
+});
+---
+
+{choices.length === options.length && choices.some(item => item.slug === slug) && (
+  <section data-launcher-comparison class="mt-10" aria-labelledby="launcher-choice">
+    <h2 id="launcher-choice" class="text-2xl font-bold tracking-tight">
+      {lang === 'es' ? '¿CyberLauncher o CyberTray?' : 'CyberLauncher or CyberTray?'}
+    </h2>
+    <div class="mt-5 grid gap-4 sm:grid-cols-2">
+      {choices.map(({ app, title, text }) => (
+        <div class="card flex flex-col gap-3 p-5 sm:p-6">
+          <h3 class="flex items-center gap-3 text-xl font-bold">
+            {app.icon && <img src={app.icon} alt="" width="40" height="40" loading="lazy" />}
+            <AppName name={app.name} />
+          </h3>
+          <p class="font-semibold">{title[lang]}</p>
+          <p class="flex-1 leading-relaxed text-neutral-content">{text[lang]}</p>
+          {app.slug === slug
+            ? <span class="py-2 text-sm text-[var(--text-dim)]">{lang === 'es' ? 'Estás en esta ficha' : 'You’re on this page'}</span>
+            : <a class="py-2 text-sm font-semibold text-accent hover:underline" href={`${lang === 'es' ? '/es' : ''}/apps/${app.slug}/`}>
+                {lang === 'es' ? 'Ver' : 'Explore'} {app.name} →
+              </a>}
+        </div>
+      ))}
+    </div>
+  </section>
+)}

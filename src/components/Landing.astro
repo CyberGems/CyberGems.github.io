@@ -79,7 +79,7 @@ const jsonLd = [
       </div>
       <div class="hero-stage-container">
         <h2 class="sr-only">{t.heroPlanetApps}</h2>
-        <p data-orbit-status class="hero-orbit-status" aria-live="polite" hidden>{t.heroOrbitPaused}</p>
+        <p data-orbit-status class="sr-only" aria-live="polite" hidden>{t.heroOrbitPaused}</p>
         <div class="hero-stage">
           <div class="hero-horizon" aria-hidden="true">
             <div class="horizon-crest-glow" aria-hidden="true"></div>
@@ -224,7 +224,7 @@ const jsonLd = [
       hoverTargets: bodies,
       holdMs: 4000,
       onChange: (paused) => {
-        if (status) status.hidden = !paused;
+        if (status) status.hidden = !paused || !stage.matches(':focus-within');
       },
     });
   })();
@@ -302,7 +302,6 @@ const jsonLd = [
   .orbit-detail { position: absolute; top: 40%; width: 90%; text-align: center; line-height: 1.2; }
   .orbit-detail strong { font-size: 4.5cqw; }
   .orbit-detail span { display: block; margin-top: .3rem; font-size: max(11px, 3.2cqw); color: var(--color-accent); }
-  .hero-orbit-status { position: absolute; bottom: 1%; right: 0; color: var(--text-dim); font-size: .75rem; }
   .hero-orbit { position: absolute; top: 50%; left: 50%; z-index: 2; }
   .hero-orbit-track, .hero-node { position: absolute; inset: 0; width: 0; height: 0; }
   .hero-node {
@@ -337,7 +336,6 @@ const jsonLd = [
     .hero-description { margin-inline: auto; font-size: 1rem; }
     .hero-actions { justify-content: center; margin-top: 1.25rem; }
     .hero-stage-container { width: min(100%, 18rem); }
-    .hero-orbit-status { bottom: -2%; font-size: .65rem; }
     .catalog-heading { text-align: center; }
   }
   @media (max-width: 38rem) {
