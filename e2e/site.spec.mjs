@@ -167,6 +167,30 @@ test('signing guidance matches the current unsigned state in both locales', asyn
   }
 });
 
+test('FAQ links open the right answer and preserve the question across languages', async ({ page, baseURL }) => {
+  await page.goto('/es/faq/?ref=test');
+  const question = page.locator('#faq-installer-or-portable');
+  await question.locator('summary').click();
+  await page.evaluate(() => {
+    Object.defineProperty(navigator, 'clipboard', {
+      value: { writeText: async url => { window.questionUrl = url; } },
+    });
+  });
+  await question.locator('[data-copy-question]').click();
+  const url = await page.evaluate(() => window.questionUrl);
+  expect(url).toBe(new URL('/es/faq/#faq-installer-or-portable', baseURL).href);
+  await page.goto(url);
+  await expect(question.locator('p').first()).toBeVisible();
+  await page.locator('header a[lang="en"]').click();
+  await expect(question.locator('p').first()).toBeVisible();
+  await page.goto('/faq/#faq-updates');
+  const updates = page.locator('#faq-updates');
+  await expect(updates.locator('p').first()).toBeVisible();
+  await page.evaluate(() => { Object.defineProperty(navigator, 'clipboard', { value: undefined }); });
+  await updates.locator('[data-copy-question]').click();
+  await expect(updates.locator('code')).toHaveText(new URL('/faq/#faq-updates', baseURL).href);
+});
+
 test('404 pages omit canonical and use the locale of the missing URL', async ({ page, baseURL }) => {
   await page.goto('/404.html', { waitUntil: 'load' });
   await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
