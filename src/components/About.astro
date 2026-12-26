@@ -2,7 +2,10 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import type { Lang } from '../data/ui';
 import { site } from '../data/site';
+import { apps } from '../data/apps';
+import { fetchLatestDownloads } from '../data/releases';
 import pagesData from '../data/pages.json';
+import AppName from './AppName.astro';
 import FeatureSymbol from './FeatureSymbol.astro';
 
 interface Props { lang: Lang; }
@@ -13,11 +16,43 @@ const path = en ? '/about' : '/es/about';
 const introLead = c.introLead ?? c.intro ?? '';
 const introBody: string[] = Array.isArray(c.introBody) ? c.introBody : [];
 const journeySteps: Array<{ icon: string; t: string; d: string }> = Array.isArray(c.journeySteps) ? c.journeySteps : [];
-const quickFacts: string[] = Array.isArray(c.quickFacts) ? c.quickFacts : [];
 const principleIcons = ['shield-check', 'database', 'book-open', 'gift', 'activity', 'sliders'];
+// Latest release data resolved at build time (same memoized fetch as the
+// download and landing pages). Hidden when the fetch fails: no stale dates.
+const { downloads } = await fetchLatestDownloads();
+const withDownload = (s: string) => s.replaceAll('{count}', String(apps.length));
+const lastRelease = Object.values(downloads)
+  .map((d) => d.publishedAt)
+  .filter(Boolean)
+  .sort()
+  .at(-1);
+const lastReleaseDate = lastRelease
+  ? new Date(lastRelease).toLocaleDateString(en ? 'en-US' : 'es-ES', { month: 'long', day: 'numeric', year: 'numeric' })
+  : null;
+const appHref = (slug: string) => `${en ? '' : '/es'}/apps/${slug}/`;
+const appReleaseHref = (app: (typeof apps)[number]) => downloads[app.slug]?.installer?.url || downloads[app.slug]?.releaseUrl || `${app.repo}/releases/latest`;
+const appReleaseDate = (app: (typeof apps)[number]) => {
+  const at = downloads[app.slug]?.publishedAt;
+  return at
+    ? new Date(at).toLocaleDateString(en ? 'en-US' : 'es-ES', { month: 'short', day: 'numeric', year: 'numeric' })
+    : null;
+};
+const countLine = withDownload(c.countLine ?? '');
+const lastReleaseLine = lastReleaseDate ? withDownload(c.lastReleaseLine ?? '').replace('{date}', lastReleaseDate) : '';
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'Organization', name: 'CyberGems', url: 'https://cybergems.org', logo: 'https://cybergems.org/favicon.svg', sameAs: ['https://github.com/CyberGems'] },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: en ? 'Home' : 'Inicio', item: `https://cybergems.org${en ? '/' : '/es/'}` },
+      { '@type': 'ListItem', position: 2, name: c.metaTitle, item: `https://cybergems.org${path}/` },
+    ],
+  },
+];
 ---
 
-<BaseLayout title={c.metaTitle} description={c.metaDesc} lang={lang} path={path}>
+<BaseLayout title={c.metaTitle} description={c.metaDesc} lang={lang} path={path} jsonLd={jsonLd}>
   <div class="max-w-4xl mx-auto px-5 pt-16 pb-4">
     <header class="text-center">
       <span class="chip mb-4">{c.badge}</span>
@@ -32,13 +67,11 @@ const principleIcons = ['shield-check', 'database', 'book-open', 'gift', 'activi
           ))}
         </div>
       )}
-      {quickFacts.length > 0 && (
-        <ul class="mt-6 flex flex-wrap justify-center gap-2 list-none m-0 p-0" aria-label={en ? 'Quick facts' : 'Datos rápidos'}>
-          {quickFacts.map((fact: string) => (
-            <li class="chip">✦ {fact}</li>
-          ))}
-        </ul>
-      )}
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+        <a href={en ? '/download' : '/es/download'} class="btn-primary">{c.downloadCta}</a>
+        <a href="#apps" class="btn-ghost">{c.exploreCta}</a>
+      </div>
+      <p class="mt-3 text-xs text-[#9a9aa5]">{c.earlyNote}</p>
     </header>
 
     {journeySteps.length > 0 && (
@@ -59,6 +92,37 @@ const principleIcons = ['shield-check', 'database', 'book-open', 'gift', 'activi
       </section>
     )}
 
+    <section id="apps" class="mt-12 scroll-mt-20">
+      <h2 class="text-center text-2xl font-bold tracking-tight">{c.appsTitle}</h2>
+      <p class="mt-2 text-center text-sm text-[#9a9aa5]">{countLine}</p>
+      {lastReleaseLine && <p class="mt-1 text-center text-sm text-[#9a9aa5]">{lastReleaseLine}</p>}
+      <ul class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 list-none m-0 p-0">
+        {apps.map((app) => (
+          <li class="card app-tile p-4" style={`--app-accent: ${app.accent || '#00f2ff'};`}>
+            <a href={appHref(app.slug)} class="flex items-start gap-3 min-w-0">
+              {app.icon && (
+                <img src={app.icon} alt="" width="40" height="40" loading="lazy" decoding="async" class="h-10 w-10 shrink-0 rounded-lg border border-white/10 bg-base-100/90 p-1.5 object-contain" />
+              )}
+              <span class="min-w-0">
+                <span class="flex items-center gap-2 font-bold">
+                  <AppName name={app.name} />
+                  {downloads[app.slug]?.tag && (
+                    <span class="shrink-0 rounded border border-white/10 bg-white/5 px-1.5 py-0.5 font-mono text-[10px] text-[#9a9aa5]">{downloads[app.slug].tag}</span>
+                  )}
+                </span>
+                <span class="mt-1 block text-sm text-[#9a9aa5] leading-snug line-clamp-2">{app.tagline[lang]}</span>
+                {appReleaseDate(app) && <span class="mt-1.5 block text-xs text-[#6b6b76]">{appReleaseDate(app)}</span>}
+              </span>
+            </a>
+            <a href={appReleaseHref(app)} target="_blank" rel="noopener noreferrer" class="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-accent hover:text-white">
+              {c.cardDownload} ↗
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="mt-4 text-center text-sm text-[#9a9aa5]"><a href={en ? '/download' : '/es/download'} class="text-accent hover:text-white">{c.appsAllLink}</a></p>
+    </section>
+
     <section class="mt-12 card brand-card p-5 sm:p-7">
       <div class="grid gap-7 sm:grid-cols-[minmax(0,220px)_1fr] sm:items-center">
         <figure class="brand-visual">
@@ -75,7 +139,10 @@ const principleIcons = ['shield-check', 'database', 'book-open', 'gift', 'activi
           <span class="chip">✦ {c.brandBadge}</span>
           <h2 class="mt-4 text-2xl font-bold tracking-tight">{c.brandTitle}</h2>
           <p class="mt-3 text-[#9a9aa5] leading-relaxed">{c.brandText}</p>
-          <a href={site.githubOrg} target="_blank" rel="noopener noreferrer" class="btn-ghost mt-5">{c.brandCta} ↗</a>
+          <div class="mt-5 flex flex-wrap gap-3">
+            <a href={site.githubOrg} target="_blank" rel="noopener noreferrer" class="btn-ghost">{c.brandCta} ↗</a>
+            <a href={en ? '/privacy#smartscreen' : '/es/privacy#smartscreen'} class="btn-ghost">{c.verifyCta}</a>
+          </div>
         </div>
       </div>
     </section>
@@ -96,7 +163,6 @@ const principleIcons = ['shield-check', 'database', 'book-open', 'gift', 'activi
           </ul>
         </div>
       </div>
-      <p class="mt-4 text-xs text-[#9a9aa5]">{c.privacyNote}</p>
     </section>
 
     <section class="mt-12">
@@ -113,7 +179,8 @@ const principleIcons = ['shield-check', 'database', 'book-open', 'gift', 'activi
     </section>
 
     <section class="mt-12 flex flex-wrap justify-center gap-3">
-      <a href={en ? '/#apps' : '/es/#apps'} class="btn-primary">{c.exploreCta}</a>
+      <a href={en ? '/download' : '/es/download'} class="btn-primary">{c.downloadCta}</a>
+      <a href="#apps" class="btn-ghost">{c.exploreCta}</a>
       <a href={en ? '/donate' : '/es/donate'} class="btn-ghost">♥ {c.donateCta}</a>
       <a href={site.githubOrg} target="_blank" rel="noopener noreferrer" class="btn-ghost">GitHub ↗</a>
     </section>
@@ -121,6 +188,11 @@ const principleIcons = ['shield-check', 'database', 'book-open', 'gift', 'activi
 </BaseLayout>
 
 <style>
+  .app-tile {
+    border-top: 2px solid var(--app-accent, #00f2ff);
+    border-top-color: color-mix(in srgb, var(--app-accent, #00f2ff) 55%, transparent);
+  }
+
   .brand-card {
     background:
       radial-gradient(circle at 15% 50%, rgb(0 242 255 / 0.08), transparent 34%),
