@@ -7,6 +7,7 @@ import { fetchLatestDownloads } from '../data/releases';
 import pagesData from '../data/pages.json';
 import AppName from './AppName.astro';
 import FeatureSymbol from './FeatureSymbol.astro';
+import UseCases from './UseCases.astro';
 
 interface Props { lang: Lang; }
 const { lang } = Astro.props;
@@ -17,6 +18,8 @@ const introLead = c.introLead ?? c.intro ?? '';
 const introBody: string[] = Array.isArray(c.introBody) ? c.introBody : [];
 const journeySteps: Array<{ icon: string; t: string; d: string }> = Array.isArray(c.journeySteps) ? c.journeySteps : [];
 const principleIcons = ['shield-check', 'database', 'book-open', 'gift', 'activity', 'sliders'];
+const journeyIcons = ['angry', 'wrench', 'refresh', 'gift'];
+const useCases: Array<{ icon: string; t: string; d: string }> = Array.isArray(c.homeUseCases) ? c.homeUseCases : [];
 // Latest release data resolved at build time (same memoized fetch as the
 // download and landing pages). Hidden when the fetch fails: no stale dates.
 const { downloads } = await fetchLatestDownloads();
@@ -81,7 +84,7 @@ const jsonLd = [
           {journeySteps.map((step, index: number) => (
             <li class="card relative p-4">
               <div class="flex items-center gap-2">
-                <span class="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-lg" aria-hidden="true">{step.icon}</span>
+                <span class="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-accent" aria-hidden="true"><FeatureSymbol name={journeyIcons[index] ?? 'gift'} /></span>
                 <span class="text-[11px] font-bold uppercase tracking-[0.14em] text-[#00f2ff]">{String(index + 1).padStart(2, '0')}</span>
               </div>
               <h3 class="mt-3 font-bold">{step.t}</h3>
@@ -128,6 +131,8 @@ const jsonLd = [
         <figure class="brand-visual">
           <img
             src="/branding/cybergems-github.jpg"
+            srcset="/branding/cybergems-github-440.jpg 440w, /branding/cybergems-github.jpg 1280w"
+            sizes="(min-width: 640px) 220px, 100vw"
             alt={c.brandAlt}
             width="1280"
             height="1280"
@@ -164,6 +169,13 @@ const jsonLd = [
         </div>
       </div>
     </section>
+
+    {useCases.length > 0 && (
+      <section class="mt-12">
+        <h2 class="text-2xl font-bold tracking-tight text-center">{c.useCasesTitle}</h2>
+        <div class="mt-6"><UseCases cases={useCases} /></div>
+      </section>
+    )}
 
     <section class="mt-12">
       <h2 class="text-2xl font-bold tracking-tight text-center">{c.principlesTitle}</h2>
