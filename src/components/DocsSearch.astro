@@ -1,0 +1,121 @@
+---
+import EditMenu from './EditMenu.astro';
+import type { Lang } from '../data/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const en = lang === 'en';
+const label = en ? 'Search all guides' : 'Buscar en todas las guías';
+---
+<search class="block mx-auto max-w-3xl" data-docs-search>
+  <label class="cg-input w-full h-12 rounded-2xl bg-base-200">
+    <svg viewBox="0 0 24 24" width="20" height="20" class="text-accent shrink-0" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <circle cx="10" cy="10" r="7" /><path d="m15 15 6 6" />
+    </svg>
+    <input type="search" class="min-w-0 grow" placeholder={label} aria-label={label} aria-controls="guide-results" autocomplete="off" />
+  </label>
+  <div role="status" class="text-sm text-neutral-content empty:hidden mt-3"></div>
+  <ul id="guide-results" class="divide-y divide-base-300"></ul>
+  <button type="button" class="cg-btn cg-btn-sm mt-3" hidden>{en ? 'Show more results' : 'Mostrar más resultados'}</button>
+</search>
+<EditMenu lang={lang} />
+
+<script>
+  type Section = { app: string; guide: string; title: string; text: string; href: string };
+  const search = document.querySelector('[data-docs-search]')!;
+  const input = search.querySelector('input')!;
+  const status = search.querySelector('[role=status]')!;
+  const results = search.querySelector('ul')!;
+  const more = search.querySelector('button')!;
+  const lang = document.documentElement.lang;
+  const en = lang === 'en';
+  const normalize = (s: string) => s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
+  function prepare(row: Section) {
+    const title = normalize(row.title);
+    const meta = normalize(row.app + ' ' + row.guide);
+    return { row, title, meta, body: normalize(row.text) };
+  }
+  async function load() {
+    const response = await fetch('/docs/search/' + lang + '.json');
+    if (!response.ok) throw new Error('Search index unavailable');
+    const rows: Section[] = await response.json();
+    return rows.map(prepare);
+  }
+  let index: ReturnType<typeof load> | undefined;
+  let version = 0;
+  let matches: { row: Section; score: number; offset: number }[] = [];
+  function showMore() {
+    const start = results.childElementCount;
+    for (const { row, offset } of matches.slice(start, start + 6)) {
+      const link = document.createElement('a');
+      link.href = row.href;
+      link.className = 'block rounded-xl p-3 hover:bg-base-200 focus-visible:bg-base-200 [overflow-wrap:anywhere]';
+      const meta = document.createElement('span');
+      meta.className = 'block text-sm text-accent';
+      meta.textContent = row.app + ' · ' + row.guide;
+      const title = document.createElement('strong');
+      title.textContent = row.title;
+      const excerpt = document.createElement('span');
+      excerpt.className = 'block text-sm text-neutral-content';
+      const from = Math.max(0, offset - 45);
+      excerpt.textContent = (from ? '…' : '') + row.text.slice(from, from + 150) + (row.text.length > from + 150 ? '…' : '');
+      link.append(meta, title, excerpt);
+      const item = document.createElement('li');
+      item.append(link);
+      results.append(item);
+    }
+    more.hidden = results.childElementCount >= matches.length;
+    if (start) results.children[start]?.querySelector('a')?.focus();
+  }
+  async function update() {
+    const current = ++version;
+    const query = normalize(input.value.trim());
+    results.replaceChildren();
+    more.hidden = true;
+    status.textContent = '';
+    if (!query) return;
+    const terms = query.split(/\s+/);
+    if (!index) status.textContent = en ? 'Searching…' : 'Buscando…';
+    try {
+      const rows = await (index ??= load());
+      if (version !== current) return;
+      matches = [];
+      for (const { row, title, meta, body } of rows) {
+        let score = title === query ? 20 : title.includes(query) ? 10 : 0;
+        let offset = -1;
+        for (const term of terms) {
+          if (title.includes(term)) score += 5;
+          else if (meta.includes(term)) score += 3;
+          else if (body.includes(term)) {
+            if (offset < 0) offset = body.indexOf(term);
+            score++;
+          } else { score = 0; break; }
+        }
+        if (score) matches.push({ row, score, offset });
+      }
+      matches.sort((a, b) => b.score - a.score);
+      status.textContent = matches.length
+        ? (en ? 'Matching sections' : 'Apartados encontrados') + ' · ' + matches.length
+        : (en ? 'No results. Try another term.' : 'Sin resultados. Prueba con otra palabra.');
+      showMore();
+    } catch {
+      index = undefined;
+      if (version === current) status.textContent = en ? 'Search unavailable. Try again.' : 'Búsqueda no disponible. Inténtalo de nuevo.';
+    }
+  }
+  input.addEventListener('input', update);
+  input.addEventListener('keydown', event => {
+    if (event.key === 'Enter' && !event.isComposing) results.querySelector('a')?.click();
+  });
+  more.addEventListener('click', showMore);
+  results.addEventListener('click', event => {
+    const link = (event.target as Element).closest('a');
+    if (link?.pathname === location.pathname && !event.ctrlKey && !event.metaKey && !event.shiftKey) {
+      event.preventDefault();
+      input.value = '';
+      void update();
+      location.hash = link.hash;
+      document.getElementById(decodeURIComponent(link.hash.slice(1)))?.scrollIntoView();
+    }
+  });
+  if (input.value) void update();
+</script>
