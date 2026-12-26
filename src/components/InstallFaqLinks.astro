@@ -1,0 +1,17 @@
+---
+import type { Lang } from '../data/ui';
+import questions from '../data/faqs.json';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const base = lang === 'es' ? '/es/faq/' : '/faq/';
+const topics = ['installer-or-portable', 'unknown-publisher', 'updates'];
+---
+<nav aria-label={lang === 'es' ? 'Preguntas sobre instalación' : 'Installation questions'} class="mt-5 border-t border-base-300 pt-4">
+  <a href={base} class="font-semibold hover:text-accent">{lang === 'es' ? 'Preguntas frecuentes' : 'Frequently asked questions'} →</a>
+  <ul class="mt-2 grid gap-x-4 text-sm sm:grid-cols-3">
+    {questions[lang].filter(q => topics.includes(q.id)).map(q => (
+      <li><a href={base + '#faq-' + q.id} class="flex min-h-11 items-center py-2 text-accent hover:underline">{q.q}</a></li>
+    ))}
+  </ul>
+</nav>

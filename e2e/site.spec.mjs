@@ -19,6 +19,8 @@ const CORE_ROUTES = [
   ['/es/about/', 'es'],
   ['/faq/', 'en'],
   ['/es/faq/', 'es'],
+  ['/translations/', 'en'],
+  ['/es/translations/', 'es'],
   ['/contact/', 'en'],
   ['/es/contact/', 'es'],
   ['/donate/', 'en'],
@@ -111,20 +113,25 @@ test('language switcher preserves EN <-> ES round-trip on home and app pages', a
   expect(pageErrors).toEqual([]);
 });
 
-test('FAQ stack, About privacy note and privacy date are accurate', async ({ page }) => {
+test('FAQ permissions, About identity note and privacy date are accurate', async ({ page }) => {
   const text = async () => (await page.locator('body').textContent()) || '';
 
   await page.goto('/faq', { waitUntil: 'load' });
-  expect(await text()).toContain('Each app uses the stack shown on its page');
+  expect(await text()).toContain('CyberWall needs administrator rights');
   expect(await text()).not.toContain('Most apps run on .NET');
   await page.goto('/es/faq', { waitUntil: 'load' });
-  expect(await text()).toContain('Cada aplicación usa el stack que se muestra en su página');
+  expect(await text()).toContain('CyberWall necesita permisos de administrador');
 
   await page.goto('/about', { waitUntil: 'load' });
-  expect(await text()).toContain('Everything that can be verified (source, releases, issues) is public on GitHub');
+  expect(await text()).toContain('From my desktop to yours');
+  expect(await text()).toContain('Personal identity stays private by choice. The software is the credential');
   expect(await text()).not.toContain('Everything verifiable');
+  expect(await text()).toContain('10 free Windows apps in the suite');
+  expect(await text()).not.toContain('A growing suite of Windows apps');
   await page.goto('/es/about', { waitUntil: 'load' });
-  expect(await text()).toContain('Todo lo que se puede verificar (código, releases, issues) es público en GitHub');
+  expect(await text()).toContain('De mi escritorio al tuyo');
+  expect(await text()).toContain('La identidad personal se mantiene en privado por decisión. Mi software es la credencial');
+  expect(await text()).toContain('10 aplicaciones gratuitas para Windows en la suite');
 
   await page.goto('/privacy', { waitUntil: 'load' });
   expect(await text()).toContain('Last updated: December 2026');
@@ -147,7 +154,7 @@ test('signing guidance matches the current unsigned state in both locales', asyn
   }
 
   const esRoutes = [
-    ['/es/faq', 'ninguna cumple todavía'],
+    ['/es/faq', 'aún no están firmadas'],
     ['/es/download', 'aún no están firmados'],
     ['/es/privacy', 'Ninguna aplicación de CyberGems cumple todavía'],
     ['/es/apps/cyberwall/', 'no están firmados'],
@@ -158,6 +165,161 @@ test('signing guidance matches the current unsigned state in both locales', asyn
     expect(body, `${route} still mentions SignPath`).not.toContain('SignPath');
     expect(body, `${route} should state the apps are unsigned`).toContain(expected);
   }
+});
+
+test('guide search filters articles and highlights the original spelling', async ({ page }) => {
+  await page.goto('/es/docs/');
+  const filter = page.getByRole('combobox', { name: 'Filtrar por aplicación' });
+  const input = page.locator('[data-docs-search] input');
+  const links = page.locator('#guide-results a');
+  await filter.selectOption('CyberSnap');
+  await expect(links).toHaveCount(6);
+  await page.getByRole('button', { name: 'Mostrar más resultados' }).click();
+  await expect(links).toHaveCount(12);
+  await expect(page.locator('#guide-results a:not([href*="/cybersnap/"])')).toHaveCount(0);
+  await input.fill('AREA');
+  await expect(links.locator('strong mark').first()).toHaveText(/área/i);
+  await input.fill('lupa de captura');
+  await expect(links.locator('span mark').filter({ hasText: /^lupa$/i }).first()).toBeVisible();
+  await input.fill('cyberwall');
+  await expect(links).toHaveCount(0);
+  await filter.selectOption('');
+  await expect(links.first().locator('mark').first()).toHaveText(/CyberWall/i);
+  await input.clear();
+  await expect(links).toHaveCount(0);
+});
+
+test('reading progress tracks the current section when scrolling in either direction', async ({ page }) => {
+  await page.goto('/es/docs/cybersnap/Capture/');
+  const bar = page.getByRole('progressbar', { name: 'Progreso de lectura' });
+  const contents = page.locator('[data-contents]');
+  const summary = contents.locator('summary');
+  const current = contents.locator('[aria-current="location"]');
+  await expect(bar).toHaveJSProperty('value', 0);
+  await page.locator('#herramientas-de-precisión').evaluate(el => el.scrollIntoView({ behavior: 'instant' }));
+  await expect(summary).toBeInViewport();
+  await expect(summary).toContainText('Herramientas de precisión');
+  await expect.poll(() => bar.evaluate(el => el.value)).toBeGreaterThan(0);
+  await summary.click();
+  await expect(current).toHaveText('Herramientas de precisión');
+  await expect(current).toBeInViewport();
+  await contents.getByText('Modos de captura', { exact: true }).click();
+  await expect(summary).toContainText('Modos de captura');
+  await expect(contents).not.toHaveAttribute('open');
+  const lastRow = page.locator('.docs-article tr').last();
+  await lastRow.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  await expect(lastRow).toBeInViewport({ ratio: 0.95 });
+  await expect(bar).toHaveJSProperty('value', 100);
+  await expect(summary).toContainText('Configuración de captura');
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+  await expect(bar).toHaveJSProperty('value', 0);
+  await expect(current).toHaveCount(0);
+});
+
+test('guide search finds translated sections and shares their equivalent anchors', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto('/es/docs/');
+  const input = page.locator('[data-docs-search] input');
+  const links = page.locator('#guide-results a');
+  await input.fill('no-existe-xyzzy');
+  await expect(page.locator('[data-docs-search] [role=status]')).toContainText('Sin resultados');
+  await input.fill('cybersnap captura de area');
+  await expect(links.first()).toContainText('Captura de área');
+  await links.first().click();
+  const es = '/es/docs/cybersnap/Capture/#captura-de-%C3%A1rea';
+  await expect(page).toHaveURL(es);
+  const action = page.locator('#captura-de-área [data-copy-section]');
+  await expect(action).toBeInViewport();
+  await action.click();
+  await expect(page.locator('#section-feedback')).toHaveText('Enlace copiado');
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(page.url());
+  await page.locator('[data-guide-language] a[lang=en]').click();
+  await expect(page.locator('#area-capture')).toBeInViewport();
+  await expect(page).toHaveURL(/\/docs\/cybersnap\/Capture\/#area-capture$/);
+  await input.fill('Active Window Capture');
+  await links.first().click();
+  await expect(page.locator('#active-window-capture')).toBeInViewport();
+  await expect(input).toHaveValue('');
+  await input.fill('Area Capture');
+  await links.first().click();
+  await expect(page.locator('#area-capture')).toBeInViewport();
+  await page.locator('header:not(.guide-header) a[lang=es]').click();
+  await expect(page).toHaveURL(es);
+  await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', { value: undefined }));
+  await action.click();
+  await expect(page.locator('#section-feedback code')).toHaveText(page.url());
+  await page.locator('#section-feedback button').click();
+  await input.fill('cyberwall');
+  await expect(links.first()).toContainText('CyberWall');
+});
+
+test('wiki and site language controls switch the same guide including legacy Spanish URLs', async ({ page }) => {
+  await page.goto('/docs/cybersnap/Home-es/');
+  const article = page.locator('[data-docs-article]');
+  const languages = article.locator('[data-guide-language]');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'es');
+  await expect(article.locator('h1')).toContainText('Bienvenido');
+  await expect(article).not.toContainText('This guide is available in Spanish');
+  await expect(languages.locator('[aria-current="page"]')).toHaveText('Español');
+  await languages.getByText('English').click();
+  await expect(page).toHaveURL(/\/docs\/cybersnap\/$/);
+  await expect(article.locator('.docs-article')).toHaveAttribute('lang', 'en');
+  await languages.getByText('Español').click();
+  await expect(page).toHaveURL(/\/es\/docs\/cybersnap\/$/);
+  await expect(article.locator('.docs-article')).toHaveAttribute('lang', 'es');
+
+  await page.goto('/es/docs/cybersnap/Capture/');
+  await expect(article.locator('h1')).toHaveText('Captura');
+  await article.locator('[data-contents] summary').click();
+  const section = article.locator('[data-contents] a').first();
+  const hash = await section.getAttribute('href');
+  await section.click();
+  await expect(page.locator(hash)).toBeInViewport();
+  await page.locator('header:not(.guide-header) a[lang="en"]').click();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(languages.locator('[aria-current="page"]')).toHaveText('English');
+  await expect(article.locator('h1')).toHaveText('Capture');
+  await page.locator('main a[rel="next"]').click();
+  await page.locator('main a[rel="prev"]').click();
+  await expect(article.locator('h1')).toHaveText('Capture');
+});
+
+test('installation FAQ shortcuts open their answers from downloads and app pages', async ({ page }) => {
+  for (const prefix of ['', '/es']) {
+    for (const path of ['/download/', '/apps/cybersnap/']) {
+      await page.goto(prefix + path);
+      const links = page.locator('main nav a[href*="/faq/#faq-"]');
+      await expect(links).toHaveCount(3);
+      const id = path === '/download/' ? 'installer-or-portable' : 'unknown-publisher';
+      await links.and(page.locator('[href$="#faq-' + id + '"]')).click();
+      await expect(page.locator('#faq-' + id + ' p').first()).toBeVisible();
+      await expect(page.locator('html')).toHaveAttribute('lang', prefix ? 'es' : 'en');
+    }
+  }
+});
+
+test('FAQ links open the right answer and preserve the question across languages', async ({ page, baseURL }) => {
+  await page.goto('/es/faq/?ref=test');
+  const question = page.locator('#faq-installer-or-portable');
+  await question.locator('summary').click();
+  await page.evaluate(() => {
+    Object.defineProperty(navigator, 'clipboard', {
+      value: { writeText: async url => { window.questionUrl = url; } },
+    });
+  });
+  await question.locator('[data-copy-question]').click();
+  const url = await page.evaluate(() => window.questionUrl);
+  expect(url).toBe(new URL('/es/faq/#faq-installer-or-portable', baseURL).href);
+  await page.goto(url);
+  await expect(question.locator('p').first()).toBeVisible();
+  await page.locator('header a[lang="en"]').click();
+  await expect(question.locator('p').first()).toBeVisible();
+  await page.goto('/faq/#faq-updates');
+  const updates = page.locator('#faq-updates');
+  await expect(updates.locator('p').first()).toBeVisible();
+  await page.evaluate(() => { Object.defineProperty(navigator, 'clipboard', { value: undefined }); });
+  await updates.locator('[data-copy-question]').click();
+  await expect(updates.locator('code')).toHaveText(new URL('/faq/#faq-updates', baseURL).href);
 });
 
 test('404 pages omit canonical and use the locale of the missing URL', async ({ page, baseURL }) => {
@@ -352,7 +514,7 @@ test('planet orbit pauses on node hover and keyboard focus without changing mous
   const body = page.locator('.hero-node-body').first();
   await body.dispatchEvent('mouseenter');
   await expect(track).toHaveCSS('animation-play-state', 'paused');
-  await expect(status).toHaveText('Orbit paused');
+  await expect(status).toBeHidden();
   await body.dispatchEvent('mouseleave');
   await expect(track).toHaveCSS('animation-play-state', 'running');
   await expect(status).toBeHidden();
@@ -460,6 +622,25 @@ test('every published app page renders cleanly in EN and ES', async ({ page, bas
       expect(response?.status(), `Unexpected status for ${route}`).toBe(200);
       await expect(page.locator('main h1').first()).toBeVisible();
       await assertCleanPage(page, lang);
+      const overview = page.locator('.app-overview');
+      const updates = overview.getByRole('link', { name: lang === 'en' ? 'View updates' : 'Ver novedades', exact: true });
+      await expect(updates).toHaveAttribute('href', (lang === 'en' ? '/' : '/es/') + 'changelog/#' + app.slug);
+      await expect(overview.locator('header [data-download-modal-open]')).toBeVisible();
+      const entry = JSON.parse(fs.readFileSync(path.resolve(import.meta.dirname, '../src/data/apps', app.slug + '.json'), 'utf8'));
+      const capture = entry.screenshot?.[lang];
+      if (capture) {
+        const src = capture.startsWith('/') ? capture : '/screenshots/' + app.slug + '/' + capture;
+        await expect(overview.locator('[data-shot-open] img').first()).toHaveAttribute('src', src);
+      }
+      const comparison = page.locator('[data-launcher-comparison]');
+      if (['cyberlauncher', 'cybertray'].includes(app.slug)) {
+        const other = app.slug === 'cyberlauncher' ? 'cybertray' : 'cyberlauncher';
+        await expect(comparison.locator('a')).toHaveAttribute('href', (lang === 'es' ? '/es' : '') + '/apps/' + other + '/');
+        await expect(comparison).toContainText(lang === 'es' ? 'bandeja del sistema' : 'tray icon');
+        await expect(comparison).toContainText('PowerShell');
+      } else {
+        await expect(comparison).toHaveCount(0);
+      }
       await expect(page.locator('link[rel="alternate"][hreflang="x-default"]'))
         .toHaveAttribute('href', `https://cybergems.org/apps/${app.slug}/`);
     }
@@ -623,7 +804,7 @@ test('home keeps the five commitments in one strip and uses real use cases below
   const en = async () => (await page.locator('body').innerText()) || '';
   await page.goto('/', { waitUntil: 'load' });
   const enBody = await en();
-  expect(enBody).toContain('Built for real tasks.');
+  expect(enBody).toContain('your way.');
   expect(enBody).toContain('Capture and explain');
   expect(enBody).toContain('Find what you copied');
   expect(enBody).not.toContain('Privacy-first');
@@ -640,7 +821,7 @@ test('home keeps the five commitments in one strip and uses real use cases below
   const es = async () => (await page.locator('body').innerText()) || '';
   await page.goto('/es/', { waitUntil: 'load' });
   const esBody = await es();
-  expect(esBody).toContain('Hechas para tareas reales.');
+  expect(esBody).toContain('a tu manera.');
   expect(esBody).toContain('Captura y explica');
   expect(esBody).toContain('Recupera lo que copiaste');
   expect(esBody).not.toContain('Privacidad primero');
@@ -674,14 +855,14 @@ test('download cards split stack and license while home cards stay compact', asy
   const homeCard = page.locator('[data-app-group]').first();
   await expect(homeCard).not.toContainText('Stack');
   await expect(homeCard).not.toContainText('License');
-  await expect(homeCard).toContainText('Target');
+  await expect(homeCard).not.toContainText('Desktop App');
   await expect(homeCard).toContainText('Updated');
 
   await page.goto('/es/', { waitUntil: 'load' });
   const esHomeCard = page.locator('[data-app-group]').first();
   await expect(esHomeCard).not.toContainText('Tecnología');
   await expect(esHomeCard).not.toContainText('Licencia');
-  await expect(esHomeCard).toContainText('Plataforma');
+  await expect(esHomeCard).not.toContainText('Aplicación de escritorio');
   await expect(esHomeCard).toContainText('Actualización');
 });
 
@@ -774,9 +955,8 @@ test('app pages show platform chips in the header and stack, license below', asy
   for (const [route, freeLabel] of [['/apps/cybersnap/', 'Free'], ['/es/apps/cybersnap/', 'Gratis']]) {
     await page.goto(route, { waitUntil: 'load' });
     const header = page.locator('article header');
-    await expect(header).toContainText('Windows 10');
-    await expect(header).toContainText('Windows 11');
-    await expect(header).toContainText('64-bit');
+    await expect(header).toContainText('Windows 10 / 11');
+    await expect(header).toContainText(route.startsWith('/es/') ? '64 bits' : '64-bit');
     await expect(header).toContainText(freeLabel);
     await expect(header).not.toContainText('C# · WPF');
     await expect(header).not.toContainText('GPL-3.0-only');
@@ -791,7 +971,6 @@ test('development features are separate from the current download in both locale
   const appsWithDevelopment = [
     ['cybermanager', 'eight accent tints', 'ocho tintes de acento', 'ten accent tints', 'diez tintes de acento'],
     ['cyberpaste', 'seven accent tints', 'siete tintes de acento', 'ten accent tints', 'diez tintes de acento'],
-    ['cybersnap', null, null, 'Searchable Keyboard Shortcuts window', 'Ventana de Atajos de teclado con búsqueda'],
   ];
   for (const [locale, prefix] of [['en', ''], ['es', '/es']]) {
     for (const [slug, stableEn, stableEs, devEn, devEs] of appsWithDevelopment) {
@@ -813,6 +992,23 @@ test('development features are separate from the current download in both locale
       const href = await download.getAttribute('href');
       expect(new URL(href).pathname.split('/').some(segment => segment.replace(/^v/, '') === version.replace(/^v/, ''))).toBe(true);
     }
+  }
+});
+
+test('CyberSnap searchable shortcuts are released from v1.30.0 onward', async ({ page }) => {
+  for (const [prefix, spanish] of [['', false], ['/es', true]]) {
+    await page.goto(`${prefix}/apps/cybersnap/`);
+    const released = page.locator('[data-released-features]');
+    await expect(released).toContainText(spanish ? 'Ventana de Atajos de teclado con búsqueda' : 'Searchable Keyboard Shortcuts window');
+    await expect(page.getByRole('region', { name: spanish ? 'En desarrollo' : 'In development' })).toHaveCount(0);
+
+    const download = page.locator('[data-download-modal-open]').first();
+    await expect(download).toHaveAttribute('data-download-version', /^v?\d+\.\d+\.\d+$/);
+    const version = await download.getAttribute('data-download-version');
+    const [major, minor] = version.replace(/^v/, '').split('.').map(Number);
+    expect(major > 1 || (major === 1 && minor >= 30), 'searchable shortcuts require CyberSnap 1.30.0 or later').toBe(true);
+    const href = await download.getAttribute('href');
+    expect(new URL(href).pathname.split('/').some(segment => segment.replace(/^v/, '') === version.replace(/^v/, ''))).toBe(true);
   }
 });
 
@@ -868,11 +1064,169 @@ test('JSON-LD exposes features, screenshots and versions', async ({ page }) => {
   expect(appLd.featureList.length).toBeGreaterThan(0);
 });
 
-test('featured card previews load lazily after the first row', async ({ page }) => {
+test('catalog screenshots load lazily after the first row', async ({ page }) => {
   await page.goto('/', { waitUntil: 'load' });
-  const previews = page.locator('#catalog-grid article img[src^="/featured/"]');
+  const previews = page.locator('#catalog-grid article [data-preview] img');
   await expect(previews).toHaveCount(publishedApps.length);
   for (let index = 0; index < publishedApps.length; index += 1) {
     await expect(previews.nth(index)).toHaveAttribute('loading', index < 3 ? 'eager' : 'lazy');
+  }
+});
+
+test('catalog and downloads agree on task searches and portable formats', async ({ page }) => {
+  for (const path of ['/', '/download/', '/es/', '/es/download/']) {
+    await page.goto(path);
+    const cards = page.locator('[data-search]:visible');
+    const input = page.locator('input[type=search]');
+    const formats = await page.locator('a[data-umami-event-format="portable"]').evaluateAll(links =>
+      links.map(link => [link.innerText, new URL(link.href).pathname.split('.').pop()]));
+    expect(formats.length).toBeGreaterThan(0);
+    for (const [label, extension] of formats) expect(label).toContain('.' + extension);
+    const cases = path.startsWith('/es/')
+      ? [['grabar pantalla', 'CyberSnap'], ['captura de pantalla', 'CyberSnap'], ['fotos', 'CyberViewer'], ['bloquear internet', 'CyberWall'], ['copiar', 'CyberPaste']]
+      : [['record screen', 'CyberSnap'], ['photos', 'CyberViewer'], ['block internet', 'CyberWall'], ['copy', 'CyberPaste']];
+    for (const [query, name] of cases) {
+      await input.fill(query);
+      await expect(cards).toHaveCount(1);
+      await expect(cards).toHaveAttribute('data-search', new RegExp('^' + name));
+    }
+    await input.fill('OCR');
+    await expect(cards).toHaveCount(2);
+    await input.fill('');
+    await expect(cards).toHaveCount(publishedApps.length);
+  }
+});
+
+test('search edit menu preserves selection and updates filtered results', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  for (const path of ['/es/', '/download/', '/es/docs/', '/docs/cybersnap/']) {
+    await page.goto(path);
+    const input = page.locator('input[type=search]');
+    const menu = page.locator('#edit-menu');
+    const open = () => input.click({ button: 'right', position: { x: 10, y: 15 } });
+    const command = name => menu.locator('[data-command="' + name + '"]');
+    await input.pressSequentially('CyberWall');
+    await open();
+    await expect(menu).toBeVisible();
+    await expect(command('selectAll')).toHaveText(path.startsWith('/es/') ? /Seleccionar todo/ : /Select all/);
+    await command('selectAll').click();
+    await open();
+    await command('cut').click();
+    await expect(input).toHaveValue('');
+    await open();
+    await command('paste').click();
+    await expect(input).toHaveValue('CyberWall');
+    if (path.includes('/docs/')) await expect(page.locator('#guide-results a').first()).toContainText('CyberWall');
+    else await expect(page.locator('[data-search]:visible')).toHaveCount(1);
+    await open();
+    await command('undo').click();
+    await expect(input).toHaveValue('');
+    await open();
+    await command('redo').click();
+    await expect(input).toHaveValue('CyberWall');
+  }
+});
+
+test('support routes to app repositories and release notes use the page language', async ({ page }) => {
+  for (const prefix of ['', '/es']) {
+    await page.goto(prefix + '/contact/');
+    await page.locator('#issues summary').click();
+    const links = page.locator('#issues li a');
+    await expect(links).toHaveCount(publishedApps.length);
+    for (const link of await links.all()) {
+      const app = (await link.innerText()).trim().split(' ')[0];
+      await expect(link).toHaveAttribute('href', 'https://github.com/CyberGems/' + app + '/issues/new/choose');
+    }
+    await page.goto(prefix + '/changelog/');
+    const lang = prefix ? 'es' : 'en';
+    await expect(page.locator('.release-notes[lang="' + lang + '"]').first()).toBeAttached();
+    await expect(page.locator('[data-release-card] > p').first()).not.toBeEmpty();
+  }
+});
+
+test('About links to every app and changelog filters keep matching releases', async ({ page }) => {
+  for (const prefix of ['', '/es']) {
+    await page.goto(prefix + '/about/');
+    const links = page.locator('.suite-ring a');
+    await expect(links).toHaveCount(publishedApps.length);
+    for (const link of await links.all()) {
+      const name = await link.getAttribute('aria-label');
+      await expect(link).toHaveAttribute('href', prefix + '/apps/' + name.toLowerCase() + '/');
+    }
+
+    await page.goto(prefix + '/changelog/');
+    const filter = page.locator('[data-release-filter]').nth(1);
+    await filter.click();
+    await expect(filter).toHaveAttribute('aria-pressed', 'true');
+    const slug = await filter.getAttribute('data-release-filter');
+    const visible = page.locator('[data-release-card]:visible');
+    await expect(visible.first()).toBeVisible();
+    for (const card of await visible.all()) await expect(card).toHaveAttribute('data-app', slug);
+    await page.locator('[data-release-filter="all"]').click();
+    await expect(page.locator('[data-release-filter="all"]')).toHaveAttribute('aria-pressed', 'true');
+  }
+});
+
+test('release links preserve filters across sharing, history and language changes', async ({ page, baseURL }) => {
+  await page.goto('/es/changelog/?ref=test');
+  const filter = page.locator('[data-release-filter]').nth(1);
+  const slug = await filter.getAttribute('data-release-filter');
+  await filter.click();
+  const shared = new URL('/es/changelog/#' + slug, baseURL).href;
+  const copy = page.locator('[data-copy-releases]');
+  await page.evaluate(() => {
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: { writeText: async url => { window.copiedLink = url; } },
+    });
+  });
+  await copy.click();
+  await expect(copy).toHaveText('Enlace copiado');
+  expect(await page.evaluate(() => window.copiedLink)).toBe(shared);
+  await page.locator('[data-release-filter="all"]').click();
+  expect(new URL(page.url()).hash).toBe('');
+  await page.goBack();
+  await expect(filter).toHaveAttribute('aria-pressed', 'true');
+  await page.goForward();
+  await expect(page.locator('[data-release-filter="all"]')).toHaveAttribute('aria-pressed', 'true');
+  await page.goto(shared);
+  await expect(filter).toHaveAttribute('aria-pressed', 'true');
+  await page.locator('a[lang="en"]').click();
+  await expect(filter).toHaveAttribute('aria-pressed', 'true');
+  expect(new URL(page.url()).hash).toBe('#' + slug);
+  await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', { value: undefined }));
+  await copy.click();
+  await expect(page.locator('[data-copy-fallback] code')).toHaveText(new URL('/changelog/#' + slug, baseURL).href);
+  await page.goto('/changelog/#%zz');
+  await expect(page.locator('[data-release-filter="all"]')).toHaveAttribute('aria-pressed', 'true');
+});
+
+test('all orbit links fit and localized screenshots open and return focus', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const lang of ['en', 'es']) {
+    await page.goto(lang === 'es' ? '/es/' : '/');
+    const stage = page.locator('.hero-stage-container');
+    const bounds = await stage.boundingBox();
+    for (const link of await stage.locator('a').all()) {
+      const box = await link.boundingBox();
+      expect(box.x).toBeGreaterThanOrEqual(bounds.x);
+      expect(box.y).toBeGreaterThanOrEqual(bounds.y);
+      expect(box.x + box.width).toBeLessThanOrEqual(bounds.x + bounds.width);
+      expect(box.y + box.height).toBeLessThanOrEqual(bounds.y + bounds.height);
+    }
+    const first = stage.locator('a').first();
+    await first.focus();
+    await expect(stage.locator('.orbit-detail')).toContainText(await first.getAttribute('data-name'));
+    const preview = page.locator('[data-preview]').first();
+    const dialog = page.locator('#catalog-preview');
+    await preview.click();
+    await expect(dialog).toBeVisible();
+    await expect(dialog.locator('img')).toHaveAttribute('src', new RegExp('-' + lang + '[.]webp$'));
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
+    await expect(preview).toBeFocused();
+    await preview.click();
+    await dialog.getByRole('button').click();
+    await expect(dialog).toBeHidden();
   }
 });

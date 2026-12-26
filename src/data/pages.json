@@ -3,42 +3,45 @@
     "en": {
       "metaTitle": "About — CyberGems",
       "metaDesc": "CyberGems is an independent one-person project: a set of free, open-source Windows apps built for daily use and shared with the world. No ads, no tracking, no account, GPL-3.0-only.",
-      "badge": "One-person independent project",
+      "badge": "From my desktop to yours",
       "title": "Built for daily use. Shared for free.",
       "introLead": "CyberGems began as a personal toolkit born from frustration with everyday Windows applications.",
       "introBody": [
         "I found existing tools either lacked essential features, came with hefty price tags, or felt unnecessarily bloated. This prompted me to develop my own solutions.",
         "After countless hours of hobby development and refinement, I successfully replaced nearly all my previous applications with my custom-built alternatives. Recently, I decided to share the entire suite as free open-source software, while continuing to enhance and expand its capabilities."
       ],
+      "downloadCta": "Download for Windows",
+      "earlyNote": "Windows 10 / 11, 64-bit. Free, open source, no account.",
+      "appsTitle": "The apps, in daily use",
+      "countLine": "{count} free Windows apps in the suite",
+      "lastReleaseLine": "Latest release published on {date}",
+      "cardDownload": "Download",
+      "appsAllLink": "See every download, including portable builds →",
+      "useCasesTitle": "What the suite is for",
       "journeyTitle": "From frustration to shared toolkit",
       "journeySteps": [
         {
-          "icon": "😤",
+          "icon": "angry",
           "t": "Frustration",
           "d": "Everyday Windows tools missing features, too expensive, or bloated."
         },
         {
-          "icon": "🛠",
+          "icon": "wrench",
           "t": "Building",
           "d": "Countless hobby hours crafting my own solutions."
         },
         {
-          "icon": "🔄",
+          "icon": "refresh",
           "t": "Switching",
           "d": "Replaced nearly all my previous apps with custom alternatives."
         },
         {
-          "icon": "🎁",
+          "icon": "gift",
           "t": "Sharing",
           "d": "Released the whole suite as free open-source software."
         }
       ],
-      "quickFacts": [
-        "A growing suite of Windows apps",
-        "GPL-3.0-only open source",
-        "Offline-first",
-        "No account needed"
-      ],
+      "quickFacts": [],
       "brandBadge": "Open source",
       "brandTitle": "Crystal-clear transparency",
       "brandText": "The entire project lives on GitHub: full source code, changelog, official builds and issue tracking. Every release ships with its SHA-256 checksum, and unsigned installers can be verified on VirusTotal or built from source.",
@@ -49,15 +52,14 @@
       "yesItems": [
         "An independent developer building tools I use every day",
         "Desktop apps for Windows, GPL-3.0-only, public source and builds",
-        "A long-term project: I maintain what I depend on"
+        "A long-term project: I maintain what I depend on",
+        "Personal identity stays private by choice. The software is the credential"
       ],
       "noLabel": "It is not",
       "noItems": [
         "Not a company, not a team, not funded.",
-        "No personal data collected, no accounts, no upsells",
-        "No personal identity here by choice. My software is the credential"
+        "No personal data collected, no accounts, no upsells"
       ],
-      "privacyNote": "Privacy note: I keep my personal identity private. Everything that can be verified (source, releases, issues) is public on GitHub.",
       "principlesTitle": "Principles",
       "principles": [
         {
@@ -129,43 +131,46 @@
     "es": {
       "metaTitle": "Acerca de — CyberGems",
       "metaDesc": "CyberGems es un proyecto independiente de una sola persona: aplicaciones gratuitas y de código abierto para Windows, creadas para el uso diario y compartidas con el mundo. Sin anuncios, sin rastreo, GPL-3.0-only.",
-      "badge": "Proyecto independiente de una persona",
+      "badge": "De mi escritorio al tuyo",
       "title": "Hechas para usarlas. Compartidas gratis.",
       "introLead": "CyberGems nació como un kit de herramientas personal, motivado por mi frustración con las aplicaciones cotidianas de Windows.",
       "introBody": [
         "Descubrí que las herramientas existentes carecían de funciones esenciales, tenían precios elevados o se sentían innecesariamente pesadas. Esto me impulsó a desarrollar mis propias soluciones.",
         "Después de innumerables horas de desarrollo como hobby y perfeccionamiento, logré reemplazar casi todas mis aplicaciones anteriores con mis alternativas personalizadas. Recientemente, decidí compartir toda la suite como software libre de código abierto, mientras continúo mejorando y expandiendo sus capacidades."
       ],
+      "downloadCta": "Descargar para Windows",
+      "earlyNote": "Windows 10 / 11, 64 bits. Gratis, código abierto y sin cuenta.",
+      "appsTitle": "Las aplicaciones, en uso diario",
+      "countLine": "{count} aplicaciones gratuitas para Windows en la suite",
+      "lastReleaseLine": "Última versión publicada el {date}",
+      "cardDownload": "Descargar",
+      "appsAllLink": "Ver todas las descargas, incluidas las versiones portables →",
+      "useCasesTitle": "Para qué sirve la suite",
       "journeyTitle": "De la frustración al kit compartido",
       "journeySteps": [
         {
-          "icon": "😤",
+          "icon": "angry",
           "t": "Frustración",
           "d": "Herramientas de Windows sin funciones, caras o pesadas."
         },
         {
-          "icon": "🛠",
+          "icon": "wrench",
           "t": "Construcción",
           "d": "Incontables horas creando mis propias soluciones."
         },
         {
-          "icon": "🔄",
+          "icon": "refresh",
           "t": "Reemplazo",
           "d": "Sustituí casi todas mis aplicaciones por alternativas propias."
         },
         {
-          "icon": "🎁",
+          "icon": "gift",
           "t": "Compartir",
           "d": "Publiqué toda la suite como código abierto gratuito."
         }
       ],
-      "quickFacts": [
-        "Una suite creciente de aplicaciones para Windows",
-        "GPL-3.0-only open source",
-        "Offline primero",
-        "Sin cuenta"
-      ],
-      "brandBadge": "Open source",
+      "quickFacts": [],
+      "brandBadge": "Código abierto",
       "brandTitle": "Transparencia total",
       "brandText": "Todo el proyecto vive en GitHub: código fuente completo, changelog, builds oficiales y el seguimiento de issues. Cada release se publica con su suma SHA-256, y los instaladores sin firmar se pueden verificar en VirusTotal o compilar desde el código fuente.",
       "brandCta": "Ver GitHub",
@@ -175,15 +180,14 @@
       "yesItems": [
         "Un desarrollador independiente que crea las herramientas que usa cada día",
         "Aplicaciones de escritorio para Windows, GPL-3.0-only, código y versiones públicas",
-        "Un proyecto a largo plazo: mantengo lo que yo mismo dependo"
+        "Un proyecto a largo plazo: mantengo lo que yo mismo dependo",
+        "La identidad personal se mantiene en privado por decisión. Mi software es la credencial"
       ],
       "noLabel": "No es",
       "noItems": [
         "No es una empresa, ni un equipo, ni tiene financiación.",
-        "Sin recogida de datos, sin cuentas, sin ventas adicionales",
-        "Sin identidad personal por decisión — mi software es la credencial"
+        "Sin recogida de datos, sin cuentas, sin ventas adicionales"
       ],
-      "privacyNote": "Nota de privacidad: mantengo mi identidad personal en privado. Todo lo que se puede verificar (código, releases, issues) es público en GitHub.",
       "principlesTitle": "Principios",
       "principles": [
         {
@@ -262,7 +266,7 @@
       "appsItems": [
         "No telemetry, no crash reporting, no analytics SDKs.",
         "No accounts, no cloud sync — your files stay on your PC.",
-        "Network requests are limited to the features each app documents: update checks, public lookup tables and connectivity probes. None of them sends usage data.",
+        "Online features can make automatic requests. For example, CyberFeeds periodically refreshes your subscriptions. These requests do not send usage telemetry.",
         "Update checks only contact api.github.com, the public GitHub Releases API. CyberWall also downloads a public IP-to-country table from jsDelivr or unpkg to label connections, and probes public endpoints to show whether you are online.",
         "Every app includes its own PRIVACY.md file with the exact connections it makes and how to disable them.",
         "Verifiable: full source under GPL-3.0-only, public builds on GitHub."
@@ -287,7 +291,7 @@
       "signTitle": "SmartScreen / antivirus",
       "signText": "Windows may warn that the publisher is unknown, which is expected while the builds are unsigned. No CyberGems app currently qualifies for free open-source signing and none has a code-signing certificate. You can verify any download: compare the SHA with the GitHub release, check VirusTotal, or build from source.",
       "storeTitle": "Microsoft Store distribution",
-      "storeText": "Apps installed from the Microsoft Store are also subject to Microsoft's own privacy practices: Windows and the Store collect install and diagnostic data as described in Microsoft's Privacy Statement. This does not change how CyberGems apps behave: they run offline, collect nothing and send nothing.",
+      "storeText": "Microsoft Store installations are also subject to Microsoft’s privacy practices for installation and diagnostic data. The apps themselves follow the network practices described above.",
       "contactTitle": "Questions",
       "contactText": "For any privacy question or request, reach us through the",
       "contactLink": "contact page",
@@ -301,7 +305,7 @@
       "appsItems": [
         "Sin telemetría, sin crash reporting, sin SDKs de analítica.",
         "Sin cuentas, sin sync en la nube — tus archivos se quedan en tu PC.",
-        "Las peticiones de red se limitan a las funciones que documenta cada aplicación: comprobación de actualizaciones, tablas públicas de consulta y sondas de conectividad. Ninguna envía datos de uso.",
+        "Las funciones en línea pueden conectarse automáticamente. Por ejemplo, CyberFeeds actualiza periódicamente tus suscripciones. Estas consultas no envían telemetría de uso.",
         "La comprobación de actualizaciones solo contacta api.github.com, la API pública de releases de GitHub. CyberWall además descarga una tabla pública de IP a país desde jsDelivr o unpkg para etiquetar las conexiones, y sondea endpoints públicos para mostrar si tienes conexión.",
         "Cada aplicación incluye su propio archivo PRIVACY.md con las conexiones exactas que hace y cómo desactivarlas.",
         "Verificable: código completo bajo GPL-3.0-only, builds públicos en GitHub."
@@ -326,7 +330,7 @@
       "signTitle": "SmartScreen / antivirus",
       "signText": "Windows puede avisar de editor desconocido, algo esperado mientras las compilaciones no están firmadas. Ninguna aplicación de CyberGems cumple todavía los requisitos de la firma gratuita para código abierto y ninguna tiene certificado de firma de código. Puedes verificar cualquier descarga: compara el SHA con el release de GitHub, revisa VirusTotal o compila desde el código.",
       "storeTitle": "Distribución por Microsoft Store",
-      "storeText": "Las aplicaciones instaladas desde Microsoft Store también están sujetas a las prácticas de privacidad de Microsoft: Windows y la Store recopilan datos de instalación y diagnóstico según la Declaración de privacidad de Microsoft. Esto no cambia el comportamiento de las aplicaciones de CyberGems: funcionan sin conexión, no recopilan nada y no envían nada.",
+      "storeText": "Las instalaciones desde Microsoft Store también están sujetas a las prácticas de privacidad de Microsoft para los datos de instalación y diagnóstico. Las aplicaciones usan la red como se describe arriba.",
       "contactTitle": "Dudas",
       "contactText": "Para cualquier duda o solicitud sobre privacidad, escríbenos por la",
       "contactLink": "página de contacto",
@@ -336,7 +340,7 @@
   "download": {
     "en": {
       "metaTitle": "Downloads: CyberGems",
-      "metaDesc": "How to install any CyberGems app: Setup .exe installer or portable zip. Windows 10/11 64-bit. Free, no ads, no tracking.",
+      "metaDesc": "How to install any CyberGems app: Setup .exe installer or portable ZIP or EXE. Windows 10/11 64-bit. Free, no ads, no tracking.",
       "pageTitle": "Downloads",
       "subtitle": "Free apps for Windows 10 and 11. Choose an installer, or a portable version where available.",
       "m1Title": "Installer (recommended)",
@@ -346,12 +350,12 @@
       "m3Note": "Installs and upgrades from a terminal. WinGet carries CyberSnap only for now, so only its page shows a package id.",
       "reqStack": "Windows 10 or 11, 64-bit. Each app page lists its full minimum requirements, including processor, memory and disk space.",
       "ssAnchor": "smartscreen",
-      "ssIntro": "Windows shows this warning for any installer without a paid code-signing certificate. It does not mean the file is unsafe. The fix takes 10 seconds:",
-      "ssStep1": "Run the Setup .exe you downloaded. Windows may show a blue “Windows protected your PC” dialog.",
-      "ssStep2": "Do NOT click “Don't run”. Instead, click the small “More info” link.",
-      "ssStep3": "Click “Run anyway”. The installer starts normally and everything works as expected.",
+      "ssIntro": "Windows may warn you about an unfamiliar app. Check the file before deciding whether to open it.",
+      "ssStep1": "Check the download came from the official GitHub release. Compare the file’s SHA-256 with the published checksum before opening it.",
+      "ssStep2": "If the values differ or you are unsure of the source, choose “Don’t run”.",
+      "ssStep3": "Only proceed if you trust the source and the file matches. Otherwise, cancel.",
       "ssWhyTitle": "Why this happens",
-      "ssWhyText": "CyberGems builds are not signed yet, so SmartScreen cannot recognize the publisher. You can verify the file independently: compare the SHA with the GitHub release, scan it on VirusTotal, or build from source.",
+      "ssWhyText": "CyberGems builds are not signed yet. A matching checksum confirms the file matches the published copy, but does not establish that it is safe.",
       "dlg1Title": "Windows protected your PC",
       "dlg1Text": "Microsoft Defender SmartScreen prevented an unrecognized app from starting. Running this app might put your PC at risk.",
       "dlg1MoreInfo": "More info",
@@ -386,8 +390,8 @@
           "label": "Admin rights",
           "v": [
             "Usually not (most install per-user; a few ask for admin)",
-            "Not required",
-            "Not required"
+            "CyberWall requires elevation for filtering",
+            "Depends on the package"
           ]
         },
         {
@@ -420,7 +424,7 @@
     },
     "es": {
       "metaTitle": "Descargas: CyberGems",
-      "metaDesc": "Cómo instalar cualquier aplicación CyberGems: instalador Setup .exe o zip portable. Windows 10/11 64 bits. Gratis, sin anuncios, sin rastreo.",
+      "metaDesc": "Cómo instalar cualquier aplicación CyberGems: instalador o versión portable en ZIP o EXE. Windows 10/11 64 bits. Gratis, sin anuncios, sin rastreo.",
       "pageTitle": "Descargas",
       "subtitle": "Aplicaciones gratuitas para Windows 10 y 11. Elige el instalador o la versión portable, cuando esté disponible.",
       "m1Title": "Instalador (recomendado)",
@@ -430,12 +434,12 @@
       "m3Note": "Instalación y actualizaciones desde una terminal. WinGet solo tiene CyberSnap por ahora, así que solo su ficha muestra el id de paquete.",
       "reqStack": "Windows 10 u 11 de 64 bits. Cada ficha lista sus requisitos mínimos completos, incluidos procesador, memoria y espacio en disco.",
       "ssAnchor": "smartscreen",
-      "ssIntro": "Windows muestra este aviso con cualquier instalador que no tenga un certificado de firma de pago. No significa que el archivo sea inseguro. La solución toma 10 segundos:",
-      "ssStep1": "Ejecuta el Setup .exe que descargaste. Windows puede mostrar el diálogo azul “Windows protegió tu PC”.",
-      "ssStep2": "NO hagas clic en “No ejecutar”. En su lugar, haz clic en el enlace pequeño “Más información”.",
-      "ssStep3": "Haz clic en “Ejecutar de todas formas”. El instalador arranca con normalidad y todo funciona como se espera.",
+      "ssIntro": "Windows puede avisarte si no reconoce la aplicación. Comprueba el archivo antes de decidir si quieres abrirlo.",
+      "ssStep1": "Confirma que la descarga procede de la publicación oficial en GitHub. Compara la suma SHA-256 del archivo con la publicada antes de abrirlo.",
+      "ssStep2": "Si los valores no coinciden o tienes dudas sobre el origen, elige «No ejecutar».",
+      "ssStep3": "Continúa solo si confías en el origen y el archivo coincide. En caso de duda, cancela.",
       "ssWhyTitle": "Por qué pasa esto",
-      "ssWhyText": "Los builds de CyberGems aún no están firmados, así que SmartScreen no puede reconocer al editor. Puedes verificar el archivo de forma independiente: compara el SHA con el release de GitHub, escanéalo en VirusTotal o compila desde el código.",
+      "ssWhyText": "Los archivos de CyberGems aún no están firmados. Una suma idéntica confirma que el archivo coincide con la copia publicada, pero no garantiza que sea seguro.",
       "dlg1Title": "Windows protegió tu PC",
       "dlg1Text": "Microsoft Defender SmartScreen impidió iniciar una aplicación no reconocida. Ejecutar esta aplicación podría poner en riesgo tu equipo.",
       "dlg1MoreInfo": "Más información",
@@ -467,11 +471,11 @@
           ]
         },
         {
-          "label": "Permisos de admin",
+          "label": "Permisos de administrador",
           "v": [
             "Normalmente no (la mayoría instala por usuario; algunas lo piden)",
-            "No requeridos",
-            "No requeridos"
+            "CyberWall los necesita para filtrar el tráfico",
+            "Depende del paquete"
           ]
         },
         {

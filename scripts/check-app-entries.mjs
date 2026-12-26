@@ -280,9 +280,10 @@ const PROBES = [
       {
         claim: /floating notes in (\d+) vibrant colors/i,
         derive() {
-          const panel = readSibling('CyberNotes', 'src/components/SettingsModal.tsx');
-          if (!panel) return null;
-          return new Set([...panel.matchAll(/stickyColors\.([a-z]+)/g)].map((match) => match[1])).size;
+          const sticky = readSibling('CyberNotes', 'shared/sticky.ts');
+          if (!sticky) return null;
+          const palette = sticky.match(/const STICKY_COLOR_IDS\b[^=]*=\s*\[([^\]]*)\]/)?.[1] ?? '';
+          return new Set([...palette.matchAll(/['"]([\w-]+)['"]/g)].map((match) => match[1])).size;
         },
       },
     ],

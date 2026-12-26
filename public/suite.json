@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20",
+  "updated": "2026-12-22",
   "count": 10,
   "apps": [
     {
@@ -66,8 +66,8 @@
       "slug": "cybernotes",
       "name": "CyberNotes",
       "tagline": {
-        "en": "Catch ideas and keep rich, private notes on your PC, with folders, tabs and floating notes.",
-        "es": "Captura ideas y guarda notas ricas y privadas en tu PC, con carpetas, pestañas y notas flotantes.",
+        "en": "Keep private notes with rich text on your PC. Organize them in folders, tabs and floating notes.",
+        "es": "Guarda notas privadas con formato enriquecido en tu PC. Usa carpetas, pestañas y notas flotantes.",
         "de": "Ideen festhalten und reichhaltige, private Notizen auf dem PC: mit Ordnern, Tabs und schwebenden Notizen.",
         "fr": "Capturez des idées et gardez des notes riches et privées sur votre PC, avec dossiers, onglets et notes flottantes.",
         "it": "Cogli le idee e tieni note ricche e private sul tuo PC, con cartelle, schede e note flottanti.",

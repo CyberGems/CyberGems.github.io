@@ -1,0 +1,24 @@
+---
+import Starfield from './Starfield.astro';
+---
+
+<header class="relative isolate border-b border-base-300" data-space-hero>
+  <Starfield />
+  <div class="relative mx-auto max-w-6xl px-5 py-10 sm:py-14">
+    <slot />
+  </div>
+</header>
+
+<style>
+  header {
+    background:
+      radial-gradient(ellipse at 75% 20%, color-mix(in srgb, var(--color-secondary) 13%, transparent), transparent 55%),
+      radial-gradient(ellipse at 25% 100%, color-mix(in srgb, var(--color-primary) 8%, transparent), transparent 55%);
+  }
+  header :global(h1) {
+    font-size: clamp(2rem, 4.8vw, 3.5rem);
+    line-height: 1.09;
+    letter-spacing: -.04em;
+    text-wrap: balance;
+  }
+</style>
