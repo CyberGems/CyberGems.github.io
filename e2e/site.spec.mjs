@@ -167,6 +167,55 @@ test('signing guidance matches the current unsigned state in both locales', asyn
   }
 });
 
+test('guide search filters articles and highlights the original spelling', async ({ page }) => {
+  await page.goto('/es/docs/');
+  const filter = page.getByRole('combobox', { name: 'Filtrar por aplicación' });
+  const input = page.locator('[data-docs-search] input');
+  const links = page.locator('#guide-results a');
+  await filter.selectOption('CyberSnap');
+  await expect(links).toHaveCount(6);
+  await page.getByRole('button', { name: 'Mostrar más resultados' }).click();
+  await expect(links).toHaveCount(12);
+  await expect(page.locator('#guide-results a:not([href*="/cybersnap/"])')).toHaveCount(0);
+  await input.fill('AREA');
+  await expect(links.locator('strong mark').first()).toHaveText(/área/i);
+  await input.fill('lupa de captura');
+  await expect(links.locator('span mark').filter({ hasText: /^lupa$/i }).first()).toBeVisible();
+  await input.fill('cyberwall');
+  await expect(links).toHaveCount(0);
+  await filter.selectOption('');
+  await expect(links.first().locator('mark').first()).toHaveText(/CyberWall/i);
+  await input.clear();
+  await expect(links).toHaveCount(0);
+});
+
+test('reading progress tracks the current section when scrolling in either direction', async ({ page }) => {
+  await page.goto('/es/docs/cybersnap/Capture/');
+  const bar = page.getByRole('progressbar', { name: 'Progreso de lectura' });
+  const contents = page.locator('[data-contents]');
+  const summary = contents.locator('summary');
+  const current = contents.locator('[aria-current="location"]');
+  await expect(bar).toHaveJSProperty('value', 0);
+  await page.locator('#herramientas-de-precisión').evaluate(el => el.scrollIntoView({ behavior: 'instant' }));
+  await expect(summary).toBeInViewport();
+  await expect(summary).toContainText('Herramientas de precisión');
+  await expect.poll(() => bar.evaluate(el => el.value)).toBeGreaterThan(0);
+  await summary.click();
+  await expect(current).toHaveText('Herramientas de precisión');
+  await expect(current).toBeInViewport();
+  await contents.getByText('Modos de captura', { exact: true }).click();
+  await expect(summary).toContainText('Modos de captura');
+  await expect(contents).not.toHaveAttribute('open');
+  const lastRow = page.locator('.docs-article tr').last();
+  await lastRow.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  await expect(lastRow).toBeInViewport({ ratio: 0.95 });
+  await expect(bar).toHaveJSProperty('value', 100);
+  await expect(summary).toContainText('Configuración de captura');
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+  await expect(bar).toHaveJSProperty('value', 0);
+  await expect(current).toHaveCount(0);
+});
+
 test('guide search finds translated sections and shares their equivalent anchors', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.goto('/es/docs/');
