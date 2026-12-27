@@ -295,7 +295,7 @@ const PROBES = [
         claim: /(\d+) clips by default, configurable up to ([\d,]+)/i,
         derive() {
           const models = readSibling('CyberPaste', 'src-tauri/src/models.rs');
-          const panel = readSibling('CyberPaste', 'frontend/src/components/SettingsPanel.tsx');
+          const panel = readSibling('CyberPaste', 'frontend/src/components/settings/ClipboardTab.tsx');
           if (!models || !panel) return null;
           return [
             matchNumber(models, /max_items:\s*(\d+)/),
@@ -869,7 +869,7 @@ const WIKI_PROBES = [
     claims: [
       {
         pages: ['Achievements-and-Progress'],
-        claim: /([\d,]+) clips, the highest/gi,
+        claim: /\*\*Clips\*\*:[^\n]*?\band ([\d,]+) unique captures/gi,
         derive() {
           const source = readSibling('CyberPaste', 'src-tauri/src/progress.rs');
           if (!source) return null;
