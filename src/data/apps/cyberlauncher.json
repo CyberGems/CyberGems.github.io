@@ -419,6 +419,20 @@
         "en": "Custom themed system tray menu with quick launch flyout, hotkey visibility and direct settings access.",
         "es": "Menú de bandeja con tema personalizado, submenú de lanzamiento rápido, atajo visible y acceso directo a los ajustes."
       }
+    },
+    {
+      "file": {
+        "en": "/screenshots/cyberlauncher/settings-en.webp",
+        "es": "/screenshots/cyberlauncher/settings-es.webp"
+      },
+      "alt": {
+        "en": "CyberLauncher Settings drawer showing the General tab with interface language, activation shortcut, monitor and hot corners over the workspace",
+        "es": "Cajón de Configuración de CyberLauncher en la pestaña General con idioma de la interfaz, atajo de activación, monitor y esquinas activas sobre el espacio de trabajo"
+      },
+      "caption": {
+        "en": "Settings drawer on the General tab with language choices, the activation shortcut, display and hot-corner options, and the CyberGems footer.",
+        "es": "Cajón de Configuración en la pestaña General con idioma, atajo de activación, monitor y esquinas activas, y el pie de CyberGems."
+      }
     }
   ]
 }
