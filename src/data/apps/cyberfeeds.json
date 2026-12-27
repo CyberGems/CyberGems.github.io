@@ -369,6 +369,20 @@
         "en": "Distraction-free single-panel Focus Reader hiding the sidebar and article list for focused reading.",
         "es": "Modo de lectura enfocada en un solo panel que oculta la barra lateral y la lista de artículos."
       }
+    },
+    {
+      "file": {
+        "en": "/screenshots/cyberfeeds/settings-en.webp",
+        "es": "/screenshots/cyberfeeds/settings-es.webp"
+      },
+      "alt": {
+        "en": "CyberFeeds Settings dialog showing the Appearance tab with theme previews, accent swatches, layout choices and reading size controls",
+        "es": "Diálogo de Configuración de CyberFeeds con la pestaña Apariencia, vistas previas de tema, muestras de acento, opciones de diseño y controles de tamaño de lectura"
+      },
+      "caption": {
+        "en": "Settings dialog on the Appearance tab: theme previews, accent swatches, layout options and reading text sizes in the dark theme.",
+        "es": "Diálogo de Configuración en la pestaña Apariencia: vistas previas de tema, muestras de acento, opciones de diseño y tamaños de texto de lectura en tema oscuro."
+      }
     }
   ]
 }
