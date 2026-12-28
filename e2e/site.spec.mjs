@@ -800,6 +800,28 @@ test('Landing section strings are catalog-backed and editable in the CMS', async
   }
 });
 
+test('home starter links lead to localized app pages without duplicating catalog controls', async ({ page }) => {
+  for (const [home, title] of [['/', 'Where do I start?'], ['/es/', '¿Por dónde empiezo?']]) {
+    await page.goto(home);
+    const start = page.getByRole('region', { name: title });
+    await page.locator('.hero-actions a[href="#start-here"]').click();
+    await expect(start).toBeInViewport();
+    await expect(start.locator('input, button')).toHaveCount(0);
+    const picks = start.locator('a[href*="/apps/"]');
+    await expect(picks).toHaveCount(3);
+    for (const [i, slug] of ['cybersnap', 'cyberpaste', 'cybernotes'].entries()) {
+      const pick = picks.nth(i);
+      await expect(pick).toHaveAttribute('href', home + 'apps/' + slug + '/');
+      const name = await pick.locator('h3').innerText();
+      await expect(page.getByRole('heading', { name, exact: true })).toHaveCount(1);
+    }
+    await start.locator('a[href="#apps"]').click();
+    await expect(page.locator('[data-catalog-search]')).toBeInViewport();
+    await expect(page.locator('[data-catalog-filter="all"]')).toHaveAttribute('aria-pressed', 'true');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  }
+});
+
 test('home keeps the five commitments in one strip and uses real use cases below', async ({ page }) => {
   const en = async () => (await page.locator('body').innerText()) || '';
   await page.goto('/', { waitUntil: 'load' });

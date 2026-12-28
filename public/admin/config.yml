@@ -357,6 +357,8 @@ collections:
               - { name: stripNoTrack, widget: string }
               - { name: stripOss, widget: string }
               - { name: commitmentsLabel, widget: string }
+              - { name: startTitle, widget: string }
+              - { name: startAll, widget: string }
               - { name: appsTitle, widget: string }
               - { name: appsSubtitle, widget: string }
               - { name: whyTitle, widget: string }
@@ -597,6 +599,8 @@ collections:
               - { name: stripNoTrack, widget: string }
               - { name: stripOss, widget: string }
               - { name: commitmentsLabel, widget: string }
+              - { name: startTitle, widget: string }
+              - { name: startAll, widget: string }
               - { name: appsTitle, widget: string }
               - { name: appsSubtitle, widget: string }
               - { name: whyTitle, widget: string }
@@ -855,6 +859,7 @@ collections:
                     label: Home use cases
                     widget: list
                     fields:
+                      - { name: starterApp, label: "Where do I start? (app slug)", widget: string, required: false }
                       - { name: icon, label: Icon, widget: string }
                       - { name: t, label: Title, widget: string }
                       - { name: d, label: Text, widget: text }
@@ -901,6 +906,7 @@ collections:
                     label: Casos de uso de la portada
                     widget: list
                     fields:
+                      - { name: starterApp, label: "¿Por dónde empiezo? (slug de la aplicación)", widget: string, required: false }
                       - { name: icon, label: Icono, widget: string }
                       - { name: t, label: Título, widget: string }
                       - { name: d, label: Texto, widget: text }
