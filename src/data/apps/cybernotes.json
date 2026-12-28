@@ -322,6 +322,20 @@
         "en": "Always-on-top floating sticky notes in customizable colors keep checklists, shortcuts, code snippets and quotes visible above any window.",
         "es": "Las notas flotantes siempre visibles en colores personalizables mantienen listas, atajos, fragmentos de código y citas a la vista sobre cualquier ventana."
       }
+    },
+    {
+      "file": {
+        "en": "/screenshots/cybernotes/settings-en.webp",
+        "es": "/screenshots/cybernotes/settings-es.webp"
+      },
+      "alt": {
+        "en": "CyberNotes Settings drawer showing the General tab with language selector, greeting name, tray and startup toggles and session preferences over the workspace",
+        "es": "Cajón de Configuración de CyberNotes en la pestaña General con selector de idioma, nombre para saludos, opciones de bandeja e inicio y preferencias de sesión sobre el espacio de trabajo"
+      },
+      "caption": {
+        "en": "Settings drawer on the General tab with interface language, greeting name, tray and startup options, update notices and session preferences.",
+        "es": "Cajón de Configuración en la pestaña General con idioma de la interfaz, nombre para saludos, opciones de bandeja e inicio, avisos de actualización y preferencias de sesión."
+      }
     }
   ]
 }
