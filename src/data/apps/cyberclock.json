@@ -317,6 +317,20 @@
   "gallery": [
     {
       "file": {
+        "en": "/screenshots/cyberclock/settings-en.webp",
+        "es": "/screenshots/cyberclock/settings-es.webp"
+      },
+      "alt": {
+        "en": "CyberClock Settings drawer on the General tab showing the seven-tab sidebar, search field, language selector, ten accent tint swatches and general preferences",
+        "es": "Panel de Configuración de CyberClock en la pestaña General con la barra lateral de siete pestañas, buscador, selector de idioma, diez muestras de tinte de acento y preferencias generales"
+      },
+      "caption": {
+        "en": "Settings drawer on the General tab with its seven-tab sidebar and search field, language, accent tint swatches, welcome preferences and behavior settings.",
+        "es": "Panel de Configuración en la pestaña General con la barra lateral de siete pestañas y el buscador, idioma, muestras de tinte de acento, preferencias de bienvenida y ajustes de comportamiento."
+      }
+    },
+    {
+      "file": {
         "en": "/screenshots/cyberclock/mini-en.webp",
         "es": "/screenshots/cyberclock/mini-es.webp"
       },
