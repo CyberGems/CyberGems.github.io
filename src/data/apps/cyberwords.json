@@ -141,8 +141,8 @@
       "es": "La búsqueda en Ajustes filtra las seis secciones (General, Atajos, Captura, Fuentes, Datos y Acerca de) mientras escribes por etiquetas, pistas, opciones y títulos de sección, sin distinguir mayúsculas ni acentos, con recuento de resultados y Ctrl+F"
     },
     {
-      "en": "Auto-saved Settings cover theme and tint previews, interface and translation languages, shortcut recorders, click-capture options, pin and hide-on-blur behavior, copy-on-click, source switches, history limit, cache cleanup, profile path and updates",
-      "es": "Ajustes con guardado automático para vistas previas de tema y tinte, idiomas de interfaz y traducción, grabadores de atajos, captura con clic, fijado y ocultar al perder el foco, copiar al hacer clic, fuentes, límite de historial, limpieza de caché, ruta del perfil y actualizaciones"
+      "en": "Auto-saved Settings cover theme and tint previews, interface and translation languages, shortcut recorders, click-capture options, pin and hide-on-blur behavior, copy-on-click, source switches, suite recommendations, history limit, cache cleanup, profile path and updates",
+      "es": "Ajustes con guardado automático para vistas previas de tema y tinte, idiomas de interfaz y traducción, grabadores de atajos, captura con clic, fijado y ocultar al perder el foco, copiar al hacer clic, fuentes, recomendaciones de la suite, límite de historial, limpieza de caché, ruta del perfil y actualizaciones"
     },
     {
       "en": "30-day local SQLite lookup cache serves repeat lookups instantly and keeps cached cards readable if a provider fails; entries are versioned and source-aware so disabling a source stops serving its cached cards",
@@ -161,24 +161,28 @@
       "es": "Ajustes muestra la ruta de la base de datos activa con botón de copiar: %APPDATA%\\CyberWords\\cyberwords.db en instalaciones o una carpeta data junto a CyberWords.exe en portable"
     },
     {
-      "en": "Single-instance tray app that starts without a main window: left-click opens search and right-click opens a themed in-panel menu with Search, History, Settings, Help, update, pin state and Quit",
-      "es": "Aplicación de bandeja de instancia única que inicia sin ventana principal: clic izquierdo abre la búsqueda y clic derecho abre un menú temático dentro del panel con Búsqueda, Historial, Ajustes, Ayuda, actualización, estado de fijado y Salir"
+      "en": "Single-instance tray app that starts without a main window: left-click opens search and right-click opens a themed tray card with Search, History, Settings, pin and update rows, Quit, an About header and side flyouts for Help and the CyberGems suite",
+      "es": "Aplicación de bandeja de instancia única que inicia sin ventana principal: clic izquierdo abre la búsqueda y clic derecho abre una tarjeta temática de bandeja con Búsqueda, Historial, Ajustes, filas de fijado y actualización, Salir, cabecera de Acerca de y menús laterales de Ayuda y de la suite de CyberGems"
+    },
+    {
+      "en": "Dedicated About view with the adaptive brand, installed version, GPL-3.0-only license, portable badge, update check, five-app CyberGems strip, quick setup replay, footer links and copyable diagnostics",
+      "es": "Vista Acerca de dedicada con la marca adaptativa, la versión instalada, la licencia GPL-3.0-only, el distintivo de portable, la comprobación de actualizaciones, la tira de cinco apps de CyberGems, la repetición de la configuración rápida, enlaces en el pie y diagnóstico copiable"
     },
     {
       "en": "First-run tray-pin reminder opens in its own passive window without stealing focus, showing how to drag CyberWords out of the Windows overflow menu with Don't show again, Got it and Open Windows Settings; the tray tooltip shows the current lookup shortcut",
       "es": "El aviso de primer inicio para fijar el icono en la bandeja se abre en su propia ventana pasiva sin quitar el foco y muestra cómo arrastrar CyberWords fuera del desbordamiento de Windows, con No volver a mostrar, Entendido y Abrir ajustes de Windows; el tooltip de la bandeja muestra el atajo de consulta actual"
     },
     {
-      "en": "Searchable keyboard shortcuts sheet (Alt+K, panel Help menu or tray Help) groups global, panel, search, settings and dialog shortcuts with type-to-search and Escape layering",
-      "es": "Hoja de atajos de teclado buscable (Alt+K, menú Ayuda del panel o Ayuda de la bandeja) agrupada por atajos globales, panel, búsqueda, ajustes y diálogos, con búsqueda al escribir y Escape por capas"
+      "en": "Searchable keyboard shortcuts sheet (Alt+K, panel Help menu or tray Help flyout) groups global, panel, search, settings and dialog shortcuts with type-to-search and Escape layering",
+      "es": "Hoja de atajos de teclado buscable (Alt+K, menú Ayuda del panel o menú lateral Ayuda de la bandeja) agrupada por atajos globales, panel, búsqueda, ajustes y diálogos, con búsqueda al escribir y Escape por capas"
     },
     {
       "en": "Keyboard-first panel shortcuts: Alt+P pin, Alt+H history, Alt+S settings, Alt+B back to search, Alt+W close, Alt+K shortcuts, Enter to look up and typing to return to search",
       "es": "Atajos del panel pensados para teclado: Alt+P fijar, Alt+H historial, Alt+S ajustes, Alt+B volver a búsqueda, Alt+W cerrar, Alt+K atajos, Enter para consultar y escribir para volver a la búsqueda"
     },
     {
-      "en": "Three-step first-run guide for interface language, theme and tint, translation languages, default shortcut review and modifier+click, with Skip, Esc and replay from Settings → About, panel Help or tray Help",
-      "es": "Guía inicial de tres pasos para idioma de interfaz, tema y tinte, idiomas de traducción, revisión de atajos predeterminados y modificador+clic, con Omitir, Esc y repetición desde Ajustes → Acerca de, Ayuda del panel o Ayuda de la bandeja"
+      "en": "Three-step first-run guide for interface language, theme and tint, translation languages, default shortcut review and modifier+click, with Skip, Esc and replay from Settings → About, panel Help or tray Help flyout",
+      "es": "Guía inicial de tres pasos para idioma de interfaz, tema y tinte, idiomas de traducción, revisión de atajos predeterminados y modificador+clic, con Omitir, Esc y repetición desde Ajustes → Acerca de, Ayuda del panel o menú lateral Ayuda de la bandeja"
     },
     {
       "en": "Windows 10/11 x64 NSIS installer with a six-language selector and per-user or per-machine install, or portable ZIP with its own data folder, WebView2 handling and SHA-256 checksums in SHA256SUMS.txt",
