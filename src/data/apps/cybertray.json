@@ -244,6 +244,20 @@
     },
     {
       "file": {
+        "en": "/screenshots/cybertray/settings-en.webp",
+        "es": "/screenshots/cybertray/settings-es.webp"
+      },
+      "alt": {
+        "en": "CyberTray Settings panel on the General tab with the four-section sidebar, search field, language choices, monitor selection, global hotkey and window behavior toggles",
+        "es": "Panel de Ajustes de CyberTray en la pestaña General con la barra lateral de cuatro secciones, buscador, selector de idioma, monitor, atajo global y opciones de comportamiento de la ventana"
+      },
+      "caption": {
+        "en": "Settings drawer on the General tab with its section sidebar and search field, language choices, monitor selection, global hotkey and window behavior preferences.",
+        "es": "Cajón de Ajustes en la pestaña General con la barra lateral de secciones y el buscador, selector de idioma, monitor, atajo global y preferencias de comportamiento de la ventana."
+      }
+    },
+    {
+      "file": {
         "en": "/screenshots/cybertray/appearance-en.webp",
         "es": "/screenshots/cybertray/appearance-es.webp"
       },
