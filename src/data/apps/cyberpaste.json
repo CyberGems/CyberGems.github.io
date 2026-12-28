@@ -238,6 +238,20 @@
         "en": "Custom system tray menu with monitoring status indicator, timed clipboard pause submenu, lock toggle and quick settings.",
         "es": "Menú en la bandeja del sistema con estado de monitorización, submenú de pausa temporal, bloqueo rápido y acceso a la configuración."
       }
+    },
+    {
+      "file": {
+        "en": "/screenshots/cyberpaste/settings-en.webp",
+        "es": "/screenshots/cyberpaste/settings-es.webp"
+      },
+      "alt": {
+        "en": "CyberPaste Settings window on the General tab showing the language selector, theme cards, ten accent swatches and appearance options",
+        "es": "Ventana de Configuración de CyberPaste en la pestaña General con el selector de idioma, tarjetas de tema, diez muestras de acento y opciones de apariencia"
+      },
+      "caption": {
+        "en": "Settings window on the General tab with the interface language, theme cards, accent tints and appearance preferences.",
+        "es": "Ventana de Configuración en la pestaña General con idioma de la interfaz, tarjetas de tema, tintes de acento y preferencias de apariencia."
+      }
     }
   ]
 }
