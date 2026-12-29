@@ -164,7 +164,7 @@ const ogLocaleAlt = lang === 'es' ? 'en_US' : 'es_ES';
                     <a href={href} class:list={['group flex min-w-0 items-start gap-3 rounded-md transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-[#00f2ff]', isActive(href) ? 'text-white' : 'text-[#e8e8ef]']} aria-current={isActive(href) ? 'page' : undefined}>
                       <img src={app.icon ?? ''} alt="" width="36" height="36" class="h-9 w-9 shrink-0 object-contain transition-transform group-hover:scale-105" loading="lazy" />
                       <span class="min-w-0">
-                        <span class="block truncate text-sm font-bold tracking-tight"><AppName name={app.name} /></span>
+                        <span class="block truncate text-sm font-bold tracking-tight"><AppName name={app.name} accent="#72dff5" /></span>
                         <span class="block truncate text-xs text-[#9a9aa5] transition-colors group-hover:text-[#c9c9d1]">{app.bannerTagline?.[lang] ?? app.tagline[lang]}</span>
                       </span>
                     </a>
@@ -172,7 +172,7 @@ const ogLocaleAlt = lang === 'es' ? 'en_US' : 'es_ES';
                   </div>;
                 })}
                 <a href={`${homeHref}#apps`} class="flex min-w-0 items-start gap-3 border-b border-white/8 py-2.5 text-[#c9c9d1] transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-[#00f2ff]">
-                  <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#00f2ff]/15 text-[#72dff5]"><NavIcon name="apps" size={18} class="shrink-0" /></span>
+                  <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white/10 text-white"><NavIcon name="apps" size={18} class="shrink-0" /></span>
                   <span class="min-w-0">
                     <span class="block truncate text-sm font-semibold">{t.seeAllApps}</span>
                     <span class="block truncate text-xs text-[#9a9aa5]">{t.appsMenuAllDesc}</span>
@@ -180,7 +180,7 @@ const ogLocaleAlt = lang === 'es' ? 'en_US' : 'es_ES';
                   </span>
                 </a>
                 <a href={lang === 'en' ? '/download' : '/es/download'} class="flex min-w-0 items-start gap-3 border-b border-white/8 py-2.5 text-[#c9c9d1] transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-[#00f2ff]">
-                  <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#00f2ff]/15 text-[#72dff5]"><NavIcon name="download" size={18} class="shrink-0" /></span>
+                  <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white/10 text-white"><NavIcon name="download" size={18} class="shrink-0" /></span>
                   <span class="min-w-0">
                     <span class="block truncate text-sm font-semibold">{t.navDownload}</span>
                     <span class="block truncate text-xs text-[#9a9aa5]">{t.appsMenuDownloadsDesc}</span>
@@ -188,9 +188,9 @@ const ogLocaleAlt = lang === 'es' ? 'en_US' : 'es_ES';
                   </span>
                 </a>
               </div>
-              <div class="-mx-4 -mb-4 mt-3 flex items-center justify-between gap-4 rounded-b-2xl border-t border-white/10 bg-[#00f2ff]/10 px-5 py-3">
-                <p class="text-xs font-medium text-[#72dff5]">{t.appsMenuFooter}</p>
-                <a href={`${homeHref}#apps`} class="shrink-0 text-xs font-semibold text-[#72dff5] transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-[#00f2ff]">{t.seeAllApps}<span aria-hidden="true"> ↗</span></a>
+              <div class="-mx-4 -mb-4 mt-3 flex items-center justify-between gap-4 rounded-b-2xl border-t border-white/10 bg-white/[0.04] px-5 py-3">
+                <p class="text-xs font-medium text-[#c9c9d1]">{t.appsMenuFooter}</p>
+                <a href={`${homeHref}#apps`} class="shrink-0 text-xs font-semibold text-[#e8e8ef] transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-[#00f2ff]">{t.seeAllApps}<span aria-hidden="true"> ↗</span></a>
               </div>
             </div>
           </div>

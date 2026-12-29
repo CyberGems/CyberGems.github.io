@@ -4,12 +4,14 @@ import { APP_TITLE_ACCENT } from '../data/brand';
 interface Props {
   name: string;
   class?: string;
+  /** Override the suffix accent for compact surfaces where #00F2FF is too strong. */
+  accent?: string;
 }
 
-const { name, class: className = '' } = Astro.props;
+const { name, class: className = '', accent = APP_TITLE_ACCENT } = Astro.props;
 const [prefix, suffix] = name.startsWith('Cyber') && name.length > 5
   ? [name.slice(0, 5), name.slice(5)]
   : [name, ''];
 ---
 
-<span class={className}>{prefix}{suffix && <span style={`color: ${APP_TITLE_ACCENT}`}>{suffix}</span>}</span>
+<span class={className}>{prefix}{suffix && <span style={`color: ${accent}`}>{suffix}</span>}</span>
