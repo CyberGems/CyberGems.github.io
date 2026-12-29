@@ -438,7 +438,8 @@ test('navigation menus expose all published apps in desktop and mobile layouts',
     await toggle.click();
     await expect(panel).toBeVisible();
     for (const app of publishedApps) {
-      await expect(panel.locator(`a[href="/apps/${app.slug}"]`)).toBeVisible();
+      await expect(panel.locator(`a[data-apps-menu-card][href="/apps/${app.slug}"]`)).toBeVisible();
+      await expect(panel.locator(`a[data-apps-menu-learn][href="/apps/${app.slug}"]`)).toBeVisible();
     }
     await page.keyboard.press('Escape');
     await expect(panel).toBeHidden();

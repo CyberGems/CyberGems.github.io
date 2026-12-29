@@ -332,6 +332,7 @@ collections:
               - { name: navApps, widget: string }
               - { name: navMore, widget: string }
               - { name: appsMenuLabel, widget: string }
+              - { name: appsMenuLearnMore, widget: string }
               - { name: appsMenuDownload, widget: string }
               - { name: appsMenuAllDesc, widget: string }
               - { name: appsMenuDownloadsDesc, widget: string }
@@ -580,6 +581,7 @@ collections:
               - { name: navApps, widget: string }
               - { name: navMore, widget: string }
               - { name: appsMenuLabel, widget: string }
+              - { name: appsMenuLearnMore, widget: string }
               - { name: appsMenuDownload, widget: string }
               - { name: appsMenuAllDesc, widget: string }
               - { name: appsMenuDownloadsDesc, widget: string }
