@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { ui, type Lang } from '../data/ui';
+import AppName from '../components/AppName.astro';
 import NavIcon from '../components/NavIcon.astro';
 import { apps } from '../data/apps';
 
@@ -163,7 +164,7 @@ const ogLocaleAlt = lang === 'es' ? 'en_US' : 'es_ES';
                     <a href={href} class:list={['group flex min-w-0 items-start gap-3 rounded-md transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-[#00f2ff]', isActive(href) ? 'text-white' : 'text-[#e8e8ef]']} aria-current={isActive(href) ? 'page' : undefined}>
                       <img src={app.icon ?? ''} alt="" width="36" height="36" class="h-9 w-9 shrink-0 object-contain transition-transform group-hover:scale-105" loading="lazy" />
                       <span class="min-w-0">
-                        <span class="block truncate text-sm font-semibold">{app.name}</span>
+                        <span class="block truncate text-sm font-bold tracking-tight"><AppName name={app.name} /></span>
                         <span class="block truncate text-xs text-[#9a9aa5] transition-colors group-hover:text-[#c9c9d1]">{app.bannerTagline?.[lang] ?? app.tagline[lang]}</span>
                       </span>
                     </a>
