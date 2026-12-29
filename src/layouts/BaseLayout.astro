@@ -149,9 +149,9 @@ const ogLocaleAlt = lang === 'es' ? 'en_US' : 'es_ES';
           <img src="/branding/cybergems-header.svg" alt="CyberGems" width="192" height="32" class="h-5 w-auto min-[360px]:h-6 sm:h-8 lg:h-7" />
         </a>
         <div class="flex items-center gap-2 sm:gap-5 lg:gap-4 xl:gap-6">
-          <div class="relative hidden lg:inline-flex items-center gap-0.5" data-apps-dropdown>
-            <a href={`${homeHref}#apps`} class:list={['inline-flex items-center gap-2 text-sm transition-colors hover:text-white', appsActive ? 'nav-link-active' : 'text-[#9a9aa5]']}><NavIcon name="apps" /><span>{t.navApps}</span></a>
-            <button type="button" class="rounded p-1 text-[#9a9aa5] hover:bg-white/5 hover:text-white focus-visible:outline-2 focus-visible:outline-[#00f2ff]" aria-label={t.showAppShortcuts} aria-controls="desktop-apps-menu" aria-expanded="false" data-apps-toggle>
+          <div class:list={['relative hidden lg:inline-flex items-center gap-0.5 transition-colors', appsActive ? 'nav-link-active' : 'text-[#9a9aa5]']} data-apps-dropdown>
+            <a href={`${homeHref}#apps`} class="inline-flex items-center gap-2 text-sm transition-colors hover:text-white"><NavIcon name="apps" /><span>{t.navApps}</span></a>
+            <button type="button" class="rounded p-1 transition-colors hover:bg-white/5 hover:text-white focus-visible:outline-2 focus-visible:outline-[#00f2ff]" aria-label={t.showAppShortcuts} aria-controls="desktop-apps-menu" aria-expanded="false" data-apps-toggle>
               <svg class="h-3.5 w-3.5 transition-transform" data-apps-chevron viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m3 6 5 5 5-5" /></svg>
             </button>
             <div id="desktop-apps-menu" class="hidden fixed top-16 left-1/2 z-50 mt-3 w-[900px] max-w-[calc(100vw-2rem)] -translate-x-1/2 rounded-2xl border border-white/10 bg-[#151a24] p-4 shadow-[0_22px_60px_#0009]" data-apps-panel>
@@ -159,13 +159,15 @@ const ogLocaleAlt = lang === 'es' ? 'en_US' : 'es_ES';
               <div class="grid grid-cols-3 gap-x-6">
                 {apps.map((app) => {
                   const href = `${lang === 'en' ? '' : '/es'}/apps/${app.slug}`;
-                  return <div class="flex min-w-0 items-start gap-3 border-b border-white/8 py-2.5">
-                    <img src={app.icon ?? ''} alt="" width="36" height="36" class="h-9 w-9 shrink-0 object-contain" loading="lazy" />
-                    <div class="min-w-0">
-                      <a href={href} class:list={['block truncate text-sm font-semibold transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-[#00f2ff]', isActive(href) ? 'text-white' : 'text-[#e8e8ef]']} aria-current={isActive(href) ? 'page' : undefined}>{app.name}</a>
-                      <p class="truncate text-xs text-[#9a9aa5]">{app.bannerTagline?.[lang] ?? app.tagline[lang]}</p>
-                      <a href={`${app.repo}/releases/latest`} target="_blank" rel="noopener noreferrer" aria-label={`${app.name}: ${t.appsMenuDownload}`} class="mt-1 inline-flex items-center gap-1 text-xs font-medium text-[#72dff5] transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-[#00f2ff]">{t.appsMenuDownload}<span aria-hidden="true">↗</span></a>
-                    </div>
+                  return <div class="min-w-0 border-b border-white/8 py-2.5">
+                    <a href={href} class:list={['group flex min-w-0 items-start gap-3 rounded-md transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-[#00f2ff]', isActive(href) ? 'text-white' : 'text-[#e8e8ef]']} aria-current={isActive(href) ? 'page' : undefined}>
+                      <img src={app.icon ?? ''} alt="" width="36" height="36" class="h-9 w-9 shrink-0 object-contain transition-transform group-hover:scale-105" loading="lazy" />
+                      <span class="min-w-0">
+                        <span class="block truncate text-sm font-semibold">{app.name}</span>
+                        <span class="block truncate text-xs text-[#9a9aa5] transition-colors group-hover:text-[#c9c9d1]">{app.bannerTagline?.[lang] ?? app.tagline[lang]}</span>
+                      </span>
+                    </a>
+                    <a href={`${app.repo}/releases/latest`} target="_blank" rel="noopener noreferrer" aria-label={`${app.name}: ${t.appsMenuDownload}`} class="ml-12 mt-1 inline-flex items-center gap-1 text-xs font-medium text-[#72dff5] transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-[#00f2ff]">{t.appsMenuDownload}<span aria-hidden="true">↗</span></a>
                   </div>;
                 })}
                 <a href={`${homeHref}#apps`} class="flex min-w-0 items-start gap-3 border-b border-white/8 py-2.5 text-[#c9c9d1] transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-[#00f2ff]">

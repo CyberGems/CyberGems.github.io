@@ -953,8 +953,11 @@ const hasStarWebp = fs.existsSync(path.resolve('public', 'media', 'star', `${app
 
   function scrollThumbInsideTrack(thumb: HTMLButtonElement) {
     if (!thumbsTrack || thumbsTrack.scrollWidth <= thumbsTrack.clientWidth + 2) return;
-    const targetLeft = Math.max(0, thumb.offsetLeft - (thumbsTrack.clientWidth - thumb.offsetWidth) / 2);
-    thumbsTrack.scrollTo({ left: targetLeft, behavior: 'smooth' });
+    const trackRect = thumbsTrack.getBoundingClientRect();
+    const thumbRect = thumb.getBoundingClientRect();
+    const desiredLeft = thumbsTrack.scrollLeft + (thumbRect.left - trackRect.left) - (thumbsTrack.clientWidth - thumbRect.width) / 2;
+    const maxLeft = thumbsTrack.scrollWidth - thumbsTrack.clientWidth;
+    thumbsTrack.scrollTo({ left: Math.max(0, Math.min(desiredLeft, maxLeft)), behavior: 'smooth' });
   }
 
   function setSlide(index: number, { fromUser = false, scrollThumb = true }: { fromUser?: boolean; scrollThumb?: boolean } = {}) {
