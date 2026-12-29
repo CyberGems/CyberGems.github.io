@@ -214,6 +214,7 @@ const ogLocaleAlt = lang === 'es' ? 'en_US' : 'es_ES';
           <a href={donateHref} class={`hidden lg:inline-flex items-center gap-2 text-sm font-semibold hover:opacity-80 transition-opacity ${donateActive ? 'nav-link-active' : ''}`} aria-current={donateActive ? 'page' : undefined}><NavIcon name="heart" class="shrink-0 text-[#00f2ff]" /><span class="text-gradient">{t.navDonate}</span></a>
           <a
             href={lang === 'en' ? '/download' : '/es/download'}
+            data-nav-download
             class="hidden lg:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-[#0d0f17] bg-[#00f2ff] hover:brightness-105 shadow-[0_0_20px_rgba(0,242,255,0.35)] hover:shadow-[0_0_25px_rgba(0,242,255,0.55)] transition-all shrink-0"
             aria-current={isActive(lang === 'en' ? '/download' : '/es/download') ? 'page' : undefined}
           >

@@ -761,10 +761,10 @@ test('Spanish UI uses consistent application wording and localized download labe
   expect(home).toContain('Todas las aplicaciones');
   expect(home).toContain('Aplicaciones');
   expect(home, 'Spanish home still mixes the loanword app with aplicaciones').not.toMatch(/\bapps?\b/i);
-  await expect(page.locator('header a[href="/es/download"]').first()).toHaveText('Descargas');
+  await expect(page.locator('header [data-nav-download]')).toHaveText('Descargas');
 
   await page.goto('/', { waitUntil: 'load' });
-  await expect(page.locator('header a[href="/download"]').first()).toHaveText('Downloads');
+  await expect(page.locator('header [data-nav-download]')).toHaveText('Downloads');
   expect(await body()).not.toMatch(/\bDescargas\b/);
 });
 
