@@ -157,7 +157,7 @@ const ogLocaleAlt = lang === 'es' ? 'en_US' : 'es_ES';
             </button>
             <div id="desktop-apps-menu" class="hidden fixed top-16 left-1/2 z-50 mt-3 w-[900px] max-w-[calc(100vw-2rem)] -translate-x-1/2 rounded-2xl border border-white/10 bg-[#151a24] p-4 shadow-[0_22px_60px_#0009]" data-apps-panel>
               <p class="px-1 pb-3 text-[11px] font-bold uppercase tracking-[0.16em] text-[#8e98a8]">{t.appsMenuLabel}</p>
-              <div class="grid grid-cols-3 gap-x-6">
+              <div class="apps-menu-grid grid grid-cols-3 gap-x-6">
                 {apps.map((app) => {
                   const href = `${lang === 'en' ? '' : '/es'}/apps/${app.slug}`;
                   return <div class="min-w-0 border-b border-white/8 py-2.5">
@@ -171,7 +171,7 @@ const ogLocaleAlt = lang === 'es' ? 'en_US' : 'es_ES';
                     <div class="ml-12 mt-1 flex items-center gap-2.5 text-xs font-medium">
                       <a href={href} data-apps-menu-learn class="text-[#c9c9d1] transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-[#00f2ff]">{t.appsMenuLearnMore}</a>
                       <span aria-hidden="true" class="text-white/20">·</span>
-                      <a href={`${app.repo}/releases/latest`} target="_blank" rel="noopener noreferrer" aria-label={`${app.name}: ${t.appsMenuDownload}`} class="text-[#72dff5] transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-[#00f2ff]">{t.appsMenuDownload}<span aria-hidden="true">↗</span></a>
+                      <a href={`${app.repo}/releases/latest`} target="_blank" rel="noopener noreferrer" aria-label={`${app.name}: ${t.appsMenuDownload}`} class="text-[#c9c9d1] transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-[#00f2ff]">{t.appsMenuDownload}<span aria-hidden="true">↗</span></a>
                     </div>
                   </div>;
                 })}
@@ -192,7 +192,7 @@ const ogLocaleAlt = lang === 'es' ? 'en_US' : 'es_ES';
                   </span>
                 </a>
               </div>
-              <div class="-mx-4 -mb-4 mt-3 flex items-center justify-between gap-4 rounded-b-2xl border-t border-white/10 bg-white/[0.04] px-5 py-3">
+              <div class="-mx-4 -mb-4 mt-3 flex items-center justify-between gap-4 rounded-b-2xl bg-white/[0.04] px-5 py-3">
                 <p class="text-xs font-medium text-[#c9c9d1]">{t.appsMenuFooter}</p>
                 <a href={`${homeHref}#apps`} class="shrink-0 text-xs font-semibold text-[#e8e8ef] transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-[#00f2ff]">{t.seeAllApps}<span aria-hidden="true"> ↗</span></a>
               </div>
@@ -462,3 +462,8 @@ const ogLocaleAlt = lang === 'es' ? 'en_US' : 'es_ES';
     </script>
   </body>
 </html>
+<style>
+  #desktop-apps-menu .apps-menu-grid > :nth-last-child(-n + 3) {
+    border-bottom: 0;
+  }
+</style>
