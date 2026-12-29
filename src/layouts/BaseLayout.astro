@@ -161,14 +161,18 @@ const ogLocaleAlt = lang === 'es' ? 'en_US' : 'es_ES';
                 {apps.map((app) => {
                   const href = `${lang === 'en' ? '' : '/es'}/apps/${app.slug}`;
                   return <div class="min-w-0 border-b border-white/8 py-2.5">
-                    <a href={href} class:list={['group flex min-w-0 items-start gap-3 rounded-md transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-[#00f2ff]', isActive(href) ? 'text-white' : 'text-[#e8e8ef]']} aria-current={isActive(href) ? 'page' : undefined}>
+                    <a href={href} data-apps-menu-card class:list={['group flex min-w-0 items-start gap-3 rounded-md transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-[#00f2ff]', isActive(href) ? 'text-white' : 'text-[#e8e8ef]']} aria-current={isActive(href) ? 'page' : undefined}>
                       <img src={app.icon ?? ''} alt="" width="36" height="36" class="h-9 w-9 shrink-0 object-contain transition-transform group-hover:scale-105" loading="lazy" />
                       <span class="min-w-0">
                         <span class="block truncate text-sm font-bold tracking-tight"><AppName name={app.name} accent="#72dff5" /></span>
                         <span class="block truncate text-xs text-[#9a9aa5] transition-colors group-hover:text-[#c9c9d1]">{app.bannerTagline?.[lang] ?? app.tagline[lang]}</span>
                       </span>
                     </a>
-                    <a href={`${app.repo}/releases/latest`} target="_blank" rel="noopener noreferrer" aria-label={`${app.name}: ${t.appsMenuDownload}`} class="ml-12 mt-1 inline-flex items-center gap-1 text-xs font-medium text-[#72dff5] transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-[#00f2ff]">{t.appsMenuDownload}<span aria-hidden="true">↗</span></a>
+                    <div class="ml-12 mt-1 flex items-center gap-2.5 text-xs font-medium">
+                      <a href={href} data-apps-menu-learn class="text-[#c9c9d1] transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-[#00f2ff]">{t.appsMenuLearnMore}</a>
+                      <span aria-hidden="true" class="text-white/20">·</span>
+                      <a href={`${app.repo}/releases/latest`} target="_blank" rel="noopener noreferrer" aria-label={`${app.name}: ${t.appsMenuDownload}`} class="text-[#72dff5] transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-[#00f2ff]">{t.appsMenuDownload}<span aria-hidden="true">↗</span></a>
+                    </div>
                   </div>;
                 })}
                 <a href={`${homeHref}#apps`} class="flex min-w-0 items-start gap-3 border-b border-white/8 py-2.5 text-[#c9c9d1] transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-[#00f2ff]">
