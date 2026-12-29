@@ -154,18 +154,41 @@ const ogLocaleAlt = lang === 'es' ? 'en_US' : 'es_ES';
             <button type="button" class="rounded p-1 text-[#9a9aa5] hover:bg-white/5 hover:text-white focus-visible:outline-2 focus-visible:outline-[#00f2ff]" aria-label={t.showAppShortcuts} aria-controls="desktop-apps-menu" aria-expanded="false" data-apps-toggle>
               <svg class="h-3.5 w-3.5 transition-transform" data-apps-chevron viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m3 6 5 5 5-5" /></svg>
             </button>
-            <div id="desktop-apps-menu" class="hidden absolute left-1/2 top-full z-50 mt-3 w-[440px] max-w-[calc(100vw-2rem)] -translate-x-1/2 rounded-2xl border border-white/10 bg-[#151a24] p-3 shadow-[0_22px_60px_#0009]" data-apps-panel>
-              <p class="px-2 pb-2 text-[11px] font-bold uppercase tracking-[0.16em] text-[#8e98a8]">{t.appsMenuLabel}</p>
-              <div class="grid grid-cols-2 gap-1">
+            <div id="desktop-apps-menu" class="hidden fixed top-16 left-1/2 z-50 mt-3 w-[900px] max-w-[calc(100vw-2rem)] -translate-x-1/2 rounded-2xl border border-white/10 bg-[#151a24] p-4 shadow-[0_22px_60px_#0009]" data-apps-panel>
+              <p class="px-1 pb-3 text-[11px] font-bold uppercase tracking-[0.16em] text-[#8e98a8]">{t.appsMenuLabel}</p>
+              <div class="grid grid-cols-3 gap-x-6">
                 {apps.map((app) => {
                   const href = `${lang === 'en' ? '' : '/es'}/apps/${app.slug}`;
-                  return <a href={href} class:list={['flex min-w-0 items-center gap-2.5 rounded-lg px-2 py-2 text-sm transition-colors hover:bg-white/7 hover:text-white focus-visible:bg-white/7 focus-visible:outline-2 focus-visible:outline-[#00f2ff]', isActive(href) ? 'bg-white/10 font-semibold text-white' : 'text-[#c9c9d1]']} aria-current={isActive(href) ? 'page' : undefined}>
-                    <img src={app.icon} alt="" width="28" height="28" class="h-7 w-7 shrink-0 object-contain" loading="lazy" />
-                    <span class="truncate">{app.name}</span>
-                  </a>;
+                  return <div class="flex min-w-0 items-start gap-3 border-b border-white/8 py-2.5">
+                    <img src={app.icon ?? ''} alt="" width="36" height="36" class="h-9 w-9 shrink-0 object-contain" loading="lazy" />
+                    <div class="min-w-0">
+                      <a href={href} class:list={['block truncate text-sm font-semibold transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-[#00f2ff]', isActive(href) ? 'text-white' : 'text-[#e8e8ef]']} aria-current={isActive(href) ? 'page' : undefined}>{app.name}</a>
+                      <p class="truncate text-xs text-[#9a9aa5]">{app.bannerTagline?.[lang] ?? app.tagline[lang]}</p>
+                      <a href={`${app.repo}/releases/latest`} target="_blank" rel="noopener noreferrer" aria-label={`${app.name}: ${t.appsMenuDownload}`} class="mt-1 inline-flex items-center gap-1 text-xs font-medium text-[#72dff5] transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-[#00f2ff]">{t.appsMenuDownload}<span aria-hidden="true">↗</span></a>
+                    </div>
+                  </div>;
                 })}
+                <a href={`${homeHref}#apps`} class="flex min-w-0 items-start gap-3 border-b border-white/8 py-2.5 text-[#c9c9d1] transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-[#00f2ff]">
+                  <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#00f2ff]/15 text-[#72dff5]"><NavIcon name="apps" size={18} class="shrink-0" /></span>
+                  <span class="min-w-0">
+                    <span class="block truncate text-sm font-semibold">{t.seeAllApps}</span>
+                    <span class="block truncate text-xs text-[#9a9aa5]">{t.appsMenuAllDesc}</span>
+                    <span class="mt-1 inline-flex items-center gap-1 text-xs font-medium text-[#72dff5]">{t.appsMenuBrowse}<span aria-hidden="true">↗</span></span>
+                  </span>
+                </a>
+                <a href={lang === 'en' ? '/download' : '/es/download'} class="flex min-w-0 items-start gap-3 border-b border-white/8 py-2.5 text-[#c9c9d1] transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-[#00f2ff]">
+                  <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#00f2ff]/15 text-[#72dff5]"><NavIcon name="download" size={18} class="shrink-0" /></span>
+                  <span class="min-w-0">
+                    <span class="block truncate text-sm font-semibold">{t.navDownload}</span>
+                    <span class="block truncate text-xs text-[#9a9aa5]">{t.appsMenuDownloadsDesc}</span>
+                    <span class="mt-1 inline-flex items-center gap-1 text-xs font-medium text-[#72dff5]">{t.appsMenuGoDownloads}<span aria-hidden="true">↗</span></span>
+                  </span>
+                </a>
               </div>
-              <a href={`${homeHref}#apps`} class="mt-2 flex items-center justify-between border-t border-white/10 px-2 pt-3 text-sm font-semibold text-[#72dff5] hover:text-white">{t.seeAllApps}<span aria-hidden="true">↗</span></a>
+              <div class="-mx-4 -mb-4 mt-3 flex items-center justify-between gap-4 rounded-b-2xl border-t border-white/10 bg-[#00f2ff]/10 px-5 py-3">
+                <p class="text-xs font-medium text-[#72dff5]">{t.appsMenuFooter}</p>
+                <a href={`${homeHref}#apps`} class="shrink-0 text-xs font-semibold text-[#72dff5] transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-[#00f2ff]">{t.seeAllApps}<span aria-hidden="true"> ↗</span></a>
+              </div>
             </div>
           </div>
           <a href={lang === 'en' ? '/changelog' : '/es/changelog'} class={`${navLinkClass(lang === 'en' ? '/changelog' : '/es/changelog')} hidden lg:inline-flex`} aria-current={isActive(lang === 'en' ? '/changelog' : '/es/changelog') ? 'page' : undefined}><NavIcon name="newspaper" /><span>{t.navChangelog}</span></a>

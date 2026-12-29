@@ -332,6 +332,12 @@ collections:
               - { name: navApps, widget: string }
               - { name: navMore, widget: string }
               - { name: appsMenuLabel, widget: string }
+              - { name: appsMenuDownload, widget: string }
+              - { name: appsMenuAllDesc, widget: string }
+              - { name: appsMenuDownloadsDesc, widget: string }
+              - { name: appsMenuBrowse, widget: string }
+              - { name: appsMenuGoDownloads, widget: string }
+              - { name: appsMenuFooter, widget: string }
               - { name: seeAllApps, widget: string }
               - { name: showAppShortcuts, widget: string }
               - { name: navGitHub, widget: string }
@@ -574,6 +580,12 @@ collections:
               - { name: navApps, widget: string }
               - { name: navMore, widget: string }
               - { name: appsMenuLabel, widget: string }
+              - { name: appsMenuDownload, widget: string }
+              - { name: appsMenuAllDesc, widget: string }
+              - { name: appsMenuDownloadsDesc, widget: string }
+              - { name: appsMenuBrowse, widget: string }
+              - { name: appsMenuGoDownloads, widget: string }
+              - { name: appsMenuFooter, widget: string }
               - { name: seeAllApps, widget: string }
               - { name: showAppShortcuts, widget: string }
               - { name: navGitHub, widget: string }
