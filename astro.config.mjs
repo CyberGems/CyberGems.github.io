@@ -77,6 +77,10 @@ export default defineConfig({
     sitemapXmlAlias,
   ],
   vite: {
+    // Keep Vite/Rollup module IDs on the junction path so they match Astro's
+    // config.root on Windows directory junctions; otherwise Astro's CSS
+    // bundler fails to associate stylesheets with pages and drops them.
+    resolve: { preserveSymlinks: true },
     plugins: [tailwindcss()],
   },
   image: {
