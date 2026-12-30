@@ -142,12 +142,12 @@
     "es": "/screenshots/cyberwall/main-es.webp"
   },
   "screenshotAlt": {
-    "en": "CyberWall main window with live 60s network traffic graph, Allowed and Blocked rule groups, country flags and active throughput pills",
-    "es": "Ventana principal de CyberWall con gráfico de tráfico de red en vivo de 60s, grupos de reglas Permitidas y Bloqueadas, banderas por país y consumo activo"
+    "en": "CyberWall Firewall dashboard with green Protection Active toggle, live 60s network traffic graph, Allowed and Blocked rule groups, country flags and active throughput pills",
+    "es": "Panel Firewall de CyberWall con interruptor verde de Protección Activa, gráfico de tráfico en vivo de 60s, grupos de reglas Permitidas y Bloqueadas, banderas por país y consumo activo"
   },
   "screenshotCaption": {
-    "en": "Real-time Windows Filtering Platform dashboard with live upload/download traffic chart, rule toggles, destination country indicators and bandwidth activity badges.",
-    "es": "Panel en tiempo real sobre Windows Filtering Platform con gráfica de subida y bajada en vivo, interruptores por regla, país de destino e indicadores de ancho de banda."
+    "en": "Real-time Windows Filtering Platform dashboard with active protection, live upload and download traffic chart, rule toggles, destination country indicators and bandwidth badges.",
+    "es": "Panel en tiempo real sobre Windows Filtering Platform con protección activa, gráfica de subida y bajada en vivo, interruptores por regla, país de destino e indicadores de ancho de banda."
   },
   "gallery": [
     {
@@ -157,12 +157,27 @@
       },
       "theme": "light",
       "alt": {
-        "en": "CyberWall main window in Light theme with live 60s network traffic graph, Allowed and Blocked rule groups, country flags and active throughput pills",
-        "es": "Ventana principal de CyberWall en tema Claro con gráfico de tráfico de red en vivo de 60s, grupos de reglas Permitidas y Bloqueadas, banderas por país y consumo activo"
+        "en": "CyberWall Firewall dashboard in Light theme with Protection Active toggle, live 60s traffic graph, Allowed and Blocked rules, country flags and throughput pills",
+        "es": "Panel Firewall de CyberWall en tema Claro con Protección Activa, gráfico de tráfico en vivo de 60s, reglas Permitidas y Bloqueadas, banderas por país y consumo activo"
       },
       "caption": {
-        "en": "Light theme Windows Filtering Platform dashboard with live upload/download traffic chart, rule toggles, destination country indicators and bandwidth activity badges.",
-        "es": "Panel en tema Claro sobre Windows Filtering Platform con gráfica de subida y bajada en vivo, interruptores por regla, país de destino e indicadores de ancho de banda."
+        "en": "Light theme Windows Filtering Platform dashboard with warm off-white surfaces, crisp inks, live traffic chart and per-app rules.",
+        "es": "Panel en tema Claro sobre Windows Filtering Platform con superficies cálidas, tipografía nítida, gráfica de tráfico en vivo y reglas por aplicación."
+      }
+    },
+    {
+      "file": {
+        "en": "/screenshots/cyberwall/main-gray-en.webp",
+        "es": "/screenshots/cyberwall/main-gray-es.webp"
+      },
+      "theme": "gray",
+      "alt": {
+        "en": "CyberWall Firewall dashboard in Gray theme with Protection Active toggle, live 60s traffic graph, Allowed and Blocked rules and country flags",
+        "es": "Panel Firewall de CyberWall en tema Gris con Protección Activa, gráfico de tráfico en vivo de 60s, reglas Permitidas y Bloqueadas y banderas por país"
+      },
+      "caption": {
+        "en": "Sober Gray theme keeping cyan focused on branding and active controls alongside full firewall telemetry and rules.",
+        "es": "Tema Gris sobrio que reserva el cian para la marca y los controles activos junto a la telemetría y las reglas del cortafuegos."
       }
     },
     {
@@ -171,8 +186,8 @@
         "es": "/screenshots/cyberwall/traffic-es.webp"
       },
       "alt": {
-        "en": "CyberWall Traffic Monitor tab showing live download and upload speed cards, a 60s live traffic graph and top bandwidth-consuming apps",
-        "es": "Pestaña Tráfico de CyberWall con tarjetas de velocidad de subida y descarga, gráfico de tráfico en vivo de 60s y procesos con mayor consumo activo"
+        "en": "CyberWall Traffic Monitor tab showing live download and upload speed cards, active LAN adapter, session totals, 60s graph and top bandwidth-consuming apps",
+        "es": "Pestaña Tráfico de CyberWall con tarjetas de velocidad de bajada y subida, adaptador LAN activo, totales de sesión, gráfico de 60s y aplicaciones con mayor consumo"
       },
       "caption": {
         "en": "Traffic Monitor tab tracking real-time download and upload throughput, session transfer totals and top bandwidth consumers.",
@@ -181,11 +196,67 @@
     },
     {
       "file": {
+        "en": "/screenshots/cyberwall/connections-en.webp",
+        "es": "/screenshots/cyberwall/connections-es.webp"
+      },
+      "alt": {
+        "en": "CyberWall Connections Log tab listing 14 Allowed and Blocked outbound and inbound events with country flags, RFC 5737 endpoints and PIDs",
+        "es": "Pestaña Conexiones de CyberWall mostrando 14 eventos permitidos y bloqueados de salida y entrada con banderas por país, endpoints RFC 5737 y PID"
+      },
+      "caption": {
+        "en": "Connections Log auditing allowed and blocked network events with direction badges, destination countries, endpoints and quick filters.",
+        "es": "Registro de Conexiones para auditar eventos permitidos y bloqueados con dirección, país de destino, endpoint y filtros rápidos."
+      }
+    },
+    {
+      "file": {
+        "en": "/screenshots/cyberwall/statistics-en.webp",
+        "es": "/screenshots/cyberwall/statistics-es.webp"
+      },
+      "alt": {
+        "en": "CyberWall Statistics dashboard showing total events, blocked and allowed ratios, session data volume, top applications, destination countries and direction split",
+        "es": "Panel de Estadísticas de CyberWall con total de eventos, proporciones de bloqueo y permiso, volumen de datos, aplicaciones principales, países de destino y flujo de tráfico"
+      },
+      "caption": {
+        "en": "Statistics dashboard summarizing firewall events, session transfer volume, top applications, destination countries and outbound versus inbound flow.",
+        "es": "Panel de Estadísticas con resumen de eventos del cortafuegos, volumen de transferencia, aplicaciones y países principales y distribución de entrada y salida."
+      }
+    },
+    {
+      "file": {
+        "en": "/screenshots/cyberwall/prompt-en.webp",
+        "es": "/screenshots/cyberwall/prompt-es.webp"
+      },
+      "alt": {
+        "en": "CyberWall connection prompts comparing a single outbound prompt for CyberStudio Sync on the left with a three-card stacked prompt featuring count badge, scroll bar and header Allow all and Block all buttons on the right",
+        "es": "Avisos de conexión de CyberWall comparando un aviso individual saliente para CyberStudio Sync a la izquierda con un stack de tres avisos, contador, barra de desplazamiento y botones Permitir todos y Bloquear todos en la cabecera a la derecha"
+      },
+      "caption": {
+        "en": "Interactive connection prompts in single and stacked modes with countdown timers, destination flags and header Allow all or Block all decisions.",
+        "es": "Avisos interactivos de conexión en modo simple y apilado con cuenta regresiva, banderas de destino y acciones Permitir todos o Bloquear todos."
+      }
+    },
+    {
+      "file": {
+        "en": "/screenshots/cyberwall/alerts-en.webp",
+        "es": "/screenshots/cyberwall/alerts-es.webp"
+      },
+      "alt": {
+        "en": "CyberWall non-permission floating alerts showing a first network activity toast, an auto-block alert with Allow this program button and a stacked monitor alert for app version change and restored internet access",
+        "es": "Alertas flotantes sin permiso de CyberWall mostrando un aviso de primera actividad de red, una alerta de autobloqueo con el botón Permitir este programa y un stack del monitor de aplicaciones con cambio de versión e internet restablecido"
+      },
+      "caption": {
+        "en": "Floating system and activity alerts: first network activity, timed auto-block with one-click Allow, executable version-change warnings and connectivity updates.",
+        "es": "Alertas flotantes del sistema y de actividad: primera conexión de red, autobloqueo con permiso en un clic, cambios de versión de ejecutables y avisos de conectividad."
+      }
+    },
+    {
+      "file": {
         "en": "/screenshots/cyberwall/widget-en.webp",
         "es": "/screenshots/cyberwall/widget-es.webp"
       },
       "alt": {
-        "en": "CyberWall floating traffic widget showcase displaying full telemetry and compact 60s graph modes across Default, Gray and Light themes",
+        "en": "CyberWall floating traffic widget showcase displaying Full telemetry and Compact 60s graph modes across Default, Gray and Light themes",
         "es": "Vitrina del widget flotante de tráfico de CyberWall mostrando la vista completa de telemetría y el modo compacto de 60 s en temas Predeterminado, Gris y Claro"
       },
       "caption": {
@@ -195,16 +266,16 @@
     },
     {
       "file": {
-        "en": "/screenshots/cyberwall/connections-en.webp",
-        "es": "/screenshots/cyberwall/connections-es.webp"
+        "en": "/screenshots/cyberwall/settings-en.webp",
+        "es": "/screenshots/cyberwall/settings-es.webp"
       },
       "alt": {
-        "en": "CyberWall Connections Log tab listing Allowed and Blocked outbound and inbound attempts with country flags, endpoints and PIDs",
-        "es": "Pestaña Conexiones de CyberWall mostrando eventos permitidos y bloqueados de salida y entrada con banderas por país, destinos y PID"
+        "en": "CyberWall Settings tab showing the General and Appearance section with interface language, theme cards, ten accent swatches and quick setup controls",
+        "es": "Pestaña Configuración de CyberWall con la sección General y apariencia, idioma de la interfaz, tarjetas de tema, diez muestras de acento y controles de configuración rápida"
       },
       "caption": {
-        "en": "Connections Log auditing allowed and blocked network events with direction badges, destination countries, endpoints and quick filters.",
-        "es": "Registro de Conexiones para auditar eventos permitidos y bloqueados con dirección, país de destino, endpoint y filtros rápidos."
+        "en": "Settings tab with the General and Appearance section: interface language, CyberWall, Gray and Light theme cards, accent tints and quick setup.",
+        "es": "Pestaña Configuración con la sección General y apariencia: idioma de la interfaz, tarjetas de tema CyberWall, Gris y Claro, tintes de acento y configuración rápida."
       }
     },
     {
@@ -213,26 +284,12 @@
         "es": "/screenshots/cyberwall/tray-menu-es.webp"
       },
       "alt": {
-        "en": "CyberWall system tray menu with protection switch, timed Pause floating alerts submenu, floating widget toggle and logs",
-        "es": "Menú en la bandeja del sistema de CyberWall con interruptor de protección, submenú de pausa temporal de avisos, widget flotante y registro"
+        "en": "CyberWall system tray menu with green Protection Active switch, row icons, right-aligned Pause floating alerts flyout, floating widget toggle and logs",
+        "es": "Menú en la bandeja del sistema de CyberWall con interruptor verde de Protección Activa, iconos por fila, submenú Pausar avisos flotantes alineado a la derecha, widget flotante y registro"
       },
       "caption": {
-        "en": "Custom system tray menu featuring the protection switch, timed alert pause flyout, floating traffic widget toggle and audit logs.",
-        "es": "Menú en la bandeja del sistema con interruptor de protección, submenú para pausar avisos temporalmente, widget flotante y acceso a los registros."
-      }
-    },
-    {
-      "file": {
-        "en": "/screenshots/cyberwall/settings-en.webp",
-        "es": "/screenshots/cyberwall/settings-es.webp"
-      },
-      "alt": {
-        "en": "CyberWall Settings tab showing the General & Appearance section with interface language, theme cards, ten accent swatches and quick setup controls",
-        "es": "Pestaña Configuración de CyberWall con la sección General y apariencia, idioma de la interfaz, tarjetas de tema, diez muestras de acento y controles de configuración rápida"
-      },
-      "caption": {
-        "en": "Settings tab with the General & Appearance section: interface language, CyberWall, Gray and Light theme cards, accent tints and the quick setup.",
-        "es": "Pestaña Configuración con la sección General y apariencia: idioma de la interfaz, tarjetas de tema CyberWall, Gris y Claro, tintes de acento y configuración rápida."
+        "en": "Custom system tray menu featuring the active protection switch, timed alert pause flyout, floating traffic widget toggle and audit logs.",
+        "es": "Menú en la bandeja del sistema con interruptor de protección activa, submenú para pausar avisos temporalmente, widget flotante y acceso a los registros."
       }
     }
   ]
