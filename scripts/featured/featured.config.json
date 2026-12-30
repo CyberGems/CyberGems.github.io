@@ -84,7 +84,7 @@
       ]
     },
     "cybertray": {
-      "preset": "maximized",
+      "preset": "single",
       "appIcon": "public/icons/apps/cybertray.png",
       "slots": [
         {
