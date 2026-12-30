@@ -96,7 +96,6 @@
     },
     "cyberviewer": {
       "preset": "single",
-      "split": false,
       "appIcon": "public/icons/apps/cyberviewer.png",
       "slots": [
         {
