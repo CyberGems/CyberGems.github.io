@@ -212,13 +212,28 @@
 
     /* PRESET: single */
     .desktop-area[data-preset="single"] .app-window.slot-main {
-      width: 85%;
+      width: fit-content;
+      max-width: 85%;
       max-height: 92%;
     }
     .desktop-area[data-preset="single"] .app-window.slot-main img {
-      max-height: 616px;
-      width: 100%;
+      width: auto;
       height: auto;
+      max-width: 100%;
+      max-height: 616px;
+    }
+
+    /* PRESET: compact (compact floating palette, true-to-scale on desktop) */
+    .desktop-area[data-preset="compact"] .app-window.slot-main {
+      width: fit-content;
+      max-width: 64%;
+      max-height: 76%;
+    }
+    .desktop-area[data-preset="compact"] .app-window.slot-main img {
+      width: auto;
+      height: auto;
+      max-width: 700px;
+      max-height: 490px;
     }
 
     /* PRESET: duo (main up-left + compact foreground lower-right) */
