@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BlogCard from './BlogCard.astro';
+import SuiteHeader from './SuiteHeader.astro';
+import { blogCopy, blogPath, type BlogPost } from '../data/blog';
+import type { Lang } from '../data/ui';
+
+interface Props {
+  posts: BlogPost[];
+  lang: Lang;
+}
+
+const { posts, lang } = Astro.props;
+const t = blogCopy[lang];
+const home = lang === 'en' ? '/' : '/es/';
+const path = lang === 'en' ? '/blog' : '/es/blog';
+const pageUrl = new URL(path + '/', Astro.site).href;
+const blogLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Blog',
+  name: `${t.metaTitle}`,
+  description: t.metaDescription,
+  url: pageUrl,
+  inLanguage: lang,
+  publisher: { '@type': 'Organization', name: 'CyberGems', url: 'https://cybergems.org' },
+  blogPost: posts.map((post) => ({
+    '@type': 'BlogPosting',
+    headline: post.data.title,
+    description: post.data.description,
+    url: new URL(blogPath(post.slug, lang), Astro.site).href,
+    datePublished: post.data.published.toISOString(),
+    dateModified: post.data.updated.toISOString(),
+  })),
+};
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: lang === 'en' ? 'Home' : 'Inicio', item: `https://cybergems.org${home}` },
+    { '@type': 'ListItem', position: 2, name: t.title, item: pageUrl },
+  ],
+};
+---
+
+<BaseLayout title={t.metaTitle} description={t.metaDescription} lang={lang} path={path} jsonLd={[blogLd, breadcrumbLd]}>
+  <SuiteHeader>
+    <div class="mx-auto max-w-3xl text-center">
+      <span class="cg-badge cg-badge-outline mb-4">{t.eyebrow}</span>
+      <h1 class="text-gradient brand-glow">{t.title}</h1>
+      <p class="mt-4 text-balance text-base-content/70 sm:text-lg">{t.subtitle}</p>
+    </div>
+  </SuiteHeader>
+
+  <section class="mx-auto max-w-6xl px-5 py-10 sm:py-12" aria-labelledby="blog-guides-title">
+    <div class="mb-6 flex flex-wrap items-end justify-between gap-3">
+      <div>
+        <h2 id="blog-guides-title" class="text-2xl font-extrabold tracking-tight sm:text-3xl">{t.allGuides}</h2>
+        <p class="mt-2 text-sm text-base-content/60">{posts.length} {lang === 'en' ? 'practical guides' : 'guías prácticas'}</p>
+      </div>
+      <a href={`${home}apps/cyberpaste/`} class="cg-btn cg-btn-ghost cg-btn-sm">{t.viewCyberPaste}<span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+      {posts.map((post) => <BlogCard post={post} lang={lang} featured={post.data.featured} />)}
+    </div>
+  </section>
+</BaseLayout>

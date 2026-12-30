@@ -29,9 +29,13 @@ const sitemapXmlAlias = {
         xml = xml.replace(/(<url><loc>https:\/\/cybergems\.org)([^<]*)(<\/loc>)/g, (m, head, pathPart, tail) => {
           const clean = pathPart.replace(/&amp;/g, '&').replace(/^\/es(?=\/)/, '');
           let src = null;
+          const locale = pathPart.startsWith('/es/') ? 'es' : 'en';
+          const blog = clean.match(/^\/blog\/([^/]+)\/$/);
           const docs = clean.match(/^\/docs\/([^/]+)\/(.+)\/$/);
           const appPage = clean.match(/^\/apps\/([^/]+)\/$/);
-          if (docs) {
+          if (blog) {
+            src = path.join(root, 'src', 'content', 'blog', locale, blog[1] + '.md');
+          } else if (docs) {
             src = path.join(root, 'wikis', docs[1], docs[2] + '.md');
           } else if (appPage) {
             src = path.join(root, 'src', 'data', 'apps', appPage[1] + '.json');

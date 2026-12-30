@@ -20,6 +20,7 @@ import { getAppFavicon } from '../utils/appFavicon';
 import pagesData from '../data/pages.json';
 import systemRequirements from '../data/system-requirements.json';
 import SmartScreenDialog from './SmartScreenDialog.astro';
+import { blogCopy, blogPath, getBlogPosts } from '../data/blog';
 
 interface Props {
   app: CyberApp;
@@ -29,6 +30,7 @@ interface Props {
 }
 
 const { app, lang, docsAvailable = false } = Astro.props;
+const cyberPasteGuides = app.slug === 'cyberpaste' ? (await getBlogPosts(lang)).slice(0, 3) : [];
 const t = ui[lang];
 const homePath = lang === 'en' ? '/' : '/es/';
 const title = `${app.name} — CyberGems`;
@@ -749,6 +751,27 @@ const hasStarWebp = fs.existsSync(path.resolve('public', 'media', 'star', `${app
           </div>
         </div>
       </details>
+    )}
+
+    {cyberPasteGuides.length > 0 && (
+      <section class="mt-12">
+        <h2 class="text-xl font-bold">{lang === 'en' ? 'Practical CyberPaste guides' : 'Guías prácticas de CyberPaste'}</h2>
+        <p class="mt-2 text-sm text-base-content/70">
+          {lang === 'en'
+            ? 'Solve common clipboard tasks and get more from your local history.'
+            : 'Resuelve tareas habituales del portapapeles y aprovecha más tu historial local.'}
+        </p>
+        <div class="mt-4 grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-3">
+          {cyberPasteGuides.map((post) => (
+            <a href={blogPath(post.slug, lang)} class="card min-w-0 p-5 block">
+              <span class="cg-badge cg-badge-ghost cg-badge-sm">{blogCopy[lang].title}</span>
+              <p class="mt-3 font-bold leading-snug">{post.data.title}</p>
+              <p class="mt-2 line-clamp-3 text-sm leading-relaxed text-base-content/70">{post.data.description}</p>
+              <span class="mt-3 inline-flex text-sm font-semibold text-accent">{blogCopy[lang].readArticle} →</span>
+            </a>
+          ))}
+        </div>
+      </section>
     )}
 
     <!-- Follow releases -->

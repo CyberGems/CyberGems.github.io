@@ -424,6 +424,7 @@ collections:
               - { name: madeBy, widget: string }
               - { name: langSwitch, widget: string }
               - { name: navChangelog, widget: string }
+               - { name: navBlog, widget: string }
               - { name: navDownload, widget: string }
               - { name: navAbout, widget: string }
               - { name: navTranslations, widget: string }
@@ -673,6 +674,7 @@ collections:
               - { name: madeBy, widget: string }
               - { name: langSwitch, widget: string }
               - { name: navChangelog, widget: string }
+               - { name: navBlog, widget: string }
               - { name: navDownload, widget: string }
               - { name: navAbout, widget: string }
               - { name: navTranslations, widget: string }
