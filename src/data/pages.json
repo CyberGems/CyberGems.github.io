@@ -96,16 +96,19 @@
       "homeUseCases": [
         {
           "icon": "image",
+          "starterApp": "cybersnap",
           "t": "Capture and explain",
           "d": "Take a screenshot of an error, add an arrow or blur a private detail, then paste it into a report."
         },
         {
           "icon": "database",
+          "starterApp": "cyberpaste",
           "t": "Find what you copied",
           "d": "Search your clipboard history for a link, code snippet or image from earlier today."
         },
         {
           "icon": "book-open",
+          "starterApp": "cybernotes",
           "t": "Keep notes close",
           "d": "Write a note, pin it above your work and find it again later with search."
         },
@@ -224,16 +227,19 @@
       "homeUseCases": [
         {
           "icon": "image",
+          "starterApp": "cybersnap",
           "t": "Captura y explica",
           "d": "Toma una captura de un error, añade una flecha o difumina un dato privado y pégala en un informe."
         },
         {
           "icon": "database",
+          "starterApp": "cyberpaste",
           "t": "Recupera lo que copiaste",
           "d": "Busca en el historial del portapapeles un enlace, fragmento de código o imagen de hoy."
         },
         {
           "icon": "book-open",
+          "starterApp": "cybernotes",
           "t": "Ten las notas a mano",
           "d": "Escribe una nota, fíjala sobre tu trabajo y vuelve a encontrarla con la búsqueda."
         },

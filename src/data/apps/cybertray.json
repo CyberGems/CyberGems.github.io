@@ -244,6 +244,48 @@
     },
     {
       "file": {
+        "en": "/screenshots/cybertray/list-view-en.webp",
+        "es": "/screenshots/cybertray/list-view-es.webp"
+      },
+      "alt": {
+        "en": "CyberTray shelf in compact List view showing alphabetically grouped shortcut rows with icons, target paths, category badges and favorites",
+        "es": "Estante de CyberTray en vista compacta de lista con filas agrupadas alfabéticamente, iconos, rutas de destino, insignias de categoría y favoritos"
+      },
+      "caption": {
+        "en": "Compact List view grouped alphabetically so full shortcut names, paths and category badges stay easy to scan.",
+        "es": "Vista compacta en lista agrupada alfabéticamente para leer nombres completos, rutas e insignias de categoría de un vistazo."
+      }
+    },
+    {
+      "file": {
+        "en": "/screenshots/cybertray/processes-en.webp",
+        "es": "/screenshots/cybertray/processes-es.webp"
+      },
+      "alt": {
+        "en": "CyberTray Process Matrix modal showing live running processes sorted by memory with PID, RAM usage, search bar, VRAM and terminate actions",
+        "es": "Ventana de Matriz de procesos de CyberTray mostrando procesos en ejecución ordenados por memoria con PID, uso de RAM, buscador, VRAM y acciones para finalizar"
+      },
+      "caption": {
+        "en": "Built-in Process Matrix with search, sorting by PID, name or memory, live RAM and VRAM telemetry and confirmed termination.",
+        "es": "Matriz de procesos integrada con búsqueda, orden por PID, nombre o memoria, telemetría en vivo de RAM y VRAM y cierre con confirmación."
+      }
+    },
+    {
+      "file": {
+        "en": "/screenshots/cybertray/settings-en.webp",
+        "es": "/screenshots/cybertray/settings-es.webp"
+      },
+      "alt": {
+        "en": "CyberTray Settings panel on the General tab with the four-section sidebar, search field, language choices, monitor selection, global hotkey and window behavior toggles",
+        "es": "Panel de Ajustes de CyberTray en la pestaña General con la barra lateral de cuatro secciones, buscador, selector de idioma, monitor, atajo global y opciones de comportamiento de la ventana"
+      },
+      "caption": {
+        "en": "Settings drawer on the General tab with its section sidebar and search field, language choices, monitor selection, global hotkey and window behavior preferences.",
+        "es": "Cajón de Ajustes en la pestaña General con la barra lateral de secciones y el buscador, selector de idioma, monitor, atajo global y preferencias de comportamiento de la ventana."
+      }
+    },
+    {
+      "file": {
         "en": "/screenshots/cybertray/appearance-en.webp",
         "es": "/screenshots/cybertray/appearance-es.webp"
       },
@@ -254,6 +296,20 @@
       "caption": {
         "en": "One shared Appearance card on the Default surface: CyberTray, Gray and Light theme previews above the ten accent swatches, each with a tooltip and accessible name.",
         "es": "Una sola tarjeta de Apariencia en la superficie Predeterminada: vistas previas de CyberTray, Gris y Claro sobre las diez muestras de acento, cada una con tooltip y nombre accesible."
+      }
+    },
+    {
+      "file": {
+        "en": "/screenshots/cybertray/tray-menu-en.webp",
+        "es": "/screenshots/cybertray/tray-menu-es.webp"
+      },
+      "alt": {
+        "en": "CyberTray system tray menu with quick shelf toggle, recent shortcuts flyout aligned on the right, settings, and help options",
+        "es": "Menú en la bandeja del sistema de CyberTray con interruptor rápido del estante, submenú de accesos recientes alineado a la derecha, ajustes y ayuda"
+      },
+      "caption": {
+        "en": "Custom themed system tray menu with visibility status, shortcut hotkey badge, and quick recent-shortcuts flyout.",
+        "es": "Menú de bandeja personalizado con indicador de visibilidad, insignia de atajo y panel flotante de accesos recientes."
       }
     },
     {
@@ -284,20 +340,6 @@
       "caption": {
         "en": "The tray menu follows the Gray surface: sober gray cards, light labels and the accent reduced to the hotkey badge and the section label, with the recents flyout aligned to the row that opens it.",
         "es": "El menú de bandeja también sigue la superficie gris: tarjetas grises sobrias, etiquetas claras y el acento reducido a la insignia de atajo y la sección, con el panel de recientes alineado con la fila que lo abre."
-      }
-    },
-    {
-      "file": {
-        "en": "/screenshots/cybertray/tray-menu-en.webp",
-        "es": "/screenshots/cybertray/tray-menu-es.webp"
-      },
-      "alt": {
-        "en": "CyberTray system tray menu with quick shelf toggle, recent shortcuts flyout, settings, and help options",
-        "es": "Menú en la bandeja del sistema de CyberTray con interruptor rápido del estante, submenú de accesos recientes, ajustes y ayuda"
-      },
-      "caption": {
-        "en": "Custom themed system tray menu with visibility status, shortcut hotkey badge, and quick recent-shortcuts flyout.",
-        "es": "Menú de bandeja personalizado con indicador de visibilidad, insignia de atajo y panel flotante de accesos recientes."
       }
     }
   ]

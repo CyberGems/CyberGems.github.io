@@ -136,12 +136,12 @@
     "es": "/screenshots/cyberviewer/main-es.webp"
   },
   "screenshotAlt": {
-    "en": "CyberViewer multi-tab workspace showing project artwork, thumbnail sidebar and quick inspector actions",
-    "es": "Espacio con pestañas de CyberViewer mostrando gráficos del proyecto, barra lateral de miniaturas y acciones rápidas"
+    "en": "CyberViewer multi-tab workspace displaying a Nordic lighthouse photograph, populated thumbnail sidebar and quick editing controls",
+    "es": "Espacio con pestañas de CyberViewer mostrando una fotografía de un faro nórdico, barra lateral de miniaturas y controles de edición rápida"
   },
   "screenshotCaption": {
-    "en": "Multi-tab image viewer with a folder thumbnail strip, fit and 1:1 controls, quick editing icons and a status bar with zoom, dimensions and file size.",
-    "es": "Visor de imágenes multipestaña con tira de miniaturas de carpeta, controles de ajustar y 1:1, iconos de edición rápida y barra de estado con zoom, dimensiones y tamaño de archivo."
+    "en": "Multi-tab photo and media viewer with a folder thumbnail strip, fit and 1:1 controls, quick editing icons and status telemetry.",
+    "es": "Visor de fotos y medios multipestaña con tira de miniaturas de carpeta, controles de ajustar y 1:1, iconos de edición rápida y barra de estado."
   },
   "gallery": [
     {
@@ -151,12 +151,27 @@
       },
       "theme": "light",
       "alt": {
-        "en": "CyberViewer multi-tab workspace in Light theme showing project artwork, thumbnail sidebar and quick inspector actions",
-        "es": "Espacio con pestañas de CyberViewer en tema Claro mostrando gráficos del proyecto, barra lateral de miniaturas y acciones rápidas"
+        "en": "CyberViewer multi-tab workspace in Light theme displaying a Nordic lighthouse photograph, thumbnail sidebar and quick editing controls",
+        "es": "Espacio con pestañas de CyberViewer en tema Claro mostrando una fotografía de un faro nórdico, barra lateral de miniaturas y controles de edición rápida"
       },
       "caption": {
-        "en": "Multi-tab image viewer in Light theme with a folder thumbnail strip, fit and 1:1 controls, quick editing icons and a status bar with zoom, dimensions and file size.",
-        "es": "Visor de imágenes multipestaña en tema Claro con tira de miniaturas de carpeta, controles de ajustar y 1:1, iconos de edición rápida y barra de estado con zoom, dimensiones y tamaño de archivo."
+        "en": "The same multi-tab workspace on the warm off-white Light theme with crisp photo thumbnails and readable toolbar icons.",
+        "es": "El mismo espacio multipestaña en tema Claro blanco cálido con miniaturas nítidas y controles de barra bien legibles."
+      }
+    },
+    {
+      "file": {
+        "en": "/screenshots/cyberviewer/main-gray-en.webp",
+        "es": "/screenshots/cyberviewer/main-gray-es.webp"
+      },
+      "theme": "gray",
+      "alt": {
+        "en": "CyberViewer multi-tab workspace in Gray theme displaying a Nordic lighthouse photograph, thumbnail sidebar and quick editing controls",
+        "es": "Espacio con pestañas de CyberViewer en tema Gris mostrando una fotografía de un faro nórdico, barra lateral de miniaturas y controles de edición rápida"
+      },
+      "caption": {
+        "en": "The same workspace on the sober Gray theme, keeping accent color focused on active tabs and branding.",
+        "es": "El mismo espacio en el tema Gris sobrio, reservando el acento para las pestañas activas y la marca."
       }
     },
     {
@@ -165,12 +180,12 @@
         "es": "/screenshots/cyberviewer/home-es.webp"
       },
       "alt": {
-        "en": "CyberViewer Home screen with Open, Paste image and YouTube link buttons and a collapsible Recent panel with Files and Closed tabs showing file thumbnails",
-        "es": "Pantalla de Inicio de CyberViewer con los botones Abrir, Pegar imagen y Enlace de YouTube y un panel colapsable de Recientes con pestañas Archivos y Cerradas que muestra miniaturas de archivos"
+        "en": "CyberViewer Home screen with Open, Paste image and YouTube link buttons and a collapsible Recent panel showing photo thumbnails",
+        "es": "Pantalla de Inicio de CyberViewer con los botones Abrir, Pegar imagen y Enlace de YouTube y un panel colapsable de Recientes con miniaturas de fotos"
       },
       "caption": {
-        "en": "Home tab with quick Open, Paste image and YouTube link actions, shared action icons and a collapsible Recent panel with Files and Closed tabs and file thumbnails.",
-        "es": "Pestaña de Inicio con accesos rápidos para Abrir, Pegar imagen y Enlace de YouTube, iconos compartidos y un panel colapsable de Recientes con pestañas Archivos y Cerradas y miniaturas de archivos."
+        "en": "Home tab with quick Open, Paste image and YouTube link actions and a collapsible Recent panel with Files and Closed tabs and photo thumbnails.",
+        "es": "Pestaña de Inicio con accesos rápidos para Abrir, Pegar imagen y Enlace de YouTube y un panel colapsable de Recientes con pestañas Archivos y Cerradas y miniaturas."
       }
     },
     {
@@ -180,12 +195,26 @@
       },
       "theme": "light",
       "alt": {
-        "en": "CyberViewer Home screen in Light theme with Open, Paste image and YouTube link buttons and a collapsible Recent panel with Files and Closed tabs showing file thumbnails",
-        "es": "Pantalla de Inicio de CyberViewer en tema Claro con los botones Abrir, Pegar imagen y Enlace de YouTube y un panel colapsable de Recientes con pestañas Archivos y Cerradas que muestra miniaturas de archivos"
+        "en": "CyberViewer Home screen in Light theme with Open, Paste image and YouTube link buttons and a collapsible Recent panel showing photo thumbnails",
+        "es": "Pantalla de Inicio de CyberViewer en tema Claro con los botones Abrir, Pegar imagen y Enlace de YouTube y un panel colapsable de Recientes con miniaturas de fotos"
       },
       "caption": {
-        "en": "Home screen in Light theme with quick Open, Paste image and YouTube link actions and a collapsible Recent panel with Files and Closed tabs and thumbnails.",
-        "es": "Pantalla de Inicio en tema Claro con accesos rápidos para Abrir, Pegar imagen y Enlace de YouTube y un panel colapsable de Recientes con pestañas Archivos y Cerradas y miniaturas."
+        "en": "Home screen in Light theme with quick Open, Paste image and YouTube link actions and a collapsible Recent panel with Files and Closed tabs.",
+        "es": "Pantalla de Inicio en tema Claro con accesos rápidos para Abrir, Pegar imagen y Enlace de YouTube y un panel colapsable de Recientes con pestañas Archivos y Cerradas."
+      }
+    },
+    {
+      "file": {
+        "en": "/screenshots/cyberviewer/adjust-en.webp",
+        "es": "/screenshots/cyberviewer/adjust-es.webp"
+      },
+      "alt": {
+        "en": "CyberViewer live image adjustments drawer showing brightness, contrast, saturation and blur sliders over the Nordic lighthouse photo",
+        "es": "Panel de ajustes en vivo de CyberViewer con deslizadores de brillo, contraste, saturación y desenfoque sobre la foto del faro nórdico"
+      },
+      "caption": {
+        "en": "Non-destructive image adjustments drawer with live tone sliders, A/B comparison and apply-to-copy workflow.",
+        "es": "Panel de ajustes en tiempo real con deslizadores de tono, comparativa A/B y opción para guardar una copia editada."
       }
     },
     {
@@ -194,11 +223,11 @@
         "es": "/screenshots/cyberviewer/audio-es.webp"
       },
       "alt": {
-        "en": "CyberViewer audio playback view with real-time spectrum bars, track waveform seek bar, and floating 10-band equalizer",
+        "en": "CyberViewer audio playback view with real-time spectrum bars, track waveform seek bar and floating 10-band equalizer",
         "es": "Reproductor de audio de CyberViewer con analizador espectral en vivo, forma de onda en la barra de progreso y ecualizador de 10 bandas"
       },
       "caption": {
-        "en": "Built-in audio player with real-time spectrum visualizer, full-track waveform seek bar, and 10-band graphic equalizer.",
+        "en": "Built-in audio player with real-time spectrum visualizer, full-track waveform seek bar and 10-band graphic equalizer.",
         "es": "Reproductor de audio integrado con espectro en tiempo real, forma de onda completa y ecualizador gráfico de 10 bandas."
       }
     },
@@ -208,26 +237,26 @@
         "es": "/screenshots/cyberviewer/video-es.webp"
       },
       "alt": {
-        "en": "CyberViewer video playback view with the seek bar, volume, fullscreen and a more menu holding speed and audio equalizer controls",
-        "es": "Reproductor de vídeo de CyberViewer con barra de progreso, volumen, pantalla completa y un menú … con controles de velocidad y ecualizador de audio"
+        "en": "CyberViewer video playback view showing an aurora fjord clip with seek bar, volume, speed and fullscreen controls",
+        "es": "Reproductor de video de CyberViewer mostrando un clip de fiordo con aurora, barra de progreso, volumen, velocidad y pantalla completa"
       },
       "caption": {
-        "en": "Frameless HD video player with auto-hiding playback controls, skip intervals, speed menu, and audio equalizer toggle.",
-        "es": "Reproductor de vídeo sin bordes con controles flotantes, salto de tiempo, selector de velocidad y ecualizador de audio."
+        "en": "Frameless video player with auto-hiding playback controls, skip intervals, speed menu and audio equalizer toggle.",
+        "es": "Reproductor de video sin bordes con controles flotantes, salto de tiempo, selector de velocidad y ecualizador de audio."
       }
     },
     {
       "file": {
-        "en": "/screenshots/cyberviewer/adjust-en.webp",
-        "es": "/screenshots/cyberviewer/adjust-es.webp"
+        "en": "/screenshots/cyberviewer/youtube-en.webp",
+        "es": "/screenshots/cyberviewer/youtube-es.webp"
       },
       "alt": {
-        "en": "CyberViewer live image adjustments drawer showing brightness, contrast, saturation, blur sliders, and instant canvas preview",
-        "es": "Panel de ajustes en vivo de CyberViewer con deslizadores de brillo, contraste, saturación y desenfoque sobre la imagen"
+        "en": "CyberViewer playing an embedded YouTube video in its sandboxed player tab with the compact dock bar below",
+        "es": "CyberViewer reproduciendo un video de YouTube incrustado en una pestaña aislada con la barra compacta inferior"
       },
       "caption": {
-        "en": "Non-destructive image adjustments drawer with live tone sliders, A/B comparison, and apply-to-copy workflow.",
-        "es": "Panel de ajustes en tiempo real con deslizadores de tono, comparativa A/B y opción para guardar una copia editada."
+        "en": "Built-in YouTube playback inside an isolated view alongside local photo tabs, with quick link copy, open-in-YouTube and fullscreen controls.",
+        "es": "Reproducción de YouTube integrada en una vista aislada junto a tus pestañas locales, con controles para copiar enlace, abrir en YouTube y pantalla completa."
       }
     },
     {
@@ -242,6 +271,20 @@
       "caption": {
         "en": "Settings search filters every tab at once, keeps matching controls editable and groups results by tab and section.",
         "es": "La búsqueda de ajustes filtra todas las pestañas a la vez, mantiene editables los controles coincidentes y agrupa los resultados por pestaña y sección."
+      }
+    },
+    {
+      "file": {
+        "en": "/screenshots/cyberviewer/appearance-en.webp",
+        "es": "/screenshots/cyberviewer/appearance-es.webp"
+      },
+      "alt": {
+        "en": "CyberViewer Appearance settings tab showing CyberViewer, Gray and Light theme preview cards and accent color swatches",
+        "es": "Pestaña de Apariencia de CyberViewer con las tarjetas de vista previa de temas CyberViewer, Gris y Claro y muestras de color de acento"
+      },
+      "caption": {
+        "en": "Appearance settings with three live theme previews and accent color swatches.",
+        "es": "Ajustes de Apariencia con tres vistas previas de tema y muestras de color de acento."
       }
     }
   ]

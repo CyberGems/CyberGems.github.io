@@ -220,6 +220,20 @@
         "en": "Custom system tray menu featuring the protection switch, timed alert pause flyout, floating traffic widget toggle and audit logs.",
         "es": "Menú en la bandeja del sistema con interruptor de protección, submenú para pausar avisos temporalmente, widget flotante y acceso a los registros."
       }
+    },
+    {
+      "file": {
+        "en": "/screenshots/cyberwall/settings-en.webp",
+        "es": "/screenshots/cyberwall/settings-es.webp"
+      },
+      "alt": {
+        "en": "CyberWall Settings tab showing the General & Appearance section with interface language, theme cards, ten accent swatches and quick setup controls",
+        "es": "Pestaña Configuración de CyberWall con la sección General y apariencia, idioma de la interfaz, tarjetas de tema, diez muestras de acento y controles de configuración rápida"
+      },
+      "caption": {
+        "en": "Settings tab with the General & Appearance section: interface language, CyberWall, Gray and Light theme cards, accent tints and the quick setup.",
+        "es": "Pestaña Configuración con la sección General y apariencia: idioma de la interfaz, tarjetas de tema CyberWall, Gris y Claro, tintes de acento y configuración rápida."
+      }
     }
   ]
 }

@@ -438,7 +438,8 @@ test('navigation menus expose all published apps in desktop and mobile layouts',
     await toggle.click();
     await expect(panel).toBeVisible();
     for (const app of publishedApps) {
-      await expect(panel.locator(`a[href="/apps/${app.slug}"]`)).toBeVisible();
+      await expect(panel.locator(`a[data-apps-menu-card][href="/apps/${app.slug}"]`)).toBeVisible();
+      await expect(panel.locator(`a[data-apps-menu-learn][href="/apps/${app.slug}"]`)).toBeVisible();
     }
     await page.keyboard.press('Escape');
     await expect(panel).toBeHidden();
@@ -761,10 +762,10 @@ test('Spanish UI uses consistent application wording and localized download labe
   expect(home).toContain('Todas las aplicaciones');
   expect(home).toContain('Aplicaciones');
   expect(home, 'Spanish home still mixes the loanword app with aplicaciones').not.toMatch(/\bapps?\b/i);
-  await expect(page.locator('header a[href="/es/download"]').first()).toHaveText('Descargas');
+  await expect(page.locator('header [data-nav-download]')).toHaveText('Descargas');
 
   await page.goto('/', { waitUntil: 'load' });
-  await expect(page.locator('header a[href="/download"]').first()).toHaveText('Downloads');
+  await expect(page.locator('header [data-nav-download]')).toHaveText('Downloads');
   expect(await body()).not.toMatch(/\bDescargas\b/);
 });
 
@@ -797,6 +798,28 @@ test('Landing section strings are catalog-backed and editable in the CMS', async
     const doc = fs.readFileSync(path.resolve(root, file), 'utf8');
     expect(doc, `${file} must name the CMS that /admin actually loads`).toContain('Sveltia CMS');
     expect(doc, `${file} still uses the old CMS name`).not.toContain('Decap CMS');
+  }
+});
+
+test('home starter links lead to localized app pages without duplicating catalog controls', async ({ page }) => {
+  for (const [home, title] of [['/', 'Where do I start?'], ['/es/', '¿Por dónde empiezo?']]) {
+    await page.goto(home);
+    const start = page.getByRole('region', { name: title });
+    await page.locator('.hero-actions a[href="#start-here"]').click();
+    await expect(start).toBeInViewport();
+    await expect(start.locator('input, button')).toHaveCount(0);
+    const picks = start.locator('a[href*="/apps/"]');
+    await expect(picks).toHaveCount(3);
+    for (const [i, slug] of ['cybersnap', 'cyberpaste', 'cybernotes'].entries()) {
+      const pick = picks.nth(i);
+      await expect(pick).toHaveAttribute('href', home + 'apps/' + slug + '/');
+      const name = await pick.locator('h3').innerText();
+      await expect(page.getByRole('heading', { name, exact: true })).toHaveCount(1);
+    }
+    await start.locator('a[href="#apps"]').click();
+    await expect(page.locator('[data-catalog-search]')).toBeInViewport();
+    await expect(page.locator('[data-catalog-filter="all"]')).toHaveAttribute('aria-pressed', 'true');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   }
 });
 
@@ -970,7 +993,6 @@ test('app pages show platform chips in the header and stack, license below', asy
 test('development features are separate from the current download in both locales', async ({ page }) => {
   const appsWithDevelopment = [
     ['cybermanager', 'eight accent tints', 'ocho tintes de acento', 'ten accent tints', 'diez tintes de acento'],
-    ['cyberpaste', 'seven accent tints', 'siete tintes de acento', 'ten accent tints', 'diez tintes de acento'],
   ];
   for (const [locale, prefix] of [['en', ''], ['es', '/es']]) {
     for (const [slug, stableEn, stableEs, devEn, devEs] of appsWithDevelopment) {
@@ -992,6 +1014,35 @@ test('development features are separate from the current download in both locale
       const href = await download.getAttribute('href');
       expect(new URL(href).pathname.split('/').some(segment => segment.replace(/^v/, '') === version.replace(/^v/, ''))).toBe(true);
     }
+  }
+});
+
+test('CyberPaste shows released tints and version-neutral global shortcut guidance', async ({ page }) => {
+  for (const [prefix, spanish] of [['', false], ['/es', true]]) {
+    await page.goto(`${prefix}/apps/cyberpaste/`);
+    const article = page.locator('article');
+    const released = page.locator('[data-released-features]');
+    await expect(released).toContainText(spanish ? 'diez tintes de acento' : 'ten accent tints');
+    await expect(released).not.toContainText(spanish ? 'siete tintes de acento' : 'seven accent tints');
+    await expect(page.getByRole('region', { name: spanish ? 'En desarrollo' : 'In development' })).toHaveCount(0);
+    await expect(article).toContainText(spanish
+      ? 'Abre el historial con el atajo global que aparece en Configuración → General'
+      : 'Open your clipboard history with the global shortcut shown in Settings → General');
+    await expect(article).toContainText(spanish
+      ? 'Usa el atajo global de Configuración → General desde cualquier aplicación'
+      : 'Use the global shortcut from Settings → General in any app');
+    await expect(released).toContainText(spanish
+      ? 'el atajo de la ventana se configura en Configuración → General, Shift+M alterna la vista'
+      : 'the window shortcut is configured in Settings → General, Shift+M toggles view');
+    await expect(article).not.toContainText(/Alt\+Shift\+P|Ctrl\+Shift\+V/);
+
+    const download = page.locator('[data-download-modal-open]').first();
+    await expect(download).toHaveAttribute('data-download-version', /^v?\d+\.\d+\.\d+$/);
+    const version = await download.getAttribute('data-download-version');
+    const [major, minor] = version.replace(/^v/, '').split('.').map(Number);
+    expect(major > 1 || (major === 1 && minor >= 37), 'ten accent tints require CyberPaste 1.37.0 or later').toBe(true);
+    const href = await download.getAttribute('href');
+    expect(new URL(href).pathname.split('/').some(segment => segment.replace(/^v/, '') === version.replace(/^v/, ''))).toBe(true);
   }
 });
 

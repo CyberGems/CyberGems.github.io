@@ -4,7 +4,8 @@
   "height": 960,
   "apps": {
     "cyberclock": {
-      "preset": "maximized",
+      "preset": "single",
+      "split": false,
       "appIcon": "public/icons/apps/cyberclock.png",
       "slots": [
         {
@@ -60,18 +61,14 @@
       ]
     },
     "cyberpaste": {
-      "preset": "maximized-duo",
+      "preset": "compact",
+      "split": false,
       "appIcon": "public/icons/apps/cyberpaste.png",
       "slots": [
         {
           "role": "main",
-          "src": "public/screenshots/cyberpaste/main-{lang}.webp",
-          "alt": "CyberPaste"
-        },
-        {
-          "role": "secondary",
           "src": "public/screenshots/cyberpaste/compact-{lang}.webp",
-          "alt": "CyberPaste Compact"
+          "alt": "CyberPaste"
         }
       ]
     },
@@ -87,7 +84,7 @@
       ]
     },
     "cybertray": {
-      "preset": "maximized",
+      "preset": "single",
       "appIcon": "public/icons/apps/cybertray.png",
       "slots": [
         {
@@ -99,7 +96,6 @@
     },
     "cyberviewer": {
       "preset": "single",
-      "split": false,
       "appIcon": "public/icons/apps/cyberviewer.png",
       "slots": [
         {

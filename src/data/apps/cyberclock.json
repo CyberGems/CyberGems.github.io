@@ -317,16 +317,128 @@
   "gallery": [
     {
       "file": {
+        "en": "/screenshots/cyberclock/alarms-en.webp",
+        "es": "/screenshots/cyberclock/alarms-es.webp"
+      },
+      "alt": {
+        "en": "CyberClock Alarms tab showing overview metrics and four scheduled alarms with distinct icons across weekdays, daily, weekends and once modes",
+        "es": "Pestaña Alarmas de CyberClock con resumen general y cuatro alarmas programadas con iconos distintos en modos entre semana, diario, fines de semana y una vez"
+      },
+      "caption": {
+        "en": "Alarms view with overview metrics, four scheduled alarms across varied repeat modes and quick creation controls.",
+        "es": "Vista de Alarmas con resumen general, cuatro alarmas programadas con distintos modos de repetición y controles rápidos de creación."
+      }
+    },
+    {
+      "file": {
+        "en": "/screenshots/cyberclock/timer-en.webp",
+        "es": "/screenshots/cyberclock/timer-es.webp"
+      },
+      "alt": {
+        "en": "CyberClock Timer view showing segmented digits set to 25 minutes, quick duration presets, manual inputs and a floating timer launch button",
+        "es": "Vista Temporizador de CyberClock con dígitos segmentados en 25 minutos, preajustes rápidos, entrada manual y botón para abrir un temporizador flotante"
+      },
+      "caption": {
+        "en": "Countdown timer set to 25 minutes with quick duration presets, manual inputs and one-click floating timer launch.",
+        "es": "Temporizador de cuenta regresiva en 25 minutos con preajustes rápidos, entrada manual y lanzamiento de temporizador flotante en un clic."
+      }
+    },
+    {
+      "file": {
+        "en": "/screenshots/cyberclock/stopwatch-en.webp",
+        "es": "/screenshots/cyberclock/stopwatch-es.webp"
+      },
+      "alt": {
+        "en": "CyberClock Stopwatch tab showing elapsed segmented digits, Pause and Reset controls, and four recorded laps with best and worst highlighting and average deltas",
+        "es": "Pestaña Cronómetro de CyberClock con dígitos segmentados, controles de pausa y reinicio, y cuatro vueltas registradas con resaltado de la mejor y la peor y delta respecto a la media"
+      },
+      "caption": {
+        "en": "Precision stopwatch with laps, delta vs average, best and worst lap highlighting, clipboard export and floating launch.",
+        "es": "Cronómetro de precisión con vueltas, delta frente a la media, resaltado de mejor y peor vuelta, exportación al portapapeles y modo flotante."
+      }
+    },
+    {
+      "file": {
+        "en": "/screenshots/cyberclock/relax-en.webp",
+        "es": "/screenshots/cyberclock/relax-es.webp"
+      },
+      "alt": {
+        "en": "CyberClock Relax soundscapes tab playing a layered ambient mix with live spectrum analyzer, six soundscape tiles, volume sliders and 30-minute Auto Stop",
+        "es": "Pestaña Relax de CyberClock reproduciendo una mezcla ambiental por capas con analizador de espectro en vivo, seis paisajes sonoros, controles de volumen y Parada Automática de 30 minutos"
+      },
+      "caption": {
+        "en": "Relax ambient mixer with six recorded soundscapes, a live audio spectrum, per-layer volume sliders, saved mixes and Auto Stop.",
+        "es": "Mezclador ambiental Relax con seis paisajes sonoros grabados, espectro de audio en vivo, volumen por capa, mezclas guardadas y Parada Automática."
+      }
+    },
+    {
+      "file": {
+        "en": "/screenshots/cyberclock/expanded-digital-en.webp",
+        "es": "/screenshots/cyberclock/expanded-digital-es.webp"
+      },
+      "alt": {
+        "en": "CyberClock fullscreen digital clock showing large time with seconds, date, seconds progress bar, greeting, next alarm line and editable brand mark",
+        "es": "Reloj digital de CyberClock a pantalla completa mostrando la hora grande con segundos, fecha, barra de progreso de segundos, saludo, próxima alarma y nombre de marca editable"
+      },
+      "caption": {
+        "en": "Fullscreen digital clock opened from the titlebar with seconds progress bar, greeting, next alarm and editable brand mark.",
+        "es": "Reloj digital a pantalla completa abierto desde la barra de título con barra de progreso de segundos, saludo, próxima alarma y marca editable."
+      }
+    },
+    {
+      "file": {
+        "en": "/screenshots/cyberclock/expanded-analog-en.webp",
+        "es": "/screenshots/cyberclock/expanded-analog-es.webp"
+      },
+      "alt": {
+        "en": "CyberClock fullscreen analog clock with the Segments dial centered across the entire screen above the Windows 11 taskbar",
+        "es": "Reloj analógico de CyberClock a pantalla completa con la esfera Segmentos centrada sobre toda la pantalla encima de la barra de tareas de Windows 11"
+      },
+      "caption": {
+        "en": "Fullscreen solo analog clock with the Segments dial scaled across the display, a customizable dial brand mark and the calendar collapsed.",
+        "es": "Reloj analógico solo a pantalla completa con la esfera Segmentos ampliada, marca personalizable y el calendario oculto."
+      }
+    },
+    {
+      "file": {
+        "en": "/screenshots/cyberclock/expanded-calendar-en.webp",
+        "es": "/screenshots/cyberclock/expanded-calendar-es.webp"
+      },
+      "alt": {
+        "en": "CyberClock fullscreen calendar showing three months side by side, four upcoming agenda notes and the Today summary card filling the screen",
+        "es": "Calendario de CyberClock a pantalla completa con tres meses en paralelo, cuatro notas próximas de agenda y la tarjeta Hoy ocupando toda la pantalla"
+      },
+      "caption": {
+        "en": "Fullscreen calendar view expanding the three-month grid, upcoming agenda notes and Today summary across the display.",
+        "es": "Calendario a pantalla completa que extiende la cuadrícula trimestral, la agenda de próximos días y el resumen de Hoy."
+      }
+    },
+    {
+      "file": {
         "en": "/screenshots/cyberclock/mini-en.webp",
         "es": "/screenshots/cyberclock/mini-es.webp"
       },
       "alt": {
-        "en": "CyberClock Mini Mode floating bars showcasing Deep Space stacked, Quantum inline and Emerald Terminal inline skins with day progress bar",
-        "es": "Barras flotantes del Modo Mini de CyberClock mostrando las skins Espacio Profundo apilada, Quantum en línea y Terminal Esmeralda en línea con barra de progreso diario"
+        "en": "CyberClock Mini Mode showcase displaying all 20 skins: #1 to #10 in single-row inline layout on the left and #11 to #20 in two-row stacked layout on the right",
+        "es": "Catálogo de las 20 skins del Modo Mini de CyberClock: #1 a #10 en diseño en línea de una fila a la izquierda y #11 a #20 en diseño apilado de dos filas a la derecha"
       },
       "caption": {
-        "en": "Mini Mode compact always-on-top desktop bars in stacked and inline layouts across three of the 20 selectable skins.",
-        "es": "Modo Mini en formato barra compacta siempre visible, con diseño apilado o en línea sobre tres de las 20 skins disponibles."
+        "en": "All 20 selectable Mini Mode skins: designs #1 to #10 in single-row inline layout (left) and #11 to #20 in two-row stacked layout (right).",
+        "es": "Las 20 skins disponibles del Modo Mini: diseños #1 a #10 en formato en línea de una fila (izquierda) y #11 a #20 apilados de dos filas (derecha)."
+      }
+    },
+    {
+      "file": {
+        "en": "/screenshots/cyberclock/mini-menu-en.webp",
+        "es": "/screenshots/cyberclock/mini-menu-es.webp"
+      },
+      "alt": {
+        "en": "CyberClock Mini Mode bar floating beside its custom two-tab context menu showing Actions toggles and quick launchers for floating widgets",
+        "es": "Barra del Modo Mini de CyberClock junto a su menú contextual personalizado de dos pestañas mostrando los interruptores de Acciones y accesos rápidos para widgets flotantes"
+      },
+      "caption": {
+        "en": "Mini Mode bar with its custom two-tab context menu open beside it for toggling Always on Top, Position Lock, Click-through and launching widgets.",
+        "es": "Barra del Modo Mini con su menú contextual de dos pestañas abierto al lado para controlar Siempre visible, Bloqueo de posición, Clic a través y abrir widgets."
       }
     },
     {
@@ -335,12 +447,12 @@
         "es": "/screenshots/cyberclock/widgets-es.webp"
       },
       "alt": {
-        "en": "CyberClock floating desktop widgets in their default skins showing the Segments analog clock, floating calendar with day notes, Relax player with live spectrum, floating timer and Deep Space stopwatch",
-        "es": "Widgets flotantes de CyberClock en sus skins predeterminadas mostrando el reloj analógico Segmentos, calendario flotante con notas, reproductor Relax con espectro en vivo, temporizador flotante y cronómetro Espacio Profundo"
+        "en": "CyberClock floating desktop widgets showing the Segments analog clock, floating calendar with day notes, Relax player with active mix and live spectrum, floating timer and Deep Space stopwatch",
+        "es": "Widgets flotantes de CyberClock mostrando el reloj analógico Segmentos, calendario flotante con notas, reproductor Relax con mezcla activa y espectro en vivo, temporizador flotante y cronómetro Espacio Profundo"
       },
       "caption": {
-        "en": "Independent floating desktop widgets in their default skins: Segments analog dial, calendar with notes, Relax ambient mixer, timer with quick-add presets and Deep Space stopwatch.",
-        "es": "Widgets flotantes independientes de escritorio en sus skins predeterminadas: esfera Segmentos, calendario con notas, mezclador ambiental Relax, temporizador con preajustes rápidos y cronómetro Espacio Profundo."
+        "en": "Independent floating desktop widgets: Segments analog dial, calendar with notes, Relax ambient mixer, timer with quick-add presets and Deep Space stopwatch.",
+        "es": "Widgets flotantes independientes de escritorio: esfera Segmentos, calendario con notas, mezclador ambiental Relax, temporizador con preajustes rápidos y cronómetro Espacio Profundo."
       }
     },
     {
@@ -349,12 +461,26 @@
         "es": "/screenshots/cyberclock/tray-menu-es.webp"
       },
       "alt": {
-        "en": "CyberClock system tray menu with Full and Mini Mode toggles, New widgets flyout, Relax playback pause, click-through, and audio toggle",
-        "es": "Menú en la bandeja del sistema de CyberClock con selector de Modo completo y Modo Mini, submenú Nuevo, pausa de Relax, clic transparente y sonido"
+        "en": "CyberClock system tray menu with Full and Mini Mode toggles, New widgets flyout aligned on the right, Relax playback pause, click-through, and audio toggle",
+        "es": "Menú en la bandeja del sistema de CyberClock con selectores de Modo completo y Modo Mini, submenú Nuevo alineado a la derecha, pausa de Relax, clic transparente y sonido"
       },
       "caption": {
-        "en": "Custom themed system tray menu for switching between Full and Mini Mode, launching widgets, controlling Relax audio, and toggling click-through.",
-        "es": "Menú de bandeja personalizado para alternar entre Modo completo y Modo Mini, abrir widgets flotantes, pausar Relax y controlar el clic transparente."
+        "en": "Custom themed system tray menu for switching between Full and Mini Mode, launching widgets from the right-aligned flyout, controlling Relax audio and toggling click-through.",
+        "es": "Menú de bandeja personalizado para alternar entre Modo completo y Modo Mini, abrir widgets desde el submenú alineado a la derecha, pausar Relax y controlar el clic transparente."
+      }
+    },
+    {
+      "file": {
+        "en": "/screenshots/cyberclock/settings-en.webp",
+        "es": "/screenshots/cyberclock/settings-es.webp"
+      },
+      "alt": {
+        "en": "CyberClock Settings drawer on the General tab showing the seven-tab sidebar, search field, language selector, ten accent tint swatches and general preferences",
+        "es": "Panel de Configuración de CyberClock en la pestaña General con la barra lateral de siete pestañas, buscador, selector de idioma, diez muestras de tinte de acento y preferencias generales"
+      },
+      "caption": {
+        "en": "Settings drawer on the General tab with its seven-tab sidebar and search field, language, accent tint swatches, welcome preferences and behavior settings.",
+        "es": "Panel de Configuración en la pestaña General con la barra lateral de siete pestañas y el buscador, idioma, muestras de tinte de acento, preferencias de bienvenida y ajustes de comportamiento."
       }
     }
   ]

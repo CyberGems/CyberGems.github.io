@@ -215,10 +215,10 @@ const hasStarWebp = fs.existsSync(path.resolve('public', 'media', 'star', `${app
         <button
           type="button"
           data-shot-open="0"
-          class="block w-full cursor-zoom-in overflow-hidden rounded-2xl border border-white/10 transition-colors hover:border-white/25"
+          class="cg-shot-stage flex w-full cursor-zoom-in items-center justify-center overflow-hidden rounded-2xl border border-white/15 p-2.5 sm:p-4 transition-colors hover:border-white/30"
           aria-label={lang === 'en' ? `Enlarge the ${app.name} screenshot` : `Ampliar la captura de ${app.name}`}
         >
-          <img src={allShots[0].src} alt={allShots[0].alt} class="block h-auto w-full" loading="eager" decoding="async" />
+          <img src={allShots[0].src} alt={allShots[0].alt} class="cg-shot-img block h-auto max-h-full max-w-full w-auto" loading="eager" decoding="async" />
         </button>
         {allShots[0].caption && <figcaption class="mt-3 text-center text-sm text-[#9a9aa5]">{allShots[0].caption}</figcaption>}
       </figure>
@@ -260,7 +260,7 @@ const hasStarWebp = fs.existsSync(path.resolve('public', 'media', 'star', `${app
           </div>
         )}
         <div
-          class="gallery-frame relative aspect-video w-full overflow-hidden rounded-xl border border-base-300 bg-base-100"
+          class="gallery-frame cg-shot-stage relative aspect-video w-full overflow-hidden rounded-xl border border-white/15"
         >
           {allShots.map((shot, idx) => (
             <button
@@ -275,19 +275,14 @@ const hasStarWebp = fs.existsSync(path.resolve('public', 'media', 'star', `${app
               class:list={[
                 'h-full w-full cursor-zoom-in items-center justify-center focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent',
                 idx === 0 ? 'flex' : 'hidden',
-                shot.compact ? 'p-4 sm:p-8' : '',
+                shot.compact ? 'p-5 sm:p-8' : 'p-2.5 sm:p-4',
               ]}
               aria-label={lang === 'en' ? `Enlarge screenshot ${idx + 1} of ${allShots.length}` : `Ampliar captura ${idx + 1} de ${allShots.length}`}
             >
               <img
                 src={shot.src}
                 alt={shot.alt}
-                class:list={[
-                  'block select-none',
-                  shot.compact
-                    ? 'max-h-full max-w-full w-auto rounded-xl border border-white/10 shadow-2xl object-contain'
-                    : 'h-full w-full object-contain',
-                ]}
+                class="cg-shot-img block max-h-full max-w-full h-auto w-auto select-none object-contain"
                 loading="eager"
                 decoding="async"
               />
@@ -327,7 +322,7 @@ const hasStarWebp = fs.existsSync(path.resolve('public', 'media', 'star', `${app
                 data-shot-theme={shot.theme}
                 aria-pressed={idx === 0 ? 'true' : 'false'}
                 aria-label={shot.caption ? shot.caption : (lang === 'en' ? `Screenshot ${idx + 1}` : `Captura ${idx + 1}`)}
-                class="cg-shot-thumb relative aspect-[16/10] w-16 sm:w-20 shrink-0 overflow-hidden rounded-lg border bg-base-100 transition-all cursor-pointer"
+                class="cg-shot-thumb relative aspect-[16/10] w-16 sm:w-20 shrink-0 overflow-hidden rounded-lg border bg-[#1b2131] transition-all cursor-pointer"
               >
                 <img
                   src={shot.src}
@@ -394,8 +389,8 @@ const hasStarWebp = fs.existsSync(path.resolve('public', 'media', 'star', `${app
       >
         <div class="relative w-full">
           <figure class="flex w-full flex-col overflow-hidden rounded-2xl border border-white/15 bg-[#10131c]">
-            <div class="relative flex h-[min(76vh,800px)] w-full items-center justify-center bg-[#0b0e17] p-3 sm:p-5">
-              <img data-lightbox-img src={allShots[0].src} alt={allShots[0].alt} class="max-h-full max-w-full h-auto w-auto select-none object-contain" />
+            <div class="cg-shot-stage relative flex h-[min(76vh,800px)] w-full items-center justify-center p-4 sm:p-8">
+              <img data-lightbox-img src={allShots[0].src} alt={allShots[0].alt} class="cg-shot-img max-h-full max-w-full h-auto w-auto select-none object-contain" />
               {allShots.length > 1 && (
                 <>
                   <button
@@ -820,6 +815,15 @@ const hasStarWebp = fs.existsSync(path.resolve('public', 'media', 'star', `${app
     box-shadow: 0 -12px 50px -18px color-mix(in srgb, var(--color-primary) 28%, transparent),
                 0 16px 56px -16px color-mix(in srgb, var(--color-secondary) 34%, transparent);
   }
+  .cg-shot-stage {
+    background: radial-gradient(120% 90% at 50% 0%, #262e42 0%, #191e2c 55%, #141824 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+  .cg-shot-img {
+    border-radius: 0.625rem;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 16px 44px rgba(0, 0, 0, 0.62);
+  }
   .app-actions :global(.btn-primary) { justify-content: center; padding-inline: 1rem; }
   @media (max-width: 58rem) {
     .app-overview { grid-template-columns: minmax(0, 1fr); max-width: 43rem; margin-inline: auto; gap: 1.25rem; }
@@ -967,8 +971,11 @@ const hasStarWebp = fs.existsSync(path.resolve('public', 'media', 'star', `${app
 
   function scrollThumbInsideTrack(thumb: HTMLButtonElement) {
     if (!thumbsTrack || thumbsTrack.scrollWidth <= thumbsTrack.clientWidth + 2) return;
-    const targetLeft = Math.max(0, thumb.offsetLeft - (thumbsTrack.clientWidth - thumb.offsetWidth) / 2);
-    thumbsTrack.scrollTo({ left: targetLeft, behavior: 'smooth' });
+    const trackRect = thumbsTrack.getBoundingClientRect();
+    const thumbRect = thumb.getBoundingClientRect();
+    const desiredLeft = thumbsTrack.scrollLeft + (thumbRect.left - trackRect.left) - (thumbsTrack.clientWidth - thumbRect.width) / 2;
+    const maxLeft = thumbsTrack.scrollWidth - thumbsTrack.clientWidth;
+    thumbsTrack.scrollTo({ left: Math.max(0, Math.min(desiredLeft, maxLeft)), behavior: 'smooth' });
   }
 
   function setSlide(index: number, { fromUser = false, scrollThumb = true }: { fromUser?: boolean; scrollThumb?: boolean } = {}) {
