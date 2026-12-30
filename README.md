@@ -28,7 +28,7 @@
 
 > **CyberGems** crafts free and open-source Windows applications that respect your privacy. The apps use local storage and have no hidden telemetry. Optional online features remain under your control. All projects use the **GPL-3.0-only** license.
 
-This repository powers **[cybergems.org](https://cybergems.org)** — the official landing for the suite. It showcases published apps, per-app detail pages, a cross-repo changelog and auto-synced documentation, with English and Spanish site navigation. Wiki articles use available Spanish translations and show their source language.
+This repository powers **[cybergems.org](https://cybergems.org)** — the official landing for the suite. It showcases published apps, per-app detail pages, a cross-repo changelog, a bilingual practical blog and auto-synced documentation, with English and Spanish site navigation. Wiki articles use available Spanish translations and show their source language.
 
 🌐 **Live site:** [cybergems.org](https://cybergems.org) &nbsp;|&nbsp; 👨‍💻 **Org:** [github.com/CyberGems](https://github.com/CyberGems) &nbsp;|&nbsp; 📦 **Profile repo:** [CyberGems/CyberGems](https://github.com/CyberGems/CyberGems)
 
@@ -41,6 +41,7 @@ This repository powers **[cybergems.org](https://cybergems.org)** — the offici
 | **Landing** | `/` (EN) · `/es/` (ES) | Planet showcase, searchable suite grid with task filters, principles and download links |
 | **App pages** | `/apps/[slug]` · `/es/apps/[slug]` | Six leading highlights, expandable features and use cases, conceptual explainers or optional screenshots, download and documentation links |
 | **Changelog** | `/changelog` · `/es/changelog` | Latest releases aggregated from GitHub Releases across the suite |
+| **Blog** | `/blog` · `/es/blog` | Bilingual practical guides with article schema, reading time, related guides and CyberPaste calls to action |
 | **Docs** | `/docs` · `/docs/[app]` · `/es/docs/...` | Wiki guides synced at build time, with a collapsible mobile menu, desktop sidebar and article-language labels |
 
 The homepage features a cropped circular planet with atmospheric glow, app labels and cyan/violet light sweeps along its rim. A rotating track and counter-rotating icons share the planet's center, with a fixed gap from its responsive radius. Angles are calculated from the published app count, keeping icons upright and evenly spaced without CSS motion paths. Reduced-motion preferences show a static arrangement.
@@ -68,7 +69,7 @@ All pages are static, SEO-friendly and served from a custom domain. The website 
 * **Framework:** [Astro 5](https://astro.build) with file-based routing
 * **Styling:** [Tailwind CSS v4](https://tailwindcss.com) via `@tailwindcss/vite`, with prefixed daisyUI 5 controls and the custom CyberGems dark theme
 * **Language:** TypeScript (`astro.config.mjs`, `src/data/*`, `src/components/*`)
-* **Markdown:** [`marked`](https://github.com/markedjs/marked) for wiki rendering
+* **Markdown:** [`marked`](https://github.com/markedjs/marked) for wiki rendering and Astro content collections for blog articles
 * **Hosting:** GitHub Pages (custom domain `cybergems.org`), also compatible with Cloudflare Pages
 
 ---
@@ -91,12 +92,14 @@ All pages are static, SEO-friendly and served from a custom domain. The website 
 │   │   ├── apps/             # one JSON per app — editable in the CMS (/admin)
 │   │   ├── apps.ts           # types + loader for the JSON files
 │   │   ├── ui.json           # shared UI strings (EN/ES) — editable in the CMS
+│   ├── content/blog/         # bilingual Markdown articles (EN/ES)
 │   ├── admin/                # public/admin — Sveltia CMS panel
 │   └── pages/
 │       ├── index.astro       # → /
 │       ├── es/index.astro    # → /es/
 │       ├── apps/[slug].astro # → /apps/* + /es/apps/*
 │       ├── changelog.astro   # → /changelog + /es/changelog
+│       ├── blog/             # → /blog + /es/blog article routes
 │       └── docs/             # → /docs + /docs/[app]
 ├── astro.config.mjs          # site: https://cybergems.org
 └── .github/workflows/deploy.yml
@@ -110,7 +113,8 @@ All pages are static, SEO-friendly and served from a custom domain. The website 
 * **Publication:** every public app must explicitly set `published: true`. Missing or false means draft. The CMS defaults new entries to false. Draft source files remain available for editing, while app pages, documentation, navigation, releases, social images, generated wiki assets, app icons and `suite.json` exclude them. `npm run build` audits the complete output for draft references before deployment.
 * **`src/data/catalog.ts`** defines the task labels and discovery groups for the published apps. Update this presentation mapping when adding an app.
 * **`src/data/ui.json`** — shared UI strings for nav, hero, sections and footer (`en` / `es`), editable in the CMS.
-* **`src/pages/`** — `/` (English) and `/es/` (Spanish), plus `/apps/[slug]` per-app pages in both languages, plus `changelog` and `docs`.
+* **`src/content/blog/`** — one Markdown file per article and locale, with title, description, category, dates, reading time and keywords. The build verifies bilingual structure, internal links, schema, canonicals, `hreflang`, calls to action and sitemap coverage.
+* **`src/pages/`** — `/` (English) and `/es/` (Spanish), plus `/apps/[slug]` per-app pages in both languages, plus `blog`, `changelog` and `docs`.
 * **`public/screenshots/`** contains optional static screenshots. A configured conceptual explainer is used until a real screenshot is supplied.
 * **Screenshots:** EN/ES pairs live in `public/screenshots/<slug>/` and keep the same scale, size and layout across both languages.
 * **`wikis/` + `public/wikis/`** — generated; do not edit by hand (see below).

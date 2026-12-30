@@ -5,6 +5,10 @@ import { test, expect } from '@playwright/test';
 const suitePath = path.resolve(import.meta.dirname, '..', 'dist', 'suite.json');
 const suite = JSON.parse(fs.readFileSync(suitePath, 'utf8'));
 const publishedApps = suite.apps || [];
+const blogSlugs = fs.readdirSync(path.resolve(import.meta.dirname, '..', 'src', 'content', 'blog', 'en'))
+  .filter((file) => file.endsWith('.md'))
+  .map((file) => file.replace(/\.md$/, ''))
+  .sort();
 
 const CORE_ROUTES = [
   ['/', 'en'],
@@ -15,6 +19,8 @@ const CORE_ROUTES = [
   ['/es/docs/', 'es'],
   ['/changelog/', 'en'],
   ['/es/changelog/', 'es'],
+  ['/blog/', 'en'],
+  ['/es/blog/', 'es'],
   ['/about/', 'en'],
   ['/es/about/', 'es'],
   ['/faq/', 'en'],
@@ -108,6 +114,52 @@ test('language switcher preserves EN <-> ES round-trip on home and app pages', a
   await page.locator('header a[lang="es"]').click();
   await expect(page).toHaveURL(new RegExp(`/es/apps/${firstSlug}/?$`));
   await assertCleanPage(page, 'es');
+
+  expect(sameOriginFailures).toEqual([]);
+  expect(pageErrors).toEqual([]);
+});
+
+test('blog pilot renders bilingual article metadata, schema, CTAs and language round-trips', async ({ page, baseURL }) => {
+  const { pageErrors, sameOriginFailures } = attachMonitors(page, baseURL);
+  expect(blogSlugs.length).toBeGreaterThanOrEqual(8);
+
+  for (const [route, lang] of [['/blog/', 'en'], ['/es/blog/', 'es']]) {
+    const response = await page.goto(route, { waitUntil: 'load' });
+    expect(response?.status()).toBe(200);
+    await assertCleanPage(page, lang);
+    await expect(page.locator('main article')).toHaveCount(blogSlugs.length);
+    const schemas = await page.locator('script[type="application/ld+json"]').evaluateAll((nodes) =>
+      nodes.flatMap((node) => {
+        const parsed = JSON.parse(node.textContent || '{}');
+        return Array.isArray(parsed) ? parsed : [parsed];
+      })
+    );
+    expect(schemas.some((item) => item['@type'] === 'Blog' && item.blogPost.length === blogSlugs.length)).toBe(true);
+  }
+
+  const slug = blogSlugs[0];
+  await page.goto(`/blog/${slug}/`, { waitUntil: 'load' });
+  await assertCleanPage(page, 'en');
+  await expect(page.locator('meta[property="og:type"]')).toHaveAttribute('content', 'article');
+  await expect(page.locator('meta[property="article:published_time"]')).toHaveCount(1);
+  await expect(page.locator('main h1')).toBeVisible();
+  await expect(page.locator('main a[href="/apps/cyberpaste/"]').first()).toBeVisible();
+  await expect(page.locator('main a[href="/download/"]').first()).toBeVisible();
+  const articleSchemas = await page.locator('script[type="application/ld+json"]').evaluateAll((nodes) =>
+    nodes.flatMap((node) => {
+      const parsed = JSON.parse(node.textContent || '{}');
+      return Array.isArray(parsed) ? parsed : [parsed];
+    })
+  );
+  const article = articleSchemas.find((item) => item['@type'] === 'BlogPosting');
+  expect(article?.inLanguage).toBe('en');
+  expect(article?.mainEntityOfPage?.['@id']).toBe(`https://cybergems.org/blog/${slug}/`);
+
+  await page.locator('header a[lang="es"]').click();
+  await expect(page).toHaveURL(new RegExp(`/es/blog/${slug}/?$`));
+  await assertCleanPage(page, 'es');
+  await expect(page.locator('main a[href="/es/apps/cyberpaste/"]').first()).toBeVisible();
+  await expect(page.locator('main a[href="/es/download/"]').first()).toBeVisible();
 
   expect(sameOriginFailures).toEqual([]);
   expect(pageErrors).toEqual([]);
@@ -448,7 +500,7 @@ test('navigation menus expose all published apps in desktop and mobile layouts',
     const morePanel = page.locator('#desktop-more-menu');
     await moreToggle.click();
     await expect(morePanel).toBeVisible();
-    for (const href of ['/about', '/translations', '/faq', '/contact']) {
+    for (const href of ['/blog', '/about', '/translations', '/faq', '/contact']) {
       await expect(morePanel.locator(`a[href="${href}"]`)).toBeVisible();
     }
     await page.keyboard.press('Escape');
@@ -458,6 +510,7 @@ test('navigation menus expose all published apps in desktop and mobile layouts',
     const mobileMenu = page.locator('#mobile-menu');
     await menuToggle.click();
     await expect(mobileMenu).toBeVisible();
+    await expect(mobileMenu.locator('a[href="/blog"]')).toBeVisible();
 
     await page.locator('[data-mobile-apps-toggle]').click();
     const appsList = page.locator('#mobile-apps-list');
@@ -562,6 +615,8 @@ test('no rendered focusable control is hidden or unnamed on any page type', asyn
     ...publishedApps.flatMap((app) => [`/apps/${app.slug}/`, `/es/apps/${app.slug}/`]),
     '/docs/', '/es/docs/',
     `/docs/${firstSlug}/`, `/es/docs/${firstSlug}/`,
+    '/blog/', '/es/blog/',
+    `/blog/${blogSlugs[0]}/`, `/es/blog/${blogSlugs[0]}/`,
   ];
 
   for (const route of routes) {

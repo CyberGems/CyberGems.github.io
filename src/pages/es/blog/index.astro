@@ -1,0 +1,8 @@
+---
+import BlogIndex from '../../../components/BlogIndex.astro';
+import { getBlogPosts } from '../../../data/blog';
+
+const posts = await getBlogPosts('es');
+---
+
+<BlogIndex posts={posts} lang="es" />

@@ -1,0 +1,191 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { blogCategoryLabel, blogCopy, blogPath, formatBlogDate, type BlogPost } from '../data/blog';
+import type { Lang } from '../data/ui';
+
+interface Props {
+  post: BlogPost;
+  related: BlogPost[];
+  lang: Lang;
+}
+
+const { post, related, lang } = Astro.props;
+const t = blogCopy[lang];
+const { Content } = await render(post);
+const home = lang === 'en' ? '/' : '/es/';
+const blogHome = `${home}blog/`;
+const appHome = `${home}apps/cyberpaste/`;
+const downloadHome = `${home}download/`;
+const path = blogPath(post.slug, lang).replace(/\/$/, '');
+const pageUrl = new URL(path + '/', Astro.site).href;
+const imageUrl = new URL('/og/cyberpaste.png', Astro.site).href;
+const organization = { '@type': 'Organization', name: 'CyberGems', url: 'https://cybergems.org', logo: 'https://cybergems.org/favicon.svg' };
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.data.title,
+  description: post.data.description,
+  image: imageUrl,
+  datePublished: post.data.published.toISOString(),
+  dateModified: post.data.updated.toISOString(),
+  author: organization,
+  publisher: organization,
+  mainEntityOfPage: { '@type': 'WebPage', '@id': pageUrl },
+  articleSection: blogCategoryLabel(post.data.category, lang),
+  keywords: post.data.keywords.join(', '),
+  inLanguage: lang,
+};
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: lang === 'en' ? 'Home' : 'Inicio', item: `https://cybergems.org${home}` },
+    { '@type': 'ListItem', position: 2, name: t.title, item: `https://cybergems.org${blogHome}` },
+    { '@type': 'ListItem', position: 3, name: post.data.title, item: pageUrl },
+  ],
+};
+const title = `${post.data.title} — CyberGems`;
+---
+
+<BaseLayout
+  title={title}
+  description={post.data.description}
+  lang={lang}
+  path={path}
+  ogImage="/og/cyberpaste.png"
+  ogType="article"
+  publishedTime={post.data.published}
+  modifiedTime={post.data.updated}
+  jsonLd={[articleLd, breadcrumbLd]}
+>
+  <nav aria-label={lang === 'en' ? 'Breadcrumb' : 'Ruta de navegación'} class="mx-auto max-w-6xl px-5 pt-6">
+    <ol class="flex flex-wrap items-center gap-2 text-sm text-base-content/60">
+      <li><a href={home} class="hover:text-base-content">{lang === 'en' ? 'Home' : 'Inicio'}</a></li>
+      <li aria-hidden="true">/</li>
+      <li><a href={blogHome} class="hover:text-base-content">{t.title}</a></li>
+      <li aria-hidden="true">/</li>
+      <li aria-current="page" class="line-clamp-1 text-base-content">{post.data.title}</li>
+    </ol>
+  </nav>
+
+  <article class="mx-auto max-w-6xl px-5 py-8 sm:py-10">
+    <header class="max-w-3xl">
+      <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
+        <span class="cg-badge cg-badge-soft cg-badge-accent">{blogCategoryLabel(post.data.category, lang)}</span>
+        <time datetime={post.data.published.toISOString()} class="text-base-content/60">{formatBlogDate(post.data.published, lang)}</time>
+        <span class="text-base-content/40" aria-hidden="true">·</span>
+        <span class="text-base-content/60">{t.minRead.replace('{count}', String(post.data.readingTime))}</span>
+      </div>
+      <h1 class="mt-5 text-balance text-3xl font-extrabold tracking-tight sm:text-4xl">{post.data.title}</h1>
+      <p class="mt-4 text-balance text-base-content/70 sm:text-lg">{post.data.description}</p>
+      <div class="mt-5 flex flex-wrap items-center gap-3">
+        <a href={appHome} class="cg-btn cg-btn-primary cg-btn-sm">{t.viewCyberPaste}<span aria-hidden="true">→</span></a>
+        <a href={downloadHome} class="cg-btn cg-btn-ghost cg-btn-sm">{t.download}<span aria-hidden="true">↓</span></a>
+        <span class="inline-flex items-center gap-2 text-xs font-semibold text-base-content/60">
+          <img src="/icons/apps/cyberpaste.png" alt="" width="20" height="20" class="size-5 object-contain" />
+          {t.byCyberGems}
+        </span>
+      </div>
+    </header>
+
+    <div class="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-8">
+      <div class="card min-w-0 p-5 sm:p-8">
+        <div class="blog-copy release-notes break-words" lang={lang}>
+          <Content />
+        </div>
+      </div>
+
+      <aside class="grid content-start gap-5 lg:sticky lg:top-20" aria-label={t.related}>
+        <section class="card p-5">
+          <div class="flex items-center gap-3">
+            <img src="/icons/apps/cyberpaste.png" alt="" width="40" height="40" class="size-10 object-contain" />
+            <h2 class="text-lg font-bold">CyberPaste</h2>
+          </div>
+          <p class="mt-3 text-sm leading-relaxed text-base-content/70">{t.tryDescription}</p>
+          <div class="mt-4 grid gap-2">
+            <a href={appHome} class="cg-btn cg-btn-primary cg-btn-sm cg-btn-block">{t.viewCyberPaste}</a>
+            <a href={downloadHome} class="cg-btn cg-btn-ghost cg-btn-sm cg-btn-block">{t.download}</a>
+          </div>
+        </section>
+
+        <section class="card p-5">
+          <h2 class="text-lg font-bold">{t.related}</h2>
+          <ul class="mt-3 grid gap-3">
+            {related.map((item) => (
+              <li>
+                <a href={blogPath(item.slug, lang)} class="group block rounded-lg p-2 transition-colors hover:bg-base-200">
+                  <span class="cg-badge cg-badge-ghost cg-badge-sm">{blogCategoryLabel(item.data.category, lang)}</span>
+                  <span class="mt-2 block text-sm font-semibold leading-snug group-hover:text-accent">{item.data.title}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </aside>
+    </div>
+
+    <a href={blogHome} class="mt-6 inline-flex min-h-11 items-center text-sm font-semibold text-base-content/60 hover:text-base-content">{t.backToBlog}</a>
+  </article>
+</BaseLayout>
+
+<style>
+  .blog-copy {
+    color: var(--color-base-content);
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+  .blog-copy :global(h2) {
+    margin: 1.8em 0 0.65em;
+    color: var(--color-base-content);
+    font-size: 1.45rem;
+    font-weight: 750;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    scroll-margin-top: 6rem;
+  }
+  .blog-copy :global(h3) {
+    margin: 1.4em 0 0.5em;
+    color: var(--color-base-content);
+    font-size: 1.15rem;
+    font-weight: 700;
+  }
+  .blog-copy :global(p) { margin: 0.8em 0; }
+  .blog-copy :global(ul), .blog-copy :global(ol) {
+    margin: 0.8em 0;
+    padding-left: 1.5em;
+  }
+  .blog-copy :global(ul) { list-style: disc; }
+  .blog-copy :global(ol) { list-style: decimal; }
+  .blog-copy :global(li) { margin: 0.35em 0; padding-left: 0.15em; }
+  .blog-copy :global(li::marker) { color: var(--color-accent); }
+  .blog-copy :global(a) { color: var(--color-accent); text-decoration: underline; text-underline-offset: 3px; }
+  .blog-copy :global(strong) { color: var(--color-base-content); font-weight: 700; }
+  .blog-copy :global(code) {
+    border: 1px solid var(--color-base-300);
+    border-radius: 0.35rem;
+    background: var(--color-base-200);
+    padding: 0.1em 0.35em;
+    font-size: 0.9em;
+  }
+  .blog-copy :global(table) {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    border-collapse: collapse;
+    margin: 1.2em 0;
+    font-size: 0.92rem;
+  }
+  .blog-copy :global(th), .blog-copy :global(td) {
+    border: 1px solid var(--color-base-300);
+    padding: 0.55em 0.8em;
+    text-align: left;
+    vertical-align: top;
+  }
+  .blog-copy :global(th) { background: var(--color-base-200); font-weight: 700; }
+  .blog-copy :global(blockquote) {
+    border-left: 3px solid var(--color-accent);
+    padding-left: 1em;
+    color: color-mix(in srgb, var(--color-base-content) 70%, transparent);
+  }
+</style>

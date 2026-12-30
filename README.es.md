@@ -28,7 +28,7 @@
 
 > **CyberGems** crea aplicaciones de Windows gratuitas y de código abierto que respetan tu privacidad. Las apps usan almacenamiento local y no tienen telemetría oculta. Las funciones en línea opcionales siguen bajo tu control. Todos los proyectos usan la licencia **GPL-3.0-only**.
 
-Este repositorio alimenta **[cybergems.org](https://cybergems.org)** — la página de inicio oficial de la suite. Muestra las apps publicadas, las páginas de detalle por app, un changelog agregado entre repos y documentación auto-sincronizada, con navegación del sitio en inglés y español. Los artículos wiki usan las traducciones al español disponibles y muestran su idioma de origen.
+Este repositorio alimenta **[cybergems.org](https://cybergems.org)** — la página de inicio oficial de la suite. Muestra las apps publicadas, las páginas de detalle por app, un changelog agregado entre repos, un blog práctico bilingüe y documentación auto-sincronizada, con navegación del sitio en inglés y español. Los artículos wiki usan las traducciones al español disponibles y muestran su idioma de origen.
 
 🌐 **Sitio en vivo:** [cybergems.org](https://cybergems.org) &nbsp;|&nbsp; 👨‍💻 **Org:** [github.com/CyberGems](https://github.com/CyberGems) &nbsp;|&nbsp; 📦 **Repo del perfil:** [CyberGems/CyberGems](https://github.com/CyberGems/CyberGems)
 
@@ -41,6 +41,7 @@ Este repositorio alimenta **[cybergems.org](https://cybergems.org)** — la pág
 | **Inicio** | `/` (EN) · `/es/` (ES) | Vitrina del planeta, cuadrícula de la suite buscable con filtros por tarea, principios y enlaces de descarga |
 | **Páginas de app** | `/apps/[slug]` · `/es/apps/[slug]` | Seis destacados principales, funciones y casos de uso expandibles, explicaciones conceptuales o capturas opcionales, enlaces de descarga y documentación |
 | **Changelog** | `/changelog` · `/es/changelog` | Últimas versiones agregadas desde GitHub Releases de toda la suite |
+| **Blog** | `/blog` · `/es/blog` | Guías prácticas bilingües con schema de artículo, tiempo de lectura, guías relacionadas y llamadas a la acción de CyberPaste |
 | **Docs** | `/docs` · `/docs/[app]` · `/es/docs/...` | Guías wiki sincronizadas en tiempo de compilación, con menú móvil plegable, barra lateral de escritorio y etiquetas de idioma del artículo |
 
 La página de inicio presenta un planeta circular recortado con resplandor atmosférico, etiquetas de apps y barridos de luz cian/violeta a lo largo de su borde. Una pista giratoria y unos iconos contrarrotatorios comparten el centro del planeta, con una separación fija respecto a su radio adaptable. Los ángulos se calculan a partir del número de apps publicadas, manteniendo los iconos erguidos y uniformemente espaciados sin rutas de movimiento CSS. Las preferencias de movimiento reducido muestran una disposición estática.
@@ -68,7 +69,7 @@ Todas las páginas son estáticas, amigables con SEO y se sirven desde un domini
 * **Framework:** [Astro 5](https://astro.build) con enrutado basado en archivos
 * **Estilos:** [Tailwind CSS v4](https://tailwindcss.com) vía `@tailwindcss/vite`, con controles daisyUI 5 prefijados y el tema oscuro personalizado de CyberGems
 * **Lenguaje:** TypeScript (`astro.config.mjs`, `src/data/*`, `src/components/*`)
-* **Markdown:** [`marked`](https://github.com/markedjs/marked) para el renderizado de wikis
+* **Markdown:** [`marked`](https://github.com/markedjs/marked) para el renderizado de wikis y colecciones de contenido de Astro para los artículos del blog
 * **Alojamiento:** GitHub Pages (dominio propio `cybergems.org`), también compatible con Cloudflare Pages
 
 ---
@@ -91,12 +92,14 @@ Todas las páginas son estáticas, amigables con SEO y se sirven desde un domini
 │   │   ├── apps/             # un JSON por app — editable en el CMS (/admin)
 │   │   ├── apps.ts           # tipos + loader para los archivos JSON
 │   │   ├── ui.json           # cadenas de UI compartidas (EN/ES) — editables en el CMS
+│   ├── content/blog/         # artículos Markdown bilingües (EN/ES)
 │   ├── admin/                # public/admin — panel Sveltia CMS
 │   └── pages/
 │       ├── index.astro       # → /
 │       ├── es/index.astro    # → /es/
 │       ├── apps/[slug].astro # → /apps/* + /es/apps/*
 │       ├── changelog.astro   # → /changelog + /es/changelog
+│       ├── blog/             # → /blog + /es/blog rutas de artículos
 │       └── docs/             # → /docs + /docs/[app]
 ├── astro.config.mjs          # site: https://cybergems.org
 └── .github/workflows/deploy.yml
@@ -110,7 +113,8 @@ Todas las páginas son estáticas, amigables con SEO y se sirven desde un domini
 * **Publicación:** toda app pública debe definir explícitamente `published: true`. Si falta o es false, se considera borrador. El CMS define las entradas nuevas como false por defecto. Los archivos fuente de borradores permanecen disponibles para edición, mientras que las páginas de app, la documentación, la navegación, los releases, las imágenes sociales, los activos wiki generados, los iconos de app y `suite.json` los excluyen. `npm run build` audita la salida completa en busca de referencias a borradores antes del despliegue.
 * **`src/data/catalog.ts`** define las etiquetas de tarea y los grupos de descubrimiento de las apps publicadas. Actualiza este mapeo de presentación al añadir una app.
 * **`src/data/ui.json`** — cadenas de UI compartidas para navegación, encabezado, secciones y pie de página (`en` / `es`), editables en el CMS.
-* **`src/pages/`** — `/` (inglés) y `/es/` (español), más `/apps/[slug]` páginas por app en ambos idiomas, más `changelog` y `docs`.
+* **`src/content/blog/`** — un archivo Markdown por artículo e idioma, con título, descripción, categoría, fechas, tiempo de lectura y palabras clave. La compilación verifica la estructura bilingüe, los enlaces internos, el schema, los canónicals, `hreflang`, las llamadas a la acción y la cobertura del sitemap.
+* **`src/pages/`** — `/` (inglés) y `/es/` (español), más `/apps/[slug]` páginas por app en ambos idiomas, más `blog`, `changelog` y `docs`.
 * **`public/screenshots/`** contiene capturas estáticas opcionales. Se usa una explicación conceptual configurada hasta que se aporte una captura real.
 * **Capturas:** las parejas EN/ES viven en `public/screenshots/<slug>/` y mantienen la misma escala, tamaño y disposición en ambos idiomas.
 * **`wikis/` + `public/wikis/`** — generados; no editar a mano (ver abajo).
