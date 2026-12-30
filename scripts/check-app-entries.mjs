@@ -142,9 +142,9 @@ function accentTintCount(appDir, appName) {
 }
 
 function featureOf(entry, claim) {
-  // Numbered claims appear in the features list or in the highlights, depending
-  // on the entry. Both are prose the page renders, so both are checked.
-  for (const section of [entry.features ?? [], entry.highlights ?? []]) {
+  // This probe reads app HEAD: prefer a matching development claim to its
+  // released counterpart, which may intentionally describe an older build.
+  for (const section of [entry.developmentFeatures ?? [], entry.features ?? [], entry.highlights ?? []]) {
     for (const item of section) {
       const text = typeof item === 'string' ? item : item.en ?? item.text?.en;
       if (text && claim.test(text)) return { en: text };

@@ -990,6 +990,98 @@ test('app pages show platform chips in the header and stack, license below', asy
   }
 });
 
+test('development features are separate from the current download in both locales', async ({ page }) => {
+  const appsWithDevelopment = [
+    ['cybermanager', 'eight accent tints', 'ocho tintes de acento', 'ten accent tints', 'diez tintes de acento'],
+  ];
+  for (const [locale, prefix] of [['en', ''], ['es', '/es']]) {
+    for (const [slug, stableEn, stableEs, devEn, devEs] of appsWithDevelopment) {
+      await page.goto(`${prefix}/apps/${slug}/`);
+      const spanish = locale === 'es';
+      const released = page.locator('[data-released-features]');
+      const development = page.getByRole('region', { name: spanish ? 'En desarrollo' : 'In development' });
+      const stable = spanish ? stableEs : stableEn;
+      const upcoming = spanish ? devEs : devEn;
+      if (stable) await expect(released).toContainText(stable);
+      await expect(released).not.toContainText(upcoming);
+      await expect(development).toBeVisible();
+      await expect(development).toContainText(upcoming);
+      await expect(development).toContainText(spanish ? 'No incluidas en la descarga actual.' : 'Not included in the current download.');
+
+      const download = page.locator('[data-download-modal-open]').first();
+      await expect(download).toHaveAttribute('data-download-version', /^v?\d+\.\d+\.\d+$/);
+      const version = await download.getAttribute('data-download-version');
+      const href = await download.getAttribute('href');
+      expect(new URL(href).pathname.split('/').some(segment => segment.replace(/^v/, '') === version.replace(/^v/, ''))).toBe(true);
+    }
+  }
+});
+
+test('CyberPaste shows released tints and version-neutral global shortcut guidance', async ({ page }) => {
+  for (const [prefix, spanish] of [['', false], ['/es', true]]) {
+    await page.goto(`${prefix}/apps/cyberpaste/`);
+    const article = page.locator('article');
+    const released = page.locator('[data-released-features]');
+    await expect(released).toContainText(spanish ? 'diez tintes de acento' : 'ten accent tints');
+    await expect(released).not.toContainText(spanish ? 'siete tintes de acento' : 'seven accent tints');
+    await expect(page.getByRole('region', { name: spanish ? 'En desarrollo' : 'In development' })).toHaveCount(0);
+    await expect(article).toContainText(spanish
+      ? 'Abre el historial con el atajo global que aparece en Configuración → General'
+      : 'Open your clipboard history with the global shortcut shown in Settings → General');
+    await expect(article).toContainText(spanish
+      ? 'Usa el atajo global de Configuración → General desde cualquier aplicación'
+      : 'Use the global shortcut from Settings → General in any app');
+    await expect(released).toContainText(spanish
+      ? 'el atajo de la ventana se configura en Configuración → General, Shift+M alterna la vista'
+      : 'the window shortcut is configured in Settings → General, Shift+M toggles view');
+    await expect(article).not.toContainText(/Alt\+Shift\+P|Ctrl\+Shift\+V/);
+
+    const download = page.locator('[data-download-modal-open]').first();
+    await expect(download).toHaveAttribute('data-download-version', /^v?\d+\.\d+\.\d+$/);
+    const version = await download.getAttribute('data-download-version');
+    const [major, minor] = version.replace(/^v/, '').split('.').map(Number);
+    expect(major > 1 || (major === 1 && minor >= 37), 'ten accent tints require CyberPaste 1.37.0 or later').toBe(true);
+    const href = await download.getAttribute('href');
+    expect(new URL(href).pathname.split('/').some(segment => segment.replace(/^v/, '') === version.replace(/^v/, ''))).toBe(true);
+  }
+});
+
+test('CyberSnap searchable shortcuts are released from v1.30.0 onward', async ({ page }) => {
+  for (const [prefix, spanish] of [['', false], ['/es', true]]) {
+    await page.goto(`${prefix}/apps/cybersnap/`);
+    const released = page.locator('[data-released-features]');
+    await expect(released).toContainText(spanish ? 'Ventana de Atajos de teclado con búsqueda' : 'Searchable Keyboard Shortcuts window');
+    await expect(page.getByRole('region', { name: spanish ? 'En desarrollo' : 'In development' })).toHaveCount(0);
+
+    const download = page.locator('[data-download-modal-open]').first();
+    await expect(download).toHaveAttribute('data-download-version', /^v?\d+\.\d+\.\d+$/);
+    const version = await download.getAttribute('data-download-version');
+    const [major, minor] = version.replace(/^v/, '').split('.').map(Number);
+    expect(major > 1 || (major === 1 && minor >= 30), 'searchable shortcuts require CyberSnap 1.30.0 or later').toBe(true);
+    const href = await download.getAttribute('href');
+    expect(new URL(href).pathname.split('/').some(segment => segment.replace(/^v/, '') === version.replace(/^v/, ''))).toBe(true);
+  }
+});
+
+test('CyberWall released palette matches the unified picker from v2.8.0 onward', async ({ page }) => {
+  for (const [prefix, spanish] of [['', false], ['/es', true]]) {
+    await page.goto(`${prefix}/apps/cyberwall/`);
+    const released = page.locator('[data-released-features]');
+    const palette = released.getByText(spanish ? /diez tintes de acento/ : /ten accent tints/);
+    await expect(palette).toContainText(spanish ? 'Fucsia, Rosa, Rojo, Coral' : 'Pink, Rose, Red, Coral');
+    await expect(palette).not.toContainText(spanish ? 'Verde azulado' : 'Teal');
+    await expect(page.getByRole('region', { name: spanish ? 'En desarrollo' : 'In development' })).toHaveCount(0);
+
+    const download = page.locator('[data-download-modal-open]').first();
+    await expect(download).toHaveAttribute('data-download-version', /^v?\d+\.\d+\.\d+$/);
+    const version = await download.getAttribute('data-download-version');
+    const [major, minor] = version.replace(/^v/, '').split('.').map(Number);
+    expect(major > 2 || (major === 2 && minor >= 8), 'unified palette requires CyberWall 2.8.0 or later').toBe(true);
+    const href = await download.getAttribute('href');
+    expect(new URL(href).pathname.split('/').some(segment => segment.replace(/^v/, '') === version.replace(/^v/, ''))).toBe(true);
+  }
+});
+
 test('JSON-LD exposes features, screenshots and versions', async ({ page }) => {
   const collect = async () => {
     const scripts = await page.locator('script[type="application/ld+json"]').allTextContents();

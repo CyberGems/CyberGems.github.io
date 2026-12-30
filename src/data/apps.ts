@@ -58,6 +58,8 @@ export interface CyberApp {
   bannerTitleAccent?: string;
   description: LocalizedText;
   features: LocalizedText[];
+  /** Features on the development branch, not included in the current download. */
+  developmentFeatures?: LocalizedText[];
   repo: string;
   /** GitHub wiki URL (empty string if the repo has no wiki) */
   wiki: string;
