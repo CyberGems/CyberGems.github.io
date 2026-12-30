@@ -247,6 +247,20 @@
     },
     {
       "file": {
+        "en": "/screenshots/cyberviewer/youtube-en.webp",
+        "es": "/screenshots/cyberviewer/youtube-es.webp"
+      },
+      "alt": {
+        "en": "CyberViewer playing an embedded YouTube video in its sandboxed player tab with the compact dock bar below",
+        "es": "CyberViewer reproduciendo un video de YouTube incrustado en una pestaña aislada con la barra compacta inferior"
+      },
+      "caption": {
+        "en": "Built-in YouTube playback inside an isolated view alongside local photo tabs, with quick link copy, open-in-YouTube and fullscreen controls.",
+        "es": "Reproducción de YouTube integrada en una vista aislada junto a tus pestañas locales, con controles para copiar enlace, abrir en YouTube y pantalla completa."
+      }
+    },
+    {
+      "file": {
         "en": "/screenshots/cyberviewer/settings-search-en.webp",
         "es": "/screenshots/cyberviewer/settings-search-es.webp"
       },
