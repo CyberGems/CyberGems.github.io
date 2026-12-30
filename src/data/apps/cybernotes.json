@@ -286,12 +286,12 @@
     "es": "/screenshots/cybernotes/main-es.webp"
   },
   "screenshotAlt": {
-    "en": "CyberNotes main window with colorful folders, note list, formatting toolbar and open welcome note",
-    "es": "Ventana principal de CyberNotes con carpetas de colores, lista de notas, barra de formato y nota de bienvenida abierta"
+    "en": "CyberNotes main window with six colorful folders, populated note list, three open tabs, formatting toolbar and formatted release plan note",
+    "es": "Ventana principal de CyberNotes con seis carpetas de colores, lista de notas poblada, tres pestañas abiertas, barra de formato y nota de plan de lanzamiento"
   },
   "screenshotCaption": {
-    "en": "Three-column dark workspace with colorful folders, favorites, rich formatting toolbar and an open welcome note.",
-    "es": "Espacio de tres columnas en tema oscuro con carpetas de colores, favoritas, barra de formato enriquecido y nota de bienvenida abierta."
+    "en": "Three-column dark workspace with six colorful folders, pinned favorites, multiple tabs, rich formatting toolbar and code blocks.",
+    "es": "Espacio de tres columnas en tema oscuro con seis carpetas de colores, favoritas fijadas, varias pestañas, barra de formato enriquecido y bloques de código."
   },
   "gallery": [
     {
@@ -301,12 +301,27 @@
       },
       "theme": "light",
       "alt": {
-        "en": "CyberNotes main window in Light theme with colorful folders, note list, formatting toolbar and open welcome note",
-        "es": "Ventana principal de CyberNotes en tema Claro con carpetas de colores, lista de notas, barra de formato y nota de bienvenida abierta"
+        "en": "CyberNotes main window in Light theme with six colorful folders, populated note list, three open tabs, formatting toolbar and formatted release plan note",
+        "es": "Ventana principal de CyberNotes en tema Claro con seis carpetas de colores, lista de notas poblada, tres pestañas abiertas, barra de formato y nota de plan de lanzamiento"
       },
       "caption": {
-        "en": "Three-column Light theme workspace with colorful folders, favorites, rich formatting toolbar and an open welcome note.",
-        "es": "Espacio de tres columnas en tema Claro con carpetas de colores, favoritas, barra de formato enriquecido y nota de bienvenida abierta."
+        "en": "Three-column Light theme workspace with six colorful folders, pinned favorites, multiple tabs, rich formatting toolbar and code blocks.",
+        "es": "Espacio de tres columnas en tema Claro con seis carpetas de colores, favoritas fijadas, varias pestañas, barra de formato enriquecido y bloques de código."
+      }
+    },
+    {
+      "file": {
+        "en": "/screenshots/cybernotes/sidebar-collapsed-en.webp",
+        "es": "/screenshots/cybernotes/sidebar-collapsed-es.webp"
+      },
+      "theme": "dark",
+      "alt": {
+        "en": "CyberNotes main window with the left sidebar collapsed into a compact icon rail to widen the note list and editor",
+        "es": "Ventana principal de CyberNotes con la barra lateral izquierda colapsada en un riel compacto de iconos"
+      },
+      "caption": {
+        "en": "Collapse the sidebar (Alt+I) into an icon rail to give notes and code blocks more horizontal space.",
+        "es": "Colapsa la barra lateral (Alt+I) en un riel de iconos para dar más espacio horizontal a las notas y bloques de código."
       }
     },
     {
@@ -315,12 +330,72 @@
         "es": "/screenshots/cybernotes/floating-note-es.webp"
       },
       "alt": {
-        "en": "Four CyberNotes floating sticky notes in neon cyan, cyber yellow, midnight purple and matrix green above a blurred workspace",
-        "es": "Cuatro notas flotantes de CyberNotes en cian neón, amarillo cyber, púrpura medianoche y verde matrix sobre el espacio difuminado"
+        "en": "Four CyberNotes floating sticky notes in neon cyan, cyber yellow, midnight purple and matrix green over a desktop scene",
+        "es": "Cuatro notas flotantes de CyberNotes en cian neón, amarillo cyber, púrpura medianoche y verde matrix sobre un fondo de escritorio"
       },
       "caption": {
-        "en": "Always-on-top floating sticky notes in customizable colors keep checklists, shortcuts, code snippets and quotes visible above any window.",
-        "es": "Las notas flotantes siempre visibles en colores personalizables mantienen listas, atajos, fragmentos de código y citas a la vista sobre cualquier ventana."
+        "en": "Always-on-top floating sticky notes in customizable colors keep checklists, shortcuts, backup snippets and design notes visible above any window.",
+        "es": "Las notas flotantes siempre visibles en colores personalizables mantienen listas, atajos, fragmentos de respaldo y notas de diseño a la vista sobre cualquier ventana."
+      }
+    },
+    {
+      "file": {
+        "en": "/screenshots/cybernotes/video-note-en.webp",
+        "es": "/screenshots/cybernotes/video-note-es.webp"
+      },
+      "theme": "dark",
+      "alt": {
+        "en": "CyberNotes editor displaying a note with an embedded 16:9 video preview card, play button and chapter notes",
+        "es": "Editor de CyberNotes mostrando una nota con tarjeta de vista previa de video 16:9, botón de reproducción y notas por capítulo"
+      },
+      "caption": {
+        "en": "Embed videos as privacy-friendly preview cards that load the player only when you click play.",
+        "es": "Incrusta videos como tarjetas de vista previa respetuosas con la privacidad que cargan el reproductor solo al pulsar reproducir."
+      }
+    },
+    {
+      "file": {
+        "en": "/screenshots/cybernotes/emoji-panel-en.webp",
+        "es": "/screenshots/cybernotes/emoji-panel-es.webp"
+      },
+      "theme": "dark",
+      "alt": {
+        "en": "CyberNotes searchable Emoji Picker dialog showing category tabs, skin-tone toggle and a populated Unicode emoji grid",
+        "es": "Selector de emojis de CyberNotes con pestañas por categoría, selector de tono de piel y cuadrícula de emojis Unicode"
+      },
+      "caption": {
+        "en": "Search Unicode emojis by category and localized name, toggle skin tones and insert one or several in a batch.",
+        "es": "Busca emojis Unicode por categoría y nombre localizado, cambia tonos de piel e inserta uno o varios en lote."
+      }
+    },
+    {
+      "file": {
+        "en": "/screenshots/cybernotes/lock-screen-en.webp",
+        "es": "/screenshots/cybernotes/lock-screen-es.webp"
+      },
+      "theme": "dark",
+      "alt": {
+        "en": "CyberNotes Lock Screen with brand icon halo, greeting, password input and Unlock button",
+        "es": "Pantalla de bloqueo de CyberNotes con halo del icono de marca, saludo, campo de contraseña y botón Desbloquear"
+      },
+      "caption": {
+        "en": "Optional master password or PIN access lock with auto-lock timer, privacy shield and offline recovery code.",
+        "es": "Bloqueo opcional de acceso con contraseña maestra o PIN, temporizador automático, escudo de privacidad y código de recuperación local."
+      }
+    },
+    {
+      "file": {
+        "en": "/screenshots/cybernotes/appearance-en.webp",
+        "es": "/screenshots/cybernotes/appearance-es.webp"
+      },
+      "theme": "dark",
+      "alt": {
+        "en": "CyberNotes Settings drawer on the Appearance tab showing CyberNotes, Gray and Light theme previews and eleven accent color swatches",
+        "es": "Cajón de Configuración de CyberNotes en la pestaña Apariencia con vistas previas de temas CyberNotes, Gris y Claro y once muestras de color de acento"
+      },
+      "caption": {
+        "en": "Settings Appearance tab with theme preview cards, eleven accent colors, intensity, custom background and toolbar preferences.",
+        "es": "Pestaña Apariencia en Configuración con tarjetas de vista previa de tema, once colores de acento, intensidad, fondo personalizado y preferencias de la barra."
       }
     },
     {
