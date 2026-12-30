@@ -61,7 +61,7 @@
       ]
     },
     "cyberpaste": {
-      "preset": "single",
+      "preset": "compact",
       "split": false,
       "appIcon": "public/icons/apps/cyberpaste.png",
       "slots": [
