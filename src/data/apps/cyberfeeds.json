@@ -319,12 +319,12 @@
     "es": "/screenshots/cyberfeeds/main-es.webp"
   },
   "screenshotAlt": {
-    "en": "CyberFeeds three-panel window showing folder groups, colorful source icons with unread badges, five open tabs and a hero photograph in the reader",
-    "es": "Ventana de tres paneles de CyberFeeds con grupos de carpetas, iconos de fuentes a color con insignias de no leídos, cinco pestañas abiertas y fotografía hero en el lector"
+    "en": "CyberFeeds three-panel window over a desktop wallpaper showing folders, colorful vector feed icons with unread counts, editorial photography cards with a Video badge, five open tabs and an illustrated article in the reader",
+    "es": "Ventana de tres paneles de CyberFeeds sobre un fondo de escritorio con carpetas, iconos vectoriales a color con contadores, tarjetas con fotografía editorial e insignia Video, cinco pestañas abiertas y un artículo ilustrado en el lector"
   },
   "screenshotCaption": {
-    "en": "Three-panel dark view with folder groups, colorful source icons, open reader tabs and an illustrated article open in the reader.",
-    "es": "Vista oscura de tres paneles con grupos de carpetas, iconos de fuentes a color, pestañas abiertas y un artículo ilustrado abierto en el lector."
+    "en": "Three-panel dark workspace with folders, vector publication icons, editorial photography thumbnails, a Video badge, five open tabs and a full illustrated article.",
+    "es": "Espacio oscuro de tres paneles con carpetas, iconos vectoriales de publicaciones, miniaturas editoriales, insignia Video, cinco pestañas abiertas y un artículo ilustrado completo."
   },
   "gallery": [
     {
@@ -334,12 +334,12 @@
       },
       "theme": "light",
       "alt": {
-        "en": "CyberFeeds three-panel window in Light theme showing folder groups, colorful source icons with unread badges, five open tabs and a hero photograph in the reader",
-        "es": "Ventana de tres paneles de CyberFeeds en tema Claro con grupos de carpetas, iconos de fuentes a color con insignias de no leídos, cinco pestañas abiertas y fotografía hero en el lector"
+        "en": "CyberFeeds three-panel window in Light theme over a desktop wallpaper showing folders, colorful vector feed icons, editorial photography cards with a Video badge, five open tabs and an illustrated article in the reader",
+        "es": "Ventana de tres paneles de CyberFeeds en tema Claro sobre un fondo de escritorio con carpetas, iconos vectoriales a color, tarjetas con fotografía editorial e insignia Video, cinco pestañas abiertas y un artículo ilustrado en el lector"
       },
       "caption": {
-        "en": "Three-panel Light theme view with folder groups, colorful source icons, open reader tabs and an illustrated article open in the reader.",
-        "es": "Vista en tema Claro de tres paneles con grupos de carpetas, iconos de fuentes a color, pestañas abiertas y un artículo ilustrado abierto en el lector."
+        "en": "Three-panel Light theme workspace with crisp warm surfaces, colorful publication icons, editorial photography cards, five open tabs and the full illustrated article.",
+        "es": "Espacio en tema Claro de tres paneles con superficies cálidas y nítidas, iconos a color, tarjetas con fotografía editorial, cinco pestañas abiertas y el artículo ilustrado completo."
       }
     },
     {
@@ -348,12 +348,40 @@
         "es": "/screenshots/cyberfeeds/welcome-es.webp"
       },
       "alt": {
-        "en": "CyberFeeds three-panel window with hero-image article card, folder groups and Reading Space welcome overview",
-        "es": "Ventana de tres paneles de CyberFeeds con tarjeta de artículo con portada, grupos de carpetas y panel de bienvenida Su espacio de lectura"
+        "en": "CyberFeeds three-panel window with editorial photography article cards, a Video badge, folder groups and the Reading Space overview",
+        "es": "Ventana de tres paneles de CyberFeeds con tarjetas de fotografía editorial, insignia Video, grupos de carpetas y el panel Espacio de lectura"
       },
       "caption": {
-        "en": "Article list with a hero preview alongside the Reading Space overview showing pending counts and keyboard shortcuts.",
-        "es": "Lista de artículos con portada destacada junto al panel de bienvenida Su espacio de lectura con resumen de pendientes y atajos rápidos."
+        "en": "Article list with editorial photography thumbnails and a Video badge alongside the Reading Space overview showing pending counts and keyboard shortcuts.",
+        "es": "Lista de artículos con miniaturas editoriales e insignia Video junto al panel de bienvenida Espacio de lectura con resumen de pendientes y atajos rápidos."
+      }
+    },
+    {
+      "file": {
+        "en": "/screenshots/cyberfeeds/two-panel-en.webp",
+        "es": "/screenshots/cyberfeeds/two-panel-es.webp"
+      },
+      "alt": {
+        "en": "CyberFeeds two-panel layout hiding the folders sidebar to show the article list beside the Chromatic Optics illustrated article",
+        "es": "Vista de dos paneles de CyberFeeds que oculta la barra de carpetas para mostrar la lista de artículos junto al artículo ilustrado Óptica cromática"
+      },
+      "caption": {
+        "en": "Two-panel layout hiding the folders sidebar for a calmer split between the article list and the active reader.",
+        "es": "Disposición de dos paneles que oculta la barra de carpetas para ofrecer una división más limpia entre la lista y el lector."
+      }
+    },
+    {
+      "file": {
+        "en": "/screenshots/cyberfeeds/horizontal-split-en.webp",
+        "es": "/screenshots/cyberfeeds/horizontal-split-es.webp"
+      },
+      "alt": {
+        "en": "CyberFeeds horizontal-split layout showing the folders sidebar on the left, article list on top and Audio Workbench article below",
+        "es": "Vista de división horizontal de CyberFeeds con la barra de carpetas a la izquierda, la lista de artículos arriba y el artículo Taller de Audio abajo"
+      },
+      "caption": {
+        "en": "Horizontal-split layout keeping folders on the left while stacking the article list above the reader.",
+        "es": "Disposición de división horizontal que conserva las carpetas a la izquierda y apila la lista de artículos sobre el lector."
       }
     },
     {
@@ -362,12 +390,68 @@
         "es": "/screenshots/cyberfeeds/reader-es.webp"
       },
       "alt": {
-        "en": "CyberFeeds distraction-free single-panel Focus Reader view with toolbar and clean article typography",
-        "es": "Vista de lector enfocado en un solo panel de CyberFeeds con barra de lectura limpia y tipografía clara"
+        "en": "CyberFeeds distraction-free single-panel Focus Reader view with toolbar, hero desk-lighting photograph and clean article typography",
+        "es": "Vista de lector enfocado en un solo panel de CyberFeeds con barra de lectura limpia, fotografía editorial destacada y tipografía clara"
       },
       "caption": {
-        "en": "Distraction-free single-panel Focus Reader hiding the sidebar and article list for focused reading.",
-        "es": "Modo de lectura enfocada en un solo panel que oculta la barra lateral y la lista de artículos."
+        "en": "Distraction-free single-panel Focus Reader hiding the sidebar and article list to give the hero photograph and article prose full width.",
+        "es": "Modo de lectura enfocada en un solo panel que oculta la barra lateral y la lista de artículos para dar protagonismo a la fotografía y el texto."
+      }
+    },
+    {
+      "file": {
+        "en": "/screenshots/cyberfeeds/youtube-video-en.webp",
+        "es": "/screenshots/cyberfeeds/youtube-video-es.webp"
+      },
+      "alt": {
+        "en": "CyberFeeds reader open on a YouTube coastal lighthouse documentary showing the red Play overlay, chapter timestamps and YouTube toolbar toggle",
+        "es": "Lector de CyberFeeds abierto en un documental de YouTube sobre un faro costero con botón rojo de reproducción, capítulos y control de YouTube en la barra"
+      },
+      "caption": {
+        "en": "YouTube video article preview with inline play overlay, chapter timestamps and in-app playback toggle alongside the Video badge in the list.",
+        "es": "Vista previa de artículo con video de YouTube, botón de reproducción integrado, capítulos y control de reproducción en la app junto a la insignia Video."
+      }
+    },
+    {
+      "file": {
+        "en": "/screenshots/cyberfeeds/notifications-en.webp",
+        "es": "/screenshots/cyberfeeds/notifications-es.webp"
+      },
+      "alt": {
+        "en": "CyberFeeds desktop notification stack anchored bottom-right above the Windows 11 taskbar with two detailed editorial photo cards and action buttons",
+        "es": "Pila de notificaciones de escritorio de CyberFeeds anclada abajo a la derecha sobre la barra de tareas con dos tarjetas ilustradas y botones de acción"
+      },
+      "caption": {
+        "en": "Custom desktop notification stack displaying two detailed photo cards with feed icons and quick action buttons above the taskbar.",
+        "es": "Ventana personalizada de notificaciones con dos tarjetas detalladas con fotografía, iconos de fuente y acciones rápidas sobre la barra de tareas."
+      }
+    },
+    {
+      "file": {
+        "en": "/screenshots/cyberfeeds/notifications-sizes-en.webp",
+        "es": "/screenshots/cyberfeeds/notifications-sizes-es.webp"
+      },
+      "alt": {
+        "en": "Side-by-side comparison of CyberFeeds notification stacks showing narrow 360px width at 90% scale with compact icon actions next to wide 560px width at 110% scale with labeled actions",
+        "es": "Comparativa de notificaciones de CyberFeeds mostrando ancho estrecho de 360 px al 90 % con botones compactos junto a ancho amplio de 560 px al 110 % con botones etiquetados"
+      },
+      "caption": {
+        "en": "Configurable popup width and scale: narrow 360 px at 90% with compact icon actions beside wide 560 px at 110% with full labeled buttons.",
+        "es": "Ancho y escala configurables: 360 px al 90 % con iconos compactos junto a 560 px al 110 % con botones completos etiquetados."
+      }
+    },
+    {
+      "file": {
+        "en": "/screenshots/cyberfeeds/shortcuts-en.webp",
+        "es": "/screenshots/cyberfeeds/shortcuts-es.webp"
+      },
+      "alt": {
+        "en": "CyberFeeds searchable keyboard shortcuts reference dialog opened over the dimmed three-panel editorial reader",
+        "es": "Diálogo de referencia de atajos de teclado con búsqueda de CyberFeeds abierto sobre el lector editorial de tres paneles"
+      },
+      "caption": {
+        "en": "Searchable keyboard shortcuts sheet (Ctrl+/) grouping window, tab, article list and reader bindings in one clean modal.",
+        "es": "Hoja de atajos de teclado con búsqueda (Ctrl+/) que agrupa combinaciones de ventana, pestañas, lista y lector en un diálogo limpio."
       }
     },
     {
@@ -376,12 +460,12 @@
         "es": "/screenshots/cyberfeeds/settings-es.webp"
       },
       "alt": {
-        "en": "CyberFeeds Settings dialog showing the Appearance tab with theme previews, accent swatches, layout choices and reading size controls",
-        "es": "Diálogo de Configuración de CyberFeeds con la pestaña Apariencia, vistas previas de tema, muestras de acento, opciones de diseño y controles de tamaño de lectura"
+        "en": "CyberFeeds Settings dialog showing the Appearance tab with theme previews, ten accent swatches, layout choices and reading size controls",
+        "es": "Diálogo de Configuración de CyberFeeds con la pestaña Apariencia, vistas previas de tema, diez muestras de acento, opciones de diseño y controles de tamaño de lectura"
       },
       "caption": {
-        "en": "Settings dialog on the Appearance tab: theme previews, accent swatches, layout options and reading text sizes in the dark theme.",
-        "es": "Diálogo de Configuración en la pestaña Apariencia: vistas previas de tema, muestras de acento, opciones de diseño y tamaños de texto de lectura en tema oscuro."
+        "en": "Settings dialog on the Appearance tab: live theme previews, ten accent swatches, layout selector and interface scale in the dark theme.",
+        "es": "Diálogo de Configuración en la pestaña Apariencia: vistas previas de tema, diez muestras de acento, selector de diseño y escala de interfaz en tema oscuro."
       }
     }
   ]
