@@ -46,7 +46,7 @@ const breadcrumbLd = {
   <SuiteHeader>
     <div class="mx-auto max-w-3xl text-center">
       <span class="cg-badge cg-badge-outline mb-4">{t.eyebrow}</span>
-      <h1 class="text-gradient brand-glow">{t.title}</h1>
+      <h1 class="blog-title text-base-content">{t.title}</h1>
       <p class="mt-4 text-balance text-base-content/70 sm:text-lg">{t.subtitle}</p>
     </div>
   </SuiteHeader>
@@ -64,3 +64,10 @@ const breadcrumbLd = {
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .blog-title {
+    line-height: 1.15;
+    padding-bottom: 0.12em;
+  }
+</style>

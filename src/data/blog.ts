@@ -43,8 +43,8 @@ export const blogCopy = {
   en: {
     title: 'Blog',
     metaTitle: 'Blog — CyberGems',
-    metaDescription: 'Practical Windows guides for clipboard history, productivity, OCR, privacy, and getting more from CyberPaste.',
-    subtitle: 'Practical answers for everyday Windows work, with a focus on clipboard history, local privacy, and getting more from CyberPaste.',
+    metaDescription: 'Practical Windows guides for productivity, privacy, clipboard history, OCR, and getting more from the CyberGems suite.',
+    subtitle: 'Practical answers for everyday Windows work, from clipboard history and productivity to privacy and the CyberGems apps.',
     eyebrow: 'CyberGems guides',
     featured: 'Featured guide',
     allGuides: 'All guides',
@@ -63,8 +63,8 @@ export const blogCopy = {
   es: {
     title: 'Blog',
     metaTitle: 'Blog — CyberGems',
-    metaDescription: 'Guías prácticas de Windows sobre historial del portapapeles, productividad, OCR, privacidad y CyberPaste.',
-    subtitle: 'Respuestas prácticas para el trabajo diario en Windows, centradas en el historial del portapapeles, la privacidad local y CyberPaste.',
+    metaDescription: 'Guías prácticas de Windows sobre productividad, privacidad, historial del portapapeles, OCR y la suite CyberGems.',
+    subtitle: 'Respuestas prácticas para el trabajo diario en Windows, desde el historial del portapapeles y la productividad hasta la privacidad y las aplicaciones CyberGems.',
     eyebrow: 'Guías CyberGems',
     featured: 'Guía destacada',
     allGuides: 'Todas las guías',
