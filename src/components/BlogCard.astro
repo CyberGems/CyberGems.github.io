@@ -11,33 +11,45 @@ interface Props {
 const { post, lang, featured = false } = Astro.props;
 const t = blogCopy[lang];
 const href = blogPath(post.slug, lang);
+const appName = blogAppText(post.data.app, lang).name;
+const appIcon = blogAppText(post.data.app, lang).icon;
 ---
 
-<article class:list={['card group flex min-w-0 flex-col p-5 transition-colors hover:border-[var(--border-strong)] sm:p-6', featured && 'sm:col-span-2']}>
-  <img
-    src={post.data.image}
-    alt={post.data.imageAlt}
-    width="1600"
-    height="900"
-    loading="lazy"
-    decoding="async"
-    data-blog-card-image
-    class="mb-5 aspect-video w-full rounded-xl object-cover"
-  />
-  <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
-    <span class="cg-badge cg-badge-soft cg-badge-accent">{blogCategoryLabel(post.data.category, lang)}</span>
-    <span class="cg-badge cg-badge-ghost">{blogAppText(post.data.app, lang).name}</span>
-    {featured && <span class="cg-badge cg-badge-outline">{t.featured}</span>}
-    <time datetime={post.data.published.toISOString()} class="text-base-content/60">{formatBlogDate(post.data.published, lang)}</time>
-  </div>
-  <h2 class:list={['mt-4 font-extrabold tracking-tight text-balance', featured ? 'text-2xl sm:text-3xl' : 'text-xl']}>
-    <a href={href} class="transition-colors group-hover:text-accent">{post.data.title}</a>
-  </h2>
-  <p class="mt-3 flex-1 text-sm leading-relaxed text-base-content/70">{post.data.description}</p>
-  <div class="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-base-300 pt-4 text-xs text-base-content/60">
-    <span>{t.minRead.replace('{count}', String(post.data.readingTime))}</span>
-    <a href={href} class="inline-flex min-h-8 items-center gap-1 font-semibold text-accent hover:underline">
-      {t.readArticle}<span aria-hidden="true">→</span>
-    </a>
+<article class:list={['card group flex min-w-0 flex-col overflow-hidden p-0 transition-colors hover:border-[var(--border-strong)]', featured && 'sm:col-span-2']}>
+  <a href={href} class="block shrink-0" aria-label={post.data.title}>
+    <img
+      src={post.data.image}
+      alt={post.data.imageAlt}
+      width="1600"
+      height="900"
+      loading="lazy"
+      decoding="async"
+      data-blog-card-image
+      class:list={[
+        'w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]',
+        featured ? 'aspect-[21/9] sm:aspect-[21/9]' : 'aspect-video',
+      ]}
+    />
+  </a>
+  <div class="flex flex-1 flex-col p-5 sm:p-6">
+    <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
+      <span class="cg-badge cg-badge-soft cg-badge-accent">{blogCategoryLabel(post.data.category, lang)}</span>
+      <span class="cg-badge cg-badge-ghost inline-flex items-center gap-1">
+        {appIcon && <img src={appIcon} alt="" width="14" height="14" class="size-3.5 object-contain" />}
+        {appName}
+      </span>
+      {featured && <span class="cg-badge cg-badge-outline">{t.featured}</span>}
+      <time datetime={post.data.published.toISOString()} class="text-base-content/60">{formatBlogDate(post.data.published, lang)}</time>
+    </div>
+    <h2 class:list={['mt-4 font-extrabold tracking-tight text-balance', featured ? 'text-2xl sm:text-3xl' : 'text-xl']}>
+      <a href={href} class="transition-colors group-hover:text-accent">{post.data.title}</a>
+    </h2>
+    <p class="mt-3 flex-1 text-sm leading-relaxed text-base-content/70">{post.data.description}</p>
+    <div class="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-base-300 pt-4 text-xs text-base-content/60">
+      <span>{t.minRead.replace('{count}', String(post.data.readingTime))}</span>
+      <a href={href} class="inline-flex min-h-8 items-center gap-1 font-semibold text-accent hover:underline">
+        {t.readArticle}<span aria-hidden="true">→</span>
+      </a>
+    </div>
   </div>
 </article>
