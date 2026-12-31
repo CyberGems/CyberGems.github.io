@@ -9,7 +9,7 @@ keywords:
   - Win+V alternatives
   - clipboard manager Windows
   - clipboard history app
-featured: false
+featured: true
 app: cyberpaste
 image: '/screenshots/cyberpaste/compact-sidebar-en.webp'
 imageAlt: 'CyberPaste COMPACT mode with a vertical folder sidebar and a populated clip list.'

@@ -11,8 +11,8 @@ keywords:
   - local clipboard history
 featured: false
 app: cyberpaste
-image: '/screenshots/cyberpaste/clip-detail-en.webp'
-imageAlt: 'CyberPaste local processing diagram showing SQLite WAL, on-device OCR and no cloud or accounts.'
+image: '/screenshots/cyberpaste/tray-menu-en.webp'
+imageAlt: 'CyberPaste system tray menu with status toggle, timed pause submenu, settings and lock options.'
 ---
 
 A clipboard manager handles a unusual kind of data: information you copied without necessarily intending to archive. That can include passwords, private messages, financial details, source code, and customer records.

@@ -11,8 +11,8 @@ keywords:
   - clipboard manager
 featured: false
 app: cyberpaste
-image: '/screenshots/cyberpaste/compact-en.webp'
-imageAlt: 'CyberPaste COMPACT mode showing a searchable list of recent clipboard items.'
+image: '/screenshots/cyberpaste/clip-detail-en.webp'
+imageAlt: 'CyberPaste standalone image viewer with zoom controls, OCR side drawer and quick copy actions.'
 ---
 
 Copying several pieces of text usually means repeating the same sequence: copy, paste, return to the source, copy the next item. Windows can keep recent copies for you, so the second pass is often unnecessary.

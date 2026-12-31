@@ -11,8 +11,8 @@ keywords:
   - gestor de portapapeles
 featured: false
 app: cyberpaste
-image: '/screenshots/cyberpaste/compact-es.webp'
-imageAlt: 'Modo COMPACT de CyberPaste con una lista buscable de elementos recientes del portapapeles.'
+image: '/screenshots/cyberpaste/clip-detail-es.webp'
+imageAlt: 'Visor de imágenes independiente de CyberPaste con controles de zoom, panel lateral OCR y copia rápida.'
 ---
 
 Copiar varias piezas de texto suele implicar repetir la misma secuencia: copiar, pegar, volver al origen y copiar el siguiente elemento. Windows puede conservar copias recientes, así que muchas veces no hace falta repetir el recorrido.
