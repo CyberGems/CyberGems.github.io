@@ -11,6 +11,8 @@ keywords:
   - Win+V
 featured: true
 app: cyberpaste
+image: '/screenshots/cyberpaste/main-en.webp'
+imageAlt: 'CyberPaste Full mode showing a populated clipboard history with text, code, images, links and files.'
 ---
 
 You copy a name, then a link, then a sentence. By the time you paste the sentence, the first two items are gone from the ordinary clipboard. **Clipboard history** is the feature that keeps recent copies available so you can choose one instead of copying everything again.

@@ -11,6 +11,8 @@ keywords:
   - gestor de portapapeles para programadores
 featured: false
 app: cyberpaste
+image: '/screenshots/cyberpaste/main-light-es.webp'
+imageAlt: 'Modo Full de CyberPaste en tema Claro con carpetas coloridas y clips reutilizables.'
 ---
 
 El texto reutilizable pierde valor cuando está disperso entre notas, chats antiguos y pestañas del navegador. Un gestor de portapapeles puede mantener cerca los fragmentos de código y las respuestas aprobadas que necesitas.

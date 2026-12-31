@@ -11,6 +11,8 @@ keywords:
   - local clipboard manager
 featured: false
 app: cyberpaste
+image: '/screenshots/cyberpaste/clip-detail-en.webp'
+imageAlt: 'CyberGems Studio diagram in CyberPaste highlighting local SQLite storage, local OCR and zero telemetry.'
 ---
 
 A clipboard manager can be useful without becoming another cloud service. If your priority is local history, no account, and no required sync, look for a product whose core workflow works offline and whose optional network features are clearly separated.

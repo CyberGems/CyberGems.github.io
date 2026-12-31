@@ -113,7 +113,7 @@ All pages are static, SEO-friendly and served from a custom domain. The website 
 * **Publication:** every public app must explicitly set `published: true`. Missing or false means draft. The CMS defaults new entries to false. Draft source files remain available for editing, while app pages, documentation, navigation, releases, social images, generated wiki assets, app icons and `suite.json` exclude them. `npm run build` audits the complete output for draft references before deployment.
 * **`src/data/catalog.ts`** defines the task labels and discovery groups for the published apps. Update this presentation mapping when adding an app.
 * **`src/data/ui.json`** — shared UI strings for nav, hero, sections and footer (`en` / `es`), editable in the CMS.
-* **`src/content/blog/`** — one Markdown file per article and locale, with title, description, category, dates, reading time and keywords. The build verifies bilingual structure, internal links, schema, canonicals, `hreflang`, calls to action and sitemap coverage.
+* **`src/content/blog/`** — one Markdown file per article and locale, with title, description, category, dates, reading time, keywords, featured image and localized alt text. The build verifies bilingual structure, image files, internal links, schema, canonicals, `hreflang`, calls to action and sitemap coverage.
 * **`src/pages/`** — `/` (English) and `/es/` (Spanish), plus `/apps/[slug]` per-app pages in both languages, plus `blog`, `changelog` and `docs`.
 * **`public/screenshots/`** contains optional static screenshots. A configured conceptual explainer is used until a real screenshot is supplied.
 * **Screenshots:** EN/ES pairs live in `public/screenshots/<slug>/` and keep the same scale, size and layout across both languages.

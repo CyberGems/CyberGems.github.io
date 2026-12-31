@@ -11,6 +11,8 @@ keywords:
   - gestor local de portapapeles
 featured: false
 app: cyberpaste
+image: '/screenshots/cyberpaste/clip-detail-es.webp'
+imageAlt: 'Diagrama de CyberGems Studio en CyberPaste que destaca el almacenamiento SQLite local, el OCR local y la ausencia de telemetría.'
 ---
 
 Un gestor de portapapeles puede ser útil sin convertirse en otro servicio en la nube. Si tu prioridad es un historial local, sin cuenta y sin sincronización obligatoria, busca un producto cuyo flujo principal funcione sin conexión y cuyas funciones de red opcionales estén claramente separadas.
