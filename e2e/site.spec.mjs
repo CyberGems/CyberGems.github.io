@@ -9,6 +9,14 @@ const blogSlugs = fs.readdirSync(path.resolve(import.meta.dirname, '..', 'src', 
   .filter((file) => file.endsWith('.md'))
   .map((file) => file.replace(/\.md$/, ''))
   .sort();
+const firstBlogApp = (() => {
+  const frontmatter = fs.readFileSync(
+    path.resolve(import.meta.dirname, '..', 'src', 'content', 'blog', 'en', `${blogSlugs[0]}.md`),
+    'utf8',
+  );
+  const match = frontmatter.match(/^app:\s*['"]?([a-z0-9-]+)['"]?$/m);
+  return match ? match[1] : null;
+})();
 
 const CORE_ROUTES = [
   ['/', 'en'],
@@ -163,7 +171,8 @@ test('blog pilot renders bilingual article metadata, schema, CTAs and language r
   await expect(page.locator('main h1')).toBeVisible();
   await expect(page.locator('[data-blog-featured]')).toBeVisible();
   await expect(page.locator('[data-blog-featured]')).toHaveAttribute('alt', /.+/);
-  await expect(page.locator('main a[href="/apps/cyberpaste/"]').first()).toBeVisible();
+  expect(firstBlogApp).toMatch(/^[a-z0-9-]+$/);
+  await expect(page.locator(`main a[href="/apps/${firstBlogApp}/"]`).first()).toBeVisible();
   await expect(page.locator('main a[href="/download/"]').first()).toBeVisible();
   const articleSchemas = await page.locator('script[type="application/ld+json"]').evaluateAll((nodes) =>
     nodes.flatMap((node) => {
@@ -178,7 +187,7 @@ test('blog pilot renders bilingual article metadata, schema, CTAs and language r
   await page.locator('header a[lang="es"]').click();
   await expect(page).toHaveURL(new RegExp(`/es/blog/${slug}/?$`));
   await assertCleanPage(page, 'es');
-  await expect(page.locator('main a[href="/es/apps/cyberpaste/"]').first()).toBeVisible();
+  await expect(page.locator(`main a[href="/es/apps/${firstBlogApp}/"]`).first()).toBeVisible();
   await expect(page.locator('main a[href="/es/download/"]').first()).toBeVisible();
 
   expect(sameOriginFailures).toEqual([]);

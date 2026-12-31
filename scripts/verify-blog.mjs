@@ -7,6 +7,16 @@ const sourceRoot = path.join(root, 'src', 'content', 'blog');
 const dist = path.join(root, 'dist');
 const site = 'https://cybergems.org';
 const locales = ['en', 'es'];
+const categories = ['windows', 'productivity', 'privacy', 'security', 'performance', 'media'];
+const appSlugs = (() => {
+  const source = fs.readFileSync(path.join(root, 'src', 'data', 'apps.ts'), 'utf8');
+  return [...source.matchAll(/import\s+\w+\s+from\s+'\.\/apps\/([a-z0-9-]+)\.json'/g)]
+    .map((m) => m[1])
+    .filter((slug) => {
+      const manifest = JSON.parse(fs.readFileSync(path.join(root, 'src', 'data', 'apps', `${slug}.json`), 'utf8'));
+      return manifest.published === true;
+    });
+})();
 
 function readPosts(lang) {
   const directory = path.join(sourceRoot, lang);
@@ -34,13 +44,14 @@ function readPosts(lang) {
         featured: field('featured'),
         image: field('image').replace(/^['"]|['"]$/g, ''),
         imageAlt: field('imageAlt').replace(/^['"]|['"]$/g, ''),
+        app: field('app').replace(/^['"]|['"]$/g, ''),
         keywords: [...frontmatter.matchAll(/^\s+-\s+(.+)$/gm)].map((item) => item[1].trim()),
-        headings: [...body.matchAll(/^(##+)\s+(.+)$/gm)].map((item) => `${item[1].length}:${item[2].trim()}`),
-        listItems: [...body.matchAll(/^\s*(?:-|\d+\.)\s+/gm)].length,
-        words: body.trim().split(/\s+/).length,
-        links: [...body.matchAll(/\]\(([^)]+)\)/g)].map((item) => item[1]),
-      };
-    });
+      headings: [...body.matchAll(/^(##+)\s+(.+)$/gm)].map((item) => `${item[1].length}:${item[2].trim()}`),
+      listItems: [...body.matchAll(/^\s*(?:-|\d+\.)\s+/gm)].length,
+      words: body.trim().split(/\s+/).length,
+      links: [...body.matchAll(/\]\(([^)]+)\)/g)].map((item) => item[1]),
+    };
+  });
 }
 
 function readHtml(relative) {
@@ -65,16 +76,19 @@ function jsonLd(html) {
 
 const posts = Object.fromEntries(locales.map((lang) => [lang, readPosts(lang)]));
 for (const lang of locales) {
-  assert(posts[lang].length >= 8, `${lang} must contain at least eight pilot articles`);
+  assert(posts[lang].length >= 8, `${lang} must contain at least eight articles`);
   for (const post of posts[lang]) {
     assert(post.title.length > 10, `${lang}/${post.file} has a short title`);
     assert(post.description.length >= 40, `${lang}/${post.file} has a short description`);
     assert(post.description.length <= 180, `${lang}/${post.file} description is too long`);
-    assert(['windows', 'productivity', 'privacy'].includes(post.category.replace(/^['"]|['"]$/g, '')), `${lang}/${post.file} has an invalid category`);
+    assert(categories.includes(post.category.replace(/^['"]|['"]$/g, '')), `${lang}/${post.file} has an invalid category`);
+    assert(appSlugs.includes(post.app), `${lang}/${post.file} references an unpublished or unknown app: ${post.app}`);
+    const appManifest = JSON.parse(fs.readFileSync(path.join(root, 'src', 'data', 'apps', `${post.app}.json`), 'utf8'));
+    assert(appManifest.published === true, `${lang}/${post.file} references unpublished app ${post.app}`);
 
     assert(Number(post.readingTime) > 0, `${lang}/${post.file} has no reading time`);
     assert(post.keywords.length > 0, `${lang}/${post.file} has no keywords`);
-    assert(post.image.startsWith('/screenshots/cyberpaste/'), `${lang}/${post.file} has an invalid featured image path`);
+    assert(post.image.startsWith(`/screenshots/${post.app}/`), `${lang}/${post.file} has an invalid featured image path for ${post.app}`);
     assert(post.image.endsWith(`-${lang}.webp`), `${lang}/${post.file} featured image does not match the article locale`);
     assert(fs.existsSync(path.join(root, 'public', post.image.replace(/^\//, ''))), `${lang}/${post.file} featured image does not exist`);
     assert(post.imageAlt.length >= 20, `${lang}/${post.file} has no meaningful featured image alt text`);
@@ -91,6 +105,7 @@ for (const en of posts.en) {
   const es = posts.es.find((post) => post.slug === en.slug);
   assert(es, `Missing Spanish translation for ${en.slug}`);
   assert.equal(es.category, en.category, `Category differs for ${en.slug}`);
+  assert.equal(es.app, en.app, `App differs for ${en.slug}`);
   assert.equal(es.featured, en.featured, `Featured state differs for ${en.slug}`);
   assert.equal(es.readingTime, en.readingTime, `Reading time differs for ${en.slug}`);
   assert.equal(es.keywords.length, en.keywords.length, `Keyword count differs for ${en.slug}`);
@@ -107,8 +122,13 @@ for (const en of posts.en) {
         assert.equal(Boolean(blogMatch[1]), lang === 'es', `${lang}/${post.file} links to the wrong blog locale: ${link}`);
         assert(enSlugs.includes(blogMatch[2]), `${lang}/${post.file} links to a missing article: ${link}`);
       }
-      if (link.includes('/apps/cyberpaste/') || link === '/download/' || link === '/es/download/') {
-        assert.equal(link.startsWith('/es/'), lang === 'es', `${lang}/${post.file} has an unlocalized app link: ${link}`);
+      const appLink = link.match(/^\/(es\/)?apps\/([a-z0-9-]+)\/$/);
+      if (appLink) {
+        assert.equal(Boolean(appLink[1]), lang === 'es', `${lang}/${post.file} has an unlocalized app link: ${link}`);
+        assert(appSlugs.includes(appLink[2]), `${lang}/${post.file} links to an unpublished or unknown app: ${link}`);
+      }
+      if (link === '/download/' || link === '/es/download/') {
+        assert.equal(link.startsWith('/es/'), lang === 'es', `${lang}/${post.file} has an unlocalized download link: ${link}`);
       }
     }
   }
@@ -149,7 +169,7 @@ for (const lang of locales) {
     assert.equal(article.image, `${site}${post.image}`, `${lang}/${post.slug} schema image differs`);
     assert(html.includes(`src="${post.image}"`), `${lang}/${post.slug} has no featured image`);
     assert(html.includes(`alt="${post.imageAlt}"`), `${lang}/${post.slug} has no featured image alt text`);
-    assert(html.includes(`href="${lang === 'es' ? '/es' : ''}/apps/cyberpaste/"`), `${lang}/${post.slug} has no CyberPaste CTA`);
+    assert(html.includes(`href="${lang === 'es' ? '/es' : ''}/apps/${post.app}/"`), `${lang}/${post.slug} has no ${post.app} CTA`);
     assert(html.includes(`href="${lang === 'es' ? '/es' : ''}/download/"`), `${lang}/${post.slug} has no download CTA`);
   }
 }

@@ -5,9 +5,11 @@ import { getBlogPosts } from '../../../data/blog';
 export async function getStaticPaths() {
   const posts = await getBlogPosts('es');
   return posts.map((post) => {
+    const score = (item: (typeof posts)[number]) =>
+      Number(item.data.app === post.data.app) * 2 + Number(item.data.category === post.data.category);
     const related = posts
       .filter((item) => item.slug !== post.slug)
-      .sort((a, b) => Number(b.data.category === post.data.category) - Number(a.data.category === post.data.category))
+      .sort((a, b) => score(b) - score(a) || b.data.published.getTime() - a.data.published.getTime())
       .slice(0, 3);
     return { params: { slug: post.slug }, props: { post, related } };
   });

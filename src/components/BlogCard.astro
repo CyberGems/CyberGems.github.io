@@ -1,5 +1,5 @@
 ---
-import { blogCategoryLabel, blogCopy, blogPath, formatBlogDate, type BlogPost } from '../data/blog';
+import { blogCategoryLabel, blogCopy, blogPath, blogAppText, formatBlogDate, type BlogPost } from '../data/blog';
 import type { Lang } from '../data/ui';
 
 interface Props {
@@ -26,6 +26,7 @@ const href = blogPath(post.slug, lang);
   />
   <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
     <span class="cg-badge cg-badge-soft cg-badge-accent">{blogCategoryLabel(post.data.category, lang)}</span>
+    <span class="cg-badge cg-badge-ghost">{blogAppText(post.data.app, lang).name}</span>
     {featured && <span class="cg-badge cg-badge-outline">{t.featured}</span>}
     <time datetime={post.data.published.toISOString()} class="text-base-content/60">{formatBlogDate(post.data.published, lang)}</time>
   </div>
