@@ -11,6 +11,8 @@ keywords:
   - Win+V
 featured: true
 app: cyberpaste
+image: '/screenshots/cyberpaste/main-es.webp'
+imageAlt: 'Modo Full de CyberPaste con un historial del portapapeles lleno de texto, código, imágenes, enlaces y archivos.'
 ---
 
 Copias un nombre, después un enlace y luego una frase. Cuando vas a pegar la frase, los dos primeros elementos ya no están en el portapapeles normal. El **historial del portapapeles** conserva copias recientes para que puedas elegir una en lugar de repetir el trabajo.

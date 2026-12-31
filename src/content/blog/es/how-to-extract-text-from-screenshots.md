@@ -11,6 +11,8 @@ keywords:
   - imagen a texto
 featured: false
 app: cyberpaste
+image: '/screenshots/cyberpaste/clip-detail-es.webp'
+imageAlt: 'Visor de imágenes de CyberPaste con el panel OCR abierto junto a un diagrama de CyberGems Studio.'
 ---
 
 Una captura puede conservar información que el texto sin formato no puede, pero también oculta esa información a la búsqueda, la copia y la edición. El reconocimiento óptico de caracteres, normalmente abreviado como OCR, convierte las letras visibles de una imagen en texto que puedes reutilizar.

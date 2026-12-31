@@ -128,6 +128,7 @@ test('blog pilot renders bilingual article metadata, schema, CTAs and language r
     expect(response?.status()).toBe(200);
     await assertCleanPage(page, lang);
     await expect(page.locator('main article')).toHaveCount(blogSlugs.length);
+    await expect(page.locator('[data-blog-card-image]')).toHaveCount(blogSlugs.length);
     const titleStyle = await page.locator('main header h1').evaluate((el) => {
       const style = getComputedStyle(el);
       return {
@@ -160,6 +161,8 @@ test('blog pilot renders bilingual article metadata, schema, CTAs and language r
   await expect(page.locator('meta[property="og:type"]')).toHaveAttribute('content', 'article');
   await expect(page.locator('meta[property="article:published_time"]')).toHaveCount(1);
   await expect(page.locator('main h1')).toBeVisible();
+  await expect(page.locator('[data-blog-featured]')).toBeVisible();
+  await expect(page.locator('[data-blog-featured]')).toHaveAttribute('alt', /.+/);
   await expect(page.locator('main a[href="/apps/cyberpaste/"]').first()).toBeVisible();
   await expect(page.locator('main a[href="/download/"]').first()).toBeVisible();
   const articleSchemas = await page.locator('script[type="application/ld+json"]').evaluateAll((nodes) =>

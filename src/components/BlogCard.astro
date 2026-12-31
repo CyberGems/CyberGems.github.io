@@ -14,6 +14,16 @@ const href = blogPath(post.slug, lang);
 ---
 
 <article class:list={['card group flex min-w-0 flex-col p-5 transition-colors hover:border-[var(--border-strong)] sm:p-6', featured && 'sm:col-span-2']}>
+  <img
+    src={post.data.image}
+    alt={post.data.imageAlt}
+    width="1600"
+    height="900"
+    loading="lazy"
+    decoding="async"
+    data-blog-card-image
+    class="mb-5 aspect-video w-full rounded-xl object-cover"
+  />
   <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
     <span class="cg-badge cg-badge-soft cg-badge-accent">{blogCategoryLabel(post.data.category, lang)}</span>
     {featured && <span class="cg-badge cg-badge-outline">{t.featured}</span>}

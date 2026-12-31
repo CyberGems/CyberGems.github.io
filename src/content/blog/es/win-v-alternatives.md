@@ -11,6 +11,8 @@ keywords:
   - aplicación de historial del portapapeles
 featured: false
 app: cyberpaste
+image: '/screenshots/cyberpaste/compact-sidebar-es.webp'
+imageAlt: 'Modo COMPACT de CyberPaste con una barra lateral vertical de carpetas y una lista de clips.'
 ---
 
 `Win+V` es una forma cómoda de reutilizar copias recientes, pero no es el único flujo posible. Según lo que necesites, la mejor alternativa puede ser una lista temporal, un fragmento fijado, un archivo buscable o un gestor local con controles de privacidad más completos.

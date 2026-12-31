@@ -11,6 +11,8 @@ keywords:
   - image to text
 featured: false
 app: cyberpaste
+image: '/screenshots/cyberpaste/clip-detail-en.webp'
+imageAlt: 'CyberPaste image viewer with the OCR drawer open beside a CyberGems Studio diagram.'
 ---
 
 A screenshot can preserve information that plain text cannot, but it also hides that information from search, copy, and editing. Optical character recognition, usually shortened to OCR, converts the visible letters in an image into text you can reuse.

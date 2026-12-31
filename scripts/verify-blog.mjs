@@ -32,6 +32,8 @@ function readPosts(lang) {
         updated: field('updated'),
         readingTime: field('readingTime'),
         featured: field('featured'),
+        image: field('image').replace(/^['"]|['"]$/g, ''),
+        imageAlt: field('imageAlt').replace(/^['"]|['"]$/g, ''),
         keywords: [...frontmatter.matchAll(/^\s+-\s+(.+)$/gm)].map((item) => item[1].trim()),
         headings: [...body.matchAll(/^(##+)\s+(.+)$/gm)].map((item) => `${item[1].length}:${item[2].trim()}`),
         listItems: [...body.matchAll(/^\s*(?:-|\d+\.)\s+/gm)].length,
@@ -72,6 +74,10 @@ for (const lang of locales) {
 
     assert(Number(post.readingTime) > 0, `${lang}/${post.file} has no reading time`);
     assert(post.keywords.length > 0, `${lang}/${post.file} has no keywords`);
+    assert(post.image.startsWith('/screenshots/cyberpaste/'), `${lang}/${post.file} has an invalid featured image path`);
+    assert(post.image.endsWith(`-${lang}.webp`), `${lang}/${post.file} featured image does not match the article locale`);
+    assert(fs.existsSync(path.join(root, 'public', post.image.replace(/^\//, ''))), `${lang}/${post.file} featured image does not exist`);
+    assert(post.imageAlt.length >= 20, `${lang}/${post.file} has no meaningful featured image alt text`);
     assert(post.words >= 350, `${lang}/${post.file} is too short for the pilot`);
     assert(post.headings.length >= 4, `${lang}/${post.file} needs more sections`);
   }
@@ -88,6 +94,7 @@ for (const en of posts.en) {
   assert.equal(es.featured, en.featured, `Featured state differs for ${en.slug}`);
   assert.equal(es.readingTime, en.readingTime, `Reading time differs for ${en.slug}`);
   assert.equal(es.keywords.length, en.keywords.length, `Keyword count differs for ${en.slug}`);
+  assert.notEqual(es.imageAlt, en.imageAlt, `Featured image alt text duplicates English for ${en.slug}`);
   assert.deepEqual(es.headings.map((heading) => heading.split(':')[0]), en.headings.map((heading) => heading.split(':')[0]), `Heading structure differs for ${en.slug}`);
   assert.equal(es.listItems, en.listItems, `List structure differs for ${en.slug}`);
   assert.notEqual(es.body.trim(), en.body.trim(), `Spanish body duplicates English for ${en.slug}`);
@@ -116,6 +123,9 @@ for (const lang of locales) {
   const blog = indexSchemas.find((item) => item['@type'] === 'Blog');
   assert(blog, `${lang} blog index has no Blog schema`);
   assert.equal(blog.blogPost.length, posts[lang].length, `${lang} Blog schema has the wrong article count`);
+  for (const post of posts[lang]) {
+    assert(index.includes(`src="${post.image}"`), `${lang} blog index is missing the featured image for ${post.slug}`);
+  }
 
   for (const post of posts[lang]) {
     const html = readHtml(`${prefix}blog/${post.slug}/index.html`);
@@ -127,6 +137,7 @@ for (const lang of locales) {
     assert.equal(attribute(html, /<link rel="alternate" hreflang="es" href="([^"]+)"/i, `${post.slug} ES alternate`), esUrl);
     assert.equal(attribute(html, /<link rel="alternate" hreflang="x-default" href="([^"]+)"/i, `${post.slug} x-default`), enUrl);
     assert.equal(attribute(html, /<meta property="og:type" content="([^"]+)"/i, `${post.slug} OG type`), 'article');
+    assert.equal(attribute(html, /<meta property="og:image" content="([^"]+)"/i, `${post.slug} OG image`), `${site}${post.image}`);
     assert(attribute(html, /<meta property="article:published_time" content="([^"]+)"/i, `${post.slug} publication time`));
     assert(attribute(html, /<meta property="article:modified_time" content="([^"]+)"/i, `${post.slug} modification time`));
     const schemas = jsonLd(html);
@@ -135,6 +146,9 @@ for (const lang of locales) {
     assert.equal(article.headline, post.title, `${lang}/${post.slug} schema headline differs`);
     assert.equal(article.mainEntityOfPage['@id'], url, `${lang}/${post.slug} schema URL differs`);
     assert.equal(article.inLanguage, lang, `${lang}/${post.slug} schema language differs`);
+    assert.equal(article.image, `${site}${post.image}`, `${lang}/${post.slug} schema image differs`);
+    assert(html.includes(`src="${post.image}"`), `${lang}/${post.slug} has no featured image`);
+    assert(html.includes(`alt="${post.imageAlt}"`), `${lang}/${post.slug} has no featured image alt text`);
     assert(html.includes(`href="${lang === 'es' ? '/es' : ''}/apps/cyberpaste/"`), `${lang}/${post.slug} has no CyberPaste CTA`);
     assert(html.includes(`href="${lang === 'es' ? '/es' : ''}/download/"`), `${lang}/${post.slug} has no download CTA`);
   }

@@ -11,6 +11,8 @@ keywords:
   - clipboard history app
 featured: false
 app: cyberpaste
+image: '/screenshots/cyberpaste/compact-sidebar-en.webp'
+imageAlt: 'CyberPaste COMPACT mode with a vertical folder sidebar and a populated clip list.'
 ---
 
 `Win+V` is a convenient way to reuse recent copies, but it is not the only workflow. Depending on what you need, the best alternative may be a temporary list, a pinned snippet, a searchable archive, or a local manager with stronger privacy controls.

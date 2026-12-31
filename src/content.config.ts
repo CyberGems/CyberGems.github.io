@@ -11,6 +11,8 @@ const blog = defineCollection({
     updated: z.coerce.date(),
     readingTime: z.number().int().positive(),
     keywords: z.array(z.string()).min(1),
+    image: z.string().startsWith('/'),
+    imageAlt: z.string().min(1),
     featured: z.boolean().default(false),
     app: z.literal('cyberpaste').default('cyberpaste'),
     draft: z.boolean().default(false),

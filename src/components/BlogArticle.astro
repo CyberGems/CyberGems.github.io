@@ -19,7 +19,7 @@ const appHome = `${home}apps/cyberpaste/`;
 const downloadHome = `${home}download/`;
 const path = blogPath(post.slug, lang).replace(/\/$/, '');
 const pageUrl = new URL(path + '/', Astro.site).href;
-const imageUrl = new URL('/og/cyberpaste.png', Astro.site).href;
+const imageUrl = new URL(post.data.image, Astro.site).href;
 const organization = { '@type': 'Organization', name: 'CyberGems', url: 'https://cybergems.org', logo: 'https://cybergems.org/favicon.svg' };
 const articleLd = {
   '@context': 'https://schema.org',
@@ -53,7 +53,7 @@ const title = `${post.data.title} — CyberGems`;
   description={post.data.description}
   lang={lang}
   path={path}
-  ogImage="/og/cyberpaste.png"
+  ogImage={post.data.image}
   ogType="article"
   publishedTime={post.data.published}
   modifiedTime={post.data.updated}
@@ -88,6 +88,18 @@ const title = `${post.data.title} — CyberGems`;
         </span>
       </div>
     </header>
+
+    <img
+      src={post.data.image}
+      alt={post.data.imageAlt}
+      width="1600"
+      height="900"
+      loading="eager"
+      decoding="async"
+      fetchpriority="high"
+      data-blog-featured
+      class="mt-8 aspect-video w-full rounded-2xl"
+    />
 
     <div class="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-8">
       <div class="card min-w-0 p-5 sm:p-8">
