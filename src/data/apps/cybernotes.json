@@ -21,8 +21,8 @@
     "es": "Notas privadas y flexibles"
   },
   "description": {
-    "en": "CyberNotes is a flexible writing space for Windows that keeps your notes on your device without an account or built-in cloud sync. Capture quick thoughts or build longer documents with formatting, lists, code and images.\n\nColorful folders, tabs, favorites and full-text search help you return to an idea, while floating notes keep a reference in view as you work. Autosave and session restore help you pick up where you left off.\n\nScheduled backups to a folder you choose keep notes and images safe. An optional password or PIN locks access to the app; the stored notes themselves are not encrypted.",
-    "es": "CyberNotes es un espacio de escritura flexible para Windows que guarda tus notas en tu dispositivo, sin cuenta ni sincronización en la nube integrada. Captura ideas rápidas o crea documentos más largos con formato, listas, código e imágenes.\n\nLas carpetas de colores, pestañas, favoritos y búsqueda de texto completo te ayudan a retomar una idea; las notas flotantes mantienen una referencia visible mientras trabajas. El autoguardado y la restauración de sesión te permiten continuar donde lo dejaste.\n\nLas copias programadas en la carpeta que elijas mantienen a salvo notas e imágenes. Una contraseña o un PIN opcional bloquean el acceso a la aplicación; las notas almacenadas no están cifradas."
+    "en": "CyberNotes is a flexible writing space for Windows that keeps your notes on your device without an account or built-in cloud sync. Capture quick thoughts or build longer documents with formatting, lists, code and images.\n\nColorful folders, tabs, favorites and full-text search help you return to an idea, while floating notes keep a reference in view as you work. Autosave and session restore help you pick up where you left off.\n\nScheduled backups to a folder you choose keep notes and images safe. An optional password or PIN locks access to the app, and optional full encryption (SQLCipher) can protect the stored notes, images and new backups.",
+    "es": "CyberNotes es un espacio de escritura flexible para Windows que guarda tus notas en tu dispositivo, sin cuenta ni sincronización en la nube integrada. Captura ideas rápidas o crea documentos más largos con formato, listas, código e imágenes.\n\nLas carpetas de colores, pestañas, favoritos y búsqueda de texto completo te ayudan a retomar una idea; las notas flotantes mantienen una referencia visible mientras trabajas. El autoguardado y la restauración de sesión te permiten continuar donde lo dejaste.\n\nLas copias programadas en la carpeta que elijas mantienen a salvo notas e imágenes. Una contraseña o un PIN opcional bloquean el acceso a la aplicación, y el cifrado integral opcional (SQLCipher) puede proteger las notas almacenadas, las imágenes y las nuevas copias."
   },
   "highlightsTitle": {
     "en": "A place for ideas that grow with you",
@@ -113,8 +113,12 @@
       "es": "Apagado opcional de Bloq Mayús por inactividad con cuenta regresiva en la barra y aviso cerrable, aviso en pantalla para Bloq Mayús, Bloq Num, Bloq Despl e Insert con ancla por monitor, duración temporal o persistente, pausa al pasar el ratón, cierre con clic y sonido sintetizado compartido"
     },
     {
-      "en": "Optional master password or PIN with bcrypt-hashed access lock, auto-lock from 1 minute to 24 hours, privacy shield and single-use offline recovery code with hint and rate-limited reset (notes are not encrypted)",
-      "es": "Contraseña maestra o PIN opcional con bloqueo de acceso con hash bcrypt, bloqueo automático de 1 minuto a 24 horas, escudo de privacidad y código de recuperación sin conexión de un solo uso con pista y restablecimiento limitado por tasa (las notas no están cifradas)"
+      "en": "Optional master password or PIN with bcrypt-hashed access lock, auto-lock from 1 minute to 24 hours, privacy shield and single-use offline recovery code with hint and rate-limited reset",
+      "es": "Contraseña maestra o PIN opcional con bloqueo de acceso con hash bcrypt, bloqueo automático de 1 minuto a 24 horas, escudo de privacidad y código de recuperación sin conexión de un solo uso con pista y restablecimiento limitado por tasa"
+    },
+    {
+      "en": "Optional full encryption: a password of at least 12 characters encrypts the database (SQLCipher) and images and new backups (AES-256-GCM) with a master key wrapped by Argon2id under your password and a recovery code; a PIN cannot enable it, and plain exports and earlier backups stay unencrypted",
+      "es": "Cifrado integral opcional: una contraseña de al menos 12 caracteres cifra la base de datos (SQLCipher), las imágenes y las nuevas copias (AES-256-GCM) con una clave maestra envuelta por Argon2id bajo tu contraseña y un código de recuperación; un PIN no puede activarlo y las exportaciones sin cifrar y las copias anteriores quedan sin cifrar"
     },
     {
       "en": "Throttle failed password and recovery attempts after five failures and revalidate the current password in the main process",
@@ -165,12 +169,12 @@
       "es": "Actualizaciones automáticas con comprobación en segundo plano al iniciar y cada 6 horas, barra de progreso, descarga automática y reinicio, notificaciones de actualización configurables y todas las novedades de la versión en el aviso flotante; las comprobaciones manuales solo comprueban hasta que confirmas"
     },
     {
-      "en": "Automatic backups enabled by default: a single self-contained JSON file every 6, 12 or 24 hours or weekly with notes, folders, settings and images (including the custom background) embedded, keeping 1, 3, 5 or 7 copies (3 by default) in a folder you choose, plus manual backup and in-app restore",
-      "es": "Copias automáticas activadas por defecto: un único archivo JSON autocontenido cada 6, 12 o 24 horas o cada semana con notas, carpetas, ajustes e imágenes incrustadas (incluido el fondo personalizado), conservando 1, 3, 5 o 7 copias (3 por defecto) en la carpeta que elijas, con copia manual y restauración desde la app"
+      "en": "Automatic backups enabled by default: a single self-contained file every 6, 12 or 24 hours or weekly with notes, folders, settings and images (including the custom background) embedded, keeping 1, 3, 5 or 7 copies (3 by default) in a folder you choose, plus manual backup and in-app restore; with encryption on, backups are encrypted .cnbak files",
+      "es": "Copias automáticas activadas por defecto: un único archivo autocontenido cada 6, 12 o 24 horas o cada semana con notas, carpetas, ajustes e imágenes incrustadas (incluido el fondo personalizado), conservando 1, 3, 5 o 7 copias (3 por defecto) en la carpeta que elijas, con copia manual y restauración desde la app; con el cifrado activado, las copias son archivos .cnbak cifrados"
     },
     {
-      "en": "Import a JSON backup with an automatic safety backup and merge into current notes",
-      "es": "Importa una copia JSON con una copia de seguridad automática previa y fusión con las notas actuales"
+      "en": "Import a JSON or .cnbak backup with an automatic safety backup and merge into current notes; a .cnbak file opens with the password or recovery code it was made with",
+      "es": "Importa una copia JSON o .cnbak con una copia de seguridad automática previa y fusión con las notas actuales; un archivo .cnbak se abre con la contraseña o el código de recuperación con el que se creó"
     },
     {
       "en": "Danger Zone to reset app preferences or permanently delete all data (notes, folders, floating notes, images, statistics and settings, including the access password) while keeping automatic backups",
