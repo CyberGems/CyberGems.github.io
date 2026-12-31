@@ -11,8 +11,8 @@ keywords:
   - clipboard manager for developers
 featured: false
 app: cyberpaste
-image: '/screenshots/cyberpaste/main-light-en.webp'
-imageAlt: 'CyberPaste Full mode in Light theme showing colorful folders and reusable clips.'
+image: '/screenshots/cyberpaste/main-en.webp'
+imageAlt: 'CyberPaste Full mode with 5x3 clip grid, colorful folders, type filter counts and integrated Details panel.'
 ---
 
 Reusable text loses value when it is scattered across notes, old chat messages, and browser tabs. A clipboard manager can keep code snippets and approved replies close to the moment you need them.

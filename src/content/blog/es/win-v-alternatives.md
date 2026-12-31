@@ -9,7 +9,7 @@ keywords:
   - alternativas a Win+V
   - gestor de portapapeles Windows
   - aplicación de historial del portapapeles
-featured: false
+featured: true
 app: cyberpaste
 image: '/screenshots/cyberpaste/compact-sidebar-es.webp'
 imageAlt: 'Modo COMPACT de CyberPaste con una barra lateral vertical de carpetas y una lista de clips.'

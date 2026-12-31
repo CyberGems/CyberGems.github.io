@@ -11,8 +11,8 @@ keywords:
   - historial local del portapapeles
 featured: false
 app: cyberpaste
-image: '/screenshots/cyberpaste/clip-detail-es.webp'
-imageAlt: 'Diagrama de procesamiento local de CyberPaste con SQLite WAL, OCR en el dispositivo y sin nube ni cuentas.'
+image: '/screenshots/cyberpaste/tray-menu-es.webp'
+imageAlt: 'Menú en la bandeja del sistema de CyberPaste con estado de captura, submenú de pausa temporal, ajustes y bloqueo.'
 ---
 
 Un gestor de portapapeles maneja un tipo de datos especial: información que copiaste sin necesariamente querer archivar. Puede incluir contraseñas, mensajes privados, datos financieros, código fuente y registros de clientes.

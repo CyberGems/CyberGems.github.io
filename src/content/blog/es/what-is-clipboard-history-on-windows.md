@@ -9,9 +9,9 @@ keywords:
   - historial del portapapeles
   - portapapeles de Windows
   - Win+V
-featured: true
+featured: false
 app: cyberpaste
-image: '/screenshots/cyberpaste/main-es.webp'
+image: '/screenshots/cyberpaste/compact-es.webp'
 imageAlt: 'Modo Full de CyberPaste con un historial del portapapeles lleno de texto, código, imágenes, enlaces y archivos.'
 ---
 

@@ -11,8 +11,8 @@ keywords:
   - ajustes del portapapeles Windows
 featured: false
 app: cyberpaste
-image: '/screenshots/cyberpaste/main-es.webp'
-imageAlt: 'Modo Full de CyberPaste con un historial del portapapeles buscable para resolver problemas.'
+image: '/screenshots/cyberpaste/main-light-es.webp'
+imageAlt: 'Modo Pantalla Completa de CyberPaste en tema Claro con cuadrícula 5×3 de clips, carpetas a color, filtros por tipo y panel de detalles integrado.'
 ---
 
 Pulsar `Win+V` y no ver nada útil resulta frustrante, sobre todo cuando sabes que copiaste el elemento hace un momento. La causa suele ser un ajuste, pero las directivas de Windows, el estado de la cuenta o la aplicación de origen también pueden afectar al panel del historial.

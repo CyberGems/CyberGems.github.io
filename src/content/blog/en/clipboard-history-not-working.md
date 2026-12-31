@@ -11,8 +11,8 @@ keywords:
   - Windows clipboard settings
 featured: false
 app: cyberpaste
-image: '/screenshots/cyberpaste/main-en.webp'
-imageAlt: 'CyberPaste Full mode showing a searchable clipboard history for troubleshooting.'
+image: '/screenshots/cyberpaste/main-light-en.webp'
+imageAlt: 'CyberPaste Full mode in Light theme with 5x3 clip grid, colorful folders, type filter counts and integrated Details panel.'
 ---
 
 Pressing `Win+V` and seeing nothing useful is frustrating, especially when you know you copied the item moments ago. The cause is often a setting, but Windows policies, account state, or the source application can also affect the history panel.
