@@ -13,8 +13,8 @@ keywords:
   - lockdown
 featured: false
 app: cyberwall
-image: '/screenshots/cyberwall/alerts-en.webp'
-imageAlt: 'CyberWall floating alerts showing a first network activity toast, an auto-block alert with an Allow this program button and a stacked monitor alert for an app version change and restored internet access.'
+image: '/screenshots/cyberwall/tray-menu-en.webp'
+imageAlt: 'CyberWall system tray menu with a green Protection Active switch, row icons, right-aligned Pause floating alerts flyout, floating widget toggle and logs.'
 ---
 
 Ask to Connect is the default because prompts are useful. They tell you what a program wants to do before you allow it. But a prompt in the middle of a fullscreen game or a presentation is the worst possible moment to make a firewall decision.

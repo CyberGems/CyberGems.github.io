@@ -13,8 +13,8 @@ keywords:
   - bloqueo total
 featured: false
 app: cyberwall
-image: '/screenshots/cyberwall/alerts-es.webp'
-imageAlt: 'Alertas flotantes sin permiso de CyberWall mostrando un aviso de primera actividad de red, una alerta de autobloqueo con el botón Permitir este programa y un stack del monitor de aplicaciones con cambio de versión e internet restablecido.'
+image: '/screenshots/cyberwall/tray-menu-es.webp'
+imageAlt: 'Menú en la bandeja del sistema de CyberWall con interruptor verde de Protección Activa, iconos por fila, submenú Pausar avisos flotantes alineado a la derecha, widget flotante y registro.'
 ---
 
 Preguntar para conectar es el valor por defecto porque los avisos son útiles. Te dicen qué quiere hacer un programa antes de permitirlo. Pero un aviso en mitad de un juego a pantalla completa o de una presentación es el peor momento posible para tomar una decisión de firewall.
