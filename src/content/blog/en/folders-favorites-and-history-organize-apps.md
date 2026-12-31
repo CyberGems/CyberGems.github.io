@@ -50,7 +50,7 @@ CyberLauncher keeps categories, favorites, a bottom taskbar and usage history in
 ## When the list grows
 
 - Drag files or folders from Explorer onto the launcher to add them. `.exe` files get their info and icon extracted, `.lnk` files resolve their target, and folders open in Explorer.
-- Hide the right panel or collapse the sidebar with `Alt+B` into a 52px icon rail when you want more room for the grid.
+- Press `Ctrl+B` to toggle the right panel, or `Alt+B` to collapse or expand the left category sidebar (a 52px icon rail when collapsed) to free up room for the grid.
 - Use `Ctrl+1` for grid view and `Ctrl+2` for list view, with an A–Z / Z–A toggle, so a long list stays readable.
 
 Organization is a few categories and a favorites list that earns its place. Search handles everything else.

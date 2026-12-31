@@ -50,7 +50,7 @@ CyberLauncher mantiene categorías, favoritos, una barra inferior e historial de
 ## Cuando la lista crece
 
 - Arrastra archivos o carpetas desde el Explorador sobre el lanzador para añadirlos. Los archivos `.exe` obtienen su información e icono, los `.lnk` resuelven su destino y las carpetas se abren en el Explorador.
-- Oculta el panel derecho o colapsa la barra lateral con `Alt+B` en una guía de iconos de 52 px cuando quieres más espacio para la cuadrícula.
+- Pulsa `Ctrl+B` para alternar el panel derecho o `Alt+B` para plegar o desplegar la barra lateral izquierda de categorías (un raíl de iconos de 52 px al plegarse) para ganar espacio en la cuadrícula.
 - Usa `Ctrl+1` para vista de cuadrícula y `Ctrl+2` para vista de lista, con un cambio de A–Z / Z–A, así una lista larga se mantiene legible.
 
 Organizar es unas pocas categorías y una lista de favoritos que se gana su sitio. La búsqueda se encarga de todo lo demás.
