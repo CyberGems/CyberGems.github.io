@@ -49,9 +49,6 @@
     "en": "More ways CyberManager helps",
     "es": "Más formas en que CyberManager te ayuda"
   },
-  "developmentFeatures": [
-    { "en": "Three themes (CyberManager, Gray and Light) with ten accent tints (Cyan, Blue, Violet, Pink, Rose, Red, Coral, Amber, Green and Silver) in one Appearance card; theme previews paint the active tint and Silver gives a neutral gray accent", "es": "Tres temas (CyberManager, Gris y Claro) con diez tintes de acento (Cian, Azul, Violeta, Fucsia, Rosa, Rojo, Coral, Ámbar, Verde y Plata) en una sola tarjeta de Apariencia; las vistas previas de tema pintan el tinte activo y Plata aporta un acento gris neutro" }
-  ],
   "features": [
     { "en": "Virtualized process grid with background icon loading, differential NT snapshots and smooth animated scrollbar arrows for large process lists", "es": "Cuadrícula de procesos virtualizada con carga de iconos en segundo plano, instantáneas diferenciales NT y flechas de desplazamiento animadas para listas grandes" },
     { "en": "NT-native engine built on NtQuerySystemInformation with delta-based real-time CPU percentages and configurable refresh rates of 500, 800 or 2000 ms", "es": "Motor nativo NT basado en NtQuerySystemInformation con porcentajes de CPU en tiempo real por delta y frecuencias de actualización configurables de 500, 800 o 2000 ms" },
@@ -67,7 +64,7 @@
     { "en": "Copy a process path or its full information (name, path, metadata and usage) from the context menu, the properties window or Ctrl+I", "es": "Copia la ruta de un proceso o su información completa (nombre, ruta, metadatos y uso) desde el menú contextual, la ventana de propiedades o Ctrl+I" },
     { "en": "Redesigned context menu with native Windows Acrylic blur, translucent surfaces, centered hairline dividers, End Task first under the cursor and Process properties at the bottom", "es": "Menú contextual rediseñado con desenfoque Acrylic nativo de Windows, superficies translúcidas, separadores centrados, Finalizar tarea primero bajo el cursor y Propiedades del proceso al final" },
     { "en": "Title-bar controls and branding expose shortcut badges, Alt+M opens More with its first item focused for arrow-key navigation, settings use a wider layout with section descriptions, and About is a compact modal dialog showing update check results", "es": "Los controles de la barra de título y la marca muestran insignias de atajos, Alt+M abre Más con el primer elemento enfocado para navegar con flechas, Configuración usa un diseño más amplio con descripciones por sección y Acerca de es un diálogo modal compacto con el resultado de la búsqueda de actualizaciones" },
-    { "en": "Three themes (CyberManager, Gray and Light) with eight accent tints, including Silver for a neutral gray accent", "es": "Tres temas (CyberManager, Gris y Claro) con ocho tintes de acento, incluido Plata para un acento gris neutro" },
+    { "en": "Three themes (CyberManager, Gray and Light) with ten accent tints (Cyan, Blue, Violet, Pink, Rose, Red, Coral, Amber, Green and Silver) in one Appearance card; theme previews paint the active tint and Silver gives a neutral gray accent", "es": "Tres temas (CyberManager, Gris y Claro) con diez tintes de acento (Cian, Azul, Violeta, Fucsia, Rosa, Rojo, Coral, Ámbar, Verde y Plata) en una sola tarjeta de Apariencia; las vistas previas de tema pintan el tinte activo y Plata aporta un acento gris neutro" },
     { "en": "Adjustable row text size from 11 to 17 px with live preview, shared by Full and Compact modes and remembered across restarts", "es": "Tamaño de texto de fila ajustable de 11 a 17 px con vista previa en vivo, compartido por los modos Completo y Compacto y recordado entre reinicios" },
     { "en": "Compact mode with a dense live process monitor, CPU and RAM heatmaps and tooltips, pinning, search, recent-search history, column resizing, pause control, More and column menus, and the shared row text zoom slider", "es": "Modo Compacto con monitor de procesos denso en vivo, mapas de calor y tooltips de CPU y RAM, fijado, búsqueda, historial reciente, redimensionado de columnas, control de pausa, menús Más y de columnas y el deslizador compartido de tamaño de texto" },
     { "en": "Animated CPU and memory sparklines and full Performance graphs that move smoothly between real samples, pause when hidden or minimized and respect Windows animation settings", "es": "Sparklines de CPU y memoria y gráficos completos de Rendimiento con animación suave entre muestras reales, pausados al ocultarse o minimizarse y respetando las animaciones de Windows" },
@@ -166,18 +163,32 @@
     },
     {
       "file": {
+        "en": "/screenshots/cybermanager/main-gray-en.webp",
+        "es": "/screenshots/cybermanager/main-gray-es.webp"
+      },
+      "theme": "gray",
+      "alt": {
+        "en": "CyberManager main window in Gray theme with neutral charcoal surfaces, live CPU, RAM and disk sparklines and grouped processes",
+        "es": "Ventana principal de CyberManager en tema Gris con superficies carbón neutras, gráficos en vivo de CPU, RAM y disco y procesos agrupados"
+      },
+      "caption": {
+        "en": "Sober Gray theme keeping cyan focused on branding and active controls alongside full sparklines and grouped process monitoring.",
+        "es": "Tema Gris sobrio que reserva el cian para la marca y los controles activos junto a gráficos completos y procesos agrupados."
+      }
+    },
+    {
+      "file": {
         "en": "/screenshots/cybermanager/compact-en.webp",
         "es": "/screenshots/cybermanager/compact-es.webp"
       },
       "alt": {
-        "en": "CyberManager Compact mode window showing search, category filters and live CPU and memory heatmaps",
-        "es": "Modo Compacto de CyberManager mostrando búsqueda, filtros por categoría y mapa de calor de CPU y memoria"
+        "en": "CyberManager Compact mode window showing search, category filters and live CPU, RAM and disk heatmaps",
+        "es": "Modo Compacto de CyberManager mostrando búsqueda, filtros por categoría y mapa de calor de CPU, memoria y disco"
       },
       "caption": {
-        "en": "Always-on-top Compact mode keeping processes, search and live CPU/RAM meters within reach without filling the screen.",
-        "es": "Modo Compacto siempre visible para tener a mano procesos, búsqueda y medidores en vivo de CPU y RAM sin saturar la pantalla."
-      },
-      "compact": true
+        "en": "Always-on-top Compact mode keeping processes, search and live CPU/RAM/disk meters within reach without filling the screen.",
+        "es": "Modo Compacto siempre visible para tener a mano procesos, búsqueda y medidores en vivo de CPU, RAM y disco sin saturar la pantalla."
+      }
     },
     {
       "file": {
@@ -185,12 +196,26 @@
         "es": "/screenshots/cybermanager/widget-es.webp"
       },
       "alt": {
-        "en": "CyberManager floating desktop widget in its expanded layout with live CPU and RAM sparklines, values and disk activity LED",
-        "es": "Widget flotante de CyberManager en vista expandida con gráficas en vivo de CPU y RAM, valores y LED de actividad de disco"
+        "en": "CyberManager floating desktop widget showcase displaying expanded sparklines, compact usage rings with disk LED and minimal vertical bars across Default, Gray and Light themes",
+        "es": "Widget flotante de CyberManager mostrando los tres tamaños (gráficos expandidos, anillos compactos con LED de disco y barras verticales mínimas) en temas CyberManager, Gris y Claro"
       },
       "caption": {
-        "en": "Always-on-top floating CPU and RAM widget in its expanded sparkline layout with live values, disk activity LED and pin, compact, show and close controls.",
-        "es": "Widget flotante siempre visible de CPU y RAM en vista expandida con valores, gráficas, LED de actividad de disco y controles de fijar, compacto, mostrar y cerrar."
+        "en": "Floating CPU, RAM and disk widget in all three layouts (expanded sparklines, compact usage rings with disk LED and minimal bars) across Default, Gray and Light themes.",
+        "es": "Widget flotante de CPU, RAM y disco en sus tres tamaños (gráficos expandidos, anillos con LED de disco y barras mínimas) en temas CyberManager, Gris y Claro."
+      }
+    },
+    {
+      "file": {
+        "en": "/screenshots/cybermanager/alerts-en.webp",
+        "es": "/screenshots/cybermanager/alerts-es.webp"
+      },
+      "alt": {
+        "en": "CyberManager floating system resource alerts across Default, Gray and Light themes showing sustained high CPU, high RAM and low disk space notifications",
+        "es": "Avisos flotantes de recursos del sistema de CyberManager en temas CyberManager, Gris y Claro mostrando alertas de CPU alta, RAM alta y poco espacio en disco"
+      },
+      "caption": {
+        "en": "Floating resource alerts for sustained high CPU, high RAM and low disk space across Default, Gray and Light themes, with click-through to processes.",
+        "es": "Avisos flotantes de recursos ante CPU o RAM altas sostenidas y poco espacio en disco en los temas CyberManager, Gris y Claro, con acceso directo a procesos."
       }
     },
     {
@@ -199,12 +224,26 @@
         "es": "/screenshots/cybermanager/performance-es.webp"
       },
       "alt": {
-        "en": "CyberManager Performance tab showing Summary view with CPU and Memory history graphs and hardware topology cards",
-        "es": "Pestaña Rendimiento de CyberManager mostrando el Resumen con historiales de CPU y Memoria, modelo GPU, VRAM dedicada y tarjetas de topología"
+        "en": "CyberManager Performance Summary view with full 60-second CPU and Memory history graphs, GPU model, dedicated VRAM bar and hardware topology cards",
+        "es": "Pestaña Rendimiento de CyberManager mostrando el Resumen con historiales completos de CPU y Memoria, modelo GPU, VRAM dedicada y tarjetas de topología"
       },
       "caption": {
-        "en": "Performance view with real-time CPU, memory and commit-charge histories, GPU model and dedicated VRAM alongside kernel, physical RAM and topology telemetry.",
-        "es": "Vista Rendimiento con historiales en tiempo real de CPU, memoria y carga de commit, modelo GPU y VRAM dedicada junto a métricas del kernel, RAM física y topología."
+        "en": "Performance Summary with full 60-second CPU, memory and commit-charge histories, GPU model and dedicated VRAM alongside kernel and hardware topology telemetry.",
+        "es": "Resumen de Rendimiento con historiales completos de CPU, memoria y commit, modelo GPU y VRAM dedicada junto a métricas del kernel y topología."
+      }
+    },
+    {
+      "file": {
+        "en": "/screenshots/cybermanager/disks-en.webp",
+        "es": "/screenshots/cybermanager/disks-es.webp"
+      },
+      "alt": {
+        "en": "CyberManager Performance Disks tab showing 120-sample combined active time and read/write throughput curves, response time, queue length and session totals",
+        "es": "Pestaña Discos de Rendimiento de CyberManager con curvas de 120 muestras de tiempo activo y velocidad de lectura/escritura, tiempo de respuesta, cola y totales de sesión"
+      },
+      "caption": {
+        "en": "Disks performance view tracking combined or per-physical-disk activity, read/write throughput, response time, queue length and session byte totals every 500 ms.",
+        "es": "Vista de Discos con actividad combinada o por unidad física, lectura/escritura, tiempo de respuesta, cola y totales de sesión cada 500 ms."
       }
     },
     {
@@ -223,30 +262,16 @@
     },
     {
       "file": {
-        "en": "/screenshots/cybermanager/gpu-en.webp",
-        "es": "/screenshots/cybermanager/gpu-es.webp"
-      },
-      "alt": {
-        "en": "CyberManager Performance Summary showing GPU model, dedicated VRAM and usage bars beside CPU and memory histories",
-        "es": "Resumen de Rendimiento de CyberManager con modelo GPU, VRAM dedicada y barras de uso junto a los historiales de CPU y memoria"
-      },
-      "caption": {
-        "en": "GPU model and dedicated VRAM sampled only while the Performance Summary is visible, with a shared hardware overview and scale-checked inks.",
-        "es": "Modelo GPU y VRAM dedicada muestreados solo mientras el Resumen está visible, con un resumen de hardware compartido y tintas de contraste verificado."
-      }
-    },
-    {
-      "file": {
         "en": "/screenshots/cybermanager/services-en.webp",
         "es": "/screenshots/cybermanager/services-es.webp"
       },
       "alt": {
-        "en": "CyberManager Services tab listing local Windows services with state filters, details and confirmed control actions",
-        "es": "Pestaña Servicios de CyberManager mostrando servicios locales de Windows con filtros de estado, detalles y acciones confirmadas"
+        "en": "CyberManager Services tab listing local Windows services with state filters, details pane and confirmed control actions",
+        "es": "Pestaña Servicios de CyberManager mostrando servicios locales de Windows con filtros de estado, panel de detalles y acciones confirmadas"
       },
       "caption": {
-        "en": "Services tab with search, state filters, process links and start, stop and restart actions that require confirmation.",
-        "es": "Pestaña Servicios con búsqueda, filtros de estado, vínculos a procesos y acciones de iniciar, detener y reiniciar con confirmación."
+        "en": "Services tab with search, state filters, process links, loaded executable details and confirmed start, stop and restart actions.",
+        "es": "Pestaña Servicios con búsqueda, filtros de estado, vínculos a procesos, detalles del ejecutable y acciones confirmadas de iniciar, detener y reiniciar."
       }
     },
     {
@@ -255,26 +280,12 @@
         "es": "/screenshots/cybermanager/settings-es.webp"
       },
       "alt": {
-        "en": "CyberManager Settings view with language, theme cards, accent tints and general preferences",
-        "es": "Vista de Configuración de CyberManager con idioma, tarjetas de tema, tintes de acento y preferencias generales"
+        "en": "CyberManager Settings view with language selector, three theme preview cards, ten accent tints and general preferences",
+        "es": "Vista de Configuración de CyberManager con selector de idioma, tres tarjetas de tema, diez tintes de acento y preferencias generales"
       },
       "caption": {
-        "en": "Settings view with the interface language, three theme previews, accent tints and the quick setup, all readable in Full mode.",
-        "es": "Vista Configuración con el idioma, las tres vistas previas de tema, los tintes de acento y la configuración rápida, legible en modo Completo."
-      }
-    },
-    {
-      "file": {
-        "en": "/screenshots/cybermanager/tray-en.webp",
-        "es": "/screenshots/cybermanager/tray-es.webp"
-      },
-      "alt": {
-        "en": "CyberManager notification-area menu with version header, quick actions, widget switch and Help submenu",
-        "es": "Menú del área de notificación de CyberManager con cabecera de versión, acciones rápidas, interruptor del widget y submenú Ayuda"
-      },
-      "caption": {
-        "en": "Tray menu opened through the app's own icon message, with the installed version, process and system actions, widget toggle and help entries.",
-        "es": "Menú de bandeja abierto mediante el mensaje propio de la aplicación, con la versión instalada, acciones de procesos y sistema, interruptor del widget y entradas de ayuda."
+        "en": "Settings view with interface language, three theme previews, ten accent tints and quick setup, all readable in Full mode.",
+        "es": "Vista Configuración con idioma, tres vistas previas de tema, diez tintes de acento y configuración rápida, legible en modo Completo."
       }
     },
     {
@@ -289,6 +300,20 @@
       "caption": {
         "en": "Searchable shortcuts sheet opened with Ctrl+/, grouping every fixed key combination CyberManager listens to, plus your global hotkeys.",
         "es": "Hoja de atajos con búsqueda abierta con Ctrl+/, que agrupa todas las combinaciones fijas que escucha CyberManager, además de tus atajos globales."
+      }
+    },
+    {
+      "file": {
+        "en": "/screenshots/cybermanager/tray-en.webp",
+        "es": "/screenshots/cybermanager/tray-es.webp"
+      },
+      "alt": {
+        "en": "CyberManager notification-area menu with version header, quick actions, active widget switch and right-opening Help submenu",
+        "es": "Menú del área de notificación de CyberManager con cabecera de versión, acciones rápidas, interruptor activo del widget y submenú Ayuda a la derecha"
+      },
+      "caption": {
+        "en": "Tray menu with installed version, quick actions, floating widget switch and Help submenu opening to the right.",
+        "es": "Menú de bandeja con la versión instalada, acciones rápidas, interruptor del widget flotante y submenú Ayuda desplegado a la derecha."
       }
     }
   ]
