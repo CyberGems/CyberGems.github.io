@@ -142,6 +142,10 @@ const appEntries: CyberApp[] = [
 // must use this list rather than publishing every editorial source file.
 export const apps = appEntries.filter((app) => app.published === true);
 
+/** Slugs of published apps, for schemas and validators that must not list them twice. */
+export const publishedAppSlugs: string[] = apps.map((app) => app.slug);
+export type PublishedAppSlug = (typeof apps)[number]['slug'];
+
 export function getApp(slug: string): CyberApp | undefined {
   return apps.find((a) => a.slug === slug);
 }

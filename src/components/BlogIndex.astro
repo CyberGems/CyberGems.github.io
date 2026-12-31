@@ -57,7 +57,7 @@ const breadcrumbLd = {
         <h2 id="blog-guides-title" class="text-2xl font-extrabold tracking-tight sm:text-3xl">{t.allGuides}</h2>
         <p class="mt-2 text-sm text-base-content/60">{posts.length} {lang === 'en' ? 'practical guides' : 'guías prácticas'}</p>
       </div>
-      <a href={`${home}apps/cyberpaste/`} class="cg-btn cg-btn-ghost cg-btn-sm">{t.viewCyberPaste}<span aria-hidden="true">↗</span></a>
+      <a href={`${home}#apps`} class="cg-btn cg-btn-ghost cg-btn-sm">{t.allApps}<span aria-hidden="true">↗</span></a>
     </div>
     <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
       {posts.map((post) => <BlogCard post={post} lang={lang} featured={post.data.featured} />)}
