@@ -128,6 +128,23 @@ test('blog pilot renders bilingual article metadata, schema, CTAs and language r
     expect(response?.status()).toBe(200);
     await assertCleanPage(page, lang);
     await expect(page.locator('main article')).toHaveCount(blogSlugs.length);
+    const titleStyle = await page.locator('main header h1').evaluate((el) => {
+      const style = getComputedStyle(el);
+      return {
+        color: style.color,
+        textShadow: style.textShadow,
+        fontSize: Number.parseFloat(style.fontSize),
+        lineHeight: Number.parseFloat(style.lineHeight),
+        paddingBottom: Number.parseFloat(style.paddingBottom),
+      };
+    });
+    expect(titleStyle.color).not.toBe('rgba(0, 0, 0, 0)');
+    expect(titleStyle.textShadow).toBe('none');
+    expect(titleStyle.lineHeight).toBeGreaterThan(titleStyle.fontSize);
+    expect(titleStyle.paddingBottom).toBeGreaterThan(0);
+    const subtitle = page.locator('main header p');
+    await expect(subtitle).toContainText(lang === 'en' ? 'CyberGems apps' : 'aplicaciones CyberGems');
+    await expect(subtitle).not.toContainText('CyberPaste');
     const schemas = await page.locator('script[type="application/ld+json"]').evaluateAll((nodes) =>
       nodes.flatMap((node) => {
         const parsed = JSON.parse(node.textContent || '{}');
