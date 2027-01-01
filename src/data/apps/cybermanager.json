@@ -99,6 +99,10 @@
       "es": "Menú de visibilidad de columnas con clic derecho en el encabezado, orden y diseño recordados, agrupación de procesos por aplicación con árbol expandible y columna Estado en vivo con resaltados que se desvanecen para procesos nuevos y finalizados"
     },
     {
+      "en": "Per-process Disk column in Full and Compact modes showing combined read and write throughput from the same NT snapshot, with a localized read/write breakdown on hover",
+      "es": "Columna Disco por proceso en los modos Completo y Compacto con el rendimiento combinado de lectura y escritura de la misma instantánea NT y un desglose localizado de lectura y escritura al pasar el ratón"
+    },
+    {
       "en": "Pause process monitoring to hold the list snapshot while CPU, RAM, totals and sparklines keep updating",
       "es": "Pausa el monitoreo de procesos para retener la instantánea de la lista mientras CPU, RAM, totales y sparklines siguen actualizándose"
     },
@@ -139,8 +143,8 @@
       "es": "Tamaño de texto de fila ajustable de 11 a 17 px con vista previa en vivo, compartido por los modos Completo y Compacto y recordado entre reinicios"
     },
     {
-      "en": "Compact mode with a dense live process monitor, per-process disk throughput in a sortable and hideable Disk column, CPU and RAM heatmaps and tooltips, pinning, search, recent-search history, column resizing, pause control, More and column menus, and the shared row text zoom slider",
-      "es": "Modo Compacto con monitor de procesos denso en vivo, rendimiento de disco por proceso en una columna Disco ordenable y ocultable, mapas de calor y tooltips de CPU y RAM, fijado, búsqueda, historial reciente, redimensionado de columnas, control de pausa, menús Más y de columnas y el deslizador compartido de tamaño de texto"
+      "en": "Compact mode with a dense live process monitor, CPU and RAM heatmaps and tooltips, a sortable Disk column whose header carries the system-wide disk total and activity lamp, pinning, search, recent-search history, column resizing, pause control, More and column menus, and the shared row text zoom slider",
+      "es": "Modo Compacto con monitor de procesos denso en vivo, mapas de calor y tooltips de CPU y RAM, una columna Disco ordenable cuya cabecera lleva el total de disco del sistema y el LED de actividad, fijado, búsqueda, historial reciente, redimensionado de columnas, control de pausa, menús Más y de columnas y el deslizador compartido de tamaño de texto"
     },
     {
       "en": "Animated CPU and memory sparklines and full Performance graphs that move smoothly between real samples, pause when hidden or minimized and respect Windows animation settings",
@@ -155,8 +159,8 @@
       "es": "Monitoriza discos físicos combinados o individuales con actividad e historiales de lectura y escritura cada 500 ms, velocidades de transferencia, tiempo de respuesta, cola y totales de sesión, además de letras de volumen, transferencias por segundo e historial de 120 muestras"
     },
     {
-      "en": "Read/write activity LEDs beside the disk value in the Full card, the Compact footer and the expanded or compact widget layouts open disk performance with a click or Ctrl+4, with read, write and combined states and a tooltip that names the current state",
-      "es": "Los LED de actividad de lectura y escritura junto al valor de disco en la tarjeta del modo Completo, el pie del modo Compacto y los diseños expandido y compacto del widget abren el rendimiento de discos con un clic o Ctrl+4, con estados de lectura, escritura y combinado y un tooltip que nombra el estado actual"
+      "en": "Read/write activity LEDs right of the DISK caption in the Full card, the Compact Disk column header and the expanded widget graph, plus the widget's compact layout, with read, write and combined states and a tooltip that names the current state; click the Full card or widget LED or press Ctrl+4 to open disk performance",
+      "es": "Los LED de actividad de lectura y escritura a la derecha del texto DISK en la tarjeta del modo Completo, la cabecera de la columna Disco en modo Compacto y el gráfico expandido del widget, además del diseño compacto del widget, con estados de lectura, escritura y combinado y un tooltip que nombra el estado actual; pulsa el LED de la tarjeta completa o del widget o usa Ctrl+4 para abrir el rendimiento de discos"
     },
     {
       "en": "Five-tab Performance view: Summary with GPU model, dedicated VRAM and hardware topology; CPU; Memory with commit charge and kernel pools; System Activity; and Disks; GPU data is sampled only while Summary is visible",
@@ -356,12 +360,12 @@
         "es": "/screenshots/cybermanager/compact-es.webp"
       },
       "alt": {
-        "en": "CyberManager Compact mode window showing search, category filters, per-process disk throughput in the Disk column and live CPU, RAM and disk heatmaps",
-        "es": "Modo Compacto de CyberManager mostrando búsqueda, filtros por categoría, rendimiento de disco por proceso en la columna Disco y mapa de calor de CPU, memoria y disco"
+        "en": "CyberManager Compact mode window showing search, category filters, live CPU, RAM and disk heatmaps and a DISK column whose header carries the machine-wide disk total and activity lamp",
+        "es": "Modo Compacto de CyberManager mostrando búsqueda, filtros por categoría, mapas de calor de CPU, memoria y disco y una columna DISCO cuya cabecera lleva el total de disco del sistema y el LED de actividad"
       },
       "caption": {
-        "en": "Always-on-top Compact mode keeping processes, search, per-process disk throughput and live CPU/RAM/disk meters within reach without filling the screen.",
-        "es": "Modo Compacto siempre visible para tener a mano procesos, búsqueda, rendimiento de disco por proceso y medidores en vivo de CPU, RAM y disco sin saturar la pantalla."
+        "en": "Always-on-top Compact mode keeping processes, search, per-process disk throughput and live CPU/RAM/disk totals within reach without filling the screen.",
+        "es": "Modo Compacto siempre visible para tener a mano procesos, búsqueda, rendimiento de disco por proceso y totales en vivo de CPU, RAM y disco sin saturar la pantalla."
       }
     },
     {
