@@ -21,8 +21,8 @@
   },
   "bannerTitleAccent": "#2AA9B8",
   "description": {
-    "en": "CyberPDF is a native Windows PDF reader built directly on Chromium's PDFium without carrying a browser runtime. Open several PDFs in tabs, jump through nested outlines and page thumbnails, highlight text in four colors, keep personal bookmarks, and search or print without leaving the window. Highlights and bookmarks stay local to CyberPDF and are never written into the PDF.\n\nPages render in horizontal bands straight into window bitmaps on one dedicated PDFium thread, with a configurable 64 MB default cache budget, so even tall engineering drawings scroll smoothly. Everything stays private: no accounts, no cloud sync and no telemetry, and the only automatic network request is an update check you can turn off.",
-    "es": "CyberPDF es un lector de PDF nativo para Windows construido directamente sobre PDFium de Chromium sin cargar un navegador completo. Abre varios PDF en pestañas, navega por índices anidados y miniaturas de página, resalta texto en cuatro colores, guarda marcadores personales y busca o imprime sin salir de la ventana. Los resaltados y marcadores se quedan en local en CyberPDF y nunca se escriben en el PDF.\n\nLas páginas se renderizan en franjas horizontales directamente sobre mapas de bits de la ventana en un único hilo dedicado de PDFium, con una caché de 64 MB por defecto, para que incluso planos técnicos enormes se desplacen con fluidez. Todo permanece privado: sin cuentas, sin nube y sin telemetría, y la única petición automática de red es una comprobación de actualizaciones que puedes desactivar."
+    "en": "CyberPDF is a native Windows PDF reader built directly on Chromium's PDFium without carrying a browser runtime. Open several PDFs in tabs, jump through nested outlines and page thumbnails, highlight text in four colors, keep personal bookmarks, and search or print without leaving the window. Highlights and bookmarks stay local to CyberPDF and are never written into the PDF; they can be exported to a Markdown file with independent toggles for highlights and personal bookmarks.\n\nPages render in horizontal bands straight into window bitmaps on one dedicated PDFium thread, with a configurable 64 MB default cache budget, so even tall engineering drawings scroll smoothly. Everything stays private: no accounts, no cloud sync and no telemetry, and the only automatic network request is an update check you can turn off.",
+    "es": "CyberPDF es un lector de PDF nativo para Windows construido directamente sobre PDFium de Chromium sin cargar un navegador completo. Abre varios PDF en pestañas, navega por índices anidados y miniaturas de página, resalta texto en cuatro colores, guarda marcadores personales y busca o imprime sin salir de la ventana. Los resaltados y marcadores se quedan en local en CyberPDF y nunca se escriben en el PDF; puedes exportarlos a un archivo Markdown con interruptores independientes para resaltados y marcadores personales.\n\nLas páginas se renderizan en franjas horizontales directamente sobre mapas de bits de la ventana en un único hilo dedicado de PDFium, con una caché de 64 MB por defecto, para que incluso planos técnicos enormes se desplacen con fluidez. Todo permanece privado: sin cuentas, sin nube y sin telemetría, y la única petición automática de red es una comprobación de actualizaciones que puedes desactivar."
   },
   "highlightsTitle": {
     "en": "Direct PDFium speed, everyday reading tools",
@@ -58,8 +58,8 @@
         "es": "Busca y organiza rápido"
       },
       "text": {
-        "en": "Floating search with match case, whole word, a live match counter and F3 navigation keeps the page layout steady, alongside thumbnails, a nested outline, byte-exact Save as copies and a searchable tab switcher.",
-        "es": "El buscador flotante con mayúsculas, palabra completa, contador en vivo y navegación con F3 no mueve el diseño de la página, junto con miniaturas, índice anidado, copias Guardar como idénticas y un selector de pestañas buscable."
+        "en": "Floating search with match case, whole word, a live match counter and F3 navigation keeps the page layout steady, alongside thumbnails, a nested outline, byte-exact Save as copies, a searchable tab switcher and Markdown export of highlights and personal bookmarks.",
+        "es": "El buscador flotante con mayúsculas, palabra completa, contador en vivo y navegación con F3 no mueve el diseño de la página, junto con miniaturas, índice anidado, copias Guardar como idénticas, un selector de pestañas buscable y exportación a Markdown de resaltados y marcadores personales."
       }
     }
   ],
@@ -131,6 +131,10 @@
     {
       "en": "Highlights and bookmarks stored per document in local annotations.json (beside the executable in portable mode); the source PDF is never modified and annotations are not embedded in the file for other readers",
       "es": "Resaltados y marcadores guardados por documento en annotations.json local (junto al ejecutable en modo portable); el PDF original nunca se modifica y las anotaciones no se incrustan en el archivo para otros lectores"
+    },
+    {
+      "en": "Export highlights and personal bookmarks to a Markdown file from the page context menu or More menu, with independent include toggles and localized headings",
+      "es": "Exporta resaltados y marcadores personales a un archivo Markdown desde el menú contextual de la página o el menú Más, con interruptores independientes de inclusión y encabezados localizados"
     },
     {
       "en": "Byte-exact Save as... (Ctrl+S) that keeps a matching local annotation set for the copy inside CyberPDF (not embedded in the PDF), printing (Ctrl+P) with page ranges and orientation honoring rotation, and Reload (F5)",
@@ -264,8 +268,8 @@
           "es": "Marcar pasajes clave sin alterar el PDF"
         },
         "text": {
-          "en": "Select text, copy or highlight it in four colors; highlights stay in CyberPDF and the source PDF remains untouched on disk.",
-          "es": "Selecciona texto, cópialo o resáltalo en cuatro colores; los resaltados se quedan en CyberPDF y el archivo PDF original permanece intacto."
+          "en": "Select text, copy or highlight it in four colors; highlights stay in CyberPDF and can be exported to Markdown to share notes, while the source PDF remains untouched on disk.",
+          "es": "Selecciona texto, cópialo o resáltalo en cuatro colores; los resaltados se quedan en CyberPDF y puedes exportarlos a Markdown para compartir notas, mientras el PDF original permanece intacto."
         }
       },
       {
