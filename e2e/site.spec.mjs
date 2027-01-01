@@ -207,12 +207,12 @@ test('FAQ permissions, About identity note and privacy date are accurate', async
   expect(await text()).toContain('From my desktop to yours');
   expect(await text()).toContain('Personal identity stays private by choice. The software is the credential');
   expect(await text()).not.toContain('Everything verifiable');
-  expect(await text()).toContain('10 free Windows apps in the suite');
+  expect(await text()).toContain('11 free Windows apps in the suite');
   expect(await text()).not.toContain('A growing suite of Windows apps');
   await page.goto('/es/about', { waitUntil: 'load' });
   expect(await text()).toContain('De mi escritorio al tuyo');
   expect(await text()).toContain('La identidad personal se mantiene en privado por decisión. Mi software es la credencial');
-  expect(await text()).toContain('10 aplicaciones gratuitas para Windows en la suite');
+  expect(await text()).toContain('11 aplicaciones gratuitas para Windows en la suite');
 
   await page.goto('/privacy', { waitUntil: 'load' });
   expect(await text()).toContain('Last updated: December 2026');

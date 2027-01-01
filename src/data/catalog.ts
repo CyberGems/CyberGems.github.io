@@ -18,6 +18,7 @@ const tasks: Record<string, { group: string; label: LocalizedText }> = {
   cyberviewer: { group: 'media', label: { en: 'Images & editing', es: 'Imágenes y edición' } },
   cyberlauncher: { group: 'productivity', label: { en: 'App launcher', es: 'Lanzador de aplicaciones' } },
   cyberclock: { group: 'productivity', label: { en: 'Clock & timers', es: 'Reloj y temporizadores' } },
+  cyberpdf: { group: 'productivity', label: { en: 'PDF reader', es: 'Lector de PDF' } },
 };
 
 export function appTask(slug: string) {
@@ -35,6 +36,7 @@ const keywords: Record<string, LocalizedText> = {
   cyberlauncher: { en: 'launch programs commands', es: 'ejecutar programas comandos' },
   cyberfeeds: { en: 'read news feeds', es: 'leer noticias fuentes' },
   cybertray: { en: 'tray shortcuts favorites', es: 'bandeja accesos directos favoritos' },
+  cyberpdf: { en: 'read pdf documents viewer annotate highlight bookmark print', es: 'leer pdf documentos visor anotar resaltar marcador imprimir' },
 };
 
 export function searchFields(app: CyberApp, lang: Lang) {

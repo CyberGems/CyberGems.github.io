@@ -1,6 +1,6 @@
 {
   "slug": "cyberpdf",
-  "published": false,
+  "published": true,
   "name": "CyberPDF",
   "emoji": "📄",
   "icon": "/icons/apps/cyberpdf.png",
@@ -21,8 +21,8 @@
   },
   "bannerTitleAccent": "#2AA9B8",
   "description": {
-    "en": "CyberPDF is a native Windows PDF reader built directly on Chromium's PDFium without carrying a browser runtime. Open several PDFs in tabs, jump through nested outlines and page thumbnails, highlight text in four colors, keep personal bookmarks, and search or print without leaving the window.\n\nPages render in horizontal bands straight into window bitmaps on one dedicated PDFium thread, with a configurable 64 MB default cache budget, so even tall engineering drawings scroll smoothly. Everything stays private: no accounts, no cloud sync and no telemetry, and the only automatic network request is an update check you can turn off.",
-    "es": "CyberPDF es un lector de PDF nativo para Windows construido directamente sobre PDFium de Chromium sin cargar un navegador completo. Abre varios PDF en pestañas, navega por índices anidados y miniaturas de página, resalta texto en cuatro colores, guarda marcadores personales y busca o imprime sin salir de la ventana.\n\nLas páginas se renderizan en franjas horizontales directamente sobre mapas de bits de la ventana en un único hilo dedicado de PDFium, con una caché de 64 MB por defecto, para que incluso planos técnicos enormes se desplacen con fluidez. Todo permanece privado: sin cuentas, sin nube y sin telemetría, y la única petición automática de red es una comprobación de actualizaciones que puedes desactivar."
+    "en": "CyberPDF is a native Windows PDF reader built directly on Chromium's PDFium without carrying a browser runtime. Open several PDFs in tabs, jump through nested outlines and page thumbnails, highlight text in four colors, keep personal bookmarks, and search or print without leaving the window. Highlights and bookmarks stay local to CyberPDF and are never written into the PDF.\n\nPages render in horizontal bands straight into window bitmaps on one dedicated PDFium thread, with a configurable 64 MB default cache budget, so even tall engineering drawings scroll smoothly. Everything stays private: no accounts, no cloud sync and no telemetry, and the only automatic network request is an update check you can turn off.",
+    "es": "CyberPDF es un lector de PDF nativo para Windows construido directamente sobre PDFium de Chromium sin cargar un navegador completo. Abre varios PDF en pestañas, navega por índices anidados y miniaturas de página, resalta texto en cuatro colores, guarda marcadores personales y busca o imprime sin salir de la ventana. Los resaltados y marcadores se quedan en local en CyberPDF y nunca se escriben en el PDF.\n\nLas páginas se renderizan en franjas horizontales directamente sobre mapas de bits de la ventana en un único hilo dedicado de PDFium, con una caché de 64 MB por defecto, para que incluso planos técnicos enormes se desplacen con fluidez. Todo permanece privado: sin cuentas, sin nube y sin telemetría, y la única petición automática de red es una comprobación de actualizaciones que puedes desactivar."
   },
   "highlightsTitle": {
     "en": "Direct PDFium speed, everyday reading tools",
@@ -129,12 +129,12 @@
       "es": "Panel lateral (F4) con pestañas Páginas y Marcadores, miniaturas diferidas alrededor de la página visible, índice PDF anidado, ancho redimensionable y estado recordado por documento"
     },
     {
-      "en": "Highlights and bookmarks stored per document in local annotations.json (beside the executable in portable mode); the source PDF is never modified",
-      "es": "Resaltados y marcadores guardados por documento en annotations.json local (junto al ejecutable en modo portable); el PDF original nunca se modifica"
+      "en": "Highlights and bookmarks stored per document in local annotations.json (beside the executable in portable mode); the source PDF is never modified and annotations are not embedded in the file for other readers",
+      "es": "Resaltados y marcadores guardados por documento en annotations.json local (junto al ejecutable en modo portable); el PDF original nunca se modifica y las anotaciones no se incrustan en el archivo para otros lectores"
     },
     {
-      "en": "Byte-exact Save as... (Ctrl+S) that carries highlights and bookmarks to the copy in CyberPDF, printing (Ctrl+P) with page ranges and orientation honoring rotation, and Reload (F5)",
-      "es": "Guardar como... (Ctrl+S) crea una copia idéntica que conserva resaltados y marcadores en CyberPDF, Imprimir (Ctrl+P) admite rangos y orientación respetando la rotación, y Recargar (F5) relee el documento"
+      "en": "Byte-exact Save as... (Ctrl+S) that keeps a matching local annotation set for the copy inside CyberPDF (not embedded in the PDF), printing (Ctrl+P) with page ranges and orientation honoring rotation, and Reload (F5)",
+      "es": "Guardar como... (Ctrl+S) crea una copia idéntica y conserva sus resaltados y marcadores en local dentro de CyberPDF (sin incrustarlos en el PDF), Imprimir (Ctrl+P) admite rangos y orientación respetando la rotación, y Recargar (F5) relee el documento"
     },
     {
       "en": "Document properties (Ctrl+D) with file path, size, page count, page size, Title, Author, Subject, Creator and Producer",
@@ -264,8 +264,8 @@
           "es": "Marcar pasajes clave sin alterar el PDF"
         },
         "text": {
-          "en": "Select text, copy or highlight it in four colors, while the source PDF remains untouched on disk.",
-          "es": "Selecciona texto, cópialo o resáltalo en cuatro colores mientras el archivo PDF original permanece intacto."
+          "en": "Select text, copy or highlight it in four colors; highlights stay in CyberPDF and the source PDF remains untouched on disk.",
+          "es": "Selecciona texto, cópialo o resáltalo en cuatro colores; los resaltados se quedan en CyberPDF y el archivo PDF original permanece intacto."
         }
       },
       {
@@ -275,13 +275,56 @@
           "es": "Guardar y archivar una copia"
         },
         "text": {
-          "en": "Save a separate byte-exact copy with Ctrl+S; highlights and bookmarks follow the copy inside CyberPDF while the PDF stays untouched.",
-          "es": "Guarda una copia independiente e idéntica con Ctrl+S; los resaltados y marcadores siguen a la copia dentro de CyberPDF mientras el PDF permanece intacto."
+          "en": "Save a separate byte-exact copy with Ctrl+S; CyberPDF keeps a matching local annotation set for the copy while the PDF itself stays unchanged and readable anywhere without highlights.",
+          "es": "Guarda una copia independiente e idéntica con Ctrl+S; CyberPDF conserva sus resaltados y marcadores en local para la copia, mientras el PDF permanece intacto y legible en cualquier otro lector sin resaltados."
         }
       }
     ]
   },
   "repo": "https://github.com/CyberGems/CyberPDF",
   "wiki": "https://github.com/CyberGems/CyberPDF/wiki",
-  "screenshot": null
+  "screenshot": {
+    "en": "/screenshots/cyberpdf/main-en.webp",
+    "es": "/screenshots/cyberpdf/main-es.webp"
+  },
+  "screenshotAlt": {
+    "en": "CyberPDF main window in Default theme showing the CyberGems Horizon sample PDF, bookmarks side panel and a yellow text highlight",
+    "es": "Ventana principal de CyberPDF en tema Predeterminado mostrando el PDF de muestra CyberGems Horizonte, el panel lateral de marcadores y un resaltado amarillo"
+  },
+  "screenshotCaption": {
+    "en": "Default theme reader over a desktop with the sample PDF, bookmarks and outline side panel, and a saved local highlight.",
+    "es": "Lector en tema Predeterminado sobre un escritorio con el PDF de muestra, el panel lateral de marcadores e índice y un resaltado local guardado."
+  },
+  "gallery": [
+    {
+      "file": {
+        "en": "/screenshots/cyberpdf/main-light-en.webp",
+        "es": "/screenshots/cyberpdf/main-light-es.webp"
+      },
+      "theme": "light",
+      "alt": {
+        "en": "CyberPDF main window in Light theme showing the CyberGems Horizon sample PDF, bookmarks side panel and a yellow text highlight",
+        "es": "Ventana principal de CyberPDF en tema Claro mostrando el PDF de muestra CyberGems Horizonte, el panel lateral de marcadores y un resaltado amarillo"
+      },
+      "caption": {
+        "en": "Light theme with warm paper, the bookmarks and outline side panel, and a local highlight that is not embedded in the PDF.",
+        "es": "Tema Claro con papel cálido, el panel lateral de marcadores e índice y un resaltado local que no se incrusta en el PDF."
+      }
+    },
+    {
+      "file": {
+        "en": "/screenshots/cyberpdf/main-gray-en.webp",
+        "es": "/screenshots/cyberpdf/main-gray-es.webp"
+      },
+      "theme": "gray",
+      "alt": {
+        "en": "CyberPDF main window in Gray theme showing the CyberGems Horizon sample PDF, bookmarks side panel and a yellow text highlight",
+        "es": "Ventana principal de CyberPDF en tema Gris mostrando el PDF de muestra CyberGems Horizonte, el panel lateral de marcadores y un resaltado amarillo"
+      },
+      "caption": {
+        "en": "Gray theme with desaturated surfaces, the bookmarks and outline side panel, and a local highlight stored separately from the PDF.",
+        "es": "Tema Gris con superficies desaturadas, el panel lateral de marcadores e índice y un resaltado local guardado aparte del PDF."
+      }
+    }
+  ]
 }
