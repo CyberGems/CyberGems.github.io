@@ -95,12 +95,12 @@
       "es": "Mapa de calor adaptable de CPU y RAM y un filtro de procesos pesados con los 10 procesos de mayor uso combinado normalizado de CPU y RAM"
     },
     {
-      "en": "Column visibility menu on header right-click, remembered sorting and layout, process grouping by application with an expandable tree hierarchy, and a live Status column with fading highlights for new and exited processes",
-      "es": "Menú de visibilidad de columnas con clic derecho en el encabezado, orden y diseño recordados, agrupación de procesos por aplicación con árbol expandible y columna Estado en vivo con resaltados que se desvanecen para procesos nuevos y finalizados"
+      "en": "Column visibility menu on header right-click, remembered sorting and layout, process grouping by application with an expandable tree hierarchy, and a live Status column with fading highlights for new and exited processes; More > Columns exposes the same checklist in either layout, lets compact mode hide every column and restore it, and full mode keeps the last visible column protected",
+      "es": "Menú de visibilidad de columnas con clic derecho en el encabezado, orden y diseño recordados, agrupación de procesos por aplicación con árbol expandible y columna Estado en vivo con resaltados que se desvanecen para procesos nuevos y finalizados; Más > Columnas ofrece la misma lista en ambos diseños, permite ocultar todas las columnas en modo Compacto y recuperarlas, y el modo Completo protege la última columna visible"
     },
     {
-      "en": "Per-process Disk column in Full and Compact modes showing combined read and write throughput from the same NT snapshot, with a localized read/write breakdown on hover and a header menu to sort by combined, read or write rate; the compact header lamp opens disk performance",
-      "es": "Columna Disco por proceso en los modos Completo y Compacto con el rendimiento combinado de lectura y escritura de la misma instantánea NT, un desglose localizado de lectura y escritura al pasar el ratón y un menú en la cabecera para ordenar por rendimiento combinado, de lectura o de escritura; el LED de la cabecera compacta abre el rendimiento de discos"
+      "en": "Per-process Disk column in Full and Compact modes showing combined read and write throughput from the same NT snapshot, with a localized read/write breakdown on hover, a header menu to sort by combined, read or write rate, the active mode shown in the Disk header, and Alt+H or Shift+F10/Menu keyboard access; the compact header lamp opens disk performance",
+      "es": "Columna Disco por proceso en los modos Completo y Compacto con el rendimiento combinado de lectura y escritura de la misma instantánea NT, un desglose localizado de lectura y escritura al pasar el ratón, un menú en la cabecera para ordenar por rendimiento combinado, de lectura o de escritura, el modo activo visible en la cabecera Disco y acceso por teclado con Alt+H o Shift+F10/Menú; el LED de la cabecera compacta abre el rendimiento de discos"
     },
     {
       "en": "Pause process monitoring to hold the list snapshot while CPU, RAM, totals and sparklines keep updating",
@@ -131,8 +131,8 @@
       "es": "Menú contextual rediseñado con desenfoque Acrylic nativo de Windows, superficies translúcidas, separadores centrados, Finalizar tarea primero bajo el cursor y Propiedades del proceso al final"
     },
     {
-      "en": "Title-bar controls and branding expose shortcut badges, Alt+M opens More with its first item focused for arrow-key navigation, settings use a wider layout with section descriptions, and About is a compact modal dialog showing update check results",
-      "es": "Los controles de la barra de título y la marca muestran insignias de atajos, Alt+M abre Más con el primer elemento enfocado para navegar con flechas, Configuración usa un diseño más amplio con descripciones por sección y Acerca de es un diálogo modal compacto con el resultado de la búsqueda de actualizaciones"
+      "en": "Title-bar controls and branding expose shortcut badges, Alt+M opens More with its first item focused for arrow-key navigation, Alt+H opens the Disk header menu, Shift+F10 or the Menu key opens the focused header menu, settings use a wider layout with section descriptions, and About is a compact modal dialog showing update check results",
+      "es": "Los controles de la barra de título y la marca muestran insignias de atajos, Alt+M abre Más con el primer elemento enfocado para navegar con flechas, Alt+H abre el menú de la cabecera Disco, Shift+F10 o la tecla Menú abre el menú de la cabecera enfocada, Configuración usa un diseño más amplio con descripciones por sección y Acerca de es un diálogo modal compacto con el resultado de la búsqueda de actualizaciones"
     },
     {
       "en": "Three themes (CyberManager, Gray and Light) with eight accent tints, including Silver for a neutral gray accent",
@@ -143,12 +143,12 @@
       "es": "Tamaño de texto de fila ajustable de 11 a 17 px con vista previa en vivo, compartido por los modos Completo y Compacto y recordado entre reinicios"
     },
     {
-      "en": "Compact mode with a dense live process monitor, CPU and RAM heatmaps and tooltips, a sortable Disk column whose header carries the system-wide disk total and clickable activity lamp, pinning, search, recent-search history, column resizing, pause control, More and column menus, and the shared row text zoom slider",
-      "es": "Modo Compacto con monitor de procesos denso en vivo, mapas de calor y tooltips de CPU y RAM, una columna Disco ordenable cuya cabecera lleva el total de disco del sistema y un LED de actividad pulsable, fijado, búsqueda, historial reciente, redimensionado de columnas, control de pausa, menús Más y de columnas y el deslizador compartido de tamaño de texto"
+      "en": "Compact mode with a dense live process monitor, CPU and RAM heatmaps and tooltips, a sortable Disk column whose header carries the system-wide disk total, active sort mode and clickable activity lamp, pinning, search, recent-search history, column resizing, pause control, More with a Columns submenu that can hide and restore every column, the empty header strip menu, and the shared row text zoom slider",
+      "es": "Modo Compacto con monitor de procesos denso en vivo, mapas de calor y tooltips de CPU y RAM, una columna Disco ordenable cuya cabecera lleva el total de disco del sistema, el modo de orden activo y un LED de actividad pulsable, fijado, búsqueda, historial reciente, redimensionado de columnas, control de pausa, Más con un submenú Columnas que puede ocultar y recuperar todas las columnas, el menú de la franja vacía de la cabecera y el deslizador compartido de tamaño de texto"
     },
     {
-      "en": "Animated CPU and memory sparklines and full Performance graphs that move smoothly between real samples, pause when hidden or minimized and respect Windows animation settings",
-      "es": "Sparklines de CPU y memoria y gráficos completos de Rendimiento con animación suave entre muestras reales, pausados al ocultarse o minimizarse y respetando las animaciones de Windows"
+      "en": "Animated CPU and memory sparklines and full Performance graphs that move smoothly between real samples, pause when hidden or minimized and respect Windows animation settings; graph hover tooltips wait briefly before appearing and clear as soon as the pointer leaves the plot area",
+      "es": "Sparklines de CPU y memoria y gráficos completos de Rendimiento con animación suave entre muestras reales, pausados al ocultarse o minimizarse y respetando las animaciones de Windows; los tooltips de los gráficos esperan una breve pausa antes de aparecer y desaparecen en cuanto el puntero sale del área del gráfico"
     },
     {
       "en": "Floating CPU and RAM widget with large graphs, medium usage rings or three small vertical bars, per-display remembered layout, double-click background to cycle sizes, metric click to open its Performance section, branding click for About and disk LED colors for reads, writes and both",
@@ -207,8 +207,8 @@
       "es": "Configuración rápida en tres pasos para idioma y apariencia (tema y tinte de acento), frecuencia de actualización, comportamiento de la bandeja y agrupación de procesos, repetible desde Configuración"
     },
     {
-      "en": "Frameless chrome with DWM rounded corners, acrylic context menus and popups, an opaque main window with Per-Monitor V2 DPI awareness, and factory reset for preferences that leaves saved hidden columns untouched",
-      "es": "Chrome sin marco con esquinas redondeadas de DWM, menús contextuales y popups acrílicos, ventana principal opaca con DPI Per-Monitor V2 y restablecimiento de fábrica de las preferencias que conserva las columnas ocultas guardadas"
+      "en": "Frameless chrome with DWM rounded corners, acrylic context menus and popups, an opaque main window with Per-Monitor V2 DPI awareness, centered Full/Compact transitions, and factory reset for preferences that leaves saved hidden columns untouched",
+      "es": "Chrome sin marco con esquinas redondeadas de DWM, menús contextuales y popups acrílicos, ventana principal opaca con DPI Per-Monitor V2, transiciones Completo/Compacto centradas y restablecimiento de fábrica de las preferencias que conserva las columnas ocultas guardadas"
     },
     {
       "en": "Full localization with an interface in six languages: English, Spanish, German, French, Italian and Portuguese (Brazil), switchable live from Settings; German, French, Italian and Portuguese wording still awaits native review",
