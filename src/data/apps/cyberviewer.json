@@ -81,7 +81,8 @@
     { "en": "System tray popup with show/hide, recent files with thumbnails, help and optional suite apps, minimize or close to tray with a first-close dialog, customizable global hotkey (Alt+Shift+V), auto-start minimized, single resident instance and GitHub star action", "es": "Bandeja del sistema con menú emergente para mostrar u ocultar, archivos recientes con miniaturas, ayuda y apps opcionales de la suite, minimizar o cerrar a la bandeja con diálogo de primer cierre, atajo global personalizable (Alt+Shift+V), inicio automático minimizado, instancia única residente y acción para dar una estrella en GitHub" },
     { "en": "Auto-update installed builds through GitHub Releases with update notices, release notes, background download and in-app restart, plus a portable edition that keeps settings, session, backups and caches in a local data folder", "es": "Actualiza automáticamente las instalaciones mediante GitHub Releases con avisos de actualización, notas de la versión, descarga en segundo plano y reinicio desde la app, además de una edición portable que guarda ajustes, sesión, copias y cachés en una carpeta de datos local" },
     { "en": "Back up settings and favorites on a schedule (on startup, hourly, daily, weekly or monthly; daily by default) with a custom folder, retention count, automatic pruning, Backup Now and restore that saves a safety backup first", "es": "Respalda ajustes y favoritos de forma programada (al iniciar, cada hora, cada día, cada semana o cada mes; cada día por defecto) con carpeta personalizada, número de copias elegido, purga automática, Crear copia ahora y restauración que guarda antes una copia de seguridad" },
-    { "en": "Export or import settings and favorites as JSON, and monitor or clear thumbnail and waveform caches independently with configurable space limits and usage bars that turn yellow at 80% and red at 95%", "es": "Exporta o importa ajustes y favoritos como JSON, y supervisa o vacía por separado las cachés de miniaturas y formas de onda con límites de espacio configurables y barras de uso que pasan a amarillo al 80 % y a rojo al 95 %" }
+    { "en": "Export or import settings and favorites as JSON, and monitor or clear thumbnail and waveform caches independently with configurable space limits and usage bars that turn yellow at 80% and red at 95%", "es": "Exporta o importa ajustes y favoritos como JSON, y supervisa o vacía por separado las cachés de miniaturas y formas de onda con límites de espacio configurables y barras de uso que pasan a amarillo al 80 % y a rojo al 95 %" },
+    { "en": "Per-user installation without administrator prompts, a portable executable and a WinGet package (`CyberGems.CyberViewer`), optional file associations and start with Windows, and a six-language installer", "es": "Instalación por usuario sin pedir permisos de administrador, ejecutable portable y paquete WinGet (`CyberGems.CyberViewer`), asociaciones de archivos e inicio con Windows opcionales e instalador en seis idiomas" }
   ],
   "useCases": {
     "roles": [
@@ -131,6 +132,7 @@
   },
   "repo": "https://github.com/CyberGems/CyberViewer",
   "wiki": "https://github.com/CyberGems/CyberViewer/wiki",
+  "winget": "CyberGems.CyberViewer",
   "screenshot": {
     "en": "/screenshots/cyberviewer/main-en.webp",
     "es": "/screenshots/cyberviewer/main-es.webp"
