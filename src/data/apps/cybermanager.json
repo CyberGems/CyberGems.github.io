@@ -99,8 +99,8 @@
       "es": "Menú de visibilidad de columnas con clic derecho en el encabezado, orden y diseño recordados, agrupación de procesos por aplicación con árbol expandible y columna Estado en vivo con resaltados que se desvanecen para procesos nuevos y finalizados"
     },
     {
-      "en": "Per-process Disk column in Full and Compact modes showing combined read and write throughput from the same NT snapshot, with a localized read/write breakdown on hover",
-      "es": "Columna Disco por proceso en los modos Completo y Compacto con el rendimiento combinado de lectura y escritura de la misma instantánea NT y un desglose localizado de lectura y escritura al pasar el ratón"
+      "en": "Per-process Disk column in Full and Compact modes showing combined read and write throughput from the same NT snapshot, with a localized read/write breakdown on hover and a header menu to sort by combined, read or write rate; the compact header lamp opens disk performance",
+      "es": "Columna Disco por proceso en los modos Completo y Compacto con el rendimiento combinado de lectura y escritura de la misma instantánea NT, un desglose localizado de lectura y escritura al pasar el ratón y un menú en la cabecera para ordenar por rendimiento combinado, de lectura o de escritura; el LED de la cabecera compacta abre el rendimiento de discos"
     },
     {
       "en": "Pause process monitoring to hold the list snapshot while CPU, RAM, totals and sparklines keep updating",
@@ -143,8 +143,8 @@
       "es": "Tamaño de texto de fila ajustable de 11 a 17 px con vista previa en vivo, compartido por los modos Completo y Compacto y recordado entre reinicios"
     },
     {
-      "en": "Compact mode with a dense live process monitor, CPU and RAM heatmaps and tooltips, a sortable Disk column whose header carries the system-wide disk total and activity lamp, pinning, search, recent-search history, column resizing, pause control, More and column menus, and the shared row text zoom slider",
-      "es": "Modo Compacto con monitor de procesos denso en vivo, mapas de calor y tooltips de CPU y RAM, una columna Disco ordenable cuya cabecera lleva el total de disco del sistema y el LED de actividad, fijado, búsqueda, historial reciente, redimensionado de columnas, control de pausa, menús Más y de columnas y el deslizador compartido de tamaño de texto"
+      "en": "Compact mode with a dense live process monitor, CPU and RAM heatmaps and tooltips, a sortable Disk column whose header carries the system-wide disk total and clickable activity lamp, pinning, search, recent-search history, column resizing, pause control, More and column menus, and the shared row text zoom slider",
+      "es": "Modo Compacto con monitor de procesos denso en vivo, mapas de calor y tooltips de CPU y RAM, una columna Disco ordenable cuya cabecera lleva el total de disco del sistema y un LED de actividad pulsable, fijado, búsqueda, historial reciente, redimensionado de columnas, control de pausa, menús Más y de columnas y el deslizador compartido de tamaño de texto"
     },
     {
       "en": "Animated CPU and memory sparklines and full Performance graphs that move smoothly between real samples, pause when hidden or minimized and respect Windows animation settings",
@@ -159,8 +159,8 @@
       "es": "Monitoriza discos físicos combinados o individuales con actividad e historiales de lectura y escritura cada 500 ms, velocidades de transferencia, tiempo de respuesta, cola y totales de sesión, además de letras de volumen, transferencias por segundo e historial de 120 muestras"
     },
     {
-      "en": "Read/write activity LEDs right of the DISK caption in the Full card, the Compact Disk column header and the expanded widget graph, plus the widget's compact layout, with read, write and combined states and a tooltip that names the current state; click the Full card or widget LED or press Ctrl+4 to open disk performance",
-      "es": "Los LED de actividad de lectura y escritura a la derecha del texto DISK en la tarjeta del modo Completo, la cabecera de la columna Disco en modo Compacto y el gráfico expandido del widget, además del diseño compacto del widget, con estados de lectura, escritura y combinado y un tooltip que nombra el estado actual; pulsa el LED de la tarjeta completa o del widget o usa Ctrl+4 para abrir el rendimiento de discos"
+      "en": "Read/write activity LEDs right of the DISK caption in the Full card, the Compact Disk column header and the expanded widget graph, plus the widget's compact layout, with read, write and combined states and a tooltip that names the current state; click the Full card, widget or Compact header LED or press Ctrl+4 to open disk performance, and right-click the Disk header to sort by combined, read or write throughput",
+      "es": "Los LED de actividad de lectura y escritura a la derecha del texto DISK en la tarjeta del modo Completo, la cabecera de la columna Disco en modo Compacto y el gráfico expandido del widget, además del diseño compacto del widget, con estados de lectura, escritura y combinado y un tooltip que nombra el estado actual; pulsa el LED de la tarjeta completa, del widget o de la cabecera compacta o usa Ctrl+4 para abrir el rendimiento de discos, y haz clic derecho en la cabecera Disco para ordenar por rendimiento combinado, de lectura o de escritura"
     },
     {
       "en": "Five-tab Performance view: Summary with GPU model, dedicated VRAM and hardware topology; CPU; Memory with commit charge and kernel pools; System Activity; and Disks; GPU data is sampled only while Summary is visible",
