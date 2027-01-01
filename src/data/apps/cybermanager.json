@@ -139,8 +139,8 @@
       "es": "Tamaño de texto de fila ajustable de 11 a 17 px con vista previa en vivo, compartido por los modos Completo y Compacto y recordado entre reinicios"
     },
     {
-      "en": "Compact mode with a dense live process monitor, CPU and RAM heatmaps and tooltips, pinning, search, recent-search history, column resizing, pause control, More and column menus, and the shared row text zoom slider",
-      "es": "Modo Compacto con monitor de procesos denso en vivo, mapas de calor y tooltips de CPU y RAM, fijado, búsqueda, historial reciente, redimensionado de columnas, control de pausa, menús Más y de columnas y el deslizador compartido de tamaño de texto"
+      "en": "Compact mode with a dense live process monitor, per-process disk throughput in a sortable and hideable Disk column, CPU and RAM heatmaps and tooltips, pinning, search, recent-search history, column resizing, pause control, More and column menus, and the shared row text zoom slider",
+      "es": "Modo Compacto con monitor de procesos denso en vivo, rendimiento de disco por proceso en una columna Disco ordenable y ocultable, mapas de calor y tooltips de CPU y RAM, fijado, búsqueda, historial reciente, redimensionado de columnas, control de pausa, menús Más y de columnas y el deslizador compartido de tamaño de texto"
     },
     {
       "en": "Animated CPU and memory sparklines and full Performance graphs that move smoothly between real samples, pause when hidden or minimized and respect Windows animation settings",
@@ -155,8 +155,8 @@
       "es": "Monitoriza discos físicos combinados o individuales con actividad e historiales de lectura y escritura cada 500 ms, velocidades de transferencia, tiempo de respuesta, cola y totales de sesión, además de letras de volumen, transferencias por segundo e historial de 120 muestras"
     },
     {
-      "en": "Read/write activity LEDs in both window layouts and the floating widget open disk performance with a click or Ctrl+4, with read, write and combined states",
-      "es": "Los LED de actividad de lectura y escritura en ambos modos de ventana y en el widget flotante abren el rendimiento de discos con un clic o Ctrl+4, con estados de lectura, escritura y combinado"
+      "en": "Read/write activity LEDs beside the disk value in the Full card, the Compact footer and the expanded or compact widget layouts open disk performance with a click or Ctrl+4, with read, write and combined states and a tooltip that names the current state",
+      "es": "Los LED de actividad de lectura y escritura junto al valor de disco en la tarjeta del modo Completo, el pie del modo Compacto y los diseños expandido y compacto del widget abren el rendimiento de discos con un clic o Ctrl+4, con estados de lectura, escritura y combinado y un tooltip que nombra el estado actual"
     },
     {
       "en": "Five-tab Performance view: Summary with GPU model, dedicated VRAM and hardware topology; CPU; Memory with commit charge and kernel pools; System Activity; and Disks; GPU data is sampled only while Summary is visible",
@@ -356,12 +356,12 @@
         "es": "/screenshots/cybermanager/compact-es.webp"
       },
       "alt": {
-        "en": "CyberManager Compact mode window showing search, category filters and live CPU, RAM and disk heatmaps",
-        "es": "Modo Compacto de CyberManager mostrando búsqueda, filtros por categoría y mapa de calor de CPU, memoria y disco"
+        "en": "CyberManager Compact mode window showing search, category filters, per-process disk throughput in the Disk column and live CPU, RAM and disk heatmaps",
+        "es": "Modo Compacto de CyberManager mostrando búsqueda, filtros por categoría, rendimiento de disco por proceso en la columna Disco y mapa de calor de CPU, memoria y disco"
       },
       "caption": {
-        "en": "Always-on-top Compact mode keeping processes, search and live CPU/RAM/disk meters within reach without filling the screen.",
-        "es": "Modo Compacto siempre visible para tener a mano procesos, búsqueda y medidores en vivo de CPU, RAM y disco sin saturar la pantalla."
+        "en": "Always-on-top Compact mode keeping processes, search, per-process disk throughput and live CPU/RAM/disk meters within reach without filling the screen.",
+        "es": "Modo Compacto siempre visible para tener a mano procesos, búsqueda, rendimiento de disco por proceso y medidores en vivo de CPU, RAM y disco sin saturar la pantalla."
       }
     },
     {
