@@ -8,36 +8,36 @@
   "stack": ".NET 10 · WinForms · PDFium",
   "license": "GPL-3.0-only",
   "tagline": {
-    "en": "A fast, lightweight PDF reader for Windows built directly on Chromium's PDFium.",
-    "es": "Un lector de PDF rápido y ligero para Windows construido directamente sobre PDFium de Chromium.",
-    "de": "Ein schneller, schlanker PDF-Reader für Windows, direkt auf Chromiums PDFium aufgebaut.",
-    "fr": "Un lecteur PDF rapide et léger pour Windows, construit directement sur PDFium de Chromium.",
-    "it": "Un lettore PDF veloce e leggero per Windows, costruito direttamente su PDFium di Chromium.",
-    "pt": "Um leitor de PDF rápido e leve para Windows, construído diretamente sobre o PDFium do Chromium."
+    "en": "A fast, lightweight PDF reader for Windows that stays out of your way.",
+    "es": "Un lector de PDF rápido y ligero para Windows que no estorba mientras lees.",
+    "de": "Ein schneller, schlanker PDF-Reader für Windows, der sich beim Lesen zurückhält.",
+    "fr": "Un lecteur PDF rapide et léger pour Windows qui reste discret pendant la lecture.",
+    "it": "Un lettore PDF veloce e leggero per Windows che non ti intralcia mentre leggi.",
+    "pt": "Um leitor de PDF rápido e leve para Windows que não atrapalha durante a leitura."
   },
   "bannerTagline": {
-    "en": "Fast, lightweight PDF reader on PDFium",
-    "es": "Lector de PDF rápido y ligero sobre PDFium"
+    "en": "PDF reading, without the extra weight",
+    "es": "Leer PDF, sin peso extra"
   },
   "bannerTitleAccent": "#2AA9B8",
   "description": {
-    "en": "CyberPDF is a native Windows PDF reader built directly on Chromium's PDFium without carrying a browser runtime. Open several PDFs in tabs, jump through nested outlines and page thumbnails, highlight text in four colors, keep personal bookmarks, and search or print without leaving the window. Highlights and bookmarks stay local to CyberPDF and are never written into the PDF; they can be exported to a Markdown file with independent toggles for highlights and personal bookmarks.\n\nPages render in horizontal bands straight into window bitmaps on one dedicated PDFium thread, with a configurable 64 MB default cache budget, so even tall engineering drawings scroll smoothly. Everything stays private: no accounts, no cloud sync and no telemetry, and the only automatic network request is an update check you can turn off.",
-    "es": "CyberPDF es un lector de PDF nativo para Windows construido directamente sobre PDFium de Chromium sin cargar un navegador completo. Abre varios PDF en pestañas, navega por índices anidados y miniaturas de página, resalta texto en cuatro colores, guarda marcadores personales y busca o imprime sin salir de la ventana. Los resaltados y marcadores se quedan en local en CyberPDF y nunca se escriben en el PDF; puedes exportarlos a un archivo Markdown con interruptores independientes para resaltados y marcadores personales.\n\nLas páginas se renderizan en franjas horizontales directamente sobre mapas de bits de la ventana en un único hilo dedicado de PDFium, con una caché de 64 MB por defecto, para que incluso planos técnicos enormes se desplacen con fluidez. Todo permanece privado: sin cuentas, sin nube y sin telemetría, y la única petición automática de red es una comprobación de actualizaciones que puedes desactivar."
+    "en": "CyberPDF is a fast, lightweight PDF reader for Windows that makes everyday reading simple. Open several PDFs in tabs, pick up where you left off, search without losing your place, and read comfortably in the theme that suits you. Highlight passages in four colors, add personal bookmarks, and export your notes to Markdown whenever you want to share them.\n\nEverything stays on your PC: no account, no cloud and no telemetry. The only time CyberPDF goes online is to check for updates or download one you ask for, and you can turn automatic checks off.",
+    "es": "CyberPDF es un lector de PDF rápido y ligero para Windows que hace que leer cada día sea muy sencillo. Abre varios PDF en pestañas, retoma la lectura donde la dejaste, busca sin perder la página y elige el tema con el que te resulte más cómodo leer. Resalta pasajes en cuatro colores, añade marcadores personales y exporta tus notas a Markdown cuando quieras compartirlas.\n\nTodo se queda en tu equipo: sin cuentas, sin nube y sin telemetría. CyberPDF solo se conecta a internet para comprobar si hay actualizaciones o descargar una cuando lo pides, y puedes desactivar las comprobaciones automáticas."
   },
   "highlightsTitle": {
-    "en": "Direct PDFium speed, everyday reading tools",
-    "es": "Velocidad directa de PDFium, herramientas para leer cada día"
+    "en": "Everything you need for everyday PDFs",
+    "es": "Todo lo que necesitas para leer PDF cada día"
   },
   "highlights": [
     {
       "icon": "@activity",
       "title": {
-        "en": "Low memory, banded rendering",
-        "es": "Poca memoria, renderizado por franjas"
+        "en": "Fast on big files",
+        "es": "Rápido con archivos grandes"
       },
       "text": {
-        "en": "Pages rasterize on one dedicated PDFium thread straight into window bitmaps in horizontal bands of up to 1280 px, with a 64 MB default cache budget that keeps memory steady.",
-        "es": "Las páginas se rasterizan en un único hilo dedicado de PDFium directamente sobre mapas de bits de la ventana en franjas horizontales de hasta 1280 px, con una caché de 64 MB por defecto para mantener un consumo estable."
+        "en": "Open manuals, reports and plans without waiting around. Pages are drawn as you go and memory stays steady, so even very long documents scroll smoothly.",
+        "es": "Abre manuales, informes y planos sin esperar. Las páginas se dibujan sobre la marcha y el consumo de memoria se mantiene estable, así que incluso los documentos muy largos se desplazan con fluidez."
       }
     },
     {
@@ -58,8 +58,8 @@
         "es": "Busca y organiza rápido"
       },
       "text": {
-        "en": "Floating search with match case, whole word, a live match counter and F3 navigation keeps the page layout steady, alongside thumbnails, a nested outline, byte-exact Save as copies, a searchable tab switcher and Markdown export of highlights and personal bookmarks.",
-        "es": "El buscador flotante con mayúsculas, palabra completa, contador en vivo y navegación con F3 no mueve el diseño de la página, junto con miniaturas, índice anidado, copias Guardar como idénticas, un selector de pestañas buscable y exportación a Markdown de resaltados y marcadores personales."
+        "en": "Floating search with match case, whole word, a live match counter and F3 navigation keeps the page layout steady. Browse thumbnails and the document outline, switch between open tabs, save a copy without changing the original, and export highlights and personal bookmarks to Markdown.",
+        "es": "El buscador flotante con mayúsculas, palabra completa, contador en vivo y navegación con F3 no mueve el diseño de la página. Explora miniaturas y el índice del documento, cambia entre pestañas, guarda una copia sin modificar el original y exporta resaltados y marcadores personales a Markdown."
       }
     }
   ],
