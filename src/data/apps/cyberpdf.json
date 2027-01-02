@@ -302,6 +302,36 @@
   "gallery": [
     {
       "file": {
+        "en": "/screenshots/cyberpdf/accent-intensity-en.webp",
+        "es": "/screenshots/cyberpdf/accent-intensity-es.webp"
+      },
+      "theme": "dark",
+      "alt": {
+        "en": "CyberPDF Settings dialog on the Appearance tab over the reader, showing the Accent Intensity slider set to 55%, theme cards and ten accent color swatches",
+        "es": "Diálogo de Ajustes de CyberPDF en la pestaña Apariencia sobre el lector, con el deslizador de Intensidad de acento al 55%, tarjetas de tema y diez muestras de color de acento"
+      },
+      "caption": {
+        "en": "Adjust Accent Intensity in Appearance and preview the change live across the window and the dialog before saving.",
+        "es": "Ajusta la Intensidad de acento en Apariencia y previsualiza el cambio en vivo en la ventana y el diálogo antes de guardar."
+      }
+    },
+    {
+      "file": {
+        "en": "/screenshots/cyberpdf/sidebar-tooltip-en.webp",
+        "es": "/screenshots/cyberpdf/sidebar-tooltip-es.webp"
+      },
+      "theme": "dark",
+      "alt": {
+        "en": "CyberPDF main window with the pages and bookmarks sidebar collapsed and the floating handle showing its Show pages and bookmarks (F4) tooltip",
+        "es": "Ventana principal de CyberPDF con el panel lateral de páginas y marcadores colapsado y el asa flotante mostrando su tooltip Mostrar páginas y marcadores (F4)"
+      },
+      "caption": {
+        "en": "Collapse the sidebar to gain reading space and hover the edge handle to see how to bring pages and bookmarks back (F4).",
+        "es": "Colapsa el panel lateral para ganar espacio de lectura y pasa el cursor por el asa del borde para ver cómo recuperar páginas y marcadores (F4)."
+      }
+    },
+    {
+      "file": {
         "en": "/screenshots/cyberpdf/export-annotations-en.webp",
         "es": "/screenshots/cyberpdf/export-annotations-es.webp"
       },
