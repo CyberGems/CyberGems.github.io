@@ -297,8 +297,8 @@
       },
       "theme": "light",
       "alt": {
-        "en": "CyberLauncher full-screen workspace on the Light surface with categories sidebar, favorites, shortcut grid, most used and most recent panels, system telemetry and CyberBot",
-        "es": "Espacio de trabajo a pantalla completa de CyberLauncher en la superficie clara con barra lateral de categorías, favoritos, rejilla de accesos, paneles de más usados y recientes, telemetría del sistema y CyberBot"
+        "en": "CyberLauncher full-screen workspace on the Light surface with categories sidebar, favorites, shortcut grid, most used and most recent panels and system telemetry",
+        "es": "Espacio de trabajo a pantalla completa de CyberLauncher en la superficie clara con barra lateral de categorías, favoritos, rejilla de accesos, paneles de más usados y recientes y telemetría del sistema"
       },
       "caption": {
         "en": "The same workspace on the Light surface: pale shortcut cards, a soft off-white backdrop and the cyan accent kept on the header badges.",
@@ -322,32 +322,17 @@
     },
     {
       "file": {
-        "en": "/screenshots/cyberlauncher/tray-menu-light-en.webp",
-        "es": "/screenshots/cyberlauncher/tray-menu-light-es.webp"
+        "en": "/screenshots/cyberlauncher/list-view-en.webp",
+        "es": "/screenshots/cyberlauncher/list-view-es.webp"
       },
-      "theme": "light",
+      "theme": "dark",
       "alt": {
-        "en": "CyberLauncher system tray menu on the Light surface with the Quick Launch flyout open and aligned with its trigger row",
-        "es": "Menú en la bandeja del sistema de CyberLauncher en la superficie clara con el submenú Lanzamiento rápido abierto y alineado con su fila"
+        "en": "CyberLauncher full-screen workspace in List View with Favorites collapsed, displaying dense alphabetically grouped shortcut rows, All Items plus nine categories, live telemetry and CyberBot",
+        "es": "Espacio de trabajo a pantalla completa de CyberLauncher en Vista de lista con Favoritos colapsado, mostrando filas compactas agrupadas alfabéticamente, la categoría Todo más nueve categorías, telemetría en vivo y CyberBot"
       },
       "caption": {
-        "en": "The tray menu follows the Light surface: pale card, dark labels and the accent kept on the hotkey badges and the floating CyberBot toggle.",
-        "es": "El menú de bandeja sigue la superficie clara: tarjeta pálida, etiquetas oscuras y el acento conservado en los atajos y el interruptor de CyberBot flotante."
-      }
-    },
-    {
-      "file": {
-        "en": "/screenshots/cyberlauncher/tray-menu-gray-en.webp",
-        "es": "/screenshots/cyberlauncher/tray-menu-gray-es.webp"
-      },
-      "theme": "gray",
-      "alt": {
-        "en": "CyberLauncher system tray menu on the Gray surface with the Quick Launch flyout open and aligned with its trigger row",
-        "es": "Menú en la bandeja del sistema de CyberLauncher en la superficie gris con el submenú Lanzamiento rápido abierto y alineado con su fila"
-      },
-      "caption": {
-        "en": "The tray menu follows the Gray surface: sober gray cards, light labels and the accent reduced to the branding wordmarks.",
-        "es": "El menú de bandeja sigue la superficie gris: tarjetas grises sobrias, etiquetas claras y el acento reducido a las marcas de la cabecera."
+        "en": "List View (Ctrl+2) with Favorites collapsed maximizes vertical room for dense alphabetically grouped shortcut rows alongside live telemetry.",
+        "es": "La Vista de lista (Ctrl+2) con Favoritos colapsado aprovecha todo el panel para mostrar filas compactas agrupadas alfabéticamente junto a la telemetría en vivo."
       }
     },
     {
@@ -384,8 +369,8 @@
         "es": "/screenshots/cyberlauncher/storage-es.webp"
       },
       "alt": {
-        "en": "CyberLauncher Storage HUD drawer displaying disk drives C through H with cyan and amber usage bars, free space and total capacity",
-        "es": "Panel HUD de Almacenamiento en CyberLauncher mostrando las unidades C a H con barras de uso en cian y ámbar, espacio libre y capacidad total"
+        "en": "CyberLauncher Storage HUD drawer displaying disk drives with cyan and amber usage bars, free space and total capacity",
+        "es": "Panel HUD de Almacenamiento en CyberLauncher mostrando las unidades de disco con barras de uso en cian y ámbar, espacio libre y capacidad total"
       },
       "caption": {
         "en": "Storage HUD showing every drive's usage percentage, high-usage alerts, free space, and total capacity in one side drawer.",
@@ -418,6 +403,36 @@
       "caption": {
         "en": "Custom themed system tray menu with quick launch flyout, hotkey visibility and direct settings access.",
         "es": "Menú de bandeja con tema personalizado, submenú de lanzamiento rápido, atajo visible y acceso directo a los ajustes."
+      }
+    },
+    {
+      "file": {
+        "en": "/screenshots/cyberlauncher/tray-menu-light-en.webp",
+        "es": "/screenshots/cyberlauncher/tray-menu-light-es.webp"
+      },
+      "theme": "light",
+      "alt": {
+        "en": "CyberLauncher system tray menu on the Light surface with the Quick Launch flyout open and aligned with its trigger row",
+        "es": "Menú en la bandeja del sistema de CyberLauncher en la superficie clara con el submenú Lanzamiento rápido abierto y alineado con su fila"
+      },
+      "caption": {
+        "en": "The tray menu follows the Light surface: pale card, dark labels and the accent kept on the hotkey badges and the floating CyberBot toggle.",
+        "es": "El menú de bandeja sigue la superficie clara: tarjeta pálida, etiquetas oscuras y el acento conservado en los atajos y el interruptor de CyberBot flotante."
+      }
+    },
+    {
+      "file": {
+        "en": "/screenshots/cyberlauncher/tray-menu-gray-en.webp",
+        "es": "/screenshots/cyberlauncher/tray-menu-gray-es.webp"
+      },
+      "theme": "gray",
+      "alt": {
+        "en": "CyberLauncher system tray menu on the Gray surface with the Quick Launch flyout open and aligned with its trigger row",
+        "es": "Menú en la bandeja del sistema de CyberLauncher en la superficie gris con el submenú Lanzamiento rápido abierto y alineado con su fila"
+      },
+      "caption": {
+        "en": "The tray menu follows the Gray surface: sober gray cards, light labels and the accent reduced to the branding wordmarks.",
+        "es": "El menú de bandeja sigue la superficie gris: tarjetas grises sobrias, etiquetas claras y el acento reducido a las marcas de la cabecera."
       }
     },
     {
