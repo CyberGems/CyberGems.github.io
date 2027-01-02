@@ -302,6 +302,21 @@
   "gallery": [
     {
       "file": {
+        "en": "/screenshots/cyberpdf/export-annotations-en.webp",
+        "es": "/screenshots/cyberpdf/export-annotations-es.webp"
+      },
+      "theme": "dark",
+      "alt": {
+        "en": "CyberPDF export annotations dialog over the reader showing independent Include highlights (6) and Include bookmarks (3) toggles",
+        "es": "Diálogo Exportar anotaciones de CyberPDF sobre el lector con interruptores independientes Incluir resaltados (6) e Incluir marcadores (3)"
+      },
+      "caption": {
+        "en": "Export highlights and personal bookmarks to Markdown with independent toggles, leaving the original PDF untouched.",
+        "es": "Exporta resaltados y marcadores personales a Markdown con interruptores independientes, sin tocar el PDF original."
+      }
+    },
+    {
+      "file": {
         "en": "/screenshots/cyberpdf/main-light-en.webp",
         "es": "/screenshots/cyberpdf/main-light-es.webp"
       },
