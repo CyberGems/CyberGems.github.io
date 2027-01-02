@@ -151,8 +151,8 @@
       "es": "Sparklines de CPU y memoria y gráficos completos de Rendimiento con animación suave entre muestras reales, pausados al ocultarse o minimizarse y respetando las animaciones de Windows; los tooltips de los gráficos esperan una breve pausa antes de aparecer y desaparecen en cuanto el puntero sale del área del gráfico"
     },
     {
-      "en": "Floating CPU and RAM widget with large graphs, medium usage rings or three small vertical bars, per-display remembered layout, double-click background to cycle sizes, metric click to open its Performance section, branding click for About and disk LED colors for reads, writes and both",
-      "es": "Widget flotante de CPU y RAM con gráficos grandes, anillos medianos de uso o tres barras verticales pequeñas, diseño recordado por pantalla, doble clic en el fondo para cambiar de tamaño, clic en una métrica para abrir su sección de Rendimiento, clic en la marca para Acerca de y colores del LED de disco para lectura, escritura y ambas"
+      "en": "Floating CPU, RAM, disk and optional GPU widget with large graphs, medium usage rings or small vertical bars, per-meter visibility that always keeps one meter, per-display remembered layout, double-click background to cycle sizes, metric click to open its Performance section, branding click for About and disk LED colors for reads, writes and both",
+      "es": "Widget flotante de CPU, RAM, disco y GPU opcional con gráficos grandes, anillos medianos de uso o barras verticales pequeñas, visibilidad individual de medidores que siempre conserva al menos uno, diseño recordado por pantalla, doble clic en el fondo para cambiar de tamaño, clic en una métrica para abrir su sección de Rendimiento, clic en la marca para Acerca de y colores del LED de disco para lectura, escritura y ambas"
     },
     {
       "en": "Monitor combined or individual physical disks with 500 ms activity and read/write histories, transfer rates, response time, queue length and session totals, plus volume letters, transfers per second and a 120-sample history",
