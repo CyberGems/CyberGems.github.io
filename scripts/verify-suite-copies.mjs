@@ -27,11 +27,19 @@ const root = resolve(here, '..');
 /** Every place an app bundles the manifest, relative to the suite root. */
 const COPIES = [
   ['CyberClock', 'src/assets/suite/suite.json'],
+  ['CyberFeeds', 'resources/suite/suite.json'],
+  ['CyberFiles', 'public/suite/suite.json'],
   ['CyberGo', 'public/suite/suite.json'],
   ['CyberLauncher', 'public/assets/suite/suite.json'],
   ['CyberLauncher', 'public/suite/suite.json'],
+  ['CyberManager', 'src/CyberManager.UI/Assets/Suite/suite.json'],
   ['CyberNotes', 'public/suite/suite.json'],
+  ['CyberPaste', 'frontend/src/data/suite.json'],
+  ['CyberPDF', 'src/CyberPDF.UI/Assets/Suite/suite.json'],
+  ['CyberTray', 'public/suite/suite.json'],
   ['CyberViewer', 'assets/suite/suite.json'],
+  ['CyberWall', 'src/CyberWall.UI/Assets/Suite/suite.json'],
+  ['CyberWords', 'frontend/src/data/suite.json'],
 ];
 
 /** The repository that publishes each slug, and where its pitch lives. */
@@ -41,6 +49,7 @@ const README_OWNERS = {
   cyberlauncher: 'CyberLauncher',
   cybermanager: 'CyberManager',
   cybernotes: 'CyberNotes',
+  cyberpdf: 'CyberPDF',
   cyberpaste: 'CyberPaste',
   cybersnap: 'CyberSnap',
   cybertray: 'CyberTray',
